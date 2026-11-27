@@ -3599,6 +3599,42 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 89 pour l'appli : abdos assis (flutter assis, genoux-poitrine assis) ---------- */
+{
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  const MAINS = bras2({ ik: [19, 3, -22], pole: [0.1, 1, 0.4], main: MAIN_SOL });   // appui mains à plat au sol derrière les hanches
+  const RAC = { p: [0, 15, 2], r: [-42, 0, 0] };
+  const jambe = (y, z) => ({ ik: [12, y, z], pole: [0.2, 1, 0.3], pied: PIED_PLAT(0) });
+
+  // Flutter assis : jambes tendues qui montent et descendent en alternance, sans toucher le sol
+  {
+    const P = (t, yG, yD) => ({ t, racine: copie(RAC), colonne: col(6, 6, 4), bras: copie(MAINS),
+      jambes: { G: jambe(yG, 70 - (yG - 16) * 0.45), D: jambe(yD, 70 - (yD - 16) * 0.45) } });
+    E("flutter-assis", {
+      nom: "Flutter kick assis", duree: 3, reps: 20, affiche: 0.25, vue: "profil", recalageDe: "flutter-assis",
+      camera: { cible: [0, 32, 12], dist: 400, el: 8 }, ombre: [0, 0, 80, 160], accessoires: MAT,
+      muscles: { p: ["abdominaux", "flechisseurs"], s: ["quadriceps"] },
+      tempo: [[0, "Assis en appui, jambes tendues décollées"], [0.5, "Battre les jambes de haut en bas, en alternance"]],
+      cles: [P(0, 40, 18), P(0.25, 18, 40), P(0.5, 40, 18), P(0.75, 18, 40), P(0.95, 40, 18)]
+    });
+  }
+
+  // Genoux-poitrine assis (in & out) : jambes tendues en avant, puis genoux ramenés vers la poitrine
+  {
+    const tendu = jambe(20, 72), plie = { ik: [12, 40, 24], pole: [0.2, 1, 0.5], pied: PIED_PLAT(0) };
+    const P = (t, jb, buste = 0) => ({ t, racine: copie(RAC), colonne: col(6 + buste, 6, 4), bras: copie(MAINS), jambes: jambes2(jb) });
+    E("genoux-poitrine-assis", {
+      nom: "Genoux-poitrine assis (in & out)", duree: 3, reps: 14, affiche: 0.42, vue: "profil", recalageDe: "releve-jambes-assis",
+      camera: { cible: [0, 32, 14], dist: 410, el: 8 }, ombre: [0, 0, 80, 170], accessoires: MAT,
+      muscles: { p: ["abdominaux", "flechisseurs"], s: [] },
+      tempo: [[0, "Assis en appui, jambes tendues en avant"], [0.4, "Ramener les genoux vers la poitrine · 1 s"], [0.5, "Retendre les jambes · 1 s"]],
+      cles: [P(0, tendu), P(0.4, plie, 10), P(0.5, plie, 10), { ...P(0.95, tendu) }],
+      erreur: { texte: "les mains poussent sur le sol et le dos s'arrondit : le mouvement doit venir des abdos, buste gainé.", zone: ["lombaires"],
+        cles: [P(0, tendu), { ...P(0.4, plie, 22) }, { ...P(0.5, plie, 22) }, { ...P(0.95, tendu) }] }
+    });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
