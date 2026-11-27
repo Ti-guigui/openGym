@@ -3447,6 +3447,50 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     [[0, "De profil par rapport à l'accroche, mains contre la poitrine"], [0.4, "Pousser les mains au-dessus de la tête sans pencher"], [0.55, "Redescendre"]], { p: ["abdominaux", "obliques"], s: ["deltoides"] });
 }
 
+/* ---------- LOT 84 pour l'appli : abdos au sol (crunch croisé, crunch genoux levés, vélo) ---------- */
+{
+  const k0 = EXERCICES["pont-fessier"].cles[0];       // allongé sur le dos, bassin au sol
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  const CAM = { cible: [0, 28, 5], dist: 320, el: 12 };
+  const reach = f => bras2({ fk: { flex: f, abd: 12 }, coude: 20 });   // bras tendus vers les genoux (loin de la tête, pas de pénétration)
+
+  // Crunch croisé : on enroule le buste en tournant d'un côté puis de l'autre
+  {
+    const P = (t, thorax, rot) => ({ t, racine: copie(k0.racine), colonne: col(thorax * 0.2, thorax, 14, rot), jambes: copie(k0.jambes), bras: reach(18 + thorax * 0.7) });
+    const bas = P(0, 0, 0);
+    E("crunch-croise", {
+      nom: "Crunch croisé", duree: 3.5, reps: 12, affiche: 0.3, vue: "3/4",
+      camera: CAM, ombre: [0, 0, 70, 180], accessoires: MAT,
+      muscles: { p: ["obliques", "abdominaux"], s: [] },
+      tempo: [[0, "Enrouler le buste en tournant d'un côté · 1 s"], [0.3, "Serrer"], [0.5, "Revenir"], [0.72, "Puis l'autre côté"]],
+      cles: [bas, P(0.3, 32, 26), P(0.42, 32, 26), P(0.5, 0, 0), P(0.72, 32, -26), P(0.82, 32, -26), { ...copie(bas), t: 0.95 }],
+      erreur: { texte: "le buste ne tourne pas et on tire sur la nuque : ce sont les épaules qui montent, pas les obliques.", zone: ["trapezes"],
+        cles: [bas, { ...P(0.3, 30, 4), colonne: col(2, 30, 40, 4) }, P(0.5, 0, 0), { ...copie(bas), t: 0.95 }] }
+    });
+  }
+
+  // Vélo (air bike) : un genou revient pendant que l'autre jambe se tend, le buste tourne vers le genou plié
+  {
+    const dedans = { ik: [11, 42, 20], pole: [0.2, 1, 0.4], pied: PIED_PLAT(0) };
+    const tendu = { ik: [13, 22, 72], pole: [0.2, 0.4, 1], pied: PIED_PLAT(0) };
+    const basG = { ik: [13, 8, 78], pole: [0.2, 0.2, 1], pied: PIED_PLAT(0) };
+    const RAC = d => ({ ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - d, k0.racine.p[2]] });   // dos à plat sur le tapis (le bassin féminin descend moins)
+    const P = (d, t, rot, gIn) => ({ t, racine: RAC(d), colonne: col(6, 28, 12, rot),
+      jambes: { G: copie(gIn ? dedans : tendu), D: copie(gIn ? tendu : dedans) }, bras: reach(30) });
+    const cles = d => [P(d, 0, 26, true), P(d, 0.22, 26, true), P(d, 0.3, 26, true), P(d, 0.5, -26, false), P(d, 0.72, -26, false), P(d, 0.8, -26, false)];
+    const err = d => [{ ...P(d, 0, 26, true), jambes: { G: copie(dedans), D: copie(basG) } }, { ...P(d, 0.5, -26, false), jambes: { G: copie(basG), D: copie(dedans) } }];
+    E("velo-abdos", {
+      nom: "Vélo (abdos)", duree: 4, reps: 20, affiche: 0.25, vue: "3/4",
+      camera: { cible: [0, 32, 8], dist: 360, el: 14 }, ombre: [0, 0, 80, 180], accessoires: MAT,
+      muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] },
+      tempo: [[0, "Genou gauche vers la poitrine, buste tourné · pédaler"], [0.5, "Changer de côté sans poser les pieds"]],
+      cles: cles(5), clesFemme: cles(3.5),
+      erreur: { texte: "les pieds descendent presque au sol et le bas du dos se cambre : garder les jambes hautes et le dos plaqué.", zone: ["lombaires"],
+        cles: err(5), clesFemme: err(2.5) }
+    });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

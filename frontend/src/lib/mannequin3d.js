@@ -138,6 +138,8 @@ const BY_ANIM = {
   'pull-through-elastique': ['0991', '5837'], 'curl-poignets-inverse-elastique': ['0994'], 'pallof-elastique': ['0979', '4240'],
   'rotation-externe-elastique': ['0921', '2151', '6441', '8361'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015'],
+  // atelier lot 84 : abdos au sol
+  'crunch-croise': ['0263', '0470', '0635', '0443'], 'velo-abdos': ['0003', '0147'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
