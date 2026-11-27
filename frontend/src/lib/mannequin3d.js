@@ -140,6 +140,8 @@ const BY_ANIM = {
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015'],
   // atelier lot 84 : abdos au sol
   'crunch-croise': ['0263', '0470', '0635', '0443'], 'velo-abdos': ['0003', '0147'],
+  // atelier lot 85 : abdos genoux en l'air
+  'crunch-genoux-leves': ['0268'], 'cocoons': ['0260'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {

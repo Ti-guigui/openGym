@@ -3447,7 +3447,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     [[0, "De profil par rapport à l'accroche, mains contre la poitrine"], [0.4, "Pousser les mains au-dessus de la tête sans pencher"], [0.55, "Redescendre"]], { p: ["abdominaux", "obliques"], s: ["deltoides"] });
 }
 
-/* ---------- LOT 84 pour l'appli : abdos au sol (crunch croisé, crunch genoux levés, vélo) ---------- */
+/* ---------- LOT 84 pour l'appli : abdos au sol (crunch croisé, vélo) ---------- */
 {
   const k0 = EXERCICES["pont-fessier"].cles[0];       // allongé sur le dos, bassin au sol
   const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
@@ -3487,6 +3487,51 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: cles(5), clesFemme: cles(3.5),
       erreur: { texte: "les pieds descendent presque au sol et le bas du dos se cambre : garder les jambes hautes et le dos plaqué.", zone: ["lombaires"],
         cles: err(5), clesFemme: err(2.5) }
+    });
+  }
+}
+
+/* ---------- LOT 85 pour l'appli : abdos au sol, genoux en l'air (crunch genoux levés, cocoons) ---------- */
+{
+  const k0 = EXERCICES["pont-fessier"].cles[0];
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  const CAM = { cible: [0, 30, 6], dist: 330, el: 12 };
+  const reach = f => bras2({ fk: { flex: f, abd: 12 }, coude: 20 });
+  const RAC = d => ({ ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - d, k0.racine.p[2]] });   // dos à plat sur le tapis (le bassin féminin descend moins)
+
+  // Crunch genoux levés : cuisses immobiles au-dessus du bassin, on enroule le haut du dos
+  {
+    const TABLE = jambes2({ ik: [12, 46, 16], pole: [0.2, 1, 0.4], pied: PIED_PLAT(0) });
+    const P = (d, t, thorax) => ({ t, racine: RAC(d), colonne: col(thorax * 0.2, thorax, 12), jambes: copie(TABLE), bras: reach(18 + thorax * 0.7) });
+    const cles = d => [P(d, 0, 0), P(d, 0.4, 34), P(d, 0.5, 34), { ...P(d, 0.95, 0) }];
+    // erreur : on tire sur la nuque (cou très fléchi) et le buste monte peu — les jambes ne bougent pas, donc l'appui au sol est le même
+    const err = d => [P(d, 0, 0), { ...P(d, 0.4, 10), colonne: col(2, 10, 46) }, { ...P(d, 0.5, 10), colonne: col(2, 10, 46) }, { ...P(d, 0.95, 0) }];
+    E("crunch-genoux-leves", {
+      nom: "Crunch genoux levés", duree: 3, reps: 15, affiche: 0.4, vue: "profil",
+      camera: CAM, ombre: [0, 0, 70, 180], accessoires: MAT,
+      muscles: { p: ["abdominaux"], s: ["obliques", "flechisseurs"] },
+      tempo: [[0, "Genoux au-dessus du bassin, enrouler le haut du dos · 1 s"], [0.4, "Serrer les abdos"], [0.5, "Redescendre · 1,5 s"]],
+      cles: cles(4.6), clesFemme: cles(4.5),
+      erreur: { texte: "on tire sur la nuque pour monter : le cou se plie et les abdominaux travaillent peu.", zone: ["trapezes"],
+        cles: err(4.6), clesFemme: err(4.5) }
+    });
+  }
+
+  // Cocoons : on ramène les genoux vers la poitrine en enroulant le buste, puis on déroule
+  {
+    const ouvert = { ik: [12, 40, 30], pole: [0.2, 1, 0.5], pied: PIED_PLAT(0) };     // jambes mi-pliées, hautes
+    const tuck = { ik: [11, 44, 6], pole: [0.2, 1, 0.3], pied: PIED_PLAT(0) };        // genoux ramenés vers la poitrine
+    const P = (d, t, thorax, jambe) => ({ t, racine: RAC(d), colonne: col(thorax * 0.25, thorax, 14), jambes: jambes2(jambe), bras: reach(28 + thorax * 0.6) });
+    const cles = d => [P(d, 0, 4, ouvert), P(d, 0.4, 40, tuck), P(d, 0.5, 40, tuck), { ...P(d, 0.95, 4, ouvert) }];
+    const err = d => [P(d, 0, 4, ouvert), { ...P(d, 0.4, 14, tuck), colonne: col(-6, 14, 14) }, { ...P(d, 0.5, 14, tuck), colonne: col(-6, 14, 14) }, { ...P(d, 0.95, 4, ouvert) }];
+    E("cocoons", {
+      nom: "Cocoons (genoux-poitrine enroulés)", duree: 3.5, reps: 12, affiche: 0.42, vue: "profil",
+      camera: CAM, ombre: [0, 0, 80, 180], accessoires: MAT,
+      muscles: { p: ["abdominaux"], s: ["obliques", "flechisseurs"] },
+      tempo: [[0, "Jambes hautes, genoux mi-pliés"], [0.4, "Ramener les genoux à la poitrine en enroulant le buste · 1 s"], [0.5, "Dérouler · 1,5 s"]],
+      cles: cles(5.5), clesFemme: cles(4.5),
+      erreur: { texte: "c'est l'élan des jambes qui enroule le dos, pas les abdos : le bas du dos se creuse au lieu de se plaquer.", zone: ["lombaires", "flechisseurs"],
+        cles: err(5.5), clesFemme: err(4.5) }
     });
   }
 }
