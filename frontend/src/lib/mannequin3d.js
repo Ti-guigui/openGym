@@ -7,7 +7,7 @@ const BY_ANIM = {
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129'], 'montees-genoux': ['3556'],
   'chat-vache': ['4580', '1051', '0942', '2106'], 'fente-rotation': ['1688'], 'course': ['0685', '4004', '0684'], 'talons-fesses': ['3037'],
   'sauts-chevilles': ['9070'], 'pompe-inclinee': ['0493', '3785', '5637'], 'pompe-pike': ['2921', '2831', '3383', '3401', '3402'], 'superman': ['3436'],
-  'chaise-mur': ['7557'], 'releve-jambes': ['1163', '4419', '4808', '4975'], 'mountain-climber': ['0630', '5213'], 'burpee': ['1160'],
+  'chaise-mur': ['7557'], 'releve-jambes': ['1163', '4419', '4808', '4975'], 'mountain-climber': ['0630', '5213', '0827', '4976', '5156'], 'burpee': ['1160'],
   'jumping-jack': ['3094'], 'souleve-roumain': ['5555'], 'curl-biceps': ['0294', '0416', '2401'], 'developpe-couche': ['0025', '3174', '3185', '6813'],
   'developpe-incline': ['0314'], 'rowing-haltere': ['0292', '2393', '10329', '1236'], 'tirage-vertical': ['2291', '2330', '0198', '0150', '0579', '0197'],
   'rowing-barre': ['0027'], 'souleve-de-terre': ['0032', '0966', '0967', '6692'], 'developpe-militaire': ['0426'], 'elevations-laterales': ['0334'],
