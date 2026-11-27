@@ -164,6 +164,8 @@ const BY_ANIM = {
   'pistol-squat': ['1759', '1762', '2375'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
+  // atelier lot 109 : flexion latérale bras le long
+  'flexion-laterale-bras-le-long': ['0002', '2864', '5699', '2787'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
