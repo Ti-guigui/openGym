@@ -3536,6 +3536,51 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 86 pour l'appli : abdos au sol (crunch jambes verticales / toe touch, relevé en V) ---------- */
+{
+  const k0 = EXERCICES["pont-fessier"].cles[0];
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  const RAC = d => ({ ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - d, k0.racine.p[2]] });
+
+  // Crunch jambes verticales (toe touch) : jambes tendues vers le plafond, on décolle les épaules et les mains montent vers les pieds
+  {
+    const VERT = jambes2({ ik: [13, 86, 10], pole: [0.2, 1, 0.3], pied: PIED_PLAT(0) });   // jambes tendues à la verticale
+    const reach = f => bras2({ fk: { flex: f, abd: 10 }, coude: 12 });                      // bras tendus vers les pieds
+    const P = (d, t, thorax) => ({ t, racine: RAC(d), colonne: col(thorax * 0.15, thorax, 10), jambes: copie(VERT), bras: reach(55 + thorax) });
+    const cles = d => [P(d, 0, 0), P(d, 0.4, 34), P(d, 0.5, 34), { ...P(d, 0.95, 0) }];
+    const err = d => [P(d, 0, 0), { ...P(d, 0.4, 10), colonne: col(2, 10, 44) }, { ...P(d, 0.5, 10), colonne: col(2, 10, 44) }, { ...P(d, 0.95, 0) }];
+    E("crunch-jambes-verticales", {
+      nom: "Crunch jambes tendues (toe touch)", duree: 3, reps: 15, affiche: 0.4, vue: "profil",
+      camera: { cible: [0, 48, 6], dist: 360, el: 10 }, ombre: [0, 0, 70, 180], accessoires: MAT,
+      muscles: { p: ["abdominaux"], s: ["flechisseurs"] },
+      tempo: [[0, "Jambes tendues vers le plafond"], [0.4, "Décoller les épaules, les mains montent vers les pieds · 1 s"], [0.5, "Redescendre · 1,5 s"]],
+      cles: cles(4.9), clesFemme: cles(4.5),
+      erreur: { texte: "on tire sur la nuque et les mains fouettent vers les pieds : le cou se plie au lieu que les abdos enroulent.", zone: ["trapezes"],
+        cles: err(4.9), clesFemme: err(4.5) }
+    });
+  }
+
+  // Relevé en V (V-up) : buste et jambes tendues montent ensemble pour former un V, les mains vers les pieds
+  {
+    const BRAS = f => bras2({ fk: { flex: f, abd: 6 }, coude: 10 });                        // bras tendus (derrière la tête en bas, vers les pieds en haut)
+    const jambe = y => jambes2({ ik: [13, y, 70 - (y - 16) * 0.5], pole: [0.2, 1, 0.3], pied: PIED_PLAT(0) });
+    const P = (d, t, monte, thorax, y, braf) => ({ t, racine: { p: [k0.racine.p[0], k0.racine.p[1] - d, k0.racine.p[2]], r: [k0.racine.r[0] + monte, 0, 0] },
+      colonne: col(thorax * 0.2, thorax, 6), jambes: jambe(y), bras: BRAS(braf) });
+    // bas : à plat, jambes basses, bras derrière la tête (flex 168) ; haut : V, jambes hautes, bras vers les pieds (flex 60)
+    const cles = d => [P(d, 0, 0, 2, 18, 168), P(d, 0.42, 46, 24, 52, 60), P(d, 0.52, 46, 24, 52, 60), { ...P(d, 0.95, 0, 2, 18, 168) }];
+    const err = d => [P(d, 0, 0, 2, 18, 168), { ...P(d, 0.42, 30, 6, 30, 90), colonne: col(-8, 6, 6) }, { ...P(d, 0.52, 30, 6, 30, 90), colonne: col(-8, 6, 6) }, { ...P(d, 0.95, 0, 2, 18, 168) }];
+    E("releve-v", {
+      nom: "Relevé en V (V-up)", duree: 4, reps: 12, affiche: 0.42, vue: "profil",
+      camera: { cible: [0, 45, 10], dist: 420, el: 8 }, ombre: [0, 0, 80, 200], accessoires: MAT,
+      muscles: { p: ["abdominaux", "flechisseurs"], s: ["quadriceps"] },
+      tempo: [[0, "À plat, bras tendus derrière la tête, jambes basses"], [0.42, "Monter buste et jambes ensemble en V · 1,5 s"], [0.52, "Redescendre sans poser · 2 s"]],
+      cles: cles(5), clesFemme: cles(3),
+      erreur: { texte: "le bas du dos se creuse et ce sont les cuisses qui tirent : le V vient des abdos, pas d'un coup de reins.", zone: ["lombaires", "flechisseurs"],
+        cles: err(5), clesFemme: err(3) }
+    });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

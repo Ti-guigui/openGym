@@ -142,6 +142,8 @@ const BY_ANIM = {
   'crunch-croise': ['0263', '0470', '0635', '0443'], 'velo-abdos': ['0003', '0147'],
   // atelier lot 85 : abdos genoux en l'air
   'crunch-genoux-leves': ['0268'], 'cocoons': ['0260'],
+  // atelier lot 86 : abdos au sol (toe touch, V-up)
+  'crunch-jambes-verticales': ['0273', '3212', '3231', '5275', '6002'], 'releve-v': ['0502', '0507'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
