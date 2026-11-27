@@ -3760,6 +3760,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 106 pour l'appli : pistol squat (squat profond sur une jambe) au poids du corps ---------- */
+{ // Appui sur la jambe droite ; on descend en squat profond pendant que la jambe gauche se tend devant, bras tendus devant pour l'équilibre
+  const P = (t, y, pitch, gFlex, mains) => ({ t, racine: { p: [0, y, 0], r: [pitch, 0, 0] }, colonne: col(0, 0, 0),
+    bras: bras2({ ik: mains, pole: [0.3, 0.2, 1], main: [0, 180, 0] }),
+    jambes: { G: jambes2({ fk: { flex: gFlex, abd: 3 }, genou: 6, cheville: 8 }).G, D: { ik: [0, 8, 10], pole: [0.3, 0, 1], pied: PIED_PLAT(0) } } });
+  const haut = P(0, 97, 4, 34, [14, 116, 36]);
+  const bas = P(0.45, 54, 40, 92, [16, 86, 58]);
+  E("pistol-squat", {
+    nom: "Pistol squat (squat sur une jambe)", duree: 4, reps: 8, affiche: 0.47, vue: "profil", recalageDe: "pistol-squat",
+    camera: { cible: [0, 60, 10], dist: 480, el: 6 }, ombre: [0, 0, 90, 150], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "abdominaux", "mollets"] },
+    tempo: [[0, "Debout sur une jambe, l'autre tendue devant"], [0.45, "Descendre en squat profond, bras devant · 2 s"], [0.55, "Remonter · 2 s"]],
+    cles: [haut, bas, { ...copie(bas), t: 0.55 }, { ...copie(haut), t: 0.95 }],
+    erreur: { texte: "le talon d'appui décolle pour descendre plus bas : garder le talon au sol et le poids sur tout le pied.", zone: ["quadriceps", "mollets"],
+      cles: [haut, { ...copie(bas), jambes: { G: copie(bas.jambes.G), D: { ...copie(bas.jambes.D), pied: [20, 0, 0] } } }, { ...copie(bas), t: 0.55, jambes: { G: copie(bas.jambes.G), D: { ...copie(bas.jambes.D), pied: [20, 0, 0] } } }, { ...copie(haut), t: 0.95 }] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

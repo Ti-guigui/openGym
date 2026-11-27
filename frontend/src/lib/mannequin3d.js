@@ -160,6 +160,8 @@ const BY_ANIM = {
   'souleve-roumain-une-jambe': ['3928', '10915', '10862', '10916'],
   // atelier lot 104 : leg curl debout
   'leg-curl-debout': ['0795'],
+  // atelier lot 106 : pistol squat
+  'pistol-squat': ['1759', '1762', '2375'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
