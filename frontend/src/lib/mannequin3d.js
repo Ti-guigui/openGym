@@ -31,7 +31,7 @@ const BY_ANIM = {
   'rowing-debout': ['0120'], 'barre-front': ['0060', '0061'], 'pullover-haltere': ['0375', '0433', '2365', '3176', '4326', '3188'], 'crunch': ['0274', '4727'], 'extension-triceps-nuque': ['0430'],
   'elevation-frontale': ['0310'], 'tirage-vertical-serre': ['1047', '7583', '0818', '2616'], 'developpe-epaules-assis': ['0405'], 'squat-sumo': ['1064', '4936'],
   'squat-saute': ['0514'], 'russian-twist': ['0687'],
-  'pompe-large': ['1311'], 'curl-inverse': ['0080'], 'crunch-inverse': ['0872'], 'kickback-triceps': ['0333'], 'fente-laterale': ['2972', '4788', '0711', '1899', '1904', '1877', '1900'],
+  'pompe-large': ['1311'], 'curl-inverse': ['0080'], 'crunch-inverse': ['0872', '0487', '0865', '3393', '4018', '1852', '1855', '4886', '11010'], 'kickback-triceps': ['0333'], 'fente-laterale': ['2972', '4788', '0711', '1899', '1904', '1877', '1900'],
   // stretches (atelier lot 8)
   'etirement-quadriceps': ['1059', '3504', '4300', '1953', '11903'], 'etirement-ischios-assis': ['0692'], 'etirement-mollet-mur': ['1377', '1407', '4510', '1848', '11452', '1054', '4931', '1398'], 'etirement-pectoraux': ['1271', '4515', '1488', '1782', '1971', '1974', '1787'],
   'etirement-triceps': ['0643', '0817', '1828', '1986'], 'etirement-epaule-croise': ['0669', '1980', '1793', '1792', '1981', '1984', '2087'], 'posture-enfant': ['0945', '8130'], 'cobra': ['1482'], 'papillon': ['1494', '1169', '4867'],
@@ -45,7 +45,7 @@ const BY_ANIM = {
   'curl-marteau-poulie': ['0166', '0165', '11261'], 'curl-inverse-poulie': ['0206', '1608', '2954'], 'rowing-debout-poulie': ['0246'], 'elevation-frontale-barre': ['0041'],
   'squat-halteres': ['0413'], 'step-up-sans-poids': ['0801', '11450'], 'curl-assis': ['0391'], 'pont-fessier-une-jambe': ['0726'],
   // atelier lot 12
-  'squat-large-barre': ['0124'], 'elevation-frontale-poulie': ['0162', '0161', '0164', '6543', '11277'], 'battements-jambes': ['0459', '2891'], 'ciseaux-allonge': ['0622'],
+  'squat-large-barre': ['0124'], 'elevation-frontale-poulie': ['0162', '0161', '0164', '6543', '11277'], 'battements-jambes': ['0459', '2891'], 'ciseaux-allonge': ['0622', '2862'],
   'pompe-mur': ['0659'], 'bateau': ['0136'],
   // atelier lot 13
   'step-up-barre': ['0114'], 'squat-serre-barre': ['0063', '5633'], 'developpe-couche-large': ['0122'], 'rowing-debout-large': ['0123'],
