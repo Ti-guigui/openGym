@@ -3726,6 +3726,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     [[0, "Debout, jambe sous le bassin"], [0.4, "Monter le genou devant soi · 1 s"], [0.5, "Redescendre · 2 s"]]);
 }
 
+/* ---------- LOT 103 pour l'appli : soulevé de terre une jambe (single-leg RDL) au poids du corps ---------- */
+{ // Appui sur la jambe droite ; le buste bascule vers l'avant pendant que la jambe gauche monte derrière, alignée avec le dos
+  const P = (t, y, z, pitch, legFlex, mains) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(0, 0, 0),
+    bras: bras2({ ik: mains, pole: [0.3, 0, -1], main: [0, 180, 0] }),
+    jambes: { G: jambes2({ fk: { flex: legFlex, abd: 0 }, genou: 4, cheville: 10 }).G, D: { ik: [0, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(0) } } });
+  const haut = P(0, 99, 0, 0, -16, [12, 72, 10]);
+  const bas = P(0.45, 94, -8, 70, -74, [12, 42, 34]);
+  E("souleve-roumain-une-jambe", {
+    nom: "Soulevé de terre une jambe", duree: 4, reps: 10, affiche: 0.47, vue: "profil", recalageDe: "souleve-roumain-une-jambe",
+    camera: { cible: [0, 80, 0], dist: 470, el: 6 }, ombre: [0, 0, 90, 120], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["ischios", "fessiers"], s: ["lombaires", "obliques"] },
+    tempo: [[0, "Debout sur une jambe, dos droit"], [0.45, "Basculer le buste, la jambe libre monte derrière · 2 s"], [0.55, "Revenir en poussant la hanche · 1,5 s"]],
+    cles: [haut, bas, { ...copie(bas), t: 0.55 }, { ...copie(haut), t: 0.95 }],
+    erreur: { texte: "le dos s'arrondit au lieu de garder la ligne tête-talon : ce sont les lombaires qui encaissent.", zone: ["lombaires"],
+      cles: [haut, { ...P(0.45, 94, -8, 66, -60, [12, 40, 30]), colonne: col(28, 16, 0) }, { ...P(0.55, 94, -8, 66, -60, [12, 40, 30]), colonne: col(28, 16, 0) }, { ...copie(haut), t: 0.95 }] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
