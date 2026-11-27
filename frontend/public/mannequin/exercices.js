@@ -3691,6 +3691,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 100 pour l'appli : abduction de hanche debout au poids du corps ---------- */
+{ // Debout sur la jambe droite ; la jambe gauche s'écarte sur le côté, les deux mains sur les hanches
+  const HANCHE = s => ({ ik: [22 * s, 100, 0], pole: [s, -0.3, -1] });
+  const P = (t, abd) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2(HANCHE(1), HANCHE(-1)),
+    jambes: { G: jambes2({ fk: { flex: 0, abd }, genou: 6, cheville: 15 }).G, D: DEBOUT.D } });
+  E("abduction-hanche-debout", {
+    nom: "Abduction de hanche debout", duree: 3, reps: 12, affiche: 0.4, vue: "3/4", recalageDe: "abduction-hanche-debout",
+    camera: { cible: [0, 90, 0], dist: 460, el: 6 }, ombre: [0, 0, 90, 90], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["fessiers"], s: ["obliques"] },
+    tempo: [[0, "Écarter la jambe sur le côté · 1 s, buste droit"], [0.4, "Tenir 1 s"], [0.5, "Revenir lentement · 2 s"]],
+    cles: [P(0, 2), P(0.4, 34), P(0.5, 34), P(0.95, 2)],
+    erreur: { texte: "le buste penche du côté opposé pour lever la jambe plus haut : garder le buste droit, c'est le fessier qui travaille.", zone: ["lombaires", "obliques"],
+      cles: [P(0, 2), { ...P(0.4, 48), colonne: col(0, -12, 0) }, { ...P(0.5, 48), colonne: col(0, -12, 0) }, P(0.95, 2)] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

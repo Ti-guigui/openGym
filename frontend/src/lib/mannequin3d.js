@@ -152,6 +152,8 @@ const BY_ANIM = {
   'planche-lever-jambe': ['3501'],
   // atelier lot 95 : planche appui haut
   'planche-tape-epaule': ['3699'], 'planche-lever-bras': ['1440', '2894', '2895'],
+  // atelier lot 100 : abduction de hanche debout
+  'abduction-hanche-debout': ['0790', '0791', '1427', '3929', '2767'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {

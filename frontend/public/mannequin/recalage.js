@@ -2,6 +2,7 @@
 export const RECALAGE = {
   "homme": {
     "abducteurs-machine": {"normal":[{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}}],"erreur":[{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":4,"ik":{"bras.G":0.8,"bras.D":0.8}},{"dy":4,"ik":{"bras.G":0.8,"bras.D":0.8}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}}]},
+    "abduction-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "adducteurs-machine": {"normal":[{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}}],"erreur":[{"dy":8,"ik":{"bras.G":2.9,"bras.D":2.9}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":8,"ik":{"bras.G":2.9,"bras.D":2.9}}]},
     "banc-lombaires": {"normal":[{"da":-4,"axe":0},{},{},{"da":-4,"axe":0}],"erreur":[{"da":-4,"axe":0},{"dy":4,"da":-8,"axe":0},{"dy":4,"da":-8,"axe":0},{"da":-4,"axe":0}]},
     "bateau": {"normal":[{"dy":0.5},{},{},{"dy":0.5}],"erreur":[{"dy":0.5},{},{},{"dy":0.5}]},
@@ -161,6 +162,7 @@ export const RECALAGE = {
   },
   "femme": {
     "abducteurs-machine": {"normal":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}],"erreur":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}]},
+    "abduction-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "adducteurs-machine": {"normal":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}],"erreur":[{"dy":8,"ik":{"bras.G":1.7,"bras.D":1.6}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":8,"ik":{"bras.G":1.7,"bras.D":1.6}}]},
     "banc-lombaires": {"normal":[{"dy":8},{},{},{"dy":8}],"erreur":[{"dy":8},{},{},{"dy":8}]},
     "bateau": {"normal":[{"dy":0.5},{"dy":1},{"dy":1},{"dy":0.5}],"erreur":[{"dy":0.5},{"dy":1},{"dy":1},{"dy":0.5}]},
