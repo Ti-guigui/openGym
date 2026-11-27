@@ -3778,6 +3778,26 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 128 pour l'appli : saut groupé (tuck jump) ---------- */
+{ // Demi-squat, impulsion, puis en l'air les genoux montent vers la poitrine ; réception souple
+  const sq = EXERCICES["squat"].cles, debout = sq[0], bas = sq.reduce((a, k) => (k.racine.p[1] < a.racine.p[1] ? k : a));
+  const K = (k, t) => ({ ...copie(k), t });
+  const tuck = { ...copie(debout), t: 0.55, racine: { p: [0, 86, 2], r: [8, 0, 0] },
+    bras: bras2({ fk: { flex: 70, abd: 10 }, coude: 60 }), jambes: jambes2({ fk: { flex: 95, abd: 6 }, genou: 95, cheville: 20 }) };   // genoux ramenés à la poitrine
+  const pointes = t => ({ ...copie(debout), t, racine: { p: [0, 104, 1], r: [0, 0, 0] }, bras: bras2({ fk: { flex: 40, abd: 10 }, coude: 20 }),
+    jambes: jambes2({ ik: [13, 17, 4], pole: [0.3, 0, 1], pied: [35, 14, 0] }) });
+  const reception = { ...K(bas, 0.75), racine: { ...copie(bas.racine), p: [bas.racine.p[0], bas.racine.p[1] + 12, bas.racine.p[2] * 0.6] } };
+  E("tuck-jump", {
+    nom: "Saut groupé (tuck jump)", duree: 2, reps: 10, affiche: 0.55, vue: "3/4", recalageDe: "tuck-jump",
+    camera: { cible: [0, 95, 0], dist: 450, el: 6 }, ombre: [0, 0, 80, 90], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "abdominaux", "ischios"] },
+    tempo: [[0, "Descendre en demi-squat"], [0.35, "Pousser fort dans le sol"], [0.55, "En l'air, genoux à la poitrine"], [0.75, "Réception souple"]],
+    cles: [K(debout, 0), K(bas, 0.35), pointes(0.46), tuck, pointes(0.64), reception, K(debout, 0.95)],
+    erreur: { texte: "se réceptionner jambes tendues : le choc remonte dans les genoux et le dos.", zone: ["quadriceps", "lombaires"],
+      cles: [K(debout, 0), K(bas, 0.35), pointes(0.46), tuck, pointes(0.64), K(debout, 0.72), K(debout, 0.95)] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

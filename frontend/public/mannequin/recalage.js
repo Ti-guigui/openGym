@@ -164,6 +164,7 @@ export const RECALAGE = {
     "traction-mixte": {"normal":[{"dy":6.3,"ik":{"bras.G":1.1,"bras.D":1.5}},{"ik":{"bras.D":1.5}},{"ik":{"bras.D":1.5}}],"erreur":[{"dy":1.8,"ik":{"bras.G":3.6,"bras.D":1.5}},{"ik":{"bras.D":1.5}},{"dy":7,"ik":{"bras.G":2,"bras.D":1.5}},{"dy":7,"ik":{"bras.G":2,"bras.D":1.5}},{"dy":0.8,"ik":{"bras.G":4,"bras.D":1.5}}]},
     "traction-supination": {"normal":[{},{},{}],"erreur":[{"dy":8,"ik":{"bras.G":1.6,"bras.D":1.6}},{},{"dy":4.5,"ik":{"bras.G":0.9,"bras.D":0.8}},{"dy":4.5,"ik":{"bras.G":0.9,"bras.D":0.8}},{"dy":8,"ik":{"bras.G":1.8,"bras.D":1.8}}]},
     "triceps-poulie": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "tuck-jump": {"normal":[{},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{}],"erreur":[{},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{}]},
     "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]}
   },
   "femme": {
@@ -330,6 +331,7 @@ export const RECALAGE = {
     "traction-mixte": {"normal":[{},{},{}],"erreur":[{},{},{},{},{}]},
     "traction-supination": {"normal":[{},{},{}],"erreur":[{},{},{},{},{}]},
     "triceps-poulie": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "tuck-jump": {"normal":[{},{},{},{},{},{},{}],"erreur":[{},{},{},{},{},{},{}]},
     "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]}
   }
 };
