@@ -3707,6 +3707,25 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 101 pour l'appli : adduction, extension et flexion de hanche debout au poids du corps ---------- */
+{ // Debout sur la jambe droite, mains sur les hanches ; la jambe gauche bouge seule (mêmes poses que les versions à la poulie du lot 54, sans câble)
+  const HANCHE = s => ({ ik: [22 * s, 100, 0], pole: [s, -0.3, -1] });
+  const P = (t, flex, abd, pitch = 0) => ({ t, racine: { p: [0, 99, 0], r: [pitch, 0, 0] }, colonne: col(0, 0, 0), bras: bras2(HANCHE(1), HANCHE(-1)),
+    jambes: { G: jambes2({ fk: { flex, abd }, genou: 6, cheville: 15 }).G, D: DEBOUT.D } });
+  const ex = (id, nom, muscles, repos, effort, tempo, pitch = 0) => E(id, {
+    nom, duree: 3, reps: 12, affiche: 0.4, vue: "3/4", recalageDe: id,
+    camera: { cible: [0, 90, 0], dist: 460, el: 6 }, ombre: [0, 0, 90, 90], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles, tempo,
+    cles: [P(0, ...repos, pitch), P(0.4, ...effort, pitch), P(0.5, ...effort, pitch), P(0.95, ...repos, pitch)],
+    erreur: { texte: "le buste accompagne la jambe pour aller plus loin : garder le bassin et le buste immobiles.", zone: ["lombaires", "obliques"],
+      cles: [P(0, ...repos, pitch), { ...P(0.4, effort[0] * 1.3, effort[1] * 1.3, pitch), colonne: col(0, -10, 0) }, { ...P(0.5, effort[0] * 1.3, effort[1] * 1.3, pitch), colonne: col(0, -10, 0) }, P(0.95, ...repos, pitch)] } });
+  ex("adduction-hanche-debout", "Adduction de hanche debout", { p: ["adducteurs"], s: ["abdominaux"] }, [8, 0], [8, -12],
+    [[0, "Jambe légèrement devant"], [0.4, "La ramener vers l'intérieur, devant la jambe d'appui · 1 s"], [0.5, "Revenir · 2 s"]]);
+  ex("extension-hanche-debout", "Extension de hanche debout (kickback)", { p: ["fessiers"], s: ["ischios", "lombaires"] }, [6, 4], [-30, 4],
+    [[0, "Debout, buste légèrement penché"], [0.4, "Pousser la jambe tendue vers l'arrière · 1 s"], [0.5, "Revenir · 2 s"]], 8);
+  ex("flexion-hanche-debout", "Flexion de hanche debout", { p: ["flechisseurs"], s: ["quadriceps", "abdominaux"] }, [-6, 4], [50, 4],
+    [[0, "Debout, jambe sous le bassin"], [0.4, "Monter le genou devant soi · 1 s"], [0.5, "Redescendre · 2 s"]]);
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
