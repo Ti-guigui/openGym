@@ -2,13 +2,13 @@
 // by scripts/sync-mannequin.mjs). Key: the player's exercise id; value: the catalogue ids it shows.
 const BY_ANIM = {
   'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141'],
-  'hollow': ['1246'], 'squat': ['1197', '3948', '4714'], 'fente-arriere': ['1581'], 'squat-bulgare': ['3743'],
+  'hollow': ['1246'], 'squat': ['1197', '3948', '4714', '1580', '10914', '3001'], 'fente-arriere': ['1581'], 'squat-bulgare': ['3743'],
   'pont-fessier': ['2471', '0145', '0486', '0485'], 'mollets': ['3018', '4760', '5009', '1490'], 'pompe': ['0662'], 'pompe-genoux': ['3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129'], 'montees-genoux': ['3556', '3701'],
   'chat-vache': ['4580', '1051', '0942', '2106'], 'fente-rotation': ['1688'], 'course': ['0685', '4004', '0684'], 'talons-fesses': ['3037'],
   'sauts-chevilles': ['9070'], 'pompe-inclinee': ['0493', '3785', '5637'], 'pompe-pike': ['2921', '2831', '3383', '3401', '3402'], 'superman': ['3436'],
   'chaise-mur': ['7557'], 'releve-jambes': ['1163', '4419', '4808', '4975'], 'mountain-climber': ['0630', '5213', '0827', '4976', '5156'], 'burpee': ['1160', '3457', '4548', '5039'],
-  'jumping-jack': ['3094'], 'souleve-roumain': ['5555'], 'curl-biceps': ['0294', '0416', '2401'], 'developpe-couche': ['0025', '3174', '3185', '6813'],
+  'jumping-jack': ['3094', '3108', '3224'], 'souleve-roumain': ['5555'], 'curl-biceps': ['0294', '0416', '2401'], 'developpe-couche': ['0025', '3174', '3185', '6813'],
   'developpe-incline': ['0314'], 'rowing-haltere': ['0292', '2393', '10329', '1236'], 'tirage-vertical': ['2291', '2330', '0198', '0150', '0579', '0197'],
   'rowing-barre': ['0027'], 'souleve-de-terre': ['0032', '0966', '0967', '6692'], 'developpe-militaire': ['0426'], 'elevations-laterales': ['0334'],
   'triceps-poulie': ['0201', '0241', '0200', '1605', '2249', '2405', '4355'], 'squat-barre': ['0043', '3593', '1461', '1462', '3184', '0878'], 'fentes-halteres': ['0381'], 'souleve-roumain-halteres': ['1459', '0432', '0434', '3340', '3894'],
