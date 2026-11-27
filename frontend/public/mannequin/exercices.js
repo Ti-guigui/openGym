@@ -3581,6 +3581,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 88 pour l'appli : relevé de jambes assis ---------- */
+{
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  // Assis, buste penché en arrière, mains à plat au sol derrière les hanches ; jambes tendues qui montent et descendent
+  const MAINS = bras2({ ik: [19, 3, -22], pole: [0.1, 1, 0.4], main: MAIN_SOL });
+  const P = (t, y) => ({ t, racine: { p: [0, 15, 2], r: [-42, 0, 0] }, colonne: col(6, 6, 4),
+    bras: copie(MAINS), jambes: jambes2({ ik: [12, y, 72 - (y - 16) * 0.45], pole: [0.2, 1, 0.3], pied: PIED_PLAT(0) }) });
+  E("releve-jambes-assis", {
+    nom: "Relevé de jambes assis", duree: 3.5, reps: 12, affiche: 0.42, vue: "profil", recalageDe: "releve-jambes-assis",
+    camera: { cible: [0, 35, 12], dist: 400, el: 8 }, ombre: [0, 0, 80, 160], accessoires: MAT,
+    muscles: { p: ["abdominaux", "flechisseurs"], s: ["quadriceps"] },
+    tempo: [[0, "Assis en appui sur les mains, jambes tendues basses"], [0.4, "Monter les jambes tendues · 1 s"], [0.5, "Redescendre sans poser · 1,5 s"]],
+    cles: [P(0, 16), P(0.4, 46), P(0.5, 46), { ...P(0.95, 16) }],
+    erreur: { texte: "les genoux se plient et le dos s'arrondit pour monter plus haut : garder les jambes tendues et le buste gainé.", zone: ["lombaires"],
+      cles: [P(0, 16), { ...P(0.4, 46), jambes: jambes2({ ik: [12, 50, 36], pole: [0.2, 1, 0.7], pied: PIED_PLAT(0) }), colonne: col(18, 10, 4) }, { ...P(0.5, 46), jambes: jambes2({ ik: [12, 50, 36], pole: [0.2, 1, 0.7], pied: PIED_PLAT(0) }), colonne: col(18, 10, 4) }, { ...P(0.95, 16) }] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
