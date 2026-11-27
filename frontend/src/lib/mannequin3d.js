@@ -23,7 +23,7 @@ const BY_ANIM = {
   'traction-supination': ['1326', '0140', '0674', '4724', '4725', '1327', '0139'], 'rowing-halteres': ['0293'], 'souleve-roumain-barre': ['0085', '0116'], 'squat-bulgare-halteres': ['2290', '0410'],
   'developpe-militaire-barre': ['1162', '1165', '1226'], 'ecarte-halteres': ['0308', '3175'], 'releve-genoux-suspendu': ['9819'], 'releve-jambes-suspendu': ['0472', '0475', '0474'],
   'dips-barres': ['0251', '0814', '1430'], 'split-squat': ['0781', '4000', '2752'], 'goblet-squat': ['1760', '4816'],
-  'elevation-laterale-poulie': ['0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379'], 'fente-avant': ['0612', '3470'],
+  'elevation-laterale-poulie': ['0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379'], 'fente-avant': ['0612', '3470', '1460', '4949', '4950', '4959'],
   'step-up': ['0431', '0733', '3711', '10864', '4986'], 'leg-curl-allonge': ['0586'], 'swing-kettlebell': ['0549', '3571', '4167'],
   'pont-fessier-barre': ['1409', '2964'], 'hip-thrust-une-jambe': ['1061'], 'souleve-terre-kettlebell': ['3322', '9609'], 'rowing-kettlebell': ['0541'],
   'goblet-squat-kettlebell': ['0534', '10673', '0533', '5496', '2993'], 'dips-chaises': ['3387', '0830', '0812', '0813', '0815', '1399', '1753'], 'fente-croisee': ['3769'], 'l-sit': ['3419'], 'etirement-flechisseurs': ['1053', '6771', '4930', '4296', '11904'],
