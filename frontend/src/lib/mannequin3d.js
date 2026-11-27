@@ -1,7 +1,7 @@
 // Catalogue exercises that have a 3D animation from the Atelier player (public/mannequin/, copied
 // by scripts/sync-mannequin.mjs). Key: the player's exercise id; value: the catalogue ids it shows.
 const BY_ANIM = {
-  'planche': ['0463'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141'],
+  'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141'],
   'hollow': ['1246'], 'squat': ['1197', '3948', '4714'], 'fente-arriere': ['1581'], 'squat-bulgare': ['3743'],
   'pont-fessier': ['2471', '0145', '0486', '0485'], 'mollets': ['3018', '4760', '5009', '1490'], 'pompe': ['0662'], 'pompe-genoux': ['3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129'], 'montees-genoux': ['3556'],
@@ -55,7 +55,7 @@ const BY_ANIM = {
   'rowing-barre-serre': ['0062'], 'tirage-vertical-supination': ['0245', '0673', '10503'], 'rowing-assis-large': ['0218'], 'tirage-bras-tendus': ['0238', '8297', '0237', '1067', '6036'],
   // atelier lot 15
   'curl-alterne': ['0285', '2403', '1196'], 'curl-marteau-alterne': ['6147'], 'curl-assis-alterne': ['3761'], 'squat-vitesse-barre': ['0101'],
-  'sit-up-3-4': ['0001'], 'planche-laterale-genoux': ['0133', '0701'], 'good-morning-assis': ['0090'],
+  'sit-up-3-4': ['0001'], 'planche-laterale-genoux': ['0133', '0701', '1469'], 'good-morning-assis': ['0090'],
   // atelier lot 16
   'elevations-laterales-assis': ['0396', '0395'], 'developpe-epaules-assis-alterne': ['0388'], 'mollets-halteres': ['0417'], 'curl-inverse-halteres': ['0429', '0382'],
   'curl-barre-serre': ['0446', '0106'], 'pompe-inclinee-serree': ['0490', '5160'], 'developpe-couche-smith': ['0748'], 'developpe-couche-serre-smith': ['0751'],
