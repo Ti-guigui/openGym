@@ -3744,6 +3744,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 104 pour l'appli : leg curl debout une jambe au poids du corps ---------- */
+{ // Debout sur la jambe droite, mains sur les hanches ; la jambe gauche plie le genou, le talon monte vers la fesse (cuisse immobile)
+  const HANCHE = s => ({ ik: [22 * s, 100, 0], pole: [s, -0.3, -1] });
+  const P = (t, genou) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2(HANCHE(1), HANCHE(-1)),
+    jambes: { G: jambes2({ fk: { flex: -18, abd: 0 }, genou, cheville: 0 }).G, D: DEBOUT.D } });
+  E("leg-curl-debout", {
+    nom: "Leg curl debout (une jambe)", duree: 3, reps: 12, affiche: 0.42, vue: "profil", recalageDe: "leg-curl-debout",
+    camera: { cible: [0, 70, 0], dist: 440, el: 6 }, ombre: [0, 0, 90, 150], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["ischios"], s: ["mollets"] },
+    tempo: [[0, "Debout sur une jambe, l'autre pied derrière"], [0.4, "Plier le genou, le talon monte vers la fesse · 1 s"], [0.5, "Redescendre · 1,5 s"]],
+    cles: [P(0, 8), P(0.4, 132), P(0.5, 132), P(0.95, 8)],
+    erreur: { texte: "la cuisse avance pour aider le talon à monter : elle doit rester verticale, seul le genou plie.", zone: ["flechisseurs"],
+      cles: [P(0, 8), { ...P(0.4, 128), jambes: { G: jambes2({ fk: { flex: 30, abd: 0 }, genou: 128, cheville: 0 }).G, D: DEBOUT.D } }, { ...P(0.5, 128), jambes: { G: jambes2({ fk: { flex: 30, abd: 0 }, genou: 128, cheville: 0 }).G, D: DEBOUT.D } }, P(0.95, 8)] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
