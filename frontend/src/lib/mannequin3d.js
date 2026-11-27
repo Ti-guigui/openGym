@@ -111,7 +111,7 @@ const BY_ANIM = {
   'elevation-laterale-elastique': ['0907', '1508', '0793'], 'elevation-frontale-elastique': ['0978'], 'developpe-epaules-elastique': ['0997', '0698', '5205', '8364'],
   'rowing-penche-elastique': ['0892', '3899', '4698', '3858'], 'oiseau-elastique': ['0893', '3971', '6486', '4682', '4114', '0993'], 'souleve-jambes-tendues-elastique': ['1009', '1010'],
   'rowing-debout-elastique': ['0934', '1500'],
-  'triceps-elastique': ['1502', '4688', '4680', '3939', '4139', '4359', '4694'], 'tirage-bras-tendus-elastique': ['0928', '4576'], 'face-pull-elastique': ['5607'], 'rowing-assis-elastique': ['3896', '3845'],
+  'triceps-elastique': ['1502', '4688', '4680', '3939', '4139', '4359', '4694'], 'tirage-bras-tendus-elastique': ['0928', '4576'], 'face-pull-elastique': ['5607', '1503', '4568', '5317'], 'rowing-assis-elastique': ['3896', '3845'],
   'kickback-elastique': ['0903', '4143'],
   'developpe-debout-elastique': ['3780', '5608', '4074', '0923'], 'developpe-debout-alterne-elastique': ['4079', '4077'], 'ecarte-debout-elastique': ['4075', '4073', '0913', '0908'],
   'tirage-genoux-elastique': ['0905', '4358'], 'tirage-genoux-un-bras-elastique': ['0983'], 'tirage-serre-assis-elastique': ['3117'],
@@ -136,7 +136,7 @@ const BY_ANIM = {
   'curl-ez': ['2404', '5450'], 'curl-ez-large': ['2741'], 'barre-front-ez': ['5873', '4130'], 'developpe-serre-ez': ['2432', '0450'], 'curl-poignets-ez': ['5579'],
   'curl-poignets-inverse-ez': ['6364'], 'rowing-debout-ez': ['7114'], 'rowing-ez-supination': ['1344'], 'pullover-ez': ['3010'],
   'pull-through-elastique': ['0991', '5837'], 'curl-poignets-inverse-elastique': ['0994'], 'pallof-elastique': ['0979', '4240'],
-  'rotation-externe-elastique': ['0921', '2151', '6441', '8361'], 'rotation-interne-elastique': ['0924', '8360'],
+  'rotation-externe-elastique': ['0921', '2151', '6441', '8361', '0935', '8363'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015'],
   // atelier lot 84 : abdos au sol
   'crunch-croise': ['0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495'], 'velo-abdos': ['0003', '0147', '2395'],
