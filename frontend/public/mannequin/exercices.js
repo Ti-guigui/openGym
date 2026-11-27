@@ -3652,6 +3652,45 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 95 pour l'appli : planche en appui haut (tape-épaule, lever de bras) ---------- */
+{
+  const k0 = EXERCICES["pompe"].cles[0];                   // appui haut (bras tendus, mains sous les épaules)
+  const MAT = [{ type: "tapis", p0: [0, 0, 0] }];
+  const basG = copie(k0.bras.G), basD = copie(k0.bras.D);
+
+  // Tape-épaule : en planche haute, une main vient toucher l'épaule opposée
+  {
+    const tapG = { ik: [-7, 40, 24], pole: [-0.3, 1, -0.2], main: k0.bras.G.main, doigts: 70, phal: 80, pouce: 60 };   // main G sur l'épaule droite
+    const tapD = { ik: [7, 40, 24], pole: [0.3, 1, -0.2], main: k0.bras.D.main, doigts: 70, phal: 80, pouce: 60 };
+    const P = (t, tap) => ({ ...copie(k0), t, bras: { G: tap === "G" ? copie(tapG) : copie(basG), D: tap === "D" ? copie(tapD) : copie(basD) } });
+    E("planche-tape-epaule", {
+      nom: "Planche tape-épaule", duree: 4, reps: 10, affiche: 0.3, vue: "3/4", recalageDe: "planche-tape-epaule",
+      camera: { cible: [0, 34, 0], dist: 400, el: 14 }, ombre: [0, 0, 80, 200], accessoires: MAT,
+      muscles: { p: ["abdominaux", "obliques"], s: ["deltoides", "pectoraux"] },
+      tempo: [[0, "Planche haute, gainé"], [0.25, "Toucher l'épaule opposée sans tourner le bassin"], [0.5, "Reposer"], [0.75, "Changer de main"]],
+      cles: [P(0, null), P(0.22, "D"), P(0.32, "D"), P(0.5, null), P(0.72, "G"), P(0.82, "G"), { ...P(0.95, null) }],
+      erreur: { texte: "le bassin tourne à chaque passage de main : il doit rester face au sol, gainé.", zone: ["obliques", "lombaires"],
+        cles: [P(0, null), { ...P(0.22, "D"), colonne: col(0, 0, 0, 16) }, { ...P(0.32, "D"), colonne: col(0, 0, 0, 16) }, { ...P(0.5, null) }, { ...P(0.72, "G"), colonne: col(0, 0, 0, -16) }, { ...P(0.82, "G"), colonne: col(0, 0, 0, -16) }, { ...P(0.95, null) }] }
+    });
+  }
+
+  // Lever de bras : en planche haute, tendre un bras devant soi
+  {
+    const reachG = { ik: [16, 50, 82], pole: [0.2, 1, 0.3], main: k0.bras.G.main, doigts: 10, phal: 0, pouce: 10 };
+    const reachD = { ik: [-16, 50, 82], pole: [-0.2, 1, 0.3], main: k0.bras.D.main, doigts: 10, phal: 0, pouce: 10 };
+    const P = (t, up) => ({ ...copie(k0), t, bras: { G: up === "G" ? copie(reachG) : copie(basG), D: up === "D" ? copie(reachD) : copie(basD) } });
+    E("planche-lever-bras", {
+      nom: "Planche avec lever de bras", duree: 4, reps: 8, affiche: 0.3, vue: "3/4", recalageDe: "planche-lever-bras",
+      camera: { cible: [0, 34, 10], dist: 420, el: 12 }, ombre: [0, 0, 80, 210], accessoires: MAT,
+      muscles: { p: ["abdominaux", "deltoides"], s: ["obliques", "fessiers"] },
+      tempo: [[0, "Planche haute, gainé"], [0.25, "Tendre un bras devant, corps immobile"], [0.5, "Reposer"], [0.75, "Changer de bras"]],
+      cles: [P(0, null), P(0.22, "D"), P(0.32, "D"), P(0.5, null), P(0.72, "G"), P(0.82, "G"), { ...P(0.95, null) }],
+      erreur: { texte: "le bassin bascule quand le bras se lève : garder les hanches à plat et le dos droit.", zone: ["lombaires", "obliques"],
+        cles: [P(0, null), { ...P(0.22, "D"), colonne: col(-12, 0, 0, 12) }, { ...P(0.32, "D"), colonne: col(-12, 0, 0, 12) }, { ...P(0.5, null) }, { ...P(0.72, "G"), colonne: col(-12, 0, 0, -12) }, { ...P(0.82, "G"), colonne: col(-12, 0, 0, -12) }, { ...P(0.95, null) }] }
+    });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
