@@ -1,7 +1,7 @@
 // Catalogue exercises that have a 3D animation from the Atelier player (public/mannequin/, copied
 // by scripts/sync-mannequin.mjs). Key: the player's exercise id; value: the catalogue ids it shows.
 const BY_ANIM = {
-  'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141'],
+  'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141', '4416'],
   'hollow': ['1246'], 'squat': ['1197', '3948', '4714', '1580', '10914', '3001'], 'fente-arriere': ['1581'], 'squat-bulgare': ['3743'],
   'pont-fessier': ['2471', '0145', '0486', '0485'], 'mollets': ['3018', '4760', '5009', '1490', '1373', '3120', '3534'], 'pompe': ['0662'], 'pompe-genoux': ['3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129'], 'montees-genoux': ['3556', '3701'],
@@ -162,6 +162,8 @@ const BY_ANIM = {
   'leg-curl-debout': ['0795'],
   // atelier lot 106 : pistol squat
   'pistol-squat': ['1759', '1762', '2375'],
+  // atelier lot 108 : donkey kick (quadrupède)
+  'donkey-kick': ['3034', '6316'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
