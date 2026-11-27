@@ -1,15 +1,15 @@
 // Catalogue exercises that have a 3D animation from the Atelier player (public/mannequin/, copied
 // by scripts/sync-mannequin.mjs). Key: the player's exercise id; value: the catalogue ids it shows.
 const BY_ANIM = {
-  'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839'], 'bird-dog': ['1241', '3141', '4416'],
+  'planche': ['0463', '2347', '2358'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839', '4047', '4127', '9517'], 'bird-dog': ['1241', '3141', '4416'],
   'hollow': ['1246'], 'squat': ['1197', '3948', '4714', '1580', '10914', '3001', '0852', '1143'], 'fente-arriere': ['1581', '6048', '1129'], 'squat-bulgare': ['3743'],
-  'pont-fessier': ['2471', '0145', '0486', '0485', '6050'], 'mollets': ['3018', '4760', '5009', '1490', '1373', '3120', '3534'], 'pompe': ['0662'], 'pompe-genoux': ['3211'],
+  'pont-fessier': ['2471', '0145', '0486', '0485', '6050'], 'mollets': ['3018', '4760', '5009', '1490', '1373', '3120', '3534'], 'pompe': ['0662', '0915', '1486'], 'pompe-genoux': ['3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554', '1080', '1071', '1120'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129', '1767'], 'montees-genoux': ['3556', '3701'],
   'chat-vache': ['4580', '1051', '0942', '2106'], 'fente-rotation': ['1688'], 'course': ['0685', '4004', '0684'], 'talons-fesses': ['3037'],
   'sauts-chevilles': ['9070'], 'pompe-inclinee': ['0493', '3785', '5637'], 'pompe-pike': ['2921', '2831', '3383', '3401', '3402'], 'superman': ['3436', '10345'],
   'chaise-mur': ['7557'], 'releve-jambes': ['1163', '4419', '4808', '4975'], 'mountain-climber': ['0630', '5213', '0827', '4976', '5156'], 'burpee': ['1160', '3457', '4548', '5039'],
   'jumping-jack': ['3094', '3108', '3224'], 'souleve-roumain': ['5555'], 'curl-biceps': ['0294', '0416', '2401', '2922', '4336', '3068'], 'developpe-couche': ['0025', '3174', '3185', '6813'],
-  'developpe-incline': ['0314'], 'rowing-haltere': ['0292', '2393', '10329', '1236'], 'tirage-vertical': ['2291', '2330', '0198', '0150', '0579', '0197', '1870', '2665'],
+  'developpe-incline': ['0314'], 'rowing-haltere': ['0292', '2393', '10329', '1236', '0064', '0589', '4569'], 'tirage-vertical': ['2291', '2330', '0198', '0150', '0579', '0197', '1870', '2665'],
   'rowing-barre': ['0027', '0606'], 'souleve-de-terre': ['0032', '0966', '0967', '6692'], 'developpe-militaire': ['0426'], 'elevations-laterales': ['0334', '6074', '0584', '1876', '3343', '3740'],
   'triceps-poulie': ['0201', '0241', '0200', '1605', '2249', '2405', '4355'], 'squat-barre': ['0043', '3593', '1461', '1462', '3184', '0878'], 'fentes-halteres': ['0381'], 'souleve-roumain-halteres': ['1459', '0432', '0434', '3340', '3894', '6041', '6049', '4293', '4861'],
   'hip-thrust': ['1060', '2754'], 'leg-extension': ['0585', '1873', '7327', '3386', '7108', '3007', '3518'], 'leg-curl': ['0599', '8604'], 'presse-cuisses': ['0739', '2224', '1463', '1464', '0760', '1575'],
@@ -17,7 +17,7 @@ const BY_ANIM = {
   'pec-deck': ['1030', '0596'], 'oiseau-machine': ['0602', '0601', '5527', '11718'], 'shoulder-press': ['0603', '0587', '0869', '2318', '1454', '2962'], 'rowing-assis': ['0861', '0180', '1323', '0163', '1238', '0239', '2661', '0588'],
   'vis-a-vis': ['8141', '0227', '1269', '11250'], 'face-pull': ['5656', '5609', '11060', '1113'], 'banc-lombaires': ['5813', '4455', '0489', '0488', '1465', '1860', '0573', '2266', '5035', '0891', '0902', '1079'], 'crunch-machine': ['1452', '0595', '2268', '3760', '1857'],
   'smith-squat': ['0770', '3281', '3856', '1596'], 'curl-poulie': ['0868', '1607', '1630', '1861', '0229'], 'mollets-machine': ['0605', '0594'], 'traction-assistee': ['0017', '1432'],
-  'hack-squat': ['0743', '0741', '0755', '1992', '4100'], 'presse-horizontale': ['2951', '3768', '6355'], 'hip-thrust-machine': ['2146', '2743', '2742', '7384', '3110', '2147'], 'kickback-machine': ['1037'],
+  'hack-squat': ['0743', '0741', '0755', '1992', '4100', '0046', '5516', '7566'], 'presse-horizontale': ['2951', '3768', '6355'], 'hip-thrust-machine': ['2146', '2743', '2742', '7384', '3110', '2147'], 'kickback-machine': ['1037'],
   // variants made for the app (atelier PR #86)
   'curl-marteau': ['0313', '0312', '2485', '2402'], 'curl-barre': ['0031', '0447', '2407'], 'developpe-couche-halteres': ['0289', '6057'], 'pompe-diamant': ['0283', '0259'],
   'traction-supination': ['1326', '0140', '0674', '4724', '4725', '1327', '0139', '4102'], 'rowing-halteres': ['0293', '6059'], 'souleve-roumain-barre': ['0085', '0116'], 'squat-bulgare-halteres': ['2290', '0410'],
@@ -77,7 +77,7 @@ const BY_ANIM = {
   'developpe-couche-un-bras': ['0343', '0342'], 'crunch-bras-tendus': ['0267'],
   'curl-incline': ['0315', '0318', '4973', '0317', '3764', '4743'], 'curl-marteau-incline': ['0320'], 'elevation-laterale-pouces': ['0311'], 'elevation-frontale-haute': ['0419'],
   'curl-poignets': ['0401'], 'curl-poignets-inverse': ['0385'], 'curl-poignets-barre': ['0126', '0125'], 'curl-poignets-inverse-barre': ['0082', '2683'],
-  'curl-poignets-neutre': ['0397'], 'curl-concentration': ['0297', '6063'], 'curl-concentration-inverse': ['0403'],
+  'curl-poignets-neutre': ['0397'], 'curl-concentration': ['0297', '6063', '0976', '1631', '5856'], 'curl-concentration-inverse': ['0403'],
   'kickback-assis': ['0394'], 'kickback-assis-un-bras': ['0398'], 'curl-concentration-debout': ['0421', '0418'],
   'extension-nuque-un-bras': ['0423'], 'extension-nuque-barre': ['0109'], 'extension-nuque-assis': ['0389', '2188', '2189', '7892'], 'extension-nuque-barre-assis': ['0092', '0453'],
   'mollets-une-jambe': ['5052', '5003', '1387', '10548', '3712', '4761'], 'mollets-une-jambe-haltere': ['0409', '1178', '3713', '3973'], 'curl-zottman': ['0439'],
@@ -139,7 +139,7 @@ const BY_ANIM = {
   'rotation-externe-elastique': ['0921', '2151', '6441', '8361', '0935', '8363'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015'],
   // atelier lot 84 : abdos au sol
-  'crunch-croise': ['0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495'], 'velo-abdos': ['0003', '0147', '2395'],
+  'crunch-croise': ['0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495'], 'velo-abdos': ['0003', '0147', '2395', '2420', '4699', '7212'],
   // atelier lot 85 : abdos genoux en l'air
   'crunch-genoux-leves': ['0268', '0871'], 'cocoons': ['0260'],
   // atelier lot 86 : abdos au sol (toe touch, V-up)
