@@ -3635,6 +3635,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 94 pour l'appli : planche avec lever de jambe ---------- */
+{
+  const k0 = EXERCICES["planche"].cles[0];                 // planche sur avant-bras
+  const bas = copie(k0.jambes.G);                          // jambe au sol (orteils derrière)
+  const haut = { ik: [10, 38, -78], pole: [0, -1, 0], pied: PIED_ORTEILS };   // jambe tendue levée
+  const P = (t, up) => ({ ...copie(k0), t, jambes: { G: up === "G" ? copie(haut) : copie(bas), D: up === "D" ? copie(haut) : copie(bas) } });
+  E("planche-lever-jambe", {
+    nom: "Planche avec lever de jambe", duree: 4, reps: 8, affiche: 0.3, vue: "profil", recalageDe: "planche-lever-jambe",
+    camera: { cible: [0, 26, 0], dist: 320, el: 6 }, ombre: [0, 5, 70, 220], accessoires: [{ type: "tapis", p0: [0, 0, 5] }],
+    muscles: { p: ["abdominaux", "fessiers"], s: ["obliques", "deltoides", "ischios"] },
+    tempo: [[0, "En planche, lever une jambe tendue · 1 s"], [0.25, "Reposer"], [0.5, "Lever l'autre jambe"], [0.75, "Reposer"]],
+    cles: [P(0, null), P(0.22, "D"), P(0.32, "D"), P(0.5, null), P(0.72, "G"), P(0.82, "G"), { ...P(0.95, null) }],
+    erreur: { texte: "le bassin bascule et le bas du dos se creuse quand la jambe monte : garder les hanches à plat.", zone: ["lombaires"],
+      cles: [P(0, null), { ...P(0.22, "D"), colonne: col(-16, 0, -8) }, { ...P(0.32, "D"), colonne: col(-16, 0, -8) }, { ...P(0.5, null) }, { ...P(0.72, "G"), colonne: col(-16, 0, -8) }, { ...P(0.82, "G"), colonne: col(-16, 0, -8) }, { ...P(0.95, null) }] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

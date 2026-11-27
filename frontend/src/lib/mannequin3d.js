@@ -148,6 +148,8 @@ const BY_ANIM = {
   'releve-jambes-assis': ['0689'],
   // atelier lot 89 : abdos assis
   'flutter-assis': ['3962'], 'genoux-poitrine-assis': ['3509'],
+  // atelier lot 94 : planche dynamique
+  'planche-lever-jambe': ['3501'],
 }
 // The same exercise again in the catalogue (its female version, or a "v. 2" of the same name): same animation.
 const SAME_AS = {
