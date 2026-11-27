@@ -10,7 +10,7 @@ const BY_ANIM = {
   'chaise-mur': ['7557'], 'releve-jambes': ['1163', '4419', '4808', '4975'], 'mountain-climber': ['0630', '5213', '0827', '4976', '5156'], 'burpee': ['1160', '3457', '4548', '5039'],
   'jumping-jack': ['3094', '3108', '3224'], 'souleve-roumain': ['5555'], 'curl-biceps': ['0294', '0416', '2401'], 'developpe-couche': ['0025', '3174', '3185', '6813'],
   'developpe-incline': ['0314'], 'rowing-haltere': ['0292', '2393', '10329', '1236'], 'tirage-vertical': ['2291', '2330', '0198', '0150', '0579', '0197', '1870', '2665'],
-  'rowing-barre': ['0027'], 'souleve-de-terre': ['0032', '0966', '0967', '6692'], 'developpe-militaire': ['0426'], 'elevations-laterales': ['0334'],
+  'rowing-barre': ['0027', '0606'], 'souleve-de-terre': ['0032', '0966', '0967', '6692'], 'developpe-militaire': ['0426'], 'elevations-laterales': ['0334'],
   'triceps-poulie': ['0201', '0241', '0200', '1605', '2249', '2405', '4355'], 'squat-barre': ['0043', '3593', '1461', '1462', '3184', '0878'], 'fentes-halteres': ['0381'], 'souleve-roumain-halteres': ['1459', '0432', '0434', '3340', '3894'],
   'hip-thrust': ['1060'], 'leg-extension': ['0585', '1873', '7327', '3386', '7108'], 'leg-curl': ['0599', '8604'], 'presse-cuisses': ['0739', '2224', '1463', '1464', '0760', '1575'],
   'chest-press': ['0576', '0577', '10671', '1029', '1455', '2277'], 'adducteurs-machine': ['0598', '1867'], 'abducteurs-machine': ['0597', '1869'],
@@ -58,7 +58,7 @@ const BY_ANIM = {
   'sit-up-3-4': ['0001'], 'planche-laterale-genoux': ['0133', '0701', '1469'], 'good-morning-assis': ['0090'],
   // atelier lot 16
   'elevations-laterales-assis': ['0396', '0395'], 'developpe-epaules-assis-alterne': ['0388'], 'mollets-halteres': ['0417'], 'curl-inverse-halteres': ['0429', '0382'],
-  'curl-barre-serre': ['0446', '0106'], 'pompe-inclinee-serree': ['0490', '5160'], 'developpe-couche-smith': ['0748'], 'developpe-couche-serre-smith': ['0751'],
+  'curl-barre-serre': ['0446', '0106'], 'pompe-inclinee-serree': ['0490', '5160'], 'developpe-couche-smith': ['0748', '1308'], 'developpe-couche-serre-smith': ['0751'],
   // atelier lot 17
   'extension-triceps-halteres': ['0351', '2589'], 'squat-saute-halteres': ['0371'], 'traction-assistee-supination': ['0572'], 'traction-mixte': ['0627'],
   'kickback-haltere': ['0354'], 'kickback-halteres-debout': ['0420'],
@@ -69,8 +69,8 @@ const BY_ANIM = {
   'elevation-frontale-alterne': ['0415'],
   'developpe-neutre-un-bras': ['0424'], 'developpe-kettlebell-un-bras': ['0539'], 'developpe-kettlebell-alterne': ['0520'],
   'developpe-kettlebell-assis': ['0546', '1438'], 'rowing-kettlebell-alterne': ['0522'],
-  'militaire-smith': ['0774', '0766'], 'developpe-assis-smith': ['0765'], 'rowing-debout-smith': ['0775'], 'souleve-de-terre-smith': ['0752'],
-  'developpe-incline-smith': ['0757'], 'developpe-couche-smith-inverse': ['0764'], 'developpe-incline-smith-inverse': ['0758'],
+  'militaire-smith': ['0774', '0766', '1224'], 'developpe-assis-smith': ['0765'], 'rowing-debout-smith': ['0775'], 'souleve-de-terre-smith': ['0752'],
+  'developpe-incline-smith': ['0757', '10116'], 'developpe-couche-smith-inverse': ['0764'], 'developpe-incline-smith-inverse': ['0758'],
   'rowing-serre-smith': ['0761', '2671'], 'rowing-large-smith': ['0762'],
   'mollets-assis-barre': ['0088', '4155', '5483', '1371'], 'developpe-kettlebell': ['0553', '3572'], 'curl-poulie-un-bras': ['0190', '2656', '1203'],
   'developpe-couche-neutre': ['0352', '0340', '1177'], 'developpe-incline-neutre': ['0324', '0321'], 'developpe-couche-serre-halteres': ['0296', '1731', '3075'],
