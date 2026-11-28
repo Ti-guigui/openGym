@@ -182,6 +182,8 @@ const BY_ANIM = {
   'scorpion': ['4631'],
   // atelier lot 137 : T au sol, pont jambes tendues
   't-sol': ['3225'], 'pont-jambes-tendues': ['4255'],
+  // atelier lot 138 : jambes alternées sur le dos, planche sur un bras
+  'marche-jambes-tendues': ['3496'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

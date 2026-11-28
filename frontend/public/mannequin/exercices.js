@@ -3957,6 +3957,37 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 13.5, -95), { ...P(0.3, 32, -108), colonne: col(-18, -6, 0) }, { ...P(0.55, 32, -108), colonne: col(-18, -6, 0) }, P(0.9, 13.5, -95)] } });
 }
 
+/* ---------- LOT 138 pour l'appli : montées de jambe tendue alternées (sur le dos), planche sur un bras ---------- */
+{ // Sur le dos, bras le long du corps, bas du dos plaqué : une jambe tendue monte vers la verticale pendant que l'autre descend
+  const c0 = EXERCICES["ciseaux-allonge"].cles[0];
+  const J = (f, sol) => ({ fk: { flex: f, abd: 4 }, genou: 2, cheville: 25 });
+  const P = (t, g, d) => ({ t, racine: copie(c0.racine), colonne: col(0, 0, 8), bras: copie(c0.bras), jambes: { G: J(g), D: J(d) } });
+  for (const [id, nom, bas] of [["marche-jambes-tendues", "Montées de jambe tendue alternées (sur le dos)", 0], ["releve-jambes-alterne", "Relevés de jambes alternés en suspension (sur le dos)", 12]]) {
+    E(id, { nom, duree: 3, reps: 10, affiche: 0.25, vue: "profil", recalageDe: id,
+      camera: { cible: [0, 30, 20], dist: 400, el: 8 }, ombre: [0, 10, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 10] }],
+      muscles: { p: ["abdominaux", "flechisseurs"], s: ["ischios"] },
+      tempo: [[0, "Bas du dos plaqué au sol"], [0.25, "Une jambe tendue monte, l'autre descend"], [0.75, "Changer de jambe"]],
+      cles: [P(0, bas + 2, bas + 2), P(0.25, 80, bas), P(0.5, bas + 2, bas + 2), P(0.75, bas, 80), P(0.98, bas + 2, bas + 2)],
+      erreur: { texte: "le bas du dos se décolle du sol quand la jambe descend : réduire l'amplitude et garder le ventre rentré.", zone: ["lombaires"],
+        cles: [P(0, bas + 2, bas + 2), { ...P(0.25, 80, bas), colonne: col(-14, 0, 8) }, P(0.5, bas + 2, bas + 2), { ...P(0.75, bas, 80), colonne: col(-14, 0, 8) }, P(0.98, bas + 2, bas + 2)] } });
+  }
+}
+{ // Planche sur un bras : planche haute pieds écartés, une main quitte le sol et vient le long du corps, le bassin reste immobile
+  const pk = EXERCICES["pompe"].cles[0];
+  const pieds = { G: { ...copie(pk.jambes.G), ik: [24, pk.jambes.G.ik[1], pk.jambes.G.ik[2]] }, D: { ...copie(pk.jambes.D), ik: [-24, pk.jambes.D.ik[1], pk.jambes.D.ik[2]] } };
+  const LIBRE = s => ({ ik: [s * 24, 40, 4], pole: [s, 0.3, 0], main: [0, 0, 0] });   // main posée près de la hanche (cible : le trajet passe au-dessus du sol)
+  const P = (t, leve) => ({ t, racine: copie(pk.racine), colonne: copie(pk.colonne), jambes: copie(pieds),
+    bras: { G: leve === "G" ? LIBRE(1) : copie(pk.bras.G), D: leve === "D" ? LIBRE(-1) : copie(pk.bras.D) } });
+  E("planche-un-bras", { nom: "Planche sur un bras (pieds écartés)", duree: 6, reps: 2, affiche: 0.3, vue: "3/4", recalageDe: "planche-un-bras",
+    camera: { cible: [0, 34, 0], dist: 400, el: 14 }, ombre: [0, 0, 80, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["abdominaux", "obliques"], s: ["deltoides", "pectoraux", "fessiers"] },
+    tempo: [[0, "Planche haute, pieds écartés"], [0.15, "Lever une main, bassin immobile"], [0.5, "Changer de bras"]],
+    cles: [P(0, null), P(0.12, "D"), P(0.38, "D"), P(0.5, null), P(0.62, "G"), P(0.88, "G"), P(0.98, null)],
+    erreur: { texte: "le bassin tourne et monte quand la main quitte le sol : écarter un peu plus les pieds et serrer les abdominaux.", zone: ["obliques"],
+      cles: [P(0, null), { ...P(0.12, "D"), colonne: col(6, 0, 0, 18) }, { ...P(0.38, "D"), colonne: col(6, 0, 0, 18) }, P(0.5, null),
+        { ...P(0.62, "G"), colonne: col(6, 0, 0, -18) }, { ...P(0.88, "G"), colonne: col(6, 0, 0, -18) }, P(0.98, null)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
