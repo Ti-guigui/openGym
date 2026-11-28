@@ -55,7 +55,7 @@ const BY_ANIM = {
   'rowing-barre-serre': ['0062'], 'tirage-vertical-supination': ['0245', '0673', '10503', '1013'], 'rowing-assis-large': ['0218'], 'tirage-bras-tendus': ['0238', '8297', '0237', '1067', '6036'],
   // atelier lot 15
   'curl-alterne': ['0285', '2403', '1196', '6068'], 'curl-marteau-alterne': ['6147', '6069'], 'curl-assis-alterne': ['3761'], 'squat-vitesse-barre': ['0101'],
-  'sit-up-3-4': ['0001'], 'planche-laterale-genoux': ['0133', '0701', '1469'], 'good-morning-assis': ['0090', '3759'],
+  'sit-up-3-4': ['0001'], 'planche-laterale-genoux': ['5047', '0133', '0701', '1469'], 'good-morning-assis': ['0090', '3759'],
   // atelier lot 16
   'elevations-laterales-assis': ['0396', '0395'], 'developpe-epaules-assis-alterne': ['0388'], 'mollets-halteres': ['0417'], 'curl-inverse-halteres': ['0429', '0382', '6070'],
   'curl-barre-serre': ['0446', '0106'], 'pompe-inclinee-serree': ['0490', '5160'], 'developpe-couche-smith': ['0748', '1308'], 'developpe-couche-serre-smith': ['0751'],
@@ -193,6 +193,8 @@ const BY_ANIM = {
   // atelier lot 143 : planche latérale jambe levée
   // atelier lot 144 : planche latérale coude au genou
   'planche-laterale-coude-genou': ['3503', '6210', '4334'],
+  // atelier lot 145 : planche latérale genou du dessus levé
+  'planche-laterale-genou-leve': ['6466'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

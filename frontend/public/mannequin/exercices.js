@@ -4094,6 +4094,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, false), { ...P(0.4, true), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, P(0.9, false)] } });
 }
 
+/* ---------- LOT 145 pour l'appli : planche latérale, genou du dessus plié qui monte ---------- */
+{ // Planche latérale jambes tendues ; la jambe du dessus se plie et le genou monte vers le plafond, puis elle se tend à nouveau
+  const pl = EXERCICES["planche-laterale"], k0 = pl.cles[0];
+  const D = (flex, abd, genou) => ({ fk: { flex, abd }, genou });   // tous les champs à chaque clé (sinon la clé prend la valeur de la suivante)
+  const P = (t, d, dy = 0) => ({ ...copie(k0), t, racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - dy, k0.racine.p[2]] }, jambes: { G: copie(k0.jambes.G), D: d } });
+  E("planche-laterale-genou-leve", { nom: "Planche latérale, genou du dessus levé", duree: 3, reps: 12, affiche: 0.4, vue: "face", recalageDe: "planche-laterale-genou-leve",
+    camera: copie(pl.camera), ombre: copie(pl.ombre), accessoires: copie(pl.accessoires),
+    muscles: { p: ["obliques", "fessiers"], s: ["flechisseurs", "abdominaux"] },
+    tempo: [[0, "Planche latérale, corps aligné"], [0.3, "Plier la jambe du dessus, genou vers le plafond"], [0.7, "Tendre et reposer"]],
+    cles: [P(0, D(0, 0, 0)), P(0.3, D(40, 32, 95)), P(0.55, D(40, 32, 95)), P(0.9, D(0, 0, 0))],
+    erreur: { texte: "le bassin tombe quand le genou monte : garder la hanche du bas poussée vers le haut.", zone: ["obliques"],
+      cles: [P(0, D(0, 0, 0)), P(0.3, D(40, 32, 95), 9), P(0.55, D(40, 32, 95), 9), P(0.9, D(0, 0, 0))] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
