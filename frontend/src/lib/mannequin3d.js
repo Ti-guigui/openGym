@@ -36,7 +36,7 @@ const BY_ANIM = {
   'etirement-quadriceps': ['1059', '3504', '4300', '1953', '11903'], 'etirement-ischios-assis': ['0692'], 'etirement-mollet-mur': ['1377', '1407', '4510', '1848', '11452', '1054', '4931', '1398'], 'etirement-pectoraux': ['1271', '4515', '1488', '1782', '1971', '1974', '1787', '1405'],
   'etirement-triceps': ['0643', '0817', '1828', '1986'], 'etirement-epaule-croise': ['0669', '1980', '1793', '1792', '1981', '1984', '2087'], 'posture-enfant': ['0945', '8130'], 'cobra': ['1482'], 'papillon': ['1494', '1169', '4867'],
   'genou-poitrine': ['1810', '0559'],
-  'chien-tete-en-bas': ['3469', '0949'], 'pigeon': ['1943', '6761'], 'pliure-avant': ['0959', '0789', '6764', '1916', '3630'], 'torsion-allongee': ['4609', '1491', '3639', '2116', '0615'],
+  'chien-tete-en-bas': ['3469', '0949'], 'pigeon': ['1943', '6761'], 'pliure-avant': ['3248', '3249', '0959', '0789', '6764', '1916', '3630'], 'torsion-allongee': ['4609', '1491', '3639', '2116', '0615'],
   'etirement-poignets': ['0561'], 'fessier-figure-4': ['1056'],
   // atelier lot 10
   'fente-arriere-barre': ['0078', '0077'], 'fente-avant-barre': ['0054'], 'fente-avant-halteres': ['0336', '3341', '6047', '2424', '3351'], 'rowing-debout-halteres': ['0437', '1765', '6071'],
@@ -89,7 +89,7 @@ const BY_ANIM = {
   'squat-sumo-kettlebell': ['4089', '5073'], 'squat-sumo-haltere': ['5121', '2323', '6045'], 'squat-sumo-barre': ['1063'],
   'fente-avant-front': ['3399', '4382', '4409', '3398', '4441'], 'fente-arriere-front': ['4390'], 'split-squat-front': ['4397'],
   'split-squat-goblet': ['3691', '5028'], 'fente-croisee-goblet': ['3683', '3732'], 'squat-bulgare-goblet': ['7549'], 'squat-sumo-goblet': ['7547'],
-  'squat-banc-goblet': ['3692'], 'chaise-mur-goblet': ['7559'], 'souleve-terre-sumo-kettlebell': ['4046', '4403'], 'planche-inversee': ['0867', '4934'], 'crunch-poulie-genoux': ['0175', '11270', '5741'],
+  'squat-banc-goblet': ['3692'], 'chaise-mur-goblet': ['7559'], 'souleve-terre-sumo-kettlebell': ['4046', '4403'], 'planche-inversee': ['5045', '0867', '4934'], 'crunch-poulie-genoux': ['0175', '11270', '5741'],
   'developpe-genoux-un-bras': ['11017'], 'developpe-genoux-un-bras-kettlebell': ['2932', '2934'], 'ecarte-incline': ['0319'], 'rowing-incline-halteres': ['0327'], 'oiseau-incline': ['0326'], 'elevation-frontale-supination': ['11014'],
   'developpe-decline-halteres': ['0301'], 'developpe-decline-barre': ['0033', '0036'], 'developpe-decline-marteau': ['0303'], 'ecarte-decline': ['0302'], 'crunch-decline': ['0277'], 'sit-up-decline': ['1864', '0282', '5515', '0281'],
   'developpe-couche-poulie': ['0151', '11256'], 'developpe-incline-poulie': ['0169', '11264'], 'ecarte-poulie': ['0185', '11273'], 'ecarte-incline-poulie': ['0171'],
@@ -279,6 +279,8 @@ const BY_ANIM = {
   'step-up-genou': ['0479', '5155'], 'step-up-coude-genou': ['0800'],
   // atelier lot 190 : dips au sol, sit-up jambes tendues
   'dips-sol': ['5110', '5130'], 'sit-up-jambes-tendues': ['4008'],
+  // atelier lot 191 : toucher du pied alterné, planche inversée jambe levée
+  'toucher-pied-alterne': ['10188', '3250'], 'planche-inversee-jambe': ['3663'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

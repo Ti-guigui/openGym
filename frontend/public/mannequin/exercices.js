@@ -4720,6 +4720,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("sit-up-jambes-tendues", { ...copie(su), nom: "Sit-up jambes tendues", recalageDe: "sit-up-jambes-tendues", cles: tend(su.cles), erreur: su.erreur && { ...copie(su.erreur), cles: tend(su.erreur.cles) } });
     delete EXERCICES["sit-up-jambes-tendues"].clesFemme; if (EXERCICES["sit-up-jambes-tendues"].erreur) delete EXERCICES["sit-up-jambes-tendues"].erreur.clesFemme;
   }
+  // LOT 191 : toucher du pied opposé en alternance (jambes écartées) ; planche inversée avec levée de jambe
+  { const pied = s => ({ ik: [s * 32, 8, 4], pole: [s * 0.4, 0, 1], pied: [0, s * 20, 0] });
+    const debout = t => ({ t, racine: { p: [0, 94, -4], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2({ fk: { flex: 0, abd: 80 }, coude: 4 }), jambes: { G: pied(1), D: pied(-1) } });
+    const touche = (t, s) => { // s = +1 : main droite vers le pied gauche, bras gauche au ciel
+      const haut = { ik: [s * 16 + s * 6, 150, 0], pole: [s, 0, 0] }, bas = { ik: [s * 26, 16, 12], pole: [-s * 0.3, 0, -1] };
+      return { t, racine: { p: [0, 82, -4], r: [58, 0, 0] }, colonne: col(10, 6, 0, -s * 35), jambes: { G: pied(1), D: pied(-1) }, bras: s > 0 ? { G: haut, D: bas } : { G: bas, D: haut } }; };
+    E("toucher-pied-alterne", { nom: "Toucher du pied opposé, en alternance", duree: 4, reps: 10, affiche: 0.25, vue: "face", recalageDe: "toucher-pied-alterne",
+      camera: { cible: [0, 75, 0], dist: 460, el: 8 }, ombre: [0, 0, 110, 80], muscles: { p: ["obliques", "ischios"], s: ["lombaires", "deltoides"] },
+      tempo: [[0, "Jambes écartées, bras en croix"], [0.25, "Pencher et tourner, main vers le pied opposé"], [0.5, "Remonter"], [0.75, "De l'autre côté"]],
+      cles: [debout(0), touche(0.25, 1), debout(0.5), touche(0.75, -1), debout(0.98)], erreur: undefined });
+    const pi = EXERCICES["planche-inversee"], k = pi.cles[0];
+    const L = (t, flex) => ({ ...copie(k), t, jambes: { G: copie(k.jambes.G), D: flex ? { fk: { flex, abd: 2 }, genou: 2, cheville: 10 } : copie(k.jambes.D) } });
+    E("planche-inversee-jambe", { ...copie(pi), nom: "Planche inversée avec levée de jambe", recalageDe: "planche-inversee-jambe", duree: 4, reps: 8, affiche: 0.25,
+      tempo: [[0, "Planche inversée, corps aligné"], [0.25, "Lever une jambe tendue"], [0.5, "Reposer, changer de jambe"]],
+      cles: [L(0, 0), L(0.25, 30), L(0.45, 0), L(0.98, 0)], erreur: undefined });
+    for (const id of ["toucher-pied-alterne", "planche-inversee-jambe"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
