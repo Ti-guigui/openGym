@@ -4961,6 +4961,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     v("marche-haut-bas", "Marche un haltère en haut, un en bas", avecBras({ ik: [18, 200, 2], pole: [1, 0, 0] }, { ik: [-30, 78, 2], pole: [-0.2, 0, -1], hausse: 0 }),
       [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }], ["deltoides", "obliques"]);
   }
+  // LOT 208 : thruster — squat avant charges aux épaules, puis on remonte en poussant les charges au-dessus de la tête (haltères, kettlebells, un bras)
+  { const sq = EXERCICES["squat"], MAIN = { doigts: 88, phal: 95, pouce: 80 };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const rack = (k, c) => ({ ik: [c * 22, k.racine.p[1] + 44, k.racine.p[2] + 23], pole: [c, -1, 0.3], ...MAIN });
+    const haut = (k, c) => ({ ik: [c * 18, k.racine.p[1] + 101, k.racine.p[2] + 2], pole: [c, 0, 0], ...MAIN });
+    const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
+    const cles = un => { const B = (k, f) => ({ G: f(k, 1), D: un ? copie(LIBRE) : f(k, -1) });
+      const sc = sq.cles.map(k => ({ ...copie(k), t: k.t * 0.7, bras: B(k, rack) })), k0 = sq.cles[0];
+      return [...sc, { ...copie(k0), t: 0.8, bras: B(k0, haut) }, { ...copie(k0), t: 0.86, bras: B(k0, haut) }, { ...copie(k0), t: 0.98, bras: B(k0, rack) }]; };
+    const base = { ...copie(sq), duree: 4, reps: 10, affiche: 0.82, erreur: undefined, vue: "3/4", camera: { cible: [0, 120, 0], dist: 540, el: 6 }, muscles: { p: ["quadriceps", "deltoides"], s: ["fessiers", "triceps"] },
+      tempo: [[0, "Charges sur les épaules"], [0.1, "Descendre en squat"], [0.4, "Remonter avec force"], [0.66, "Pousser les charges au-dessus de la tête"], [0.88, "Redescendre aux épaules"]] };
+    for (const [id, nom, un, acc] of [["thruster-halteres", "Thruster aux haltères", 0, [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]],
+      ["thruster-kettlebells", "Thruster aux kettlebells", 0, [KB("G"), KB("D")]], ["thruster-un-bras", "Thruster un bras (haltère)", 1, [{ type: "haltere", main: "G" }]],
+      ["thruster-un-bras-kettlebell", "Thruster un bras (kettlebell)", 1, [KB("G")]]]) {
+      E(id, { ...base, nom, recalageDe: id, cles: cles(un), accessoires: acc }); delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
