@@ -181,7 +181,7 @@ const BY_ANIM = {
   // atelier lot 136 : étirement du scorpion
   'scorpion': ['4631'],
   // atelier lot 137 : T au sol, pont jambes tendues
-  't-sol': ['3225'], 'pont-jambes-tendues': ['4255', '7419'],
+  't-sol': ['3225', '5041'], 'pont-jambes-tendues': ['4255', '7419'],
   // atelier lot 138 : jambes alternées sur le dos, planche sur un bras
   // atelier lot 139 : low jacks, pas de côté, extension du dos au sol (+ 3013 pont, 4826 jambes alternées)
   // atelier lot 140 : squat + montée de genou
@@ -292,12 +292,14 @@ const BY_ANIM = {
   // atelier lot 196 : traction en équerre, traction archer
   'traction-equerre': ['3418'], 'traction-archer': ['3293'],
   // atelier lot 197 : Y à plat ventre, toucher de talons (+ 6 ids)
-  'y-sol': ['6350'], 'toucher-talons': ['0006'],
+  'y-sol': ['6350', '5800', '5822'], 'toucher-talons': ['0006'],
   // atelier lot 198 : boxe dans le vide
   'boxe-jab': ['2272', '4582', '4589'], 'boxe-direct': ['2273', '4583', '4591', '4824'], 'boxe-crochet-gauche': ['2271'], 'boxe-crochet-droit': ['3171', '4584', '4592'],
   'boxe-uppercut-droit': ['2274', '4593'], 'boxe-uppercut-gauche': ['2275', '4590'], 'boxe-jab-direct': ['3531'],
   // atelier lot 199 : boxe blocage, sautillement, squat croisé, pas + jab
   'boxe-blocage': ['4581'], 'boxe-sautillement': ['3532'], 'boxe-squat-croise': ['5233'], 'boxe-pas-jab': ['6027'],
+  // atelier lot 200 : A à plat ventre, nage, superman alterné
+  'a-sol': ['5040'], 'nage-sol': ['2870'], 'superman-alterne': ['4702', '4715'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

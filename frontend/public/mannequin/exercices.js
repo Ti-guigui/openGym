@@ -4865,6 +4865,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     opts("boxe-pas-jab", "Boxe : pas en avant + jab", [K(0), K(0.15, { jambes: LEVE, z: 4 }), K(0.3, { ...JAB, jambes: PAS, z: 10, rot: -8 }), K(0.45, { jambes: PAS, z: 10 }), K(0.6, { jambes: LEVE, z: 4 }), K(0.75), K(0.98)],
       [[0, "En garde"], [0.15, "Avancer le pied avant"], [0.3, "Jab en posant le pied"], [0.6, "Revenir en garde"]], { duree: 2, affiche: 0.3 });
   }
+  // LOT 200 : à plat ventre — A (bras à 45°), nage (bras/jambes alternés), superman alterné. W et enchaînements W/T/Y reportés : abd > 90 asymétrique G/D dans le rig
+  { const sm = EXERCICES["superman"], bas = sm.cles[0], haut = sm.cles[2];
+    const BR = { A: [166, 50, 4] };
+    const arm = ([f, a, c, r = 0, pr], lift = 0) => ({ fk: { flex: f - lift * (r || pr ? 2.5 : 1), abd: a, rot: r }, coude: c, poignet: 0, ...(pr != null ? { prono: pr } : {}) });
+    const JB = (fg = 0, fd = 0) => ({ G: { ...copie(bas.jambes.G), fk: { flex: fg, abd: 4 } }, D: { ...copie(bas.jambes.D), fk: { flex: fd, abd: 4 } } });
+    const K = (t, up, g, d = g, jb = JB(), lift = up ? 8 : 0) => ({ ...copie(up ? haut : bas), t, bras: { G: arm(BR[g] || g, lift), D: arm(BR[d] || d, lift) }, jambes: jb });
+    const mk = (id, nom, cles, tempo, extra = {}) => { E(id, { ...copie(sm), nom, recalageDe: id, cles, tempo, erreur: undefined, muscles: { p: ["trapezes", "deltoides"], s: ["lombaires", "rhomboides"] }, vue: "3/4", camera: { cible: [0, 20, 0], dist: 400, el: 26 }, ...extra }); delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; };
+    for (const [L, nom] of [["A", "A à plat ventre (bras à 45°)"]])
+      mk(L.toLowerCase() + "-sol", nom, [K(0, 0, L), K(0.3, 1, L), K(0.7, 1, L), K(0.92, 0, L)], [[0, "À plat ventre, bras en " + L], [0.3, "Décoller bras et poitrine, serrer les omoplates"], [0.7, "Reposer"]]);
+    const NG = [168, 14, 4], ND = [150, 14, 4];
+    mk("nage-sol", "Nage à plat ventre (swimming)", [K(0, 1, NG, ND, JB(-6, -18), 0), K(0.25, 1, ND, NG, JB(-18, -6), 0), K(0.5, 1, NG, ND, JB(-6, -18), 0), K(0.75, 1, ND, NG, JB(-18, -6), 0), K(0.98, 1, NG, ND, JB(-6, -18), 0)],
+      [[0, "Bras, poitrine et jambes décollés"], [0.25, "Battre bras et jambe opposés, petits mouvements rapides"]], { duree: 1.4, reps: 20, affiche: 0.25 });
+    const S = [172, 10, 4], SH = [154, 10, 4];
+    mk("superman-alterne", "Superman alterné (bras et jambe opposés)", [K(0, 0, S, S, JB()), K(0.2, 0, SH, S, JB(0, -16), 0), K(0.35, 0, SH, S, JB(0, -16), 0), K(0.5, 0, S, S, JB()), K(0.7, 0, S, SH, JB(-16, 0), 0), K(0.85, 0, S, SH, JB(-16, 0), 0), K(0.98, 0, S, S, JB())],
+      [[0, "À plat ventre, bras tendus devant"], [0.2, "Lever un bras et la jambe opposée"], [0.7, "Puis l'autre côté"]], { duree: 3, affiche: 0.25 });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
