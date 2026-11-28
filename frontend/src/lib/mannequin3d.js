@@ -229,8 +229,10 @@ const BY_ANIM = {
   'fente-diagonale': ['4552'], 'fente-jambe-levee': ['3581'],
   // atelier lot 163 : squat bras levés (+ 11 ids squats)
   'squat-bras-haut': ['0783', '1685'],
+  // atelier lot 164 : squat cosaque (+ squat jacks → low jacks)
+  'squat-cosaque': ['2569'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
-  'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
+  'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],

@@ -4367,6 +4367,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 164 pour l'appli : squat cosaque ---------- */
+{ // Pieds très écartés (cibles fixes) ; on descend sur une jambe, l'autre reste tendue pointe vers le haut, puis de l'autre côté
+  const BRAS = bras2({ fk: { flex: 80, abd: 10 }, coude: 10 });
+  const pied = (s, plie) => ({ ik: [s * 42, 8, 4], pole: plie ? [s, 0, 1] : [s * 0.3, 0, 1], pied: plie ? [0, s * 25, 0] : [-25, s * 25, 0] });
+  const P = (t, x, y, pitch, cote) => ({ t, racine: { p: [x, y, -4], r: [pitch, 0, 0] }, colonne: col(4, 2, 0), bras: copie(BRAS),
+    jambes: { G: pied(1, cote !== "D"), D: pied(-1, cote !== "G") } });
+  E("squat-cosaque", { nom: "Squat cosaque (d'un côté puis de l'autre)", duree: 5, reps: 6, affiche: 0.25, vue: "face", recalageDe: "squat-cosaque",
+    camera: { cible: [0, 70, 0], dist: 440, el: 6 }, ombre: [0, 0, 120, 80],
+    muscles: { p: ["quadriceps", "adducteurs", "fessiers"], s: ["ischios", "mollets"] },
+    tempo: [[0, "Pieds très écartés"], [0.25, "Descendre sur la jambe gauche, jambe droite tendue"], [0.5, "Revenir au centre"], [0.75, "De l'autre côté"]],
+    cles: [P(0, 0, 90, 4, null), P(0.25, 26, 52, 28, "G"), P(0.32, 26, 52, 28, "G"), P(0.5, 0, 90, 4, null), P(0.75, -26, 52, 28, "D"), P(0.82, -26, 52, 28, "D"), P(0.98, 0, 90, 4, null)],
+    erreur: { texte: "le talon de la jambe pliée décolle et le dos s'arrondit : descendre moins bas, poitrine haute.", zone: ["lombaires"],
+      cles: [P(0, 0, 90, 4, null), { ...P(0.25, 26, 52, 40, "G"), colonne: col(28, 14, 0) }, { ...P(0.32, 26, 52, 40, "G"), colonne: col(28, 14, 0) }, P(0.5, 0, 90, 4, null),
+        { ...P(0.75, -26, 52, 40, "D"), colonne: col(28, 14, 0) }, { ...P(0.82, -26, 52, 40, "D"), colonne: col(28, 14, 0) }, P(0.98, 0, 90, 4, null)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
