@@ -43,7 +43,7 @@ const BY_ANIM = {
   'souleve-terre-halteres': ['0300', '4914', '5119', '0578', '3308', '4618', '5988'], 'souleve-terre-sumo': ['0117', '7374', '8192'], 'sit-up': ['0736', '0456', '0457', '0735', '3204', '3679', '0508', '1137', '1187', '4756'], 'pompe-declinee': ['0279'],
   // atelier lot 11
   'curl-marteau-poulie': ['0166', '0165', '11261'], 'curl-inverse-poulie': ['0206', '1608', '2954'], 'rowing-debout-poulie': ['0246'], 'elevation-frontale-barre': ['0041'],
-  'squat-halteres': ['0413', '1555'], 'step-up-sans-poids': ['0801', '11450'], 'curl-assis': ['0391', '3083', '1641'], 'pont-fessier-une-jambe': ['0726', '3435', '3645', '4791', '6000'],
+  'squat-halteres': ['0413', '1555'], 'step-up-sans-poids': ['0801', '11450'], 'curl-assis': ['0391', '3083', '1641'], 'pont-fessier-une-jambe': ['5198', '6001', '0726', '3435', '3645', '4791', '6000'],
   // atelier lot 12
   'squat-large-barre': ['0124'], 'elevation-frontale-poulie': ['0162', '0161', '0164', '6543', '11277', '2515'], 'battements-jambes': ['0459', '2891', '1179', '1244'], 'ciseaux-allonge': ['0622', '2862'],
   'pompe-mur': ['0659', '0658'], 'bateau': ['0136'],
@@ -213,6 +213,8 @@ const BY_ANIM = {
   'planche-spiderman': ['6092', '7463'], 'pompe-spiderman': ['4162'],
   // atelier lot 154 : pompe hindoue
   'pompe-hindoue': ['3217', '3662'],
+  // atelier lot 156 : pont avec marche, pont jambe vers le plafond
+  'pont-marche': ['3561'], 'pont-jambe-verticale': ['2474', '2863'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

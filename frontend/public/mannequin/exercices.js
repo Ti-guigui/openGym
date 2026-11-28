@@ -4262,6 +4262,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [chien(0), vers(0.1), plonge(0.2), { ...cobra(0.4), colonne: col(-30, -14, -30) }, { ...cobra(0.5), colonne: col(-30, -14, -30) }, plonge(0.7), vers(0.83), chien(0.95)] } });
 }
 
+/* ---------- LOT 156 pour l'appli : pont fessier avec marche, pont jambe tendue vers le plafond ---------- */
+{ // Bassin tenu en haut du pont ; une jambe quitte le sol (genou plié vers la poitrine, ou jambe tendue vers le plafond), puis l'autre
+  const pf = EXERCICES["pont-fessier"], bas = pf.cles[0], haut = pf.cles[1];
+  const LEVE = { genou: { fk: { flex: 28, abd: 4 }, genou: 100, cheville: 15 }, tendue: { fk: { flex: 42, abd: 4 }, genou: 2, cheville: 15 } };   // angles par rapport au bassin incliné du pont
+  const K = (t, k, c, type) => { const n = { ...copie(k), t }; if (c) n.jambes = { ...copie(k.jambes), [c]: copie(LEVE[type]) }; return n; };
+  const base = { camera: copie(pf.camera), ombre: copie(pf.ombre), accessoires: copie(pf.accessoires), vue: "3/4" };
+  for (const [id, nom, type, tempo] of [["pont-marche", "Pont fessier avec marche (genoux alternés)", "genou", "Un genou monte, le bassin reste haut"],
+    ["pont-jambe-verticale", "Pont fessier, jambe tendue vers le plafond (alternée)", "tendue", "Tendre une jambe vers le plafond, bassin immobile"]]) {
+    const seq = [K(0, bas), K(0.15, haut), K(0.28, haut, "D", type), K(0.42, haut), K(0.56, haut, "G", type), K(0.7, haut), K(0.9, bas)];
+    E(id, { ...base, nom, duree: 5, reps: 6, affiche: 0.3, recalageDe: id,
+      muscles: { p: ["fessiers", "ischios"], s: ["abdominaux", "lombaires"] },
+      tempo: [[0, "Monter le bassin"], [0.2, tempo], [0.45, "Changer de jambe"], [0.75, "Redescendre"]],
+      cles: seq,
+      erreur: { texte: "le bassin penche du côté de la jambe levée : serrer la fesse d'appui pour garder les hanches à la même hauteur.", zone: ["fessiers"],
+        cles: seq.map((k, i) => (i === 2 || i === 4) ? { ...k, racine: { ...k.racine, p: [k.racine.p[0], k.racine.p[1] - 6, k.racine.p[2]], r: [k.racine.r[0] + 8, 0, i === 2 ? 8 : -8] } } : k) } });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
