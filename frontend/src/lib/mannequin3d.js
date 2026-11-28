@@ -1,7 +1,7 @@
 // Catalogue exercises that have a 3D animation from the Atelier player (public/mannequin/, copied
 // by scripts/sync-mannequin.mjs). Key: the player's exercise id; value: the catalogue ids it shows.
 const BY_ANIM = {
-  'planche': ['0463', '2347', '2358', '2135'], 'planche-laterale': ['4458', '0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839', '4047', '4127', '9517'], 'bird-dog': ['1241', '3141', '4416', '3511'],
+  'planche': ['0463', '2347', '2358', '2135'], 'planche-laterale': ['4458', '0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839', '4047', '4127', '9517'], 'bird-dog': ['1241', '3141', '4416', '3511', '2880'],
   'hollow': ['1246'], 'squat': ['6344', '1197', '3948', '4714', '1580', '10914', '3001', '0852', '1143'], 'fente-arriere': ['3481', '1581', '6048', '1129'], 'squat-bulgare': ['4442', '7551', '3743'],
   'pont-fessier': ['4511', '3013', '2471', '0145', '0486', '0485', '6050'], 'mollets': ['9310', '3018', '4760', '5009', '1490', '1373', '3120', '3534', '1372'], 'pompe': ['2350', '2351', '5556', '0662', '0915', '1486'], 'pompe-genoux': ['1182', '3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554', '1080', '1071', '1120'], 'traction': ['1866', '5479', '1198', '0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['2346', '4360', '3443', '0129', '1767'], 'montees-genoux': ['0829', '10759', '3556', '3701'],
@@ -299,7 +299,9 @@ const BY_ANIM = {
   // atelier lot 199 : boxe blocage, sautillement, squat croisé, pas + jab
   'boxe-blocage': ['4581'], 'boxe-sautillement': ['3532'], 'boxe-squat-croise': ['5233'], 'boxe-pas-jab': ['6027'],
   // atelier lot 200 : A à plat ventre, nage, superman alterné
-  'a-sol': ['5040'], 'nage-sol': ['2870'], 'superman-alterne': ['4702', '4715'],
+  'a-sol': ['5040'], 'nage-sol': ['2870'], 'superman-alterne': ['4702', '4715', '1612'],
+  // atelier lot 201 : cobra bras le long du corps, relevé de tête, superman torsion
+  'cobra-dos': ['3230', '3226'], 'tete-ventre': ['5060', '5061'], 'superman-torsion': ['4091'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

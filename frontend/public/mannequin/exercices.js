@@ -4881,6 +4881,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     mk("superman-alterne", "Superman alterné (bras et jambe opposés)", [K(0, 0, S, S, JB()), K(0.2, 0, SH, S, JB(0, -16), 0), K(0.35, 0, SH, S, JB(0, -16), 0), K(0.5, 0, S, S, JB()), K(0.7, 0, S, SH, JB(-16, 0), 0), K(0.85, 0, S, SH, JB(-16, 0), 0), K(0.98, 0, S, S, JB())],
       [[0, "À plat ventre, bras tendus devant"], [0.2, "Lever un bras et la jambe opposée"], [0.7, "Puis l'autre côté"]], { duree: 3, affiche: 0.25 });
   }
+  // LOT 201 : à plat ventre — cobra bras le long du corps (mains vers les pieds) ; relevé de tête (extension cervicale) ; superman avec torsion
+  { const sm = EXERCICES["superman"], bas = sm.cles[0], haut = sm.cles[2];
+    const LONG = l => ({ fk: { flex: -l, abd: 8 }, coude: 4, poignet: 0, prono: 90 });
+    const J0 = { G: { ...copie(bas.jambes.G), fk: { flex: 0, abd: 4 } }, D: { ...copie(bas.jambes.D), fk: { flex: 0, abd: 4 } } };
+    const mk = (id, nom, cles, tempo, extra = {}) => { E(id, { ...copie(sm), nom, recalageDe: id, cles, tempo, erreur: undefined, vue: "3/4", camera: { cible: [0, 20, 0], dist: 400, el: 26 }, ...extra }); delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; };
+    const C = (t, up) => ({ ...copie(up ? haut : bas), t, bras: { G: LONG(up ? 28 : 4), D: LONG(up ? 28 : 4) }, jambes: copie(J0) });
+    mk("cobra-dos", "Cobra à plat ventre (bras le long du corps)", [C(0, 0), C(0.3, 1), C(0.7, 1), C(0.92, 0)],
+      [[0, "À plat ventre, bras le long du corps"], [0.3, "Décoller la poitrine, mains vers les pieds, serrer les omoplates"], [0.7, "Reposer"]], { muscles: { p: ["lombaires", "trapezes"], s: ["fessiers", "rhomboides"] } });
+    const T = (t, cou) => ({ ...copie(bas), t, colonne: col(0, 0, cou), bras: { G: LONG(2), D: LONG(2) }, jambes: copie(J0) });
+    mk("tete-ventre", "Relevé de tête à plat ventre (extension du cou)", [T(0, 6), T(0.3, -22), T(0.7, -22), T(0.92, 6)],
+      [[0, "Front au sol, bras le long du corps"], [0.3, "Décoller la tête de quelques centimètres, menton rentré"], [0.7, "Reposer"]], { muscles: { p: ["cou"], s: ["trapezes"] }, camera: { cible: [0, 20, 40], dist: 300, el: 18 } });
+    const S = (t, rot) => ({ ...copie(haut), t, colonne: { ...copie(haut.colonne), lomb: { ...copie(haut.colonne.lomb), rot: rot * 0.4 }, thorax: { ...copie(haut.colonne.thorax), rot } } });
+    mk("superman-torsion", "Superman avec torsion du buste", [{ ...copie(bas), t: 0 }, S(0.2, 0), S(0.38, 30), S(0.56, 0), S(0.74, -30), S(0.86, 0), { ...copie(bas), t: 0.98 }],
+      [[0, "À plat ventre, bras devant"], [0.2, "Décoller bras, poitrine et jambes"], [0.38, "Tourner le buste d'un côté"], [0.74, "Puis de l'autre"]], { duree: 4, affiche: 0.38, muscles: { p: ["lombaires", "obliques"], s: ["fessiers", "deltoides"] } });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
