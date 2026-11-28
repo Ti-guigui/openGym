@@ -5025,6 +5025,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E(id, { ...copie(mo), nom, recalageDe: id, accessoires: acc, cles: tient(mo.cles, G, D), clesFemme: tient(mo.clesFemme, G, D), erreur: undefined });
       delete EXERCICES[id].erreur; if (!EXERCICES[id].clesFemme) delete EXERCICES[id].clesFemme; }
   }
+  // LOT 212 : relevé turc partiel (half turkish get-up) — allongé, kettlebell bras tendu vers le plafond, on roule sur le coude opposé puis sur la main jusqu'à l'assis
+  { const MAIN = { doigts: 88, phal: 95, pouce: 80 };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const JB = { G: { ik: [14, 8, 40], pole: [0.15, 1, 0], pied: [0, 0, 0] }, D: { ik: [-16, 6, 86], pole: [-0.1, 1, 0], pied: [-20, 0, 0] } };
+    const K = (t, pitch, flexD, D, rot) => ({ t, racine: { p: [0, 13.5, 0], r: [pitch, 0, 0] }, colonne: col(flexD, flexD, 4, rot),
+      bras: { G: { fk: { flex: 180 + pitch - flexD * 2, abd: 6 }, coude: 3, ...MAIN }, D }, jambes: copie(JB) });
+    const SOL = { ik: [-46, 4, -22], pole: [-1, 0, 0.3], main: MAIN_SOL }, COUDE = { ik: [-30, 3, -28], pole: [-0.6, 1, 0.4], main: MAIN_SOL }, MAIN_D = { ik: [-36, 3, -24], pole: [-1, 0, 0], main: MAIN_SOL };
+    const cles = [K(0, -90, 0, SOL, 0), K(0.25, -62, 6, COUDE, -14), K(0.45, -30, 6, MAIN_D, -10), K(0.6, -30, 6, MAIN_D, -10), K(0.78, -62, 6, COUDE, -14), K(0.96, -90, 0, SOL, 0)];
+    E("releve-turc-partiel", { nom: "Relevé turc partiel (half turkish get-up)", duree: 6, reps: 5, affiche: 0.5, vue: "3/4", recalageDe: "releve-turc-partiel",
+      camera: { cible: [0, 40, 10], dist: 380, el: 14 }, ombre: [0, 10, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, 10] }, KB("G")],
+      muscles: { p: ["abdominaux", "deltoides"], s: ["obliques", "triceps"] },
+      tempo: [[0, "Allongé, kettlebell bras tendu vers le plafond, genou du même côté plié"], [0.25, "Rouler sur le coude opposé"], [0.45, "Pousser sur la main, s'asseoir grand"], [0.78, "Redescendre dans l'ordre inverse"]], cles });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
