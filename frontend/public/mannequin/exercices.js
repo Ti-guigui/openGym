@@ -4280,6 +4280,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 157 pour l'appli : pont en table ---------- */
+{ // Assis, mains derrière (doigts vers les pieds), pieds à plat : le bassin monte jusqu'à un buste horizontal, genoux à 90°
+  const P = (t, y, z, pitch, c = col(0, 0, 8)) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: c,
+    bras: bras2({ ik: [17, 3, -44], pole: [0.1, 1, 0.4], main: MAIN_SOL }), jambes: jambes2({ ik: [13, 5, 42], pole: [0, 1, 1], pied: PIED_PLAT(0) }) });
+  const assis = t => P(t, 24, -6, -58), table = t => P(t, 52, 0, -86);
+  E("pont-table", { nom: "Pont en table (table top bridge)", duree: 3.5, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "pont-table",
+    camera: { cible: [0, 30, 0], dist: 420, el: 8 }, ombre: [0, 0, 80, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["fessiers", "triceps"], s: ["ischios", "deltoides", "abdominaux"] },
+    tempo: [[0, "Assis, mains derrière, pieds à plat"], [0.35, "Pousser dans les mains et les talons, bassin haut"], [0.7, "Redescendre sans s'asseoir"]],
+    cles: [assis(0), table(0.35), table(0.55), assis(0.9)],
+    erreur: { texte: "la tête part en arrière et le bassin reste bas : regarder le plafond, pousser les hanches jusqu'à l'horizontale.", zone: ["fessiers", "trapezes"],
+      cles: [assis(0), P(0.35, 36, -3, -74, col(0, 0, -20)), P(0.55, 36, -3, -74, col(0, 0, -20)), assis(0.9)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
