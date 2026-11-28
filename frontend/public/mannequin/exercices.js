@@ -4668,6 +4668,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           cles: [P(0, 0), P(0.25, 50, 22), P(0.5, 0), P(0.75, -50, 22), P(0.98, 0)] } });
     }
   }
+  // LOT 186 : de genoux à debout — à genoux, un pied devant (fente genou au sol), se relever, puis redescendre (pieds en coordonnées du monde)
+  { const BR = bras2({ fk: { flex: 60, abd: 10 }, coude: 20 }), sq = EXERCICES["squat"].cles[0];
+    const kneel = s => ({ ik: [s * 12, 6, -42], pole: [0, -1, 1], pied: [-30, s * -4, 0] });
+    const K = (t, y, z, g, d) => ({ t, racine: { p: [0, y, z], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: copie(BR), jambes: { G: g, D: d } });
+    const avant = { ik: [12, 8, 44], pole: [0.2, 0, 1], pied: [0, 6, 0] }, leve = { ik: [12, 30, 6], pole: [0.2, 0, 1], pied: [30, 6, 0] };
+    const genoux = t => K(t, 54, 0, kneel(1), kneel(-1)), lev = t => K(t, 54, 0, copie(leve), kneel(-1)), demi = t => K(t, 52, 2, copie(avant), kneel(-1));
+    const debout = t => ({ ...copie(sq), t, bras: copie(BR), jambes: { G: { ...copie(avant), ik: [12, 8, 20] }, D: { ik: [-13, 8, 3], pole: [-0.2, 0, 1], pied: [0, -10, 0] } } });
+    E("genoux-debout", { nom: "De genoux à debout (et retour)", duree: 6, reps: 6, affiche: 0.3, vue: "profil", recalageDe: "genoux-debout",
+      camera: { cible: [0, 60, 0], dist: 460, el: 6 }, ombre: [0, 0, 80, 130], accessoires: [{ type: "tapis", p0: [0, 0, -10] }],
+      muscles: { p: ["quadriceps", "fessiers"], s: ["abdominaux", "mollets"] },
+      tempo: [[0, "À genoux, buste droit"], [0.15, "Avancer un pied"], [0.3, "Pousser dans le pied avant pour se lever"], [0.55, "Debout"], [0.75, "Redescendre genou au sol"]],
+      cles: [genoux(0), lev(0.13), demi(0.28), debout(0.55), demi(0.78), lev(0.88), genoux(0.98)], erreur: undefined });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
