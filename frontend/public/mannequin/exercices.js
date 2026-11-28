@@ -4564,6 +4564,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Réception hanches tournées, épaules face"], [0.25, "Sauter"], [0.5, "Tourner de l'autre côté"]],
       cles: [P(0, 35, 90), P(0.25, 0, 102), P(0.5, -35, 90), P(0.75, 0, 102), P(0.98, 35, 90)] });
   }
+  // LOT 179 : saut de grenouille — squat large doigts au sol, détente verticale bras en l'air, réception basse
+  { const ss = EXERCICES["squat-sumo-sol"], bas = ss.cles.reduce((a, c) => c.racine.p[1] < a.racine.p[1] ? c : a), haut = ss.cles[0];
+    const air = t => { const n = { ...copie(haut), t, bras: bras2({ fk: { flex: 165, abd: 20 }, coude: 6 }) };
+      n.racine = { ...n.racine, p: [n.racine.p[0], haut.racine.p[1] + 10, n.racine.p[2]] };
+      for (const c of ["G", "D"]) n.jambes[c] = { ...n.jambes[c], ik: [n.jambes[c].ik[0] * 0.8, n.jambes[c].ik[1] + 10, n.jambes[c].ik[2]], pied: [30, n.jambes[c].pied[1], 0] }; return n; };
+    E("saut-grenouille", { ...copie(ss), nom: "Saut de grenouille (squat large → détente)", recalageDe: "saut-grenouille", duree: 2, reps: 10, affiche: 0.05,
+      muscles: { p: ["quadriceps", "fessiers"], s: ["adducteurs", "mollets"] },
+      tempo: [[0, "Squat large, doigts au sol"], [0.4, "Sauter, bras vers le ciel"], [0.7, "Réception souple, redescendre"]],
+      cles: [{ ...copie(bas), t: 0 }, air(0.4), { ...copie(bas), t: 0.75 }, { ...copie(bas), t: 0.98 }], erreur: undefined });
+    delete EXERCICES["saut-grenouille"].clesFemme; delete EXERCICES["saut-grenouille"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

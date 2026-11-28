@@ -257,6 +257,8 @@ const BY_ANIM = {
   'skip': ['3199', '6100', '3091', '4918'], 'sauts-une-jambe': ['5482', '11647'],
   // atelier lot 178 : saut avec torsion
   'saut-torsion': ['5966', '5124'],
+  // atelier lot 179 : saut de grenouille
+  'saut-grenouille': ['3088', '0461'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
