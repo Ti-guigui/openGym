@@ -4920,6 +4920,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Sur le dos, mains derrière la tête"], [0.1, "Monter en amenant le coude droit vers le genou gauche"], [0.5, "Puis le coude gauche vers le genou droit"]] });
     delete EXERCICES["sit-up-croise"].clesFemme; delete EXERCICES["sit-up-croise"].erreur;
   }
+  // LOT 203 : mollets en appui penché (donkey calf raise) — buste à l'horizontale, mains sur une table, montée sur la pointe des pieds ; version une jambe
+  { const MAINS = { G: { ik: [20, 77, 60], pole: [1, 0, -0.3], main: MAIN_SOL }, D: { ik: [-20, 77, 60], pole: [-1, 0, -0.3], main: MAIN_SOL } };
+    const JB = (ch, une) => ({ G: { fk: { flex: 82, abd: 3 }, genou: 2, cheville: ch }, D: une ? { fk: { flex: 92, abd: 3 }, genou: 95, cheville: -10 } : { fk: { flex: 82, abd: 3 }, genou: 2, cheville: ch } });
+    const K = (t, haut, une) => ({ t, racine: { p: [0, haut ? 103 : 97, 0], r: [80, 0, 0] }, colonne: col(0, 0, -16), bras: copie(MAINS), jambes: JB(haut ? -28 : 0, une) });
+    const base = { duree: 2.5, reps: 15, affiche: 0.4, vue: "profil", camera: { cible: [0, 80, 30], dist: 460, el: 6 }, ombre: [0, 20, 80, 160],
+      accessoires: [{ type: "table", p0: [0, 0, 82], l: 110, p: 70 }], muscles: { p: ["mollets"], s: ["ischios"] },
+      tempo: [[0, "Buste penché à l'horizontale, mains sur la table"], [0.3, "Monter sur la pointe des pieds"], [0.65, "Redescendre lentement"]] };
+    E("mollets-ane", { ...base, nom: "Mollets en appui penché (donkey calf raise)", recalageDe: "mollets-ane", cles: [K(0, 0), K(0.3, 1), K(0.5, 1), K(0.8, 0), K(0.98, 0)] });
+    E("mollets-ane-une-jambe", { ...base, nom: "Mollets en appui penché, une jambe", recalageDe: "mollets-ane-une-jambe", cles: [K(0, 0, 1), K(0.3, 1, 1), K(0.5, 1, 1), K(0.8, 0, 1), K(0.98, 0, 1)] });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

@@ -3,6 +3,8 @@ export const RECALAGE = {
   "homme": {
     "a-sol": {"normal":[{"dy":8,"da":-1,"axe":0},{"dy":6},{"dy":6},{"dy":8,"da":-1,"axe":0}]},
     "cobra-dos": {"normal":[{"dy":7.5},{"dy":6},{"dy":6},{"dy":7.5}]},
+    "mollets-ane": {"normal":[{"ik":{"bras.G":4.1,"bras.D":4}},{"dy":0.5,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":0.5,"ik":{"bras.G":4.1,"bras.D":4}},{"ik":{"bras.G":4.1,"bras.D":4}},{"ik":{"bras.G":4.1,"bras.D":4}}]},
+    "mollets-ane-une-jambe": {"normal":[{"ik":{"bras.G":4.1,"bras.D":4}},{"dy":0.5,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":0.5,"ik":{"bras.G":4.1,"bras.D":4}},{"ik":{"bras.G":4.1,"bras.D":4}},{"ik":{"bras.G":4.1,"bras.D":4}}]},
     "nage-sol": {"normal":[{"dy":6},{"dy":6},{"dy":6},{"dy":6},{"dy":6}]},
     "sit-up-croise": {"normal":[{},{},{},{},{},{},{},{},{},{},{}]},
     "squat-bucheron": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
@@ -14,6 +16,8 @@ export const RECALAGE = {
   "femme": {
     "a-sol": {"normal":[{"dy":8},{"dy":2},{"dy":2},{"dy":8}]},
     "cobra-dos": {"normal":[{"dy":6.3},{"dy":2},{"dy":2},{"dy":6.3}]},
+    "mollets-ane": {"normal":[{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}}]},
+    "mollets-ane-une-jambe": {"normal":[{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}},{"ik":{"bras.G":3.4,"bras.D":3.4}}]},
     "nage-sol": {"normal":[{"dy":2},{"dy":2},{"dy":2},{"dy":2},{"dy":2}]},
     "sit-up-croise": {"normal":[{},{},{},{},{},{},{},{},{},{},{}]},
     "squat-bucheron": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
