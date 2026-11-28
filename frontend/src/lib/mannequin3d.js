@@ -164,6 +164,8 @@ const BY_ANIM = {
   'pistol-squat': ['1759', '1762', '2375'],
   // atelier lot 128 : saut groupé
   'tuck-jump': ['1570', '3700', '3706'],
+  // atelier lot 129 : bear crawl
+  'bear-crawl': ['3360', '6599'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

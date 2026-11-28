@@ -3798,6 +3798,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 129 pour l'appli : bear crawl (marche de l'ours, quatre pattes genoux décollés) ---------- */
+{ // Appui sur les mains et la pointe des pieds, genoux fléchis décollés du sol, dos à l'horizontale
+  const k0 = EXERCICES["pompe"].cles[0];
+  const P = t => ({ t, racine: { p: [0, 48, 2], r: [60, 0, 0] }, colonne: col(0, 0, 10),
+    bras: { G: copie(k0.bras.G), D: copie(k0.bras.D) },
+    jambes: jambes2({ ik: [11, 4, -44], pole: [0.2, -1, 0.6], pied: PIED_PLAT(0) }) });   // pointe des pieds au sol, genoux sous les hanches
+  E("bear-crawl", {
+    nom: "Bear crawl (marche de l'ours)", duree: 4, reps: 1, affiche: 0.4, vue: "3/4", recalageDe: "bear-crawl",
+    camera: { cible: [0, 35, -10], dist: 440, el: 10 }, ombre: [0, 0, 80, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["abdominaux", "deltoides"], s: ["quadriceps", "pectoraux", "fessiers"] },
+    tempo: [[0, "À quatre pattes, genoux juste décollés du sol, dos plat"]],
+    cles: [P(0), P(0.5)],
+    erreur: { texte: "les hanches montent trop haut et le dos s'arrondit : garder le dos plat, parallèle au sol.", zone: ["lombaires"],
+      cles: [{ ...P(0), racine: { p: [0, 66, 2], r: [44, 0, 0] }, colonne: col(-16, 0, 10) }, { ...P(0.5), racine: { p: [0, 66, 2], r: [44, 0, 0] }, colonne: col(-16, 0, 10) }] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
