@@ -4930,6 +4930,26 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("mollets-ane", { ...base, nom: "Mollets en appui penché (donkey calf raise)", recalageDe: "mollets-ane", cles: [K(0, 0), K(0.3, 1), K(0.5, 1), K(0.8, 0), K(0.98, 0)] });
     E("mollets-ane-une-jambe", { ...base, nom: "Mollets en appui penché, une jambe", recalageDe: "mollets-ane-une-jambe", cles: [K(0, 0, 1), K(0.3, 1, 1), K(0.5, 1, 1), K(0.8, 0, 1), K(0.98, 0, 1)] });
   }
+  // LOT 207 : marches chargées sur place (farmer's walk) — poids le long du corps, valise (un côté), au-dessus de la tête (deux bras / un bras), goblet
+  { const MAIN = { doigts: 88, phal: 95, pouce: 80 };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const pied = (x, up) => ({ ik: [x, up ? 30 : 8, up ? 20 : 3], pole: [Math.sign(x) * 0.2, 0, 1], pied: [up ? -10 : 0, Math.sign(x) * 6, 0] });
+    const COTE = c => ({ ik: [c * 30, 78, 2], pole: [c * 0.2, 0, -1], hausse: 0, ...MAIN }), HAUT = c => ({ ik: [c * 18, 200, 2], pole: [c, 0, 0], ...MAIN });
+    const LIBRE = c => ({ fk: { flex: 4, abd: 12 }, coude: 8 }), GOB = c => ({ ik: [c * 6, 128, 32], pole: [c, -1, 0.2], ...MAIN, paume: [-c, 0, 0] });
+    const K = (t, phase, G, D, lat = 0) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: { lomb: { flex: 0, lat, rot: 0 }, thorax: { flex: 0, lat, rot: 0 }, cou: { flex: 0 } },
+      bras: { G: G(1), D: D(-1) }, jambes: { G: pied(12, phase === 1), D: pied(-12, phase === 2) } });
+    const cycle = (G, D, lat) => [K(0, 0, G, D, lat), K(0.25, 1, G, D, lat), K(0.5, 0, G, D, lat), K(0.75, 2, G, D, lat), K(0.98, 0, G, D, lat)];
+    const base = { duree: 1.2, reps: 30, affiche: 0.25, vue: "3/4", camera: { cible: [0, 110, 0], dist: 480, el: 6 }, ombre: [0, 0, 60, 60],
+      tempo: [[0, "Debout, gainé, épaules basses"], [0.25, "Marcher à petits pas sans se pencher"]] };
+    const V = [
+      ["marche-fermier", "Marche du fermier (haltères le long du corps)", COTE, COTE, 0, [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }], ["trapezes", "avant-bras"]],
+      ["marche-fermier-kettlebells", "Marche du fermier (kettlebells)", COTE, COTE, 0, [KB("G"), KB("D")], ["trapezes", "avant-bras"]],
+      ["marche-valise", "Marche valise (un seul poids, d'un côté)", COTE, LIBRE, 4, [{ type: "haltere", main: "G" }], ["obliques", "avant-bras"]],
+      ["marche-bras-tete", "Marche bras tendus au-dessus de la tête", HAUT, HAUT, 0, [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }], ["deltoides", "trapezes"]],
+      ["marche-un-bras-tete", "Marche un bras tendu au-dessus de la tête", HAUT, LIBRE, -3, [{ type: "haltere", main: "G" }], ["deltoides", "obliques"]],
+      ["marche-goblet", "Marche goblet (kettlebell contre la poitrine)", GOB, GOB, 0, [KB("2")], ["abdominaux", "biceps"]] ];
+    for (const [id, nom, G, D, lat, acc, p] of V) E(id, { ...base, nom, recalageDe: id, accessoires: acc, muscles: { p, s: ["abdominaux", "mollets"] }, cles: cycle(G, D, lat) });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
