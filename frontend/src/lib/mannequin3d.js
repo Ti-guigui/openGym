@@ -176,6 +176,8 @@ const BY_ANIM = {
   'tape-epaule-genoux': ['4506'], 'tape-epaule-inclinee': ['3348'], 'tape-epaule-declinee': ['3823'],
   // atelier lot 134 : posture du lézard
   'lezard': ['5892'],
+  // atelier lot 135 : posture de la grenouille
+  'grenouille': ['6292'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

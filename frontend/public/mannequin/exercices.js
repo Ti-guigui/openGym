@@ -3908,6 +3908,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       ...tenue(P(42, 66, 4, 6), P(42, 80, 28)) } });
 }
 
+/* ---------- LOT 135 pour l'appli : posture de la grenouille ---------- */
+{ // À genoux, genoux très écartés et tibias parallèles vers l'arrière, appui sur les avant-bras ; le bassin recule pour ouvrir les hanches
+  const pl = EXERCICES["planche"].cles[0];
+  const P = (y, z, pitch) => ({ racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(0, 0, -8),
+    bras: { G: { ...copie(pl.bras.G), ik: [15, pl.bras.G.ik[1], pl.bras.G.ik[2] + z - pl.racine.p[2]] }, D: { ...copie(pl.bras.D), ik: [-15, pl.bras.D.ik[1], pl.bras.D.ik[2] + z - pl.racine.p[2]] } },
+    jambes: { G: { ik: [36, 6, z - 40], pole: [1, -1, 0], pied: [-30, -40, 0] }, D: { ik: [-36, 6, z - 40], pole: [-1, -1, 0], pied: [-30, 40, 0] } } });
+  E("grenouille", { nom: "Posture de la grenouille (genoux écartés, sur les avant-bras)", vue: "dos", camera: { cible: [0, 25, 5], dist: 420, el: 22 }, ombre: [0, 0, 110, 170],
+    accessoires: [{ type: "tapis", p0: [0, 0, 0] }], recalageDe: "grenouille",
+    muscles: { p: ["adducteurs"], s: ["flechisseurs", "fessiers"] }, ...tenue(P(37, 4, 82), P(34, -6, 88)),
+    erreur: { texte: "le bas du dos se creuse fort pour descendre plus bas : garder le ventre légèrement rentré, le bassin recule doucement.", zone: ["lombaires"],
+      ...tenue(P(37, 4, 82), { ...P(33, -6, 96), colonne: col(-18, -8, -8) }) } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
