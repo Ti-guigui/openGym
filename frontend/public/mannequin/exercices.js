@@ -4174,6 +4174,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P2(0, 0, 10), P2(0.2, 15, 30), P2(0.4, 30, 50), P2(0.5, 30, 50), P2(0.68, 15, 30), { ...P2(0.82, 0, 20), colonne: col(-8, 0, 0) }, P2(0.95, 0, 10)] } });
 }
 
+/* ---------- LOT 150 pour l'appli : pompes sur les genoux mains larges / serrées / diamant ---------- */
+{ // Même transformation des mains que pompe-large / pompe-diamant, appliquée à la pompe sur les genoux
+  const tr = f => cles => cles && cles.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.bras[c] = f(n.bras[c], c === "G" ? 1 : -1); return n; });
+  const V = (id, nom, muscles, f) => { const b = EXERCICES["pompe-genoux"];
+    E(id, { ...copie(b), nom, muscles, recalageDe: id, cles: tr(f)(b.cles), erreur: b.erreur && { ...copie(b.erreur), cles: tr(f)(b.erreur.cles) } });
+    delete EXERCICES[id].clesFemme; if (EXERCICES[id].erreur) delete EXERCICES[id].erreur.clesFemme; };
+  V("pompe-genoux-large", "Pompe sur les genoux mains larges", { p: ["pectoraux"], s: ["triceps", "deltoides", "abdominaux"] },
+    (b, s) => ({ ...b, ik: [38 * s, b.ik[1] + 1.5, b.ik[2]], pole: [b.pole[0] * 1.6, b.pole[1], b.pole[2]] }));
+  V("pompe-genoux-serree", "Pompe sur les genoux mains serrées", { p: ["triceps", "pectoraux"], s: ["deltoides", "abdominaux"] },
+    (b, s) => ({ ...b, ik: [14 * s, b.ik[1], b.ik[2]], pole: [b.pole[0] * 0.5, b.pole[1], b.pole[2]] }));
+  V("pompe-genoux-diamant", "Pompe diamant sur les genoux", { p: ["triceps", "pectoraux"], s: ["deltoides", "abdominaux", "avant-bras"] },
+    (b, s) => ({ ...b, ik: [7 * s, b.ik[1], b.ik[2]], pole: [b.pole[0] * 0.4, b.pole[1], b.pole[2]] }));
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
