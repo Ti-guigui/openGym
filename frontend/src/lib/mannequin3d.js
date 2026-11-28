@@ -172,6 +172,8 @@ const BY_ANIM = {
   'inchworm': ['1471', '3698'],
   // atelier lot 132 : plank jack
   'plank-jack': ['3930', '7210'],
+  // atelier lot 133 : tape-épaule (variantes)
+  'tape-epaule-genoux': ['4506'], 'tape-epaule-inclinee': ['3348'], 'tape-epaule-declinee': ['3823'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

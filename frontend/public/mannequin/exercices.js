@@ -3874,6 +3874,27 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 133 pour l'appli : tape-épaule à genoux, mains surélevées, pieds surélevés ---------- */
+{ // La cible de la main (épaule opposée) suit le buste : même décalage, dans le repère du bassin, que la planche tape-épaule
+  const ref = EXERCICES["pompe"].cles[0], tap = EXERCICES["planche-tape-epaule"].cles[1].bras.D;   // main D sur l'épaule G
+  const D2R = Math.PI / 180, axes = r => { const a = r.r[0] * D2R; return [[Math.cos(a), Math.sin(a)], [-Math.sin(a), Math.cos(a)]]; };
+  const [d0, n0] = axes(ref.racine), rel = [tap.ik[1] - ref.racine.p[1], tap.ik[2] - ref.racine.p[2]];
+  const A = rel[0] * d0[0] + rel[1] * d0[1], B = rel[0] * n0[0] + rel[1] * n0[1];
+  for (const [id, base, nom, ids] of [["tape-epaule-genoux", "pompe-genoux", "Tape-épaule à genoux"],
+    ["tape-epaule-inclinee", "pompe-inclinee", "Tape-épaule mains surélevées"], ["tape-epaule-declinee", "pompe-declinee", "Tape-épaule pieds surélevés"]]) {
+    const k0 = EXERCICES[base].cles[0], [d, n] = axes(k0.racine);
+    const y = k0.racine.p[1] + A * d[0] + B * n[0], z = k0.racine.p[2] + A * d[1] + B * n[1];
+    const tapG = { ...copie(tap), ik: [-tap.ik[0], y, z], pole: [-tap.pole[0], tap.pole[1], tap.pole[2]], main: k0.bras.G.main };
+    const tapD = { ...copie(tap), ik: [tap.ik[0], y, z], main: k0.bras.D.main };
+    const P = (t, c) => ({ ...copie(k0), t, bras: { G: c === "G" ? copie(tapG) : copie(k0.bras.G), D: c === "D" ? copie(tapD) : copie(k0.bras.D) } });
+    const src = EXERCICES["planche-tape-epaule"], b = EXERCICES[base];
+    E(id, { ...copie(src), nom, recalageDe: id, camera: copie(b.camera || src.camera), ombre: copie(b.ombre || src.ombre), accessoires: copie(b.accessoires),
+      cles: [P(0, null), P(0.22, "D"), P(0.32, "D"), P(0.5, null), P(0.72, "G"), P(0.82, "G"), P(0.95, null)],
+      erreur: { ...copie(src.erreur), cles: [P(0, null), { ...P(0.22, "D"), colonne: col(0, 0, 0, 16) }, { ...P(0.32, "D"), colonne: col(0, 0, 0, 16) }, P(0.5, null),
+        { ...P(0.72, "G"), colonne: col(0, 0, 0, -16) }, { ...P(0.82, "G"), colonne: col(0, 0, 0, -16) }, P(0.95, null)] } });
+  }
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
