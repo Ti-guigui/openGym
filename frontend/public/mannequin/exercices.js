@@ -4463,6 +4463,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0), K(0.25, "D"), K(0.5), K(0.75, "G"), K(0.98)], erreur: undefined });
     delete EXERCICES["coup-pied-avant"].clesFemme; delete EXERCICES["coup-pied-avant"].erreur;
   }
+  // LOT 171 : à quatre pattes, la jambe monte sur le côté genou plié (fire hydrant) ou tendue
+  { const dk = EXERCICES["donkey-kick"];
+    // cibles du pied en coordonnées du monde (hanche droite vers [-9, 48, -2]) : l'abduction seule ferait glisser la jambe le long du sol
+    for (const [id, nom, haut] of [["quadrupede-cote-plie", "À quatre pattes, genou plié levé sur le côté", { ik: [-50, 44, -46], pole: [-1, 1, 0], pied: [170, 0, 0] }],
+      ["quadrupede-cote-tendu", "À quatre pattes, jambe tendue levée sur le côté", { ik: [-86, 40, -6], pole: [0, 1, 0], pied: [90, 0, -90] }]]) {
+      const rep = cl => cl && cl.map(k => k.jambes.D.fk ? { ...copie(k), jambes: { ...copie(k.jambes), D: copie(haut) } } : copie(k));
+      E(id, { ...copie(dk), nom, recalageDe: id, vue: "dos", muscles: { p: ["fessiers", "abducteurs"], s: ["abdominaux", "obliques"] },
+        tempo: [[0, "À quatre pattes, dos plat"], [0.4, "Lever la jambe sur le côté, bassin immobile"], [0.75, "Redescendre lentement"]],
+        cles: rep(dk.cles), clesFemme: rep(dk.clesFemme), erreur: dk.erreur && { ...copie(dk.erreur), texte: "le bassin bascule du côté de la jambe levée : garder les hanches à la même hauteur.", cles: rep(dk.erreur.cles), clesFemme: rep(dk.erreur.clesFemme) } });
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
