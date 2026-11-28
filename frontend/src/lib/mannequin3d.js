@@ -225,6 +225,8 @@ const BY_ANIM = {
   'fente-arriere-genou': ['3952', '3655'], 'fente-arriere-coup-pied': ['0676', '3966'],
   // atelier lot 161 : fente sprinter
   'fente-sprinter': ['3480', '3482'],
+  // atelier lot 162 : fente diagonale, fente jambe arrière levée
+  'fente-diagonale': ['4552'], 'fente-jambe-levee': ['3581'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

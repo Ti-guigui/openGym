@@ -4343,6 +4343,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "deltoides", "mollets"] }, erreur: fa.erreur && { ...copie(fa.erreur), cles: sprint(fa.erreur.cles) } });
     delete EXERCICES["fente-sprinter"].clesFemme; if (EXERCICES["fente-sprinter"].erreur) delete EXERCICES["fente-sprinter"].erreur.clesFemme;
   }
+  // LOT 162 : fente en diagonale (pied avant à 45°) et fente avec jambe arrière levée en remontant
+  { const fv = EXERCICES["fente-avant"], c = fv.cles;
+    const diag = cles => cles.map(k => { const n = copie(k), g = n.jambes.G, dz = g.ik[2] - 6;
+      n.jambes.G = { ...g, ik: [13 + dz * 0.55, g.ik[1], 6 + dz * 0.8], pole: [g.pole[0] + dz / 120, g.pole[1], g.pole[2]], pied: [g.pied[0], g.pied[1] + dz / 3, g.pied[2]] };
+      n.racine = { ...n.racine, p: [n.racine.p[0] + dz * 0.25, n.racine.p[1], n.racine.p[2] * 0.8] }; return n; });
+    E("fente-diagonale", { ...copie(fv), nom: "Fente en diagonale (pied avant à 45°)", recalageDe: "fente-diagonale", vue: "face", cles: diag(c),
+      erreur: fv.erreur && { ...copie(fv.erreur), cles: diag(fv.erreur.cles) } });
+    delete EXERCICES["fente-diagonale"].clesFemme; if (EXERCICES["fente-diagonale"].erreur) delete EXERCICES["fente-diagonale"].erreur.clesFemme;
+    const leve = { ...copie(c[7]), t: 0.68, racine: { p: [4, 96, 72], r: [10, 0, 0] }, colonne: col(4, 2, 0),
+      jambes: { G: { ik: [13, 8, 78.5], pole: [0.2, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 40, 22], pole: [0, -1, -0.3], pied: [40, -4, 0] } } };
+    const cl = [...c.slice(0, 8).map(copie), leve, { ...copie(c[7]), t: 0.75 }, { ...copie(c[9]), t: 0.78 }, { ...copie(c[10]), t: 0.81 }, { ...copie(c[11]), t: 0.84 }, { ...copie(c[12]), t: 0.9 }, { ...copie(c[13]) }];
+    E("fente-jambe-levee", { ...copie(fv), nom: "Fente avec jambe arrière levée", recalageDe: "fente-jambe-levee", affiche: 0.68, cles: cl,
+      muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "lombaires", "mollets"] },
+      tempo: [[0, "Grand pas en avant, descendre"], [0.58, "Remonter sur la jambe avant, lever la jambe arrière"], [0.76, "Redescendre en fente"], [0.85, "Revenir debout"]] });
+    delete EXERCICES["fente-jambe-levee"].clesFemme; delete EXERCICES["fente-jambe-levee"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
