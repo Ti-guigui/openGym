@@ -197,6 +197,8 @@ const BY_ANIM = {
   'planche-laterale-genou-leve': ['6466'],
   // atelier lot 146 : planche puis planche latérale
   'planche-vers-laterale': ['3954'],
+  // atelier lot 147 : pompe + rotation en planche latérale
+  'pompe-rotation': ['4859', '0664', '3964'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

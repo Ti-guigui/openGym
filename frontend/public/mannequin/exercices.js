@@ -4125,6 +4125,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     cles: [at(pk, 0), at(MI(1), 0.11), at(LAT(1), 0.22), at(LAT(1), 0.32), at(MI(1), 0.41), at(pk, 0.5), at(MI(-1), 0.61), at(LAT(-1), 0.72), at(LAT(-1), 0.82), at(MI(-1), 0.91), at(pk, 0.98)],
     erreur: { texte: "le bassin tombe pendant la rotation : garder le corps gainé comme une planche du début à la fin.", zone: ["obliques"],
       cles: [at(pk, 0), at(MI(1), 0.11), { ...at(LAT(1), 0.22), colonne: col(16, 0, 0) }, { ...at(LAT(1), 0.32), colonne: col(16, 0, 0) }, at(MI(1), 0.41), at(pk, 0.5), at(MI(-1), 0.61), { ...at(LAT(-1), 0.72), colonne: col(16, 0, 0) }, { ...at(LAT(-1), 0.82), colonne: col(16, 0, 0) }, at(MI(-1), 0.91), at(pk, 0.98)] } });
+  // LOT 147 : pompe puis rotation en planche latérale, un côté puis l'autre
+  const seq = []; [[0, pk], [0.08, bas], [0.17, pk], [0.23, MI(1)], [0.29, LAT(1)], [0.37, LAT(1)], [0.43, MI(1)], [0.5, pk],
+    [0.58, bas], [0.67, pk], [0.73, MI(-1)], [0.79, LAT(-1)], [0.87, LAT(-1)], [0.93, MI(-1)], [0.99, pk]].forEach(([t, k]) => seq.push(at(k, t)));
+  E("pompe-rotation", { nom: "Pompe + rotation en planche latérale", duree: 7, reps: 4, affiche: 0.33, vue: "3/4", recalageDe: "pompe-rotation",
+    camera: { cible: [0, 34, -10], dist: 440, el: 16 }, ombre: [0, -10, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, -10] }],
+    muscles: { p: ["pectoraux", "obliques"], s: ["triceps", "deltoides", "abdominaux"] },
+    tempo: [[0, "Descendre en pompe"], [0.17, "Remonter et tourner en planche latérale"], [0.5, "Pompe"], [0.67, "Tourner de l'autre côté"]],
+    cles: seq,
+    erreur: { texte: "le bassin s'affaisse pendant la pompe et la rotation : rester gainé, corps droit comme une planche.", zone: ["lombaires", "obliques"],
+      cles: seq.map(k => ({ ...copie(k), colonne: col(16, 0, 0) })) } });
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
