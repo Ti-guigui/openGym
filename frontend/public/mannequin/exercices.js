@@ -4841,6 +4841,30 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["deltoides", "obliques"], s: ["pectoraux", "triceps", "mollets"] }, tempo: [[0, "En garde, poings au menton"], [cles[1].t, "Frapper, puis revenir en garde"]], cles });
     }
   }
+  // LOT 199 : boxe — blocage (avant-bras devant le visage) ; sautillement en garde ; coups croisés en demi-squat ; pas avant + jab
+  { const g0 = EXERCICES["boxe-jab"].cles[0], base = EXERCICES["boxe-jab"];
+    const K = (t, o = {}) => { const k = { ...copie(g0), t }; if (o.G) k.bras.G = { ...k.bras.G, ...o.G }; if (o.D) k.bras.D = { ...k.bras.D, ...o.D };
+      if (o.y != null || o.z != null) k.racine = { ...k.racine, p: [o.x ?? 0, o.y ?? k.racine.p[1], o.z ?? k.racine.p[2]] };
+      if (o.rot != null) k.colonne = col(0, 2, 0, o.rot); if (o.jambes) k.jambes = o.jambes; return k; };
+    const opts = (id, nom, cles, tempo, extra = {}) => E(id, { ...copie(base), nom, recalageDe: id, affiche: extra.affiche ?? cles[1].t, tempo, cles, ...extra });
+    const BLOC = { G: { ik: [7, 152, 30], pole: [0.5, -1, -0.2] }, D: { ik: [-5, 152, 28], pole: [-0.5, -1, -0.2] } };
+    opts("boxe-blocage", "Boxe : blocage (garde haute)", [K(0), K(0.2, BLOC), K(0.45, BLOC), K(0.65), K(0.98)],
+      [[0, "En garde"], [0.2, "Monter les avant-bras devant le visage, coudes serrés"], [0.65, "Revenir en garde"]], { duree: 2 });
+    const PJ = g0.jambes, sh = (dx, dy) => ({ G: { ...copie(PJ.G), ik: [PJ.G.ik[0] + dx, PJ.G.ik[1] + dy, PJ.G.ik[2]] }, D: { ...copie(PJ.D), ik: [PJ.D.ik[0] + dx, PJ.D.ik[1], PJ.D.ik[2]] } });
+    const sh2 = (dx) => ({ G: { ...copie(PJ.G), ik: [PJ.G.ik[0] + dx, PJ.G.ik[1], PJ.G.ik[2]] }, D: { ...copie(PJ.D), ik: [PJ.D.ik[0] + dx, PJ.D.ik[1] + 4, PJ.D.ik[2]] } });
+    opts("boxe-sautillement", "Boxe : sautillement en garde (boxer shuffle)", [K(0, { x: 0, y: 92 }), K(0.25, { x: 4, y: 91, jambes: sh(4, 4) }), K(0.5, { x: 0, y: 92 }), K(0.75, { x: -4, y: 91, jambes: sh2(-4) }), K(0.98, { x: 0, y: 92 })],
+      [[0, "En garde, sur l'avant des pieds"], [0.25, "Passer le poids d'un pied sur l'autre en rebondissant"]], { duree: 1, reps: 30, affiche: 0.25 });
+    const LARGE = { G: { ik: [24, 8, 2], pole: [0.4, 0, 1], pied: [0, 20, 0] }, D: { ik: [-24, 8, 2], pole: [-0.4, 0, 1], pied: [0, -20, 0] } };
+    const SQ = (t, o = {}) => { const bas = c => ({ ...copie(c), ik: [c.ik[0], c.ik[1] - 18, c.ik[2]] });
+      const k = K(t, { G: bas(g0.bras.G), D: bas(g0.bras.D), ...o, y: 74, z: -6, jambes: copie(LARGE) }); k.racine.r = [14, 0, 0]; k.colonne = col(-6, -4, 6, o.rot ?? 0); return k; };
+    opts("boxe-squat-croise", "Boxe : coups croisés en demi-squat", [SQ(0), SQ(0.2, { D: { ik: [10, 128, 60], pole: [-0.3, -1, 0] }, rot: 26 }), SQ(0.4), SQ(0.6, { G: { ik: [-10, 128, 60], pole: [0.3, -1, 0] }, rot: -26 }), SQ(0.8), SQ(0.98)],
+      [[0, "Demi-squat pieds larges, poings au menton"], [0.2, "Frapper en travers du corps"], [0.6, "Puis de l'autre bras"]], { duree: 1.8 });
+    const PAS = { G: { ...copie(PJ.G), ik: [PJ.G.ik[0], PJ.G.ik[1], PJ.G.ik[2] + 24] }, D: copie(PJ.D) };
+    const LEVE = { G: { ...copie(PJ.G), ik: [PJ.G.ik[0], PJ.G.ik[1] + 8, PJ.G.ik[2] + 12] }, D: copie(PJ.D) };
+    const JAB = { G: { ik: [10, 146, 76], pole: [0.3, -1, 0] } };
+    opts("boxe-pas-jab", "Boxe : pas en avant + jab", [K(0), K(0.15, { jambes: LEVE, z: 4 }), K(0.3, { ...JAB, jambes: PAS, z: 10, rot: -8 }), K(0.45, { jambes: PAS, z: 10 }), K(0.6, { jambes: LEVE, z: 4 }), K(0.75), K(0.98)],
+      [[0, "En garde"], [0.15, "Avancer le pied avant"], [0.3, "Jab en posant le pied"], [0.6, "Revenir en garde"]], { duree: 2, affiche: 0.3 });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
