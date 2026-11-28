@@ -4450,6 +4450,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [pointes(0, 0), pointes(0.4, 6), pointes(0.55, 6), pointes(0.95, 0)], erreur: undefined });
     delete EXERCICES["squat-mollets"].clesFemme; delete EXERCICES["squat-mollets"].erreur;
   }
+  // LOT 170 : kickback jambe tendue à quatre pattes ; coup de pied avant debout jambe tendue (alterné)
+  { const dk = EXERCICES["donkey-kick"], TENDUE = { fk: { flex: -6, abd: 2 }, genou: 3, cheville: 20 };
+    const tend = cl => cl && cl.map(k => k.jambes.D.fk ? { ...copie(k), jambes: { ...copie(k.jambes), D: copie(TENDUE) } } : copie(k));
+    E("kickback-jambe-tendue", { ...copie(dk), nom: "Kickback jambe tendue (à quatre pattes)", recalageDe: "kickback-jambe-tendue", cles: tend(dk.cles), clesFemme: tend(dk.clesFemme),
+      erreur: dk.erreur && { ...copie(dk.erreur), cles: tend(dk.erreur.cles), clesFemme: tend(dk.erreur.clesFemme) } });
+    const sq = EXERCICES["squat"], debout = sq.cles[0], BRAS = bras2({ fk: { flex: 0, abd: 70 }, coude: 8 });
+    const K = (t, c) => { const n = { ...copie(debout), t, bras: copie(BRAS) }; if (c) n.jambes = { ...copie(debout.jambes), [c]: { fk: { flex: 78, abd: 2 }, genou: 3, cheville: 10 } }; return n; };
+    E("coup-pied-avant", { ...copie(sq), nom: "Coup de pied avant, jambe tendue (alterné)", recalageDe: "coup-pied-avant", duree: 2.5, reps: 12, affiche: 0.25, vue: "profil",
+      muscles: { p: ["flechisseurs", "quadriceps"], s: ["abdominaux", "ischios"] },
+      tempo: [[0, "Debout, bras écartés"], [0.25, "Lancer une jambe tendue vers l'avant"], [0.5, "Autre jambe"]],
+      cles: [K(0), K(0.25, "D"), K(0.5), K(0.75, "G"), K(0.98)], erreur: undefined });
+    delete EXERCICES["coup-pied-avant"].clesFemme; delete EXERCICES["coup-pied-avant"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

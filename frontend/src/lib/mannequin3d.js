@@ -241,6 +241,8 @@ const BY_ANIM = {
   'squat-banc': ['10168', '6541', '2560'], 'squat-torsion': ['0822'],
   // atelier lot 169 : squat thrust, demi-squat + pointe des pieds
   'squat-thrust': ['3705'], 'squat-mollets': ['4160'],
+  // atelier lot 170 : kickback jambe tendue, coup de pied avant
+  'kickback-jambe-tendue': ['3114', '4772', '6209'], 'coup-pied-avant': ['4616', '6013'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
