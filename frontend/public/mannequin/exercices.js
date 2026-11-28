@@ -3857,6 +3857,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 132 pour l'appli : plank jack (planche, pieds écartés puis serrés) ---------- */
+{ // Planche bras tendus de la pompe ; les pieds sautent sur les côtés puis reviennent (cibles des pieds en coordonnées du monde)
+  const pk = EXERCICES["pompe"].cles[0];
+  const P = (t, x, y = 0) => ({ t, racine: copie(pk.racine), colonne: copie(pk.colonne), bras: copie(pk.bras),
+    jambes: { G: { ...copie(pk.jambes.G), ik: [x, pk.jambes.G.ik[1] + y, pk.jambes.G.ik[2]] }, D: { ...copie(pk.jambes.D), ik: [-x, pk.jambes.D.ik[1] + y, pk.jambes.D.ik[2]] } } });
+  const x0 = Math.abs(pk.jambes.G.ik[0]);
+  E("plank-jack", {
+    nom: "Plank jack (planche jambes écartées)", duree: 1.2, reps: 20, affiche: 0.5, vue: "dos", recalageDe: "plank-jack",   // vue de dos : on voit les pieds s'écarter
+    camera: { cible: [0, 30, -10], dist: 440, el: 20 }, ombre: [0, -10, 80, 190], accessoires: [{ type: "tapis", p0: [0, 0, -10] }],
+    muscles: { p: ["abdominaux", "deltoides"], s: ["fessiers", "adducteurs", "pectoraux"] },
+    tempo: [[0, "Planche, pieds serrés"], [0.5, "Les pieds sautent sur les côtés"]],
+    cles: [P(0, x0), P(0.25, (x0 + 30) / 2, 3), P(0.5, 30), P(0.75, (x0 + 30) / 2, 3), P(0.98, x0)],
+    erreur: { texte: "les fesses montent à chaque saut : le corps n'est plus aligné et les abdominaux ne travaillent plus.", zone: ["abdominaux"],
+      cles: [P(0, x0), { ...P(0.5, 30), racine: { p: [0, pk.racine.p[1] + 10, pk.racine.p[2]], r: [pk.racine.r[0] + 12, 0, 0] }, colonne: col(14, 6, 0) }, P(0.98, x0)] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

@@ -170,6 +170,8 @@ const BY_ANIM = {
   'crab': ['2842', '5054', '5881'],
   // atelier lot 131 : inchworm
   'inchworm': ['1471', '3698'],
+  // atelier lot 132 : plank jack
+  'plank-jack': ['3930', '7210'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long
