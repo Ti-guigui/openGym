@@ -45,7 +45,7 @@ const BY_ANIM = {
   'curl-marteau-poulie': ['0166', '0165', '11261'], 'curl-inverse-poulie': ['0206', '1608', '2954'], 'rowing-debout-poulie': ['0246'], 'elevation-frontale-barre': ['0041'],
   'squat-halteres': ['0413', '1555'], 'step-up-sans-poids': ['0801', '11450'], 'curl-assis': ['0391', '3083', '1641'], 'pont-fessier-une-jambe': ['5198', '6001', '0726', '3435', '3645', '4791', '6000'],
   // atelier lot 12
-  'squat-large-barre': ['0124'], 'elevation-frontale-poulie': ['0162', '0161', '0164', '6543', '11277', '2515'], 'battements-jambes': ['0459', '2891', '1179', '1244'], 'ciseaux-allonge': ['0622', '2862'],
+  'squat-large-barre': ['0124'], 'elevation-frontale-poulie': ['0162', '0161', '0164', '6543', '11277', '2515'], 'battements-jambes': ['4779', '4980', '0459', '2891', '1179', '1244'], 'ciseaux-allonge': ['0622', '2862'],
   'pompe-mur': ['0659', '0658'], 'bateau': ['0136'],
   // atelier lot 13
   'step-up-barre': ['0114'], 'squat-serre-barre': ['0063', '5633'], 'developpe-couche-large': ['0122'], 'rowing-debout-large': ['0123'],
@@ -247,6 +247,8 @@ const BY_ANIM = {
   'quadrupede-cote-plie': ['3035'], 'quadrupede-cote-tendu': ['4896', '4691'],
   // atelier lot 172 : coups de pied latéral et front snap
   'coup-pied-lateral': ['2307'], 'coup-pied-front': ['2305', '2303', '2309'], 'coup-pied-circulaire': ['2308'],
+  // atelier lot 174 : battements à plat ventre, genou haut / talon-fesse
+  'battements-ventre': ['3227', '3433'], 'genou-talon': ['4634', '0481'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

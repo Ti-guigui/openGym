@@ -4495,6 +4495,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     delete EXERCICES["coup-pied-circulaire"].clesFemme; delete EXERCICES["coup-pied-circulaire"].erreur;
     for (const id of ["coup-pied-lateral", "coup-pied-front"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 174 : battements de jambes à plat ventre (swimmer kicks) ; genou haut puis talon-fesse, même jambe, en alternance
+  { const sm = EXERCICES["superman"], k0 = sm.cles[0], HAUT = bras2({ fk: { flex: 172, abd: 10 }, coude: 4 });
+    const J = f => ({ fk: { flex: f, abd: 4 }, genou: 2, cheville: -40 });
+    const P = (t, g, d) => ({ t, racine: copie(k0.racine), colonne: col(-6, -6, -4), bras: copie(HAUT), jambes: { G: J(g), D: J(d) } });
+    E("battements-ventre", { ...copie(sm), nom: "Battements de jambes à plat ventre (swimmer kicks)", recalageDe: "battements-ventre", duree: 1.2, reps: 20, affiche: 0.25,
+      muscles: { p: ["fessiers", "lombaires"], s: ["ischios", "trapezes"] }, tempo: [[0, "Poitrine et jambes décollées"], [0.25, "Petits battements rapides"]],
+      cles: [P(0, -4, -4), P(0.25, -14, 2), P(0.5, -4, -4), P(0.75, 2, -14), P(0.98, -4, -4)], erreur: undefined });
+    delete EXERCICES["battements-ventre"].clesFemme; delete EXERCICES["battements-ventre"].erreur;
+    const sq = EXERCICES["squat"], debout = sq.cles[0], BRAS = bras2({ fk: { flex: 30, abd: 12 }, coude: 90 });
+    const GEN = { fk: { flex: 88, abd: 4 }, genou: 92, cheville: 10 }, TAL = { fk: { flex: -8, abd: 2 }, genou: 120, cheville: -20 }, MI = s => ({ ik: [s * 12, 22, -10], pole: [0, 0, 1], pied: [30, 0, 0] });   // pied levé juste derrière (cible) : la descente ne traverse plus le sol
+    const K = (t, c, jj) => { const n = { ...copie(debout), t, bras: copie(BRAS) }; if (c) n.jambes = { ...copie(debout.jambes), [c]: copie(jj) }; return n; };
+    E("genou-talon", { ...copie(sq), nom: "Genou haut puis talon-fesse (même jambe, alterné)", recalageDe: "genou-talon", duree: 2.4, reps: 12, affiche: 0.12, vue: "profil",
+      muscles: { p: ["flechisseurs", "ischios"], s: ["quadriceps", "mollets"] }, tempo: [[0, "Genou haut"], [0.25, "Talon vers la fesse"], [0.5, "Autre jambe"]],
+      cles: [K(0), K(0.12, "D", GEN), K(0.25, "D", TAL), K(0.32, "D", MI(-1)), K(0.39), K(0.5), K(0.62, "G", GEN), K(0.75, "G", TAL), K(0.82, "G", MI(1)), K(0.89), K(0.98)], erreur: undefined });
+    delete EXERCICES["genou-talon"].clesFemme; delete EXERCICES["genou-talon"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
