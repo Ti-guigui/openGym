@@ -4626,6 +4626,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [T(0, 0), T(0.4, 38), T(0.55, 38), T(0.9, 0)], erreur: undefined });
     delete EXERCICES["abduction-allonge"].erreur;
   }
+  // LOT 183 : moulin (jambes écartées, un bras au ciel, l'autre main vers le pied opposé) ; coude au genou debout
+  { const pied = s => ({ ik: [s * 32, 8, 4], pole: [s * 0.4, 0, 1], pied: [0, s * 20, 0] });
+    const M = (t, y, pitch, rot, f) => ({ t, racine: { p: [0, y, -4], r: [pitch, 0, 0] }, colonne: col(f * 10, f * 6, 0, rot),
+      bras: { G: { ik: [16 + f * 6, 190 - f * 40, 0], pole: [1, 0, 0] }, D: { ik: [-22 + f * 48, 70 - f * 54, 6 + f * 6], pole: [-0.3, 0, -1] } }, jambes: { G: pied(1), D: pied(-1) } });   // mains en cibles : bras gauche au ciel, main droite vers le pied gauche
+    E("moulin", { nom: "Moulin (windmill) au poids du corps", duree: 4, reps: 8, affiche: 0.45, vue: "face", recalageDe: "moulin",
+      camera: { cible: [0, 75, 0], dist: 460, el: 8 }, ombre: [0, 0, 110, 80], muscles: { p: ["obliques", "ischios"], s: ["fessiers", "deltoides"] },
+      tempo: [[0, "Jambes écartées, bras gauche au ciel"], [0.45, "Pencher et tourner, main droite vers le pied gauche"], [0.75, "Remonter"]],
+      cles: [M(0, 94, 0, 0, 0), M(0.45, 82, 58, -35, 1), M(0.55, 82, 58, -35, 1), M(0.95, 94, 0, 0, 0)], erreur: undefined });
+    const sq = EXERCICES["squat"], debout = sq.cles[0], TETE = bras2({ fk: { flex: 10, abd: 125, rot: 30 }, coude: 140, doigts: 20 });
+    const K = (t, c) => { const n = { ...copie(debout), t, bras: copie(TETE) }; if (c) { const sgn = c === "D" ? 1 : -1;
+      n.jambes = { ...copie(debout.jambes), [c]: { fk: { flex: 80, abd: -14 }, genou: 95, cheville: 10 } }; n.colonne = col(14, 8, 0, sgn * 28); } return n; };
+    E("coude-genou-debout", { ...copie(sq), nom: "Coude au genou debout (rotation)", recalageDe: "coude-genou-debout", duree: 2.4, reps: 16, affiche: 0.25, vue: "face",
+      muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] }, tempo: [[0, "Debout, mains derrière la tête"], [0.25, "Genou en travers, coude opposé vers le genou"], [0.5, "Autre côté"]],
+      cles: [K(0), K(0.25, "D"), K(0.5), K(0.75, "G"), K(0.98)], erreur: undefined });
+    for (const id of ["moulin", "coude-genou-debout"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

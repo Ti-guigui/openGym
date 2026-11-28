@@ -30,7 +30,7 @@ const BY_ANIM = {
   'developpe-couche-serre': ['0030'], 'developpe-incline-barre': ['0047'], 'good-morning': ['0044', '0115', '0749', '1519', '1513', '4817', '6424', '6425'], 'front-squat': ['0042', '0029', '3311', '4848', '0039', '1433', '1595', '2966', '3309', '3349', '3354', '6044'],
   'rowing-debout': ['0120', '0119', '0121', '4408'], 'barre-front': ['0060', '0061'], 'pullover-haltere': ['0375', '0433', '2365', '3176', '4326', '3188', '5330', '7113', '6060'], 'crunch': ['0274', '4727', '0275', '2344', '0634', '0832', '6052', '3422', '4253', '1250', '3821', '4252'], 'extension-triceps-nuque': ['0430', '6067', '4667'],
   'elevation-frontale': ['0310', '0309', '3428', '6073', '0834', '1075', '5859'], 'tirage-vertical-serre': ['1047', '7583', '0818', '2616'], 'developpe-epaules-assis': ['0405', '3122'], 'squat-sumo': ['4805', '1064', '4936', '5004', '3142', '8608'],
-  'squat-saute': ['5745', '0514', '0513', '3222', '3543', '3704', '4118', '3877'], 'russian-twist': ['0687', '0845', '0846', '2371', '6055', '1247'],
+  'squat-saute': ['5745', '0514', '0513', '3222', '3543', '3704', '4118', '3877'], 'russian-twist': ['4646', '0687', '0845', '0846', '2371', '6055', '1247'],
   'pompe-large': ['1311'], 'curl-inverse': ['0080'], 'crunch-inverse': ['0872', '0487', '0865', '3393', '4018', '1852', '1855', '4886', '11010', '4019', '4778'], 'kickback-triceps': ['0333'], 'fente-laterale': ['2972', '4788', '0711', '1899', '1904', '1877', '1900', '8971', '1132'],
   // stretches (atelier lot 8)
   'etirement-quadriceps': ['1059', '3504', '4300', '1953', '11903'], 'etirement-ischios-assis': ['0692'], 'etirement-mollet-mur': ['1377', '1407', '4510', '1848', '11452', '1054', '4931', '1398'], 'etirement-pectoraux': ['1271', '4515', '1488', '1782', '1971', '1974', '1787', '1405'],
@@ -124,7 +124,7 @@ const BY_ANIM = {
   'bras-tendus-haut': ['1777', '1797', '1983', '1788', '1816'], 'ouverture-poitrine': ['1167'], 'coudes-arriere': ['4672'], 'genou-poitrine-debout': ['1811'],
   'cercles-bras': ['3905'], 'cercles-coudes': ['0256'], 'dos-rond-bras-devant': ['1795', '1365', '1794', '4875'], 'etirement-bras-leve-rotation': ['1796'],
   'inclinaison-bras-cotes': ['0794'], 'ischios-talon-devant': ['1909', '3468', '1908'], 'pliure-avant-jambes-croisees': ['1917'], 'demi-squat-inclinaison': ['6006'],
-  'rotation-buste-debout': ['1813', '6540', '2110'], 'mains-jointes-dos': ['1970', '1480', '3516'], 'squat-profond-coudes': ['4387', '1931', '1893'], 'flechisseurs-hanche-debout': ['1949'],
+  'rotation-buste-debout': ['3408', '4855', '3407', '1813', '6540', '2110'], 'mains-jointes-dos': ['1970', '1480', '3516'], 'squat-profond-coudes': ['4387', '1931', '1893'], 'flechisseurs-hanche-debout': ['1949'],
   'cambrure-debout': ['2108', '3517'], 'cercles-hanches': ['3411', '4615', '4286'], 'cercles-genoux': ['4278', '0257'], 'bras-enroules': ['3995'], 'petit-soldat': ['5978'],
   'baton-inclinaison': ['5405', '5400', '2120'], 'baton-derriere-dos': ['5401', '9180'], 'baton-rotation': ['5403'], 'baton-passe-dessus': ['5404', '4607', '10936'],
   'good-morning-baton': ['4604', '4605'], 'squat-tete-baton': ['4606'], 'elevation-frontale-baton': ['9187', '9980'],
@@ -139,7 +139,7 @@ const BY_ANIM = {
   'rotation-externe-elastique': ['0921', '2151', '6441', '8361', '0935', '8363', '0864', '3684', '0235'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015', '1213'],
   // atelier lot 84 : abdos au sol
-  'crunch-croise': ['4354', '0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495', '4620', '6016'], 'velo-abdos': ['5250', '0003', '0147', '2395', '2420', '4699', '7212'],
+  'crunch-croise': ['0821', '4354', '0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495', '4620', '6016'], 'velo-abdos': ['5250', '0003', '0147', '2395', '2420', '4699', '7212'],
   // atelier lot 85 : abdos genoux en l'air
   'crunch-genoux-leves': ['0268', '0871'], 'cocoons': ['0260'],
   // atelier lot 86 : abdos au sol (toe touch, V-up)
@@ -265,6 +265,8 @@ const BY_ANIM = {
   'pont-grenouille': ['2757', '6464', '3181'], 'hip-thrust-genoux': ['4669'],
   // atelier lot 182 : extension de hanche à plat ventre, abduction allongé
   'extension-hanche-ventre': ['0614', '1776'], 'abduction-allonge': ['0617'],
+  // atelier lot 183 : moulin, coude au genou debout
+  'moulin': ['3908'], 'coude-genou-debout': ['3086'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
