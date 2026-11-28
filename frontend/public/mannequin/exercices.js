@@ -4774,6 +4774,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0, bas, 6, 6, 0), K(0.25, bas, 32, 32, -6), K(0.85, bas, 32, 32, -6), K(0.98, bas, 6, 6, 0)] });
     for (const id of ["equerre-suspendu", "battements-suspendu", "creux-suspendu"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 195 : suspendu — pieds à la barre ; front lever groupé / complet (corps horizontal, mains fixes sur la barre)
+  { const rj = EXERCICES["releve-jambes-suspendu"], bas = rj.cles[0], haut = rj.cles[1];
+    const J = (f, g = 4) => ({ fk: { flex: f, abd: 2 }, genou: g, cheville: -20 });
+    const T = (t, k, f, pitch, lomb = 0) => ({ ...copie(k), t, racine: { ...copie(k.racine), r: [pitch, 0, 0] }, colonne: col(lomb, lomb * 0.5, -8), jambes: { G: J(f), D: J(f) } });
+    E("pieds-barre", { ...copie(rj), nom: "Pieds à la barre (toes to bar)", recalageDe: "pieds-barre", affiche: 0.45, erreur: undefined,
+      tempo: [[0, "Suspendu"], [0.45, "Monter les pieds tendus jusqu'à la barre"], [0.75, "Redescendre lentement"]],
+      cles: [T(0, bas, 6, 0), T(0.45, haut, 150, -30, 22), T(0.55, haut, 150, -30, 22), T(0.95, bas, 6, 0)] });
+    const BAR = copie(bas.bras);   // mains en cibles fixes sur la barre
+    const L = (t, groupe) => ({ t, racine: { p: [0, 152, 44], r: [-90, 0, 0] }, colonne: col(0, 0, -10), bras: copie(BAR),
+      jambes: groupe ? { G: { fk: { flex: 100, abd: 2 }, genou: 120, cheville: -20 }, D: { fk: { flex: 100, abd: 2 }, genou: 120, cheville: -20 } } : { G: J(0), D: J(0) } });
+    for (const [id, nom, g] of [["front-lever-groupe", "Front lever groupé (genoux à la poitrine)", true], ["front-lever", "Front lever (corps horizontal sous la barre)", false]]) {
+      E(id, { ...copie(rj), nom, recalageDe: id, duree: 8, reps: 1, affiche: 0.5, erreur: undefined, tempo: [[0, "Corps horizontal sous la barre, bras tendus · tenir"]],
+        cles: [L(0, g), L(0.5, g), L(0.98, g)] });
+    }
+    for (const id of ["pieds-barre", "front-lever-groupe", "front-lever"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
