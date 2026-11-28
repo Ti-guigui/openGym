@@ -4051,6 +4051,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 0), P(0.4, 30, 50), P(0.55, 30, 50), P(0.95, 0)] } });
 }
 
+/* ---------- LOT 142 pour l'appli : rotation en planche latérale (bras qui passe sous le corps) ---------- */
+{ // Planche latérale sur la main ; le bras du dessus monte vers le plafond puis passe sous le buste en tournant les épaules vers le sol
+  const pl = EXERCICES["planche-laterale"], k0 = pl.cles[0];
+  const P = (t, tour, mainD) => ({ ...copie(k0), t, racine: { ...copie(k0.racine), tour }, colonne: col(0, 0, 0, tour * 0.6),
+    bras: { G: copie(k0.bras.G), D: mainD ? { ik: mainD, pole: [0, 1, 0], main: [0, 0, 0] } : copie(k0.bras.D) } });
+  const SOUS = [30, 14, -18];
+  E("planche-laterale-rotation", { nom: "Planche latérale avec rotation (bras sous le corps)", duree: 3, reps: 10, affiche: 0.5, vue: "face", recalageDe: "planche-laterale-rotation",
+    camera: copie(pl.camera), ombre: copie(pl.ombre), accessoires: copie(pl.accessoires),
+    muscles: { p: ["obliques", "abdominaux"], s: ["deltoides", "fessiers"] },
+    tempo: [[0, "Planche latérale, bras vers le plafond"], [0.5, "Passer le bras sous le corps en tournant les épaules"], [0.8, "Rouvrir vers le plafond"]],
+    cles: [P(0, 0), P(0.5, 35, SOUS), P(0.95, 0)],
+    erreur: { texte: "le bassin tombe pendant la rotation : garder les hanches hautes, seules les épaules tournent.", zone: ["obliques"],
+      cles: [P(0, 0), { ...P(0.5, 35, SOUS), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 8, k0.racine.p[2]], tour: 35 } }, P(0.95, 0)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

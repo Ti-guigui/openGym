@@ -188,6 +188,8 @@ const BY_ANIM = {
   'squat-genou': ['3092', '4435'],
   // atelier lot 141 : sissy squat à genoux
   'sissy-squat-genoux': ['4722', '9988'],
+  // atelier lot 142 : planche latérale avec rotation
+  'planche-laterale-rotation': ['2866'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)
