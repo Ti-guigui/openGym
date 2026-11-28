@@ -4422,6 +4422,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0, debout), K(0.15, bas), K(0.28, debout), K(0.38, debout, "D"), K(0.48, debout), K(0.63, bas), K(0.76, debout), K(0.86, debout, "G"), K(0.96, debout)], erreur: undefined });
     delete EXERCICES["squat-coup-pied-cote"].clesFemme; delete EXERCICES["squat-coup-pied-cote"].erreur;
   }
+  // LOT 168 : squat sur banc au poids du corps (bras devant), squat + rotation du buste en remontant
+  { const sb = EXERCICES["squat-banc-goblet"], DEVANT = bras2({ fk: { flex: 85, abd: 8 }, coude: 5 }), dv = cles => cles.map(k => ({ ...copie(k), bras: copie(DEVANT) }));
+    E("squat-banc", { ...copie(sb), nom: "Squat sur banc (poids du corps)", recalageDe: "squat-banc", accessoires: [copie(sb.accessoires[0])],
+      muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "abdominaux"] }, cles: dv(sb.cles), erreur: sb.erreur && { ...copie(sb.erreur), cles: dv(sb.erreur.cles) } });
+    delete EXERCICES["squat-banc"].clesFemme; if (EXERCICES["squat-banc"].erreur) delete EXERCICES["squat-banc"].erreur.clesFemme;
+    const sq = EXERCICES["squat"], debout = sq.cles[0], bas = sq.cles[7], MAINS = bras2({ fk: { flex: 32, abd: 16 }, coude: 100 });
+    const K = (t, k, rot = 0) => ({ ...copie(k), t, bras: copie(MAINS), colonne: rot ? col(0, 0, 0, rot) : copie(k.colonne) });
+    E("squat-torsion", { ...copie(sq), nom: "Squat + rotation du buste (alternée)", recalageDe: "squat-torsion", vue: "face", duree: 4, reps: 6, affiche: 0.38,
+      muscles: { p: ["quadriceps", "fessiers"], s: ["obliques", "abdominaux"] },
+      tempo: [[0, "Squat, mains à la poitrine"], [0.28, "Remonter en tournant le buste"], [0.5, "Squat"], [0.78, "Tourner de l'autre côté"]],
+      cles: [K(0, debout), K(0.15, bas), K(0.28, debout), K(0.38, debout, 40), K(0.48, debout), K(0.63, bas), K(0.76, debout), K(0.86, debout, -40), K(0.96, debout)], erreur: undefined });
+    delete EXERCICES["squat-torsion"].clesFemme; delete EXERCICES["squat-torsion"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

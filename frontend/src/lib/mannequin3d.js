@@ -124,7 +124,7 @@ const BY_ANIM = {
   'bras-tendus-haut': ['1777', '1797', '1983', '1788', '1816'], 'ouverture-poitrine': ['1167'], 'coudes-arriere': ['4672'], 'genou-poitrine-debout': ['1811'],
   'cercles-bras': ['3905'], 'cercles-coudes': ['0256'], 'dos-rond-bras-devant': ['1795', '1365', '1794', '4875'], 'etirement-bras-leve-rotation': ['1796'],
   'inclinaison-bras-cotes': ['0794'], 'ischios-talon-devant': ['1909', '3468', '1908'], 'pliure-avant-jambes-croisees': ['1917'], 'demi-squat-inclinaison': ['6006'],
-  'rotation-buste-debout': ['1813', '6540', '2110'], 'mains-jointes-dos': ['1970', '1480', '3516'], 'squat-profond-coudes': ['1931', '1893'], 'flechisseurs-hanche-debout': ['1949'],
+  'rotation-buste-debout': ['1813', '6540', '2110'], 'mains-jointes-dos': ['1970', '1480', '3516'], 'squat-profond-coudes': ['4387', '1931', '1893'], 'flechisseurs-hanche-debout': ['1949'],
   'cambrure-debout': ['2108', '3517'], 'cercles-hanches': ['4286'], 'cercles-genoux': ['4278', '0257'], 'bras-enroules': ['3995'], 'petit-soldat': ['5978'],
   'baton-inclinaison': ['5405', '5400', '2120'], 'baton-derriere-dos': ['5401', '9180'], 'baton-rotation': ['5403'], 'baton-passe-dessus': ['5404', '4607', '10936'],
   'good-morning-baton': ['4604', '4605'], 'squat-tete-baton': ['4606'], 'elevation-frontale-baton': ['9187', '9980'],
@@ -237,6 +237,8 @@ const BY_ANIM = {
   'skater-squat': ['3367', '4363'], 'squat-sumo-sol': ['4417'],
   // atelier lot 167 : squat + développé, squat + coup de pied latéral
   'squat-developpe': ['4499', '4703'], 'squat-coup-pied-cote': ['1400'],
+  // atelier lot 168 : squat sur banc, squat + rotation
+  'squat-banc': ['10168', '6541', '2560'], 'squat-torsion': ['0822'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
