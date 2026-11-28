@@ -186,6 +186,8 @@ const BY_ANIM = {
   // atelier lot 139 : low jacks, pas de côté, extension du dos au sol (+ 3013 pont, 4826 jambes alternées)
   // atelier lot 140 : squat + montée de genou
   'squat-genou': ['3092', '4435'],
+  // atelier lot 141 : sissy squat à genoux
+  'sissy-squat-genoux': ['4722', '9988'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)

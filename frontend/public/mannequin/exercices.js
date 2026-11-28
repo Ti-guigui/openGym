@@ -4037,6 +4037,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0, debout), K(0.15, bas), K(0.28, debout), { ...K(0.38, debout, "D"), colonne: col(20, 14, 10) }, K(0.48, debout), K(0.63, bas), K(0.76, debout), { ...K(0.86, debout, "G"), colonne: col(20, 14, 10) }, K(0.96, debout)] } });
 }
 
+/* ---------- LOT 141 pour l'appli : sissy squat à genoux ---------- */
+{ // À genoux, corps aligné des genoux à la tête, bras tendus devant ; on bascule vers l'arrière en pivotant sur les genoux puis on revient
+  const D2R = Math.PI / 180, BRAS = bras2({ fk: { flex: 85, abd: 10 }, coude: 4 });
+  const P = (t, a, plie = 0) => ({ t, racine: { p: [0, 8 + 46 * Math.cos(a * D2R), -46 * Math.sin(a * D2R)], r: [-a + plie, 0, 0] }, colonne: col(plie ? -plie : 0, 0, 0), bras: copie(BRAS),
+    jambes: jambes2({ ik: [12, 6, -42], pole: [0, -1, 1], pied: [-30, -4, 0] }) });
+  E("sissy-squat-genoux", { nom: "Sissy squat à genoux", duree: 4, reps: 10, affiche: 0.4, vue: "profil", recalageDe: "sissy-squat-genoux",
+    camera: { cible: [0, 50, -10], dist: 420, el: 6 }, ombre: [0, -15, 70, 130], accessoires: [{ type: "tapis", p0: [0, 0, -15] }],
+    muscles: { p: ["quadriceps"], s: ["abdominaux", "fessiers"] },
+    tempo: [[0, "À genoux, corps aligné, bras devant"], [0.4, "Basculer en arrière, hanches tendues"], [0.75, "Revenir avec les quadriceps"]],
+    cles: [P(0, 0), P(0.4, 30), P(0.55, 30), P(0.95, 0)],
+    erreur: { texte: "les fesses partent vers les talons : on s'assoit au lieu de basculer, les quadriceps ne travaillent plus en longueur.", zone: ["quadriceps", "fessiers"],
+      cles: [P(0, 0), P(0.4, 30, 50), P(0.55, 30, 50), P(0.95, 0)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
