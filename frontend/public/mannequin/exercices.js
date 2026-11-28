@@ -3831,6 +3831,32 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 131 pour l'appli : inchworm (chenille) ---------- */
+{ // Pieds fixes (cibles en coordonnées du monde) : pince mains au sol près des pieds -> chien tête en bas -> planche, puis retour
+  const pk = EXERCICES["pompe"].cles[0], dz = -50 - pk.jambes.G.ik[2];
+  const plie = (y, z, pitch, lomb, hz) => ({ racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(lomb, lomb * 0.6, 0),
+    bras: bras2({ ik: [20, 3, hz], pole: [0.3, 0, -1], main: MAIN_SOL }), jambes: jambes2({ ik: [12, 6, -50], pole: [0, 0, 1], pied: PIED_PLAT(4) }) });
+  const planche = { racine: { p: [0, pk.racine.p[1], pk.racine.p[2] + dz], r: copie(pk.racine.r) }, colonne: copie(pk.colonne),
+    bras: { G: { ...copie(pk.bras.G), ik: [pk.bras.G.ik[0], pk.bras.G.ik[1], pk.bras.G.ik[2] + dz] }, D: { ...copie(pk.bras.D), ik: [pk.bras.D.ik[0], pk.bras.D.ik[1], pk.bras.D.ik[2] + dz] } },
+    jambes: { G: { ...copie(pk.jambes.G), ik: [pk.jambes.G.ik[0], pk.jambes.G.ik[1], -50] }, D: { ...copie(pk.jambes.D), ik: [pk.jambes.D.ik[0], pk.jambes.D.ik[1], -50] } } };
+  const pince = plie(86, -42, 122, 12, 8), chien = plie(80, -4, 132, 0, 60);
+  chien.jambes = jambes2({ ik: [12, 12, -50], pole: [0, -1, 1], pied: [35, 0, 0] });   // talons levés : passage plus doux vers la pointe des pieds de la planche
+  const moy = (a, b) => a.map((v, i) => (v + b[i]) / 2);
+  const mi = C => ({ racine: { p: moy(chien.racine.p, C.racine.p), r: moy(chien.racine.r, C.racine.r) }, colonne: col(0, 0, 0),   // mi-chemin : mains et pieds un peu plus hauts
+    bras: { G: { ...copie(C.bras.G), ik: moy(chien.bras.G.ik, C.bras.G.ik).map((v, i) => i === 1 ? v + 6 : v) }, D: { ...copie(C.bras.D), ik: moy(chien.bras.D.ik, C.bras.D.ik).map((v, i) => i === 1 ? v + 6 : v) } },
+    jambes: jambes2({ ik: [11, 16, -50], pole: [0, -1, 1], pied: [70, 0, 0] }) });
+  const K = (A, B, C) => [{ ...copie(A), t: 0 }, { ...copie(B), t: 0.25 }, { ...mi(C), t: 0.375 }, { ...copie(C), t: 0.5 }, { ...mi(C), t: 0.625 }, { ...copie(B), t: 0.75 }, { ...copie(A), t: 0.98 }];
+  E("inchworm", {
+    nom: "Inchworm (chenille)", duree: 6, reps: 6, affiche: 0.02, vue: "profil", recalageDe: "inchworm",
+    camera: { cible: [0, 45, 5], dist: 460, el: 8 }, ombre: [0, 5, 70, 190], accessoires: [{ type: "tapis", p0: [0, 0, 10] }],
+    muscles: { p: ["abdominaux", "ischios"], s: ["deltoides", "pectoraux", "triceps"] },
+    tempo: [[0, "Mains au sol près des pieds, jambes tendues"], [0.25, "Les mains avancent"], [0.5, "Planche, corps aligné"], [0.75, "Les mains reviennent vers les pieds"]],
+    cles: K(pince, chien, planche),
+    erreur: { texte: "le bassin s'affaisse en planche et le dos se creuse : gainer les abdominaux à chaque pas des mains.", zone: ["lombaires"],
+      cles: K(pince, chien, { ...copie(planche), racine: { p: [0, planche.racine.p[1] - 8, planche.racine.p[2]], r: [planche.racine.r[0] + 8, 0, 0] }, colonne: col(-14, -6, 0) }) }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
