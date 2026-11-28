@@ -211,6 +211,8 @@ const BY_ANIM = {
   'pompe-genou': ['4860', '0654', '8894'],
   // atelier lot 153 : planche et pompe spiderman
   'planche-spiderman': ['6092', '7463'], 'pompe-spiderman': ['4162'],
+  // atelier lot 154 : pompe hindoue
+  'pompe-hindoue': ['3217', '3662'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

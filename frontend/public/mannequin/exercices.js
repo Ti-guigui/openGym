@@ -4244,6 +4244,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     cles: s2, erreur: { texte: "les fesses montent quand le genou avance : garder le corps gainé, bassin bas.", zone: ["abdominaux"], cles: err(s2) } });
 }
 
+/* ---------- LOT 154 pour l'appli : pompe hindoue ---------- */
+{ // Mains et pieds fixes (coordonnées du monde) : chien tête en bas → plongée poitrine près du sol → chien tête en haut → retour
+  const MAINS = pole => bras2({ ik: [20, 3, 64], pole, main: MAIN_SOL });
+  const PIEDS = (y, pied, pole) => jambes2({ ik: [12, y, -70], pole, pied });
+  const K = (t, y, z, pitch, c, bras, jambes) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: c, bras, jambes });
+  const chien = t => K(t, 75, -8, 130, col(0, 0, 0), MAINS([0.3, 0, -1]), PIEDS(8, PIED_PLAT(4), [0, 0, 1]));
+  const plonge = t => K(t, 44, 8, 102, col(0, 0, -10), MAINS([0.8, 0.3, -1]), PIEDS(15, [85, 0, 0], [0, -1, 0.3]));
+  const cobra = t => K(t, 26, 20, 64, col(-18, -10, -8), MAINS([0.3, 0, -1]), PIEDS(13, [95, 0, 0], [0, -1, 0.2]));
+  const vers = t => K(t, 62, -2, 118, col(0, 0, -5), MAINS([0.5, 0.1, -1]), PIEDS(16, [45, 0, 0], [0, -0.5, 1]));   // talons qui se lèvent
+  E("pompe-hindoue", { nom: "Pompe hindoue (chien tête en bas → chien tête en haut)", duree: 5, reps: 8, affiche: 0.42, vue: "profil", recalageDe: "pompe-hindoue",
+    camera: { cible: [0, 40, 5], dist: 440, el: 8 }, ombre: [0, 5, 70, 170], accessoires: [{ type: "tapis", p0: [0, 0, 5] }],
+    muscles: { p: ["pectoraux", "deltoides", "triceps"], s: ["lombaires", "abdominaux", "ischios"] },
+    tempo: [[0, "Chien tête en bas"], [0.2, "Plonger, poitrine près du sol"], [0.4, "Remonter en chien tête en haut"], [0.7, "Repousser les hanches en arrière"]],
+    cles: [chien(0), vers(0.1), plonge(0.2), cobra(0.4), cobra(0.5), plonge(0.7), vers(0.83), chien(0.95)],
+    erreur: { texte: "les épaules remontent vers les oreilles en chien tête en haut : pousser le sol loin de soi, épaules basses.", zone: ["trapezes"],
+      cles: [chien(0), vers(0.1), plonge(0.2), { ...cobra(0.4), colonne: col(-30, -14, -30) }, { ...cobra(0.5), colonne: col(-30, -14, -30) }, plonge(0.7), vers(0.83), chien(0.95)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
