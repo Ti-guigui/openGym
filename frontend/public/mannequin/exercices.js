@@ -4108,6 +4108,25 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, D(0, 0, 0)), P(0.3, D(40, 32, 95), 9), P(0.55, D(40, 32, 95), 9), P(0.9, D(0, 0, 0))] } });
 }
 
+/* ---------- LOT 146 pour l'appli : planche → planche latérale (rotation), pompe + rotation ---------- */
+{ // Planche haute ; on roule sur une main jusqu'à la planche latérale, bras du dessus vers le plafond, puis retour (cibles en coordonnées du monde)
+  const pk = EXERCICES["pompe"].cles[0], bas = EXERCICES["pompe"].cles.reduce((a, c) => c.racine.p[1] < a.racine.p[1] ? c : a);
+  const HAUT = s => ({ fk: { flex: 0, abd: 92 }, coude: 4, doigts: 10 });
+  const LAT = s => ({ t: 0, racine: { ...copie(pk.racine), p: [pk.racine.p[0] - s * 6, pk.racine.p[1] + 4, pk.racine.p[2]], tour: -s * 80 }, colonne: col(0, 0, 0),
+    bras: s > 0 ? { G: { ...copie(pk.bras.G), ik: [8, 5.5, 42] }, D: HAUT(-1) } : { G: HAUT(1), D: { ...copie(pk.bras.D), ik: [-8, 5.5, 42] } },
+    jambes: { G: { ik: [s * 4 + 2, s > 0 ? 13 : 22, -84], pole: [0, 0, 1], pied: [80, 0, s * 80] }, D: { ik: [s * 4 - 2, s > 0 ? 22 : 13, -84], pole: [0, 0, 1], pied: [80, 0, s * 80] } } });
+  const at = (k, t) => ({ ...copie(k), t });
+  const MI = s => { const L = LAT(s); return { ...L, racine: { ...L.racine, p: [pk.racine.p[0] - s * 3, pk.racine.p[1] + 3, pk.racine.p[2]], tour: -s * 40 },   // mi-rotation : pieds plus hauts
+    jambes: { G: { ik: [s * 6 + 8, 20, -84], pole: [0, -1, 0], pied: [110, 0, s * 40] }, D: { ik: [s * 6 - 8, 20, -84], pole: [0, -1, 0], pied: [110, 0, s * 40] } } }; };
+  E("planche-vers-laterale", { nom: "Planche puis planche latérale (rotation alternée)", duree: 5, reps: 6, affiche: 0.3, vue: "3/4", recalageDe: "planche-vers-laterale",
+    camera: { cible: [0, 34, -10], dist: 440, el: 16 }, ombre: [0, -10, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, -10] }],
+    muscles: { p: ["obliques", "abdominaux"], s: ["deltoides", "pectoraux"] },
+    tempo: [[0, "Planche haute"], [0.25, "Rouler en planche latérale, bras vers le plafond"], [0.5, "Revenir"], [0.75, "Autre côté"]],
+    cles: [at(pk, 0), at(MI(1), 0.11), at(LAT(1), 0.22), at(LAT(1), 0.32), at(MI(1), 0.41), at(pk, 0.5), at(MI(-1), 0.61), at(LAT(-1), 0.72), at(LAT(-1), 0.82), at(MI(-1), 0.91), at(pk, 0.98)],
+    erreur: { texte: "le bassin tombe pendant la rotation : garder le corps gainé comme une planche du début à la fin.", zone: ["obliques"],
+      cles: [at(pk, 0), at(MI(1), 0.11), { ...at(LAT(1), 0.22), colonne: col(16, 0, 0) }, { ...at(LAT(1), 0.32), colonne: col(16, 0, 0) }, at(MI(1), 0.41), at(pk, 0.5), at(MI(-1), 0.61), { ...at(LAT(-1), 0.72), colonne: col(16, 0, 0) }, { ...at(LAT(-1), 0.82), colonne: col(16, 0, 0) }, at(MI(-1), 0.91), at(pk, 0.98)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
