@@ -178,6 +178,8 @@ const BY_ANIM = {
   'lezard': ['5892'],
   // atelier lot 135 : posture de la grenouille
   'grenouille': ['6292'],
+  // atelier lot 136 : étirement du scorpion
+  'scorpion': ['4631'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

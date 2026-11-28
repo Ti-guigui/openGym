@@ -3921,6 +3921,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       ...tenue(P(37, 4, 82), { ...P(33, -6, 96), colonne: col(-18, -8, -8) }) } });
 }
 
+/* ---------- LOT 136 pour l'appli : étirement du scorpion ---------- */
+{ // À plat ventre, bras en croix ; la jambe droite pliée passe par-dessus vers la main gauche, le bassin roule, les épaules restent au sol
+  const sm = EXERCICES["superman"].cles[0], BRAS = bras2({ fk: { flex: 0, abd: 86 }, coude: 4 });
+  const P = (tour, pied) => ({ racine: { p: [0, 17, 0], r: copie(sm.racine.r), tour }, colonne: col(0, 0, -4, -tour), bras: copie(BRAS),
+    jambes: { G: copie(sm.jambes.G), D: pied ? { ik: pied, pole: [0, 1, -0.4], pied: [0, 0, 0] } : copie(sm.jambes.D) } });
+  E("scorpion", { nom: "Étirement du scorpion (à plat ventre)", vue: "3/4", camera: { cible: [0, 20, -10], dist: 420, el: 30 }, ombre: [0, -10, 160, 190],
+    accessoires: [{ type: "tapis", p0: [0, 0, -10] }], recalageDe: "scorpion",
+    muscles: { p: ["flechisseurs", "obliques"], s: ["quadriceps", "pectoraux"] }, ...tenue(P(0, null), P(35, [34, 14, -30])),
+    erreur: { texte: "les épaules décollent et suivent la jambe : garder la poitrine et les bras au sol, seul le bassin tourne.", zone: ["obliques", "pectoraux"],
+      ...tenue(P(0, null), { ...P(35, [34, 14, -30]), colonne: col(0, 0, -4, -24) }) } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
