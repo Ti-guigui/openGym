@@ -3,7 +3,7 @@
 const BY_ANIM = {
   'planche': ['0463', '2347', '2358', '2135'], 'planche-laterale': ['0715', '0706', '2899', '0705', '0714', '4811', '1470', '2349'], 'dead-bug': ['0276', '1243', '7839', '4047', '4127', '9517'], 'bird-dog': ['1241', '3141', '4416', '3511'],
   'hollow': ['1246'], 'squat': ['1197', '3948', '4714', '1580', '10914', '3001', '0852', '1143'], 'fente-arriere': ['1581', '6048', '1129'], 'squat-bulgare': ['3743'],
-  'pont-fessier': ['2471', '0145', '0486', '0485', '6050'], 'mollets': ['3018', '4760', '5009', '1490', '1373', '3120', '3534', '1372'], 'pompe': ['0662', '0915', '1486'], 'pompe-genoux': ['3211'],
+  'pont-fessier': ['3013', '2471', '0145', '0486', '0485', '6050'], 'mollets': ['3018', '4760', '5009', '1490', '1373', '3120', '3534', '1372'], 'pompe': ['0662', '0915', '1486'], 'pompe-genoux': ['3211'],
   'rowing-table': ['0499', '2298', '3381', '0498', '0497', '2300', '3382', '3388', '3485', '3495', '3506', '3536', '3749', '4769', '4917', '4974', '5517', '7554', '1080', '1071', '1120'], 'traction': ['0652', '0841', '7385', '0651', '1429', '1367', '0670', '1763'], 'dips': ['0129', '1767'], 'montees-genoux': ['3556', '3701'],
   'chat-vache': ['4580', '1051', '0942', '2106'], 'fente-rotation': ['1688'], 'course': ['0685', '4004', '0684'], 'talons-fesses': ['3037'],
   'sauts-chevilles': ['9070'], 'pompe-inclinee': ['0493', '3785', '5637'], 'pompe-pike': ['2921', '2831', '3383', '3401', '3402'], 'superman': ['3436', '10345', '3454'],
@@ -183,7 +183,9 @@ const BY_ANIM = {
   // atelier lot 137 : T au sol, pont jambes tendues
   't-sol': ['3225'], 'pont-jambes-tendues': ['4255'],
   // atelier lot 138 : jambes alternées sur le dos, planche sur un bras
-  'marche-jambes-tendues': ['3496'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
+  // atelier lot 139 : low jacks, pas de côté, extension du dos au sol (+ 3013 pont, 4826 jambes alternées)
+  'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
+  'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

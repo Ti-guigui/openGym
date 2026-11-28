@@ -3988,6 +3988,42 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         { ...P(0.62, "G"), colonne: col(6, 0, 0, -18) }, { ...P(0.88, "G"), colonne: col(6, 0, 0, -18) }, P(0.98, null)] } });
 }
 
+/* ---------- LOT 139 pour l'appli : low jacks, pas de côté alternés, extension du dos bras le long du corps ---------- */
+{ // Low jacks : en demi-squat, mains devant la poitrine, les pieds s'écartent puis se resserrent sans remonter
+  const sq = EXERCICES["squat"].cles[3], MAINS = bras2({ fk: { flex: 32, abd: 16 }, coude: 100 });
+  const P = (t, x, dy = 0) => ({ t, racine: { p: [0, sq.racine.p[1] - dy, sq.racine.p[2]], r: copie(sq.racine.r) }, colonne: copie(sq.colonne), bras: copie(MAINS),
+    jambes: jambes2({ ik: [x, 8, 3], pole: [0.35 + x / 60, 0, 1], pied: [0, 14 + x / 2, 0] }) });
+  E("low-jacks", { nom: "Low jacks (écarts en demi-squat)", duree: 1.2, reps: 20, affiche: 0.5, vue: "face", recalageDe: "low-jacks",
+    camera: { cible: [0, 70, 0], dist: 400, el: 6 }, muscles: { p: ["quadriceps", "fessiers"], s: ["adducteurs", "mollets"] },
+    tempo: [[0, "Demi-squat, pieds serrés"], [0.5, "Pieds écartés, on reste bas"]],
+    cles: [P(0, 13), P(0.5, 34, 6), P(0.98, 13)],
+    erreur: { texte: "on se redresse à chaque écart : rester en demi-squat du début à la fin.", zone: ["quadriceps"],
+      cles: [P(0, 13), { ...P(0.5, 34), racine: { p: [0, 96, 0], r: [4, 0, 0] }, jambes: jambes2({ ik: [34, 8, 3], pole: [0.9, 0, 1], pied: [0, 30, 0] }) }, P(0.98, 13)] } });
+}
+{ // Pas de côté alternés : debout genoux légèrement fléchis, un pied s'écarte sur le côté puis revient, puis l'autre
+  const k0 = EXERCICES["squat"].cles[0], MAINS = bras2({ fk: { flex: 32, abd: 16 }, coude: 100 });
+  const PIED = (s, x) => ({ ik: [s * x, 8, 3], pole: [s * (0.35 + (x - 13) / 50), 0, 1], pied: [0, s * 14, 0] });
+  const P = (t, xg, xd) => ({ t, racine: { p: [0, k0.racine.p[1] - 4, 0], r: [4, 0, 0] }, colonne: col(0, 0, 0), bras: copie(MAINS),
+    jambes: { G: PIED(1, xg), D: PIED(-1, xd) } });
+  E("pas-cote-alterne", { nom: "Pas de côté alternés", duree: 2, reps: 15, affiche: 0.25, vue: "face", recalageDe: "pas-cote-alterne",
+    camera: { cible: [0, 84, 0], dist: 400, el: 6 }, muscles: { p: ["fessiers", "adducteurs"], s: ["quadriceps", "mollets"] },
+    tempo: [[0, "Pieds serrés, genoux souples"], [0.25, "Un pied sur le côté"], [0.75, "L'autre pied"]],
+    cles: [P(0, 11, 11), P(0.12, 22, 11), P(0.25, 36, 11), P(0.5, 11, 11), P(0.62, 11, 22), P(0.75, 11, 36), P(0.98, 11, 11)].map((k, i) => (i === 1 || i === 4) ? { ...k, jambes: { G: { ...k.jambes.G, ik: [k.jambes.G.ik[0], i === 1 ? 14 : 8, 3] }, D: { ...k.jambes.D, ik: [k.jambes.D.ik[0], i === 4 ? 14 : 8, 3] } } } : k),
+    erreur: { texte: "le buste penche du côté du pied qui part : garder le buste droit, seul le pied se déplace.", zone: ["obliques"],
+      cles: [P(0, 11, 11), { ...P(0.25, 36, 11), racine: { p: [0, k0.racine.p[1] - 4, 0], r: [4, 0, -10] } }, P(0.5, 11, 11), { ...P(0.75, 11, 36), racine: { p: [0, k0.racine.p[1] - 4, 0], r: [4, 0, 10] } }, P(0.98, 11, 11)] } });
+}
+{ // Extension du dos au sol : à plat ventre, bras le long du corps, on décolle le buste en contractant fessiers et lombaires
+  const sm = EXERCICES["superman"].cles[0], BRAS = bras2({ fk: { flex: 0, abd: 10 }, coude: 2, prono: 90 });
+  const P = (t, l, th, c) => ({ t, racine: copie(sm.racine), colonne: col(l, th, c), bras: copie(BRAS), jambes: copie(sm.jambes) });
+  E("extension-dos-sol", { nom: "Extension du dos au sol (bras le long du corps)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "extension-dos-sol",
+    camera: { cible: [0, 22, 0], dist: 360, el: 10 }, ombre: [0, 0, 70, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["lombaires", "fessiers"], s: ["ischios", "trapezes"] },
+    tempo: [[0, "À plat ventre, bras le long du corps"], [0.3, "Décoller le buste, regard vers le sol"], [0.7, "Redescendre lentement"]],
+    cles: [P(0, 0, 0, -4), P(0.3, -14, -10, 0), P(0.55, -14, -10, 0), P(0.9, 0, 0, -4)],
+    erreur: { texte: "la tête part en arrière et la nuque se casse : garder le regard vers le sol, la nuque dans l'axe.", zone: ["trapezes"],
+      cles: [P(0, 0, 0, -4), P(0.3, -14, -10, -30), P(0.55, -14, -10, -30), P(0.9, 0, 0, -4)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
