@@ -4381,6 +4381,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     erreur: { texte: "le talon de la jambe pliée décolle et le dos s'arrondit : descendre moins bas, poitrine haute.", zone: ["lombaires"],
       cles: [P(0, 0, 90, 4, null), { ...P(0.25, 26, 52, 40, "G"), colonne: col(28, 14, 0) }, { ...P(0.32, 26, 52, 40, "G"), colonne: col(28, 14, 0) }, P(0.5, 0, 90, 4, null),
         { ...P(0.75, -26, 52, 40, "D"), colonne: col(28, 14, 0) }, { ...P(0.82, -26, 52, 40, "D"), colonne: col(28, 14, 0) }, P(0.98, 0, 90, 4, null)] } });
+  // LOT 165 : sissy squat debout — sur la pointe des pieds, genoux loin devant, corps aligné genoux-épaules qui bascule en arrière
+  const PS = (t, y, z, pitch) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(0, 0, 4), bras: bras2({ fk: { flex: 80, abd: 10 }, coude: 10 }),
+    jambes: jambes2({ ik: [11, 9, 8], pole: [0.1, 0, 1], pied: [18, 6, 0] }) });
+  E("sissy-squat", { nom: "Sissy squat debout", duree: 4, reps: 10, affiche: 0.42, vue: "profil", recalageDe: "sissy-squat",
+    camera: { cible: [0, 70, 0], dist: 440, el: 6 }, ombre: [0, 0, 70, 90],
+    muscles: { p: ["quadriceps"], s: ["abdominaux", "fessiers"] },
+    tempo: [[0, "Sur la pointe des pieds"], [0.42, "Genoux devant, buste en arrière, hanches tendues"], [0.75, "Remonter avec les quadriceps"]],
+    cles: [PS(0, 95, 2, 0), PS(0.42, 70, 6, -38), PS(0.55, 70, 6, -38), PS(0.95, 95, 2, 0)],
+    erreur: { texte: "les fesses partent en arrière : c'est un squat classique, les quadriceps travaillent moins en longueur.", zone: ["quadriceps"],
+      cles: [PS(0, 95, 2, 0), { ...PS(0.42, 62, -14, 30), colonne: col(10, 4, 4) }, { ...PS(0.55, 62, -14, 30), colonne: col(10, 4, 4) }, PS(0.95, 95, 2, 0)] } });
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
