@@ -4642,6 +4642,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0), K(0.25, "D"), K(0.5), K(0.75, "G"), K(0.98)], erreur: undefined });
     for (const id of ["moulin", "coude-genou-debout"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 184 : essuie-glaces — sur le dos, bras en croix, jambes à la verticale qui basculent d'un côté puis de l'autre (le bassin roule, épaules au sol)
+  { const c0 = EXERCICES["ciseaux-allonge"].cles[0], T = bras2({ fk: { flex: 0, abd: 86 }, coude: 4 });
+    for (const [id, nom, J] of [["essuie-glace", "Essuie-glaces jambes tendues", { fk: { flex: 78, abd: 4 }, genou: 2, cheville: 20 }],
+      ["essuie-glace-plie", "Essuie-glaces genoux pliés", { fk: { flex: 82, abd: 4 }, genou: 90, cheville: 10 }]]) {
+      const P = (t, tour) => ({ t, racine: { ...copie(c0.racine), tour }, colonne: col(0, 0, 0, -tour * 0.9), bras: copie(T), jambes: { G: copie(J), D: copie(J) } });
+      E(id, { nom, duree: 4, reps: 10, affiche: 0.25, vue: "3/4", recalageDe: id, camera: { cible: [0, 25, 10], dist: 420, el: 26 }, ombre: [0, 0, 170, 200],
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] },
+        tempo: [[0, "Jambes à la verticale, bras en croix"], [0.25, "Descendre les jambes d'un côté, épaules au sol"], [0.5, "Revenir au centre"], [0.75, "De l'autre côté"]],
+        cles: [P(0, 0), P(0.12, 25), P(0.25, 50), P(0.38, 25), P(0.5, 0), P(0.62, -25), P(0.75, -50), P(0.88, -25), P(0.98, 0)],
+        erreur: { texte: "l'épaule opposée décolle du sol : descendre moins bas, les deux épaules restent plaquées.", zone: ["obliques"],
+          cles: [P(0, 0), P(0.12, 25), { ...P(0.25, 50), colonne: col(0, 0, 0, -32) }, P(0.38, 25), P(0.5, 0), P(0.62, -25), { ...P(0.75, -50), colonne: col(0, 0, 0, 32) }, P(0.88, -25), P(0.98, 0)] } });
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
