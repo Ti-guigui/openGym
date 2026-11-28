@@ -233,6 +233,8 @@ const BY_ANIM = {
   'squat-cosaque': ['2569', '4789'],
   // atelier lot 165 : sissy squat debout
   'sissy-squat': ['1489', '4723'],
+  // atelier lot 166 : skater squat, squat sumo doigts au sol
+  'skater-squat': ['3367', '4363'], 'squat-sumo-sol': ['4417'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

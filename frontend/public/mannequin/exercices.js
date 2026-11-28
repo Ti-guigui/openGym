@@ -4391,6 +4391,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     cles: [PS(0, 95, 2, 0), PS(0.42, 70, 6, -38), PS(0.55, 70, 6, -38), PS(0.95, 95, 2, 0)],
     erreur: { texte: "les fesses partent en arrière : c'est un squat classique, les quadriceps travaillent moins en longueur.", zone: ["quadriceps"],
       cles: [PS(0, 95, 2, 0), { ...PS(0.42, 62, -14, 30), colonne: col(10, 4, 4) }, { ...PS(0.55, 62, -14, 30), colonne: col(10, 4, 4) }, PS(0.95, 95, 2, 0)] } });
+  // LOT 166 : skater squat (une jambe, genou arrière plié qui descend vers le sol) et squat sumo doigts au sol
+  const PK = (t, y, z, pitch, f, g) => ({ t, racine: { p: [4, y, z], r: [pitch, 0, 0] }, colonne: col(f * 0.2, f * 0.1, 0), bras: bras2({ fk: { flex: 70 + f, abd: 10 }, coude: 10 }),
+    jambes: { G: { ik: [12, 8, 4], pole: [0.2, 0, 1], pied: [0, 8, 0] }, D: { fk: { flex: g, abd: 2 }, genou: 95, cheville: 20 } } });
+  E("skater-squat", { nom: "Skater squat (squat sur une jambe, genou arrière plié)", duree: 3.5, reps: 8, affiche: 0.45, vue: "profil", recalageDe: "skater-squat",
+    camera: { cible: [0, 65, 0], dist: 440, el: 6 }, ombre: [0, 0, 70, 90], muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "abdominaux"] },
+    tempo: [[0, "Sur une jambe, l'autre pliée derrière"], [0.45, "Descendre, le genou arrière frôle le sol"], [0.75, "Remonter"]],
+    cles: [PK(0, 94, 0, 4, 0, -12), PK(0.45, 60, -10, 34, 10, -5), PK(0.55, 60, -10, 34, 10, -5), PK(0.95, 94, 0, 4, 0, -12)],
+    erreur: { texte: "le genou d'appui rentre vers l'intérieur : le pousser dans l'axe du pied.", zone: ["adducteurs"],
+      cles: [PK(0, 94, 0, 4, 0, -12), { ...PK(0.45, 60, -10, 34, 10, -5), jambes: { G: { ik: [12, 8, 4], pole: [-0.6, 0, 1], pied: [0, 8, 0] }, D: { fk: { flex: -5, abd: 2 }, genou: 95, cheville: 20 } } },
+        { ...PK(0.55, 60, -10, 34, 10, -5), jambes: { G: { ik: [12, 8, 4], pole: [-0.6, 0, 1], pied: [0, 8, 0] }, D: { fk: { flex: -5, abd: 2 }, genou: 95, cheville: 20 } } }, PK(0.95, 94, 0, 4, 0, -12)] } });
+  { const sm = EXERCICES["squat-sumo"], y0 = sm.cles[0].racine.p[1], yb = Math.min(...sm.cles.map(k => k.racine.p[1]));
+    const touche = cles => cles.map(k => { const n = copie(k), f = (y0 - k.racine.p[1]) / (y0 - yb);
+      n.racine = { ...n.racine, r: [n.racine.r[0] + 22 * f, 0, 0] }; n.bras = bras2({ fk: { flex: 85 - 70 * f, abd: 8 }, coude: 8 }); return n; });
+    E("squat-sumo-sol", { ...copie(sm), nom: "Squat sumo, doigts au sol", recalageDe: "squat-sumo-sol", cles: touche(sm.cles), erreur: sm.erreur && { ...copie(sm.erreur), cles: touche(sm.erreur.cles) } });
+    delete EXERCICES["squat-sumo-sol"].clesFemme; if (EXERCICES["squat-sumo-sol"].erreur) delete EXERCICES["squat-sumo-sol"].erreur.clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
