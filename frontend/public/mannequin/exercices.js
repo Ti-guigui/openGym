@@ -4523,6 +4523,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Fente basse"], [0.25, "Sauter, inverser les jambes"], [0.5, "Réception en fente, autre jambe devant"]],
       cles: [bas(0, true), air(0.25), bas(0.5, false), air(0.75), bas(0.98, true)] });
   }
+  // LOT 176 : sauts du patineur — saut latéral, réception sur une jambe (genou fléchi), l'autre jambe croisée derrière ; bras qui balancent
+  { const pose = (t, s) => { // s = +1 : réception sur la jambe gauche, côté +x
+      const appui = s > 0 ? "G" : "D", libre = s > 0 ? "D" : "G";
+      const j = { [appui]: { ik: [s * 44, 8, 4], pole: [s * 0.2, 0, 1], pied: [0, s * 8, 0] }, [libre]: { fk: { flex: -18, abd: -14 }, genou: 70, cheville: -10 } };
+      return { t, racine: { p: [s * 32, 80, -4], r: [22, 0, -s * 6] }, colonne: col(6, 4, 0), jambes: j,
+        bras: { G: { fk: { flex: s > 0 ? -25 : 55, abd: 12 }, coude: 30 }, D: { fk: { flex: s > 0 ? 55 : -25, abd: 12 }, coude: 30 } } }; };
+    const air = t => ({ t, racine: { p: [0, 100, 0], r: [8, 0, 0] }, colonne: col(0, 0, 0), bras: bras2({ fk: { flex: 15, abd: 20 }, coude: 30 }),
+      jambes: { G: { ik: [12, 24, 4], pole: [0.2, 0, 1], pied: [30, 6, 0] }, D: { ik: [-12, 24, 4], pole: [-0.2, 0, 1], pied: [30, -6, 0] } } });
+    E("sauts-patineur", { nom: "Sauts du patineur (skater hops)", duree: 2, reps: 12, affiche: 0.02, vue: "face", recalageDe: "sauts-patineur",
+      camera: { cible: [0, 70, 0], dist: 520, el: 6 }, ombre: [0, 0, 160, 90], muscles: { p: ["fessiers", "quadriceps"], s: ["abducteurs", "mollets"] },
+      tempo: [[0, "Réception sur la jambe gauche, l'autre croisée derrière"], [0.25, "Sauter sur le côté"], [0.5, "Réception sur la jambe droite"]],
+      cles: [pose(0, 1), air(0.25), pose(0.5, -1), air(0.75), pose(0.98, 1)] });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
