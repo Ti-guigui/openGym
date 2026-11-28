@@ -3895,6 +3895,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 134 pour l'appli : posture du lézard ---------- */
+{ // Fente basse genou arrière au sol, pied avant au bord extérieur, les deux mains au sol à l'intérieur du pied avant ; le bassin descend
+  const avant = { ik: [24, 8, 30], pole: [0.6, 0, 1], pied: PIED_PLAT(14) }, genou = { ik: [-12, 7, -80], pole: [0, -1, 0.3], pied: [-30, -4, 0] };
+  const P = (y, pitch, lomb, hy = 3) => ({ racine: { p: [0, y, -10], r: [pitch, 0, 0] }, colonne: col(lomb, lomb * 0.7, 4),
+    bras: { G: { ik: [7, hy, 34], pole: [0.3, 0, -1], main: MAIN_SOL }, D: { ik: [-14, hy, 34], pole: [-0.3, 0, -1], main: MAIN_SOL } },
+    jambes: { G: copie(avant), D: copie(genou) } });
+  E("lezard", { nom: "Posture du lézard (fente basse, mains au sol)", vue: "profil", camera: { cible: [0, 30, -10], dist: 440, el: 10 }, ombre: [0, -20, 90, 190],
+    accessoires: [{ type: "tapis", p0: [0, 0, -20] }], recalageDe: "lezard",
+    muscles: { p: ["flechisseurs", "adducteurs"], s: ["fessiers", "ischios"] }, ...tenue(P(42, 66, 4, 6), P(36, 72, 8)),
+    erreur: { texte: "le dos s'arrondit et les épaules tombent : garder la poitrine ouverte, le dos long, et laisser descendre le bassin.", zone: ["lombaires"],
+      ...tenue(P(42, 66, 4, 6), P(42, 80, 28)) } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
