@@ -4359,6 +4359,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Grand pas en avant, descendre"], [0.58, "Remonter sur la jambe avant, lever la jambe arrière"], [0.76, "Redescendre en fente"], [0.85, "Revenir debout"]] });
     delete EXERCICES["fente-jambe-levee"].clesFemme; delete EXERCICES["fente-jambe-levee"].erreur;
   }
+  // LOT 163 : squat bras tendus au-dessus de la tête
+  { const sq = EXERCICES["squat"], hb = cles => cles.map(k => ({ ...copie(k), bras: copie(HAUT) }));
+    E("squat-bras-haut", { ...copie(sq), nom: "Squat bras tendus au-dessus de la tête", recalageDe: "squat-bras-haut",
+      muscles: { p: ["quadriceps", "fessiers"], s: ["deltoides", "lombaires", "abdominaux"] }, cles: hb(sq.cles), erreur: sq.erreur && { ...copie(sq.erreur), cles: hb(sq.erreur.cles) } });
+    delete EXERCICES["squat-bras-haut"].clesFemme; if (EXERCICES["squat-bras-haut"].erreur) delete EXERCICES["squat-bras-haut"].erreur.clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
