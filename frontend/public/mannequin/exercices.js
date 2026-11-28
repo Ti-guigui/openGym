@@ -4435,6 +4435,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0, debout), K(0.15, bas), K(0.28, debout), K(0.38, debout, 40), K(0.48, debout), K(0.63, bas), K(0.76, debout), K(0.86, debout, -40), K(0.96, debout)], erreur: undefined });
     delete EXERCICES["squat-torsion"].clesFemme; delete EXERCICES["squat-torsion"].erreur;
   }
+  // LOT 169 : squat thrust (burpee sans le saut) ; demi-squat tenu + montée sur la pointe des pieds
+  { const bp = EXERCICES["burpee"], c = bp.cles;
+    const sans = cl => cl && [...cl.slice(0, 7).map(copie), { ...copie(cl[0]), t: 0.8 }, copie(cl[9])];   // mêmes indices que le burpee : on garde son recalage
+    E("squat-thrust", { ...copie(bp), nom: "Squat thrust (burpee sans saut)", recalageDe: "burpee", clesFemme: sans(bp.clesFemme),
+      tempo: [[0, "S'accroupir, mains au sol"], [0.24, "Pieds en arrière : planche"], [0.5, "Pieds sous les mains"], [0.68, "Se relever"]],
+      cles: sans(c), erreur: undefined });
+    delete EXERCICES["squat-thrust"].erreur;
+    const sq = EXERCICES["squat"], k3 = sq.cles[3], MAINS = bras2({ fk: { flex: 80, abd: 10 }, coude: 10 });
+    const pointes = (t, h) => { const n = { ...copie(k3), t, bras: copie(MAINS) }; n.racine = { ...n.racine, p: [n.racine.p[0], k3.racine.p[1] + h, n.racine.p[2]] };
+      for (const c2 of ["G", "D"]) { const j2 = n.jambes[c2]; n.jambes[c2] = { ...j2, ik: [j2.ik[0], j2.ik[1] + h, j2.ik[2]], pied: [j2.pied[0] + h * 5, j2.pied[1], j2.pied[2]] }; } return n; };
+    E("squat-mollets", { ...copie(sq), nom: "Demi-squat tenu + montée sur la pointe des pieds", recalageDe: "squat-mollets", duree: 2.5, reps: 15, affiche: 0.4,
+      muscles: { p: ["mollets", "quadriceps"], s: ["fessiers"] }, tempo: [[0, "Demi-squat tenu"], [0.4, "Monter sur la pointe des pieds"], [0.7, "Redescendre lentement"]],
+      cles: [pointes(0, 0), pointes(0.4, 6), pointes(0.55, 6), pointes(0.95, 0)], erreur: undefined });
+    delete EXERCICES["squat-mollets"].clesFemme; delete EXERCICES["squat-mollets"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
