@@ -4804,6 +4804,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     for (const id of ["traction-equerre", "traction-archer"]) { delete EXERCICES[id].erreur; }
     delete EXERCICES["traction-archer"].clesFemme;
   }
+  // LOT 197 : Y à plat ventre (bras en Y qui décollent, jambes au sol) ; toucher de talons alterné (sur le dos, flexion latérale)
+  { const sm = EXERCICES["superman"];
+    const Y = cl => cl && cl.map(k => ({ ...copie(k), bras: { G: { ...copie(k.bras.G), fk: { ...k.bras.G.fk, abd: 38 } }, D: { ...copie(k.bras.D), fk: { ...k.bras.D.fk, abd: 38 } } },
+      jambes: { G: { ...copie(k.jambes.G), fk: { flex: 0, abd: 4 } }, D: { ...copie(k.jambes.D), fk: { flex: 0, abd: 4 } } } }));
+    E("y-sol", { ...copie(sm), nom: "Y à plat ventre (bras en Y)", recalageDe: "y-sol", muscles: { p: ["trapezes", "deltoides"], s: ["lombaires"] },
+      tempo: [[0, "À plat ventre, bras en Y"], [0.3, "Décoller les bras et la poitrine"], [0.75, "Reposer"]], cles: Y(sm.cles), clesFemme: Y(sm.clesFemme), erreur: undefined });
+    delete EXERCICES["y-sol"].erreur;
+    const cr = EXERCICES["crunch"], k1 = cr.cles[1], BR = bras2({ fk: { flex: 12, abd: 6 }, coude: 4 });
+    const lat = l => ({ lomb: { flex: 4, lat: -l * 0.5 }, thorax: { flex: 18, lat: -l * 0.5 }, cou: { flex: 10, lat: 0 } });
+    const H = (t, l) => ({ ...copie(k1), t, colonne: lat(l), bras: copie(BR) });
+    E("toucher-talons", { ...copie(cr), nom: "Toucher de talons alterné (sur le dos)", recalageDe: "toucher-talons", duree: 1.6, reps: 20, affiche: 0.25,
+      muscles: { p: ["obliques"], s: ["abdominaux"] }, tempo: [[0, "Épaules décollées, bras le long du corps"], [0.25, "Main droite vers le talon droit"], [0.75, "Main gauche vers le talon gauche"]],
+      cles: [H(0, 0), H(0.25, 18), H(0.5, 0), H(0.75, -18), H(0.98, 0)], erreur: undefined });
+    delete EXERCICES["toucher-talons"].clesFemme; delete EXERCICES["toucher-talons"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

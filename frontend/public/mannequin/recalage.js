@@ -262,6 +262,7 @@ export const RECALAGE = {
     "torsion-assise-bras": {"normal":[{},{},{},{},{}],"erreur":[{},{"dy":8},{},{"dy":8},{}]},
     "torsion-assise-tete": {"normal":[{},{},{},{},{}],"erreur":[{},{},{},{},{}]},
     "toucher-pied-alterne": {"normal":[{},{},{},{},{}]},
+    "toucher-talons": {"normal":[{},{},{},{},{}]},
     "traction": {"normal":[{},{},{}],"erreur":[{},{},{},{},{}]},
     "traction-archer": {"normal":[{"ik":{"bras.G":0.6,"bras.D":0.6}},{"dy":-7.7,"ik":{"bras.G":4.5}},{"dy":-7.7,"ik":{"bras.G":4.5}},{"ik":{"bras.G":0.6,"bras.D":0.6}},{"dy":-8,"ik":{"bras.D":4.5}},{"dy":-8,"ik":{"bras.D":4.5}},{"ik":{"bras.G":0.6,"bras.D":0.6}}]},
     "traction-assistee": {"normal":[{"dy":-8,"ik":{"bras.G":1.5,"bras.D":1.5}},{"ik":{"bras.G":4.1,"bras.D":4.2}},{"ik":{"bras.G":4.1,"bras.D":4.2}}],"erreur":[{"dy":-8,"ik":{"bras.G":1.5,"bras.D":1.5}},{"ik":{"bras.G":4.1,"bras.D":4.2}},{"ik":{"bras.G":4.1,"bras.D":4.2}},{"ik":{"bras.G":4.1,"bras.D":4.2}},{"dy":-8,"ik":{"bras.G":1.7,"bras.D":1.7}}]},
@@ -272,7 +273,8 @@ export const RECALAGE = {
     "traction-supination": {"normal":[{},{},{}],"erreur":[{"dy":8,"ik":{"bras.G":1.6,"bras.D":1.6}},{},{"dy":4.5,"ik":{"bras.G":0.9,"bras.D":0.8}},{"dy":4.5,"ik":{"bras.G":0.9,"bras.D":0.8}},{"dy":8,"ik":{"bras.G":1.8,"bras.D":1.8}}]},
     "triceps-poulie": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "tuck-jump": {"normal":[{},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{}],"erreur":[{},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{"ik":{"jambes.G":0.7,"jambes.D":0.7}},{},{}]},
-    "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]}
+    "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "y-sol": {"normal":[{"dy":7.5},{"dy":7.5},{"dy":6},{"dy":6},{"dy":7.5},{"dy":7.5}]}
   },
   "femme": {
     "abducteurs-machine": {"normal":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}],"erreur":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}]},
@@ -536,6 +538,7 @@ export const RECALAGE = {
     "torsion-assise-bras": {"normal":[{},{},{},{},{}],"erreur":[{},{"dy":7},{},{"dy":7},{}]},
     "torsion-assise-tete": {"normal":[{},{},{},{},{}],"erreur":[{},{},{},{},{}]},
     "toucher-pied-alterne": {"normal":[{},{},{},{},{}]},
+    "toucher-talons": {"normal":[{},{},{},{},{}]},
     "traction": {"normal":[{},{},{}],"erreur":[{},{},{},{},{}]},
     "traction-archer": {"normal":[{},{"dy":8,"ik":{"bras.G":5.8}},{"dy":8,"ik":{"bras.G":5.8}},{},{"dy":8,"ik":{"bras.D":5.8}},{"dy":8,"ik":{"bras.D":5.8}},{}]},
     "traction-assistee": {"normal":[{"dy":-8,"ik":{"bras.G":0.8,"bras.D":0.8}},{"ik":{"bras.G":3.5,"bras.D":3.4}},{"ik":{"bras.G":3.5,"bras.D":3.4}}],"erreur":[{"dy":-8,"ik":{"bras.G":0.8,"bras.D":0.8}},{"ik":{"bras.G":3.5,"bras.D":3.4}},{"ik":{"bras.G":3.5,"bras.D":3.4}},{"ik":{"bras.G":3.5,"bras.D":3.4}},{"dy":-8,"ik":{"bras.G":0.8,"bras.D":0.8}}]},
@@ -546,6 +549,7 @@ export const RECALAGE = {
     "traction-supination": {"normal":[{},{},{}],"erreur":[{},{},{},{},{}]},
     "triceps-poulie": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "tuck-jump": {"normal":[{},{},{},{},{},{},{}],"erreur":[{},{},{},{},{},{},{}]},
-    "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]}
+    "vis-a-vis": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "y-sol": {"normal":[{"dy":6.3},{"dy":3.8},{"dy":2},{"dy":2},{"dy":3.8},{"dy":6.3}]}
   }
 };
