@@ -4223,6 +4223,27 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: seq.map((k, i) => (i === 3 || i === 7) ? { ...k, racine: { ...k.racine, p: [0, k.racine.p[1] + 10, k.racine.p[2]], r: [k.racine.r[0] + 10, 0, 0] } } : k) } });
 }
 
+/* ---------- LOT 153 pour l'appli : planche spiderman, pompe spiderman ---------- */
+{ // En planche, un genou passe par l'extérieur vers le coude du même côté (cibles du pied en coordonnées du monde)
+  const pk = EXERCICES["pompe"].cles[0], bas = EXERCICES["pompe"].cles.reduce((a, c) => c.racine.p[1] < a.racine.p[1] ? c : a);
+  const spider = c => { const s = c === "G" ? 1 : -1, k = copie(pk);
+    k.racine = { ...k.racine, p: [s * 3, k.racine.p[1] + 3, k.racine.p[2]], r: [k.racine.r[0] + 2, 0, 0] };
+    k.jambes[c] = { ik: [s * 36, 32, -14], pole: [s, 0.4, 0.2], pied: [80, 0, s * 40] }; return k; };
+  const at = (k, t) => ({ ...copie(k), t });
+  const base = { vue: "dos", camera: { cible: [0, 30, 0], dist: 400, el: 24 }, ombre: [0, 0, 100, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }] };
+  const err = seq => seq.map(k => k.jambes.G.ik[0] > 30 || k.jambes.D.ik[0] < -30 ? { ...k, racine: { ...k.racine, p: [k.racine.p[0], k.racine.p[1] + 10, k.racine.p[2]], r: [k.racine.r[0] + 10, 0, 0] } } : k);
+  const s1 = [[0, pk], [0.2, spider("G")], [0.32, spider("G")], [0.5, pk], [0.7, spider("D")], [0.82, spider("D")], [0.98, pk]].map(([t, k]) => at(k, t));
+  E("planche-spiderman", { ...base, nom: "Planche spiderman (genou vers le coude)", duree: 3, reps: 10, affiche: 0.26, recalageDe: "planche-spiderman",
+    muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs", "deltoides"] },
+    tempo: [[0, "Planche haute"], [0.2, "Genou gauche vers le coude gauche, par l'extérieur"], [0.5, "Reposer"], [0.7, "Genou droit"]],
+    cles: s1, erreur: { texte: "les fesses montent quand le genou avance : garder le bassin bas, à hauteur des épaules.", zone: ["abdominaux"], cles: err(s1) } });
+  const s2 = [[0, pk], [0.12, bas], [0.25, pk], [0.35, spider("G")], [0.45, pk], [0.57, bas], [0.7, pk], [0.8, spider("D")], [0.92, pk]].map(([t, k]) => at(k, t));
+  E("pompe-spiderman", { ...base, nom: "Pompe spiderman (pompe + genou vers le coude)", duree: 5, reps: 6, affiche: 0.35, recalageDe: "pompe-spiderman",
+    muscles: { p: ["pectoraux", "obliques"], s: ["triceps", "flechisseurs", "abdominaux"] },
+    tempo: [[0, "Descendre en pompe"], [0.25, "Remonter, genou gauche vers le coude"], [0.45, "Pompe"], [0.7, "Genou droit"]],
+    cles: s2, erreur: { texte: "les fesses montent quand le genou avance : garder le corps gainé, bassin bas.", zone: ["abdominaux"], cles: err(s2) } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
