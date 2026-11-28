@@ -322,6 +322,8 @@ const BY_ANIM = {
   'moulin-haltere': ['4888', '4901'], 'moulin-kettlebell': ['0554', '0517'], 'moulin-double-kettlebell': ['0530'], 'moulin-bas-haltere': ['4746'],
   // atelier lot 212 : relevé turc partiel
   'releve-turc-partiel': ['3323', '4057'],
+  // atelier lot 213 : push press (+ jetés)
+  'push-press-barre': ['1200', '1529'], 'push-press-halteres': ['1700', '4389'], 'push-press-kettlebells': ['0528', '0527'], 'push-press-kettlebell-un-bras': ['0540', '0538'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],

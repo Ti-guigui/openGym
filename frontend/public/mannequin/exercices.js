@@ -5038,6 +5038,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["abdominaux", "deltoides"], s: ["obliques", "triceps"] },
       tempo: [[0, "Allongé, kettlebell bras tendu vers le plafond, genou du même côté plié"], [0.25, "Rouler sur le coude opposé"], [0.45, "Pousser sur la main, s'asseoir grand"], [0.78, "Redescendre dans l'ordre inverse"]], cles });
   }
+  // LOT 213 : push press — charge aux épaules, petite flexion des jambes, impulsion, on pousse au-dessus de la tête ; barre, haltères, kettlebells, kettlebell un bras
+  { const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
+    const PH = { rack: (c, y, z, l) => ({ ik: [c * l, y + 45, z + 21], pole: [c, -1, 0.3] }), mi: (c, y, z, l) => ({ ik: [c * l, y + 74, z + 21], pole: [c, -0.3, 0] }), haut: (c, y, z, l) => ({ ik: [c * (l - 4), y + 101, z + 2], pole: [c, 0, 0] }) };
+    const R = { debout: [0, 99, 0], dip: [0, 91, -3], drive: [0, 100, 1] };
+    const K = (t, r, ph, un, l, paume) => { const p = R[r], f = PH[ph]; const b = c => ({ ...f(c, p[1], p[2], l), ...MAIN, ...(paume ? { paume: [0, 0, 1] } : {}) });
+      return { t, racine: { p: [...p], r: [r === "dip" ? 6 : 0, 0, 0] }, colonne: col(0, 0, 0), bras: { G: b(1), D: un ? copie(LIBRE) : b(-1) }, jambes: copie(PIEDS) }; };
+    const cles = (un, l, paume) => [K(0, "debout", "rack", un, l, paume), K(0.18, "dip", "rack", un, l, paume), K(0.3, "drive", "mi", un, l, paume), K(0.42, "debout", "haut", un, l, paume),
+      K(0.58, "debout", "haut", un, l, paume), K(0.69, "debout", "mi", un, l, paume), K(0.8, "debout", "rack", un, l, paume), K(0.98, "debout", "rack", un, l, paume)];
+    const V = [["push-press-barre", "Push press à la barre", 0, 24, 1, [{ type: "barre-olympique", main: "2" }]], ["push-press-halteres", "Push press aux haltères", 0, 22, 0, [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]],
+      ["push-press-kettlebells", "Push press aux kettlebells", 0, 22, 0, [KB("G"), KB("D")]], ["push-press-kettlebell-un-bras", "Push press un bras au kettlebell", 1, 22, 0, [KB("G")]]];
+    for (const [id, nom, un, l, paume, acc] of V)
+      E(id, { nom, duree: 2.6, reps: 10, affiche: 0.5, vue: "3/4", recalageDe: id, camera: { cible: [0, 120, 0], dist: 540, el: 6 }, ombre: [0, 0, 60, 60], accessoires: acc,
+        muscles: { p: ["deltoides", "triceps"], s: ["quadriceps", "trapezes"] },
+        tempo: [[0, "Charge sur les épaules"], [0.18, "Petite flexion des genoux"], [0.3, "Impulsion des jambes, pousser"], [0.42, "Bras tendus au-dessus de la tête"], [0.8, "Redescendre aux épaules"]], cles: cles(un, l, paume) });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
