@@ -4706,6 +4706,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["quadriceps", "obliques"], s: ["fessiers", "flechisseurs"] }, erreur: undefined });
     delete EXERCICES["step-up-coude-genou"].erreur;
   }
+  // LOT 190 : dips au sol (assis, mains derrière, bassin décollé, on plie les coudes) ; sit-up jambes tendues
+  { const PD = (t, y, z, pitch) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(0, 0, 8),
+      bras: bras2({ ik: [17, 3, -46], pole: [0.1, 0.2, -1], main: MAIN_SOL }), jambes: jambes2({ ik: [13, 4, 44], pole: [0, 1, 1], pied: PIED_PLAT(0) }) });
+    E("dips-sol", { nom: "Dips au sol (mains derrière, bassin décollé)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "dips-sol",
+      camera: { cible: [0, 30, 0], dist: 420, el: 8 }, ombre: [0, 0, 80, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+      muscles: { p: ["triceps"], s: ["deltoides", "pectoraux"] }, tempo: [[0, "Bassin décollé, bras tendus"], [0.45, "Plier les coudes vers l'arrière"], [0.75, "Pousser pour tendre les bras"]],
+      cles: [PD(0, 30, -6, -62), PD(0.45, 21, -12, -66), PD(0.55, 21, -12, -66), PD(0.95, 30, -6, -62)],
+      erreur: { texte: "les coudes s'écartent sur les côtés : les garder pointés vers l'arrière.", zone: ["deltoides"],
+        cles: [PD(0, 30, -6, -62), { ...PD(0.45, 21, -12, -66), bras: bras2({ ik: [17, 3, -46], pole: [1, 0.2, -0.3], main: MAIN_SOL }) }, { ...PD(0.55, 21, -12, -66), bras: bras2({ ik: [17, 3, -46], pole: [1, 0.2, -0.3], main: MAIN_SOL }) }, PD(0.95, 30, -6, -62)] } });
+    const su = EXERCICES["sit-up"], TEND = jambes2({ ik: [12, 6, 86], pole: [0.1, 1, 0], pied: [0, 0, 0] });
+    const tend = cl => cl && cl.map(k => ({ ...copie(k), jambes: copie(TEND) }));
+    E("sit-up-jambes-tendues", { ...copie(su), nom: "Sit-up jambes tendues", recalageDe: "sit-up-jambes-tendues", cles: tend(su.cles), erreur: su.erreur && { ...copie(su.erreur), cles: tend(su.erreur.cles) } });
+    delete EXERCICES["sit-up-jambes-tendues"].clesFemme; if (EXERCICES["sit-up-jambes-tendues"].erreur) delete EXERCICES["sit-up-jambes-tendues"].erreur.clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

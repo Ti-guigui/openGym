@@ -277,6 +277,8 @@ const BY_ANIM = {
   'releve-genou-alterne-suspendu': ['10735'], 'releve-genoux-oblique-suspendu': ['1761'],
   // atelier lot 188 : step-up + genou
   'step-up-genou': ['0479', '5155'], 'step-up-coude-genou': ['0800'],
+  // atelier lot 190 : dips au sol, sit-up jambes tendues
+  'dips-sol': ['5110', '5130'], 'sit-up-jambes-tendues': ['4008'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
