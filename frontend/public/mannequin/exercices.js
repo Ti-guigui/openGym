@@ -4896,6 +4896,30 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     mk("superman-torsion", "Superman avec torsion du buste", [{ ...copie(bas), t: 0 }, S(0.2, 0), S(0.38, 30), S(0.56, 0), S(0.74, -30), S(0.86, 0), { ...copie(bas), t: 0.98 }],
       [[0, "À plat ventre, bras devant"], [0.2, "Décoller bras, poitrine et jambes"], [0.38, "Tourner le buste d'un côté"], [0.74, "Puis de l'autre"]], { duree: 4, affiche: 0.38, muscles: { p: ["lombaires", "obliques"], s: ["fessiers", "deltoides"] } });
   }
+  // LOT 202 : squat sur la pointe des pieds ; squat bûcheron (mains d'une épaule vers le genou opposé) ; sit-up coude vers genou opposé (alterné)
+  { const sq = EXERCICES["squat"], H = 7, ymin = Math.min(...sq.cles.map(k => k.racine.p[1]));
+    const BRAS = bras2({ fk: { flex: 85, abd: 10 }, coude: 8 });
+    const pointe = k => { const n = { ...copie(k), bras: copie(BRAS) }; n.racine = { ...n.racine, p: [n.racine.p[0], k.racine.p[1] + H, n.racine.p[2]] };
+      for (const c of ["G", "D"]) { const j2 = n.jambes[c]; n.jambes[c] = { ...j2, ik: [j2.ik[0], j2.ik[1] + H, j2.ik[2]], pied: [j2.pied[0] + H * 5, j2.pied[1], j2.pied[2]] }; } return n; };
+    E("squat-pointes", { ...copie(sq), nom: "Squat sur la pointe des pieds", recalageDe: "squat-pointes", cles: sq.cles.map(pointe), erreur: undefined,
+      muscles: { p: ["quadriceps", "mollets"], s: ["fessiers"] }, tempo: [[0, "Monter sur la pointe des pieds, bras devant"], [0.2, "Descendre en restant sur les pointes"], [0.6, "Remonter"]] });
+    const lerp = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+    const chop = k => { const u = (99 - k.racine.p[1]) / (99 - ymin), n = copie(k), y = k.racine.p[1], z = k.racine.p[2];
+      const cible = lerp([16, y + 66, z + 8], [-20, y - 12, z + 36], u);
+      n.bras = { G: { ik: [cible[0] + 4, cible[1], cible[2]], pole: [1, -0.3, -0.6], main: [0, 0, 0] }, D: { ik: [cible[0] - 4, cible[1], cible[2]], pole: [-1, -0.3, -0.6], main: [0, 0, 0] } };
+      n.colonne = { ...n.colonne, thorax: { ...n.colonne.thorax, rot: 22 - 44 * u }, lomb: { ...n.colonne.lomb, rot: 8 - 16 * u } }; return n; };
+    E("squat-bucheron", { ...copie(sq), nom: "Squat bûcheron (mains de l'épaule vers le genou opposé)", recalageDe: "squat-bucheron", cles: sq.cles.map(chop), erreur: undefined,
+      muscles: { p: ["quadriceps", "obliques"], s: ["fessiers", "deltoides"] }, tempo: [[0, "Mains jointes au-dessus de l'épaule gauche"], [0.2, "Descendre en squat en ramenant les mains vers le genou droit"], [0.6, "Remonter en ramenant les mains à l'épaule"]] });
+    for (const id of ["squat-pointes", "squat-bucheron"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+    const su = EXERCICES["sit-up"], fmax = 12;
+    const tw = (k, t, sgn) => { const n = { ...copie(k), t }; const u = Math.max(0, Math.min(1, (90 + k.racine.r[0]) / 62));
+      n.colonne = { ...n.colonne, thorax: { ...n.colonne.thorax, rot: sgn * 28 * u }, lomb: { ...n.colonne.lomb, rot: sgn * 10 * u } }; return n; };
+    const c1 = su.cles.map(k => tw(k, k.t / 2, 1)), c2 = su.cles.map(k => tw(k, 0.5 + k.t / 2, -1));
+    E("sit-up-croise", { ...copie(su), nom: "Sit-up coude vers genou opposé (alterné)", recalageDe: "sit-up-croise", duree: 7, reps: 10, affiche: 0.24, erreur: undefined,
+      muscles: { p: ["abdominaux", "obliques"], s: ["flechisseurs-hanche"] }, cles: [...c1, ...c2.slice(1)],
+      tempo: [[0, "Sur le dos, mains derrière la tête"], [0.1, "Monter en amenant le coude droit vers le genou gauche"], [0.5, "Puis le coude gauche vers le genou droit"]] });
+    delete EXERCICES["sit-up-croise"].clesFemme; delete EXERCICES["sit-up-croise"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
