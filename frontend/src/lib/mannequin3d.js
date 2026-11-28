@@ -253,6 +253,8 @@ const BY_ANIM = {
   'fente-sautee': ['1166', '4771', '3582', '5148'],
   // atelier lot 176 : sauts du patineur
   'sauts-patineur': ['3361', '3095', '5153'],
+  // atelier lot 177 : skip, sauts sur une jambe
+  'skip': ['3199', '6100', '3091', '4918'], 'sauts-une-jambe': ['5482', '11647'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

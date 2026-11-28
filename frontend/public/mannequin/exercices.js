@@ -4536,6 +4536,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Réception sur la jambe gauche, l'autre croisée derrière"], [0.25, "Sauter sur le côté"], [0.5, "Réception sur la jambe droite"]],
       cles: [pose(0, 1), air(0.25), pose(0.5, -1), air(0.75), pose(0.98, 1)] });
   }
+  // LOT 177 : skip (saut sur un pied, genou opposé haut, bras opposé) ; petits sauts sur une jambe
+  { const sq = EXERCICES["squat"], debout = sq.cles[0];
+    const BR = (gAvant) => ({ G: { fk: { flex: gAvant ? 55 : -25, abd: 10 }, coude: 80 }, D: { fk: { flex: gAvant ? -25 : 55, abd: 10 }, coude: 80 } });
+    const GEN = { fk: { flex: 85, abd: 4 }, genou: 95, cheville: 10 };
+    const K = (t, dy, genou, bras) => { const n = { ...copie(debout), t, bras: bras ? BR(bras === "G") : bras2({ fk: { flex: 10, abd: 10 }, coude: 60 }) };
+      n.racine = { ...n.racine, p: [n.racine.p[0], debout.racine.p[1] + dy, n.racine.p[2]] };
+      if (dy > 0) for (const c of ["G", "D"]) n.jambes[c] = { ...n.jambes[c], ik: [n.jambes[c].ik[0], n.jambes[c].ik[1] + dy, n.jambes[c].ik[2]], pied: [25, n.jambes[c].pied[1], 0] };
+      if (genou) n.jambes[genou] = copie(GEN); return n; };
+    E("skip", { ...copie(sq), nom: "Skip (saut sur un pied, genou opposé haut)", recalageDe: "skip", duree: 1.4, reps: 20, affiche: 0.18, vue: "profil",
+      muscles: { p: ["flechisseurs", "mollets"], s: ["quadriceps", "fessiers"] }, tempo: [[0, "Sauter sur un pied, l'autre genou monte"], [0.5, "Changer"]],
+      cles: [K(0, 0), K(0.18, 6, "D", "G"), K(0.36, 0, "D", "G"), K(0.5, 0), K(0.68, 6, "G", "D"), K(0.86, 0, "G", "D"), K(0.98, 0)], erreur: undefined });
+    const PLIEE = { fk: { flex: -10, abd: 2 }, genou: 80, cheville: -10 };
+    const H = (t, dy) => { const n = K(t, dy, null, null); n.jambes.D = copie(PLIEE); n.bras = bras2({ fk: { flex: 20, abd: 14 }, coude: 70 }); return n; };
+    E("sauts-une-jambe", { ...copie(sq), nom: "Petits sauts sur une jambe", recalageDe: "sauts-une-jambe", duree: 1, reps: 15, affiche: 0.5, vue: "profil",
+      muscles: { p: ["mollets", "quadriceps"], s: ["fessiers"] }, tempo: [[0, "Sur une jambe, genou souple"], [0.5, "Rebondir sur l'avant du pied"]],
+      cles: [H(0, 0), H(0.5, 6), H(0.98, 0)], erreur: undefined });
+    for (const id of ["skip", "sauts-une-jambe"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
