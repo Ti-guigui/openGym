@@ -4188,6 +4188,26 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     (b, s) => ({ ...b, ik: [7 * s, b.ik[1], b.ik[2]], pole: [b.pole[0] * 0.4, b.pole[1], b.pole[2]] }));
 }
 
+/* ---------- LOT 151 pour l'appli : pompe archer, pompe à genoux mains décalées ---------- */
+{ // Archer : mains très écartées ; on descend vers une main (coude plié) pendant que l'autre bras reste tendu sur le côté
+  const pl = EXERCICES["pompe-large"], haut = pl.cles[0], bas = pl.cles[1];
+  const MAINS = k => ({ G: { ...copie(k.bras.G), ik: [50, k.bras.G.ik[1], k.bras.G.ik[2]], pole: [1, 0.15, -1] }, D: { ...copie(k.bras.D), ik: [-50, k.bras.D.ik[1], k.bras.D.ik[2]], pole: [-1, 0.15, -1] } });
+  const K = (t, k, x = 0, dy = 0) => ({ ...copie(k), t, racine: { ...copie(k.racine), p: [x, k.racine.p[1] + dy, k.racine.p[2]] }, bras: MAINS(k) });
+  E("pompe-archer", { ...copie(pl), nom: "Pompe archer (une main puis l'autre)", duree: 5, reps: 6, affiche: 0.25, vue: "face", recalageDe: "pompe-archer",
+    camera: { cible: [0, 25, 10], dist: 420, el: 16 }, muscles: { p: ["pectoraux", "triceps"], s: ["deltoides", "abdominaux"] },
+    tempo: [[0, "Mains très écartées"], [0.25, "Descendre vers la main gauche, bras droit tendu"], [0.5, "Remonter"], [0.75, "Vers la main droite"]],
+    cles: [K(0, haut), K(0.25, bas, 18, 4), K(0.33, bas, 18, 4), K(0.5, haut), K(0.75, bas, -18, 4), K(0.83, bas, -18, 4), K(0.98, haut)],
+    erreur: { texte: "le bassin s'affaisse et tourne vers le bras plié : garder le corps gainé et face au sol.", zone: ["lombaires"],
+      cles: [K(0, haut), { ...K(0.25, bas, 18, 0), colonne: col(-12, 0, -10, 12) }, { ...K(0.33, bas, 18, 0), colonne: col(-12, 0, -10, 12) }, K(0.5, haut), { ...K(0.75, bas, -18, 0), colonne: col(-12, 0, -10, -12) }, { ...K(0.83, bas, -18, 0), colonne: col(-12, 0, -10, -12) }, K(0.98, haut)] } });
+  delete EXERCICES["pompe-archer"].clesFemme; if (EXERCICES["pompe-archer"].erreur) delete EXERCICES["pompe-archer"].erreur.clesFemme;
+}
+{ // Pompe à genoux mains décalées : une main plus en avant que l'autre
+  const b = EXERCICES["pompe-genoux"];
+  const dec = cles => cles.map(k => { const n = copie(k); n.bras.G.ik = [n.bras.G.ik[0], n.bras.G.ik[1], n.bras.G.ik[2] + 12]; n.bras.D.ik = [n.bras.D.ik[0], n.bras.D.ik[1], n.bras.D.ik[2] - 8]; return n; });
+  E("pompe-genoux-decalee", { ...copie(b), nom: "Pompe sur les genoux mains décalées", recalageDe: "pompe-genoux-decalee", cles: dec(b.cles), erreur: b.erreur && { ...copie(b.erreur), cles: dec(b.erreur.cles) } });
+  delete EXERCICES["pompe-genoux-decalee"].clesFemme; if (EXERCICES["pompe-genoux-decalee"].erreur) delete EXERCICES["pompe-genoux-decalee"].erreur.clesFemme;
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
