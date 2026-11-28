@@ -5055,6 +5055,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["deltoides", "triceps"], s: ["quadriceps", "trapezes"] },
         tempo: [[0, "Charge sur les épaules"], [0.18, "Petite flexion des genoux"], [0.3, "Impulsion des jambes, pousser"], [0.42, "Bras tendus au-dessus de la tête"], [0.8, "Redescendre aux épaules"]], cles: cles(un, l, paume) });
   }
+  // LOT 214 : haltérophilie à la barre — épaulé, épaulé + développé, arraché (prise large), tirage haut ; repris des versions haltères avec la barre devant les cuisses
+  { const BAR = [{ type: "barre-olympique", main: "2" }];
+    const barre = (src, x, hautX) => EXERCICES[src].cles.map(k => { const n = copie(k);
+      for (const [c, s] of [["G", 1], ["D", -1]]) { const b = n.bras[c], ik = b.ik; if (!ik) continue;
+        const bas = ik[1] < 82 && Math.abs(ik[0]) > 26;            // bras le long du corps → barre devant les cuisses
+        const tete = ik[1] > k.racine.p[1] + 80;
+        n.bras[c] = { ...b, ik: [s * (tete ? hautX : x), ik[1] - (bas ? 2 : 0), bas ? ik[2] + 12 : ik[2]], paume: [0, 0, tete ? 1 : -1] }; } return n; });
+    const V = [["clean-barre", "Épaulé à la barre (power clean)", "clean-halteres", 22, 24], ["clean-developpe-barre", "Épaulé + développé à la barre", "clean-developpe-halteres", 22, 24],
+      ["snatch-barre", "Arraché à la barre (prise large)", "snatch-halteres", 36, 38]];
+    for (const [id, nom, src, x, hx] of V) { E(id, { ...copie(EXERCICES[src]), nom, recalageDe: id, accessoires: BAR, cles: barre(src, x, hx) }); }
+    const cb = barre("clean-halteres", 22, 24), PULL = (k, t) => ({ ...copie(k), t });
+    const hp = [PULL(cb[0], 0), PULL(cb[1], 0.22), { ...copie(cb[2]), t: 0.4, bras: { G: { ...cb[2].bras.G, ik: [26, 128, 18], pole: [1, 1, -0.3] }, D: { ...cb[2].bras.D, ik: [-26, 128, 18], pole: [-1, 1, -0.3] } } },
+      PULL(cb[1], 0.62), PULL(cb[0], 0.84), PULL(cb[0], 0.98)];
+    E("tirage-haut-barre", { ...copie(EXERCICES["clean-halteres"]), nom: "Tirage haut à la barre (high pull)", recalageDe: "tirage-haut-barre", accessoires: BAR, cles: hp, affiche: 0.4,
+      tempo: [[0, "Debout, barre devant les cuisses"], [0.22, "Pencher, barre à mi-cuisse"], [0.4, "Extension explosive, tirer la barre à la poitrine, coudes hauts"], [0.62, "Redescendre"]],
+      muscles: { p: ["trapezes", "fessiers"], s: ["deltoides", "lombaires"] } });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

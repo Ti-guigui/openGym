@@ -324,6 +324,9 @@ const BY_ANIM = {
   'releve-turc-partiel': ['3323', '4057'],
   // atelier lot 213 : push press (+ jetés)
   'push-press-barre': ['1200', '1529'], 'push-press-halteres': ['1700', '4389'], 'push-press-kettlebells': ['0528', '0527'], 'push-press-kettlebell-un-bras': ['0540', '0538'],
+  // atelier lot 214 : haltérophilie à la barre
+  'clean-barre': ['0648', '1520', '5704', '5287', '1521', '3183', '5075'], 'clean-developpe-barre': ['0028', '5122', '5190'],
+  'snatch-barre': ['1533', '1530', '1522', '1526', '1523'], 'tirage-haut-barre': ['10106', '10107', '5705'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],

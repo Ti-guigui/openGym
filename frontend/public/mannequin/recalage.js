@@ -1,6 +1,8 @@
 /* Fichier produit par mannequin/outils/verifier.js --recaler : ne pas modifier à la main. */
 export const RECALAGE = {
   "homme": {
+    "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
+    "clean-developpe-barre": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-halteres": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-un-bras": {"normal":[{},{},{},{},{},{},{},{},{}]},
@@ -17,14 +19,18 @@ export const RECALAGE = {
     "push-press-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{},{}]},
     "push-press-kettlebells": {"normal":[{},{},{},{},{},{},{},{}]},
     "releve-turc-partiel": {"normal":[{"ik":{"bras.D":2,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":2,"jambes.D":2.2}}]},
+    "snatch-barre": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-halteres": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "swing-kettlebell-un-bras": {"normal":[{},{},{},{},{},{}]},
-    "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}
+    "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
+    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]}
   },
   "femme": {
+    "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
+    "clean-developpe-barre": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-halteres": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-un-bras": {"normal":[{},{},{},{},{},{},{},{},{}]},
@@ -41,11 +47,13 @@ export const RECALAGE = {
     "push-press-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{},{}]},
     "push-press-kettlebells": {"normal":[{},{},{},{},{},{},{},{}]},
     "releve-turc-partiel": {"normal":[{"ik":{"bras.D":1.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":1.4,"jambes.D":1.6}}]},
+    "snatch-barre": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-halteres": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "swing-kettlebell-un-bras": {"normal":[{},{},{},{},{},{}]},
-    "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}
+    "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
+    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]}
   }
 };
