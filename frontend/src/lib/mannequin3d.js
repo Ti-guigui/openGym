@@ -261,11 +261,13 @@ const BY_ANIM = {
   'saut-grenouille': ['3088', '0461'],
   // atelier lot 180 : clamshell, adduction allongé sur le côté
   'clamshell': ['2461', '4870'], 'adduction-allonge': ['3667', '5998'],
+  // atelier lot 181 : pont grenouille, hip thrust à genoux
+  'pont-grenouille': ['2757', '6464', '3181'], 'hip-thrust-genoux': ['4669'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
   // atelier lot 108 : donkey kick (quadrupède)
-  'donkey-kick': ['3034', '6316'],
+  'donkey-kick': ['3034', '6316', '6747'],
   // atelier lot 109 : flexion latérale bras le long
   'flexion-laterale-bras-le-long': ['0002', '2864', '5699', '2787'],
 }

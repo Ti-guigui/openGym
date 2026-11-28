@@ -4594,6 +4594,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [A(0, 0), A(0.4, 22), A(0.55, 22), A(0.9, 0)], erreur: undefined });
     delete EXERCICES["adduction-allonge"].erreur;
   }
+  // LOT 181 : pont grenouille (plantes des pieds jointes, genoux ouverts) ; hip thrust à genoux
+  { const pf = EXERCICES["pont-fessier"];
+    const gren = cl => cl && cl.map(k => ({ ...copie(k), jambes: { G: { ik: [5, 7, 40], pole: [1, 0.5, 0], pied: [0, 0, 55] }, D: { ik: [-5, 7, 40], pole: [-1, 0.5, 0], pied: [0, 0, -55] } } }));
+    E("pont-grenouille", { ...copie(pf), nom: "Pont grenouille (plantes des pieds jointes)", recalageDe: "pont-grenouille", vue: "face",
+      muscles: { p: ["fessiers"], s: ["adducteurs", "ischios"] }, cles: gren(pf.cles), erreur: pf.erreur && { ...copie(pf.erreur), cles: gren(pf.erreur.cles) } });
+    delete EXERCICES["pont-grenouille"].clesFemme; if (EXERCICES["pont-grenouille"].erreur) delete EXERCICES["pont-grenouille"].erreur.clesFemme;
+    const JG = jambes2({ ik: [12, 6, -42], pole: [0, -1, 1], pied: [-30, -4, 0] }), BR = bras2({ fk: { flex: 4, abd: 10 }, coude: 10 });
+    const K = (t, y, z, pitch) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(0, 0, 0), bras: copie(BR), jambes: copie(JG) });
+    E("hip-thrust-genoux", { nom: "Hip thrust à genoux", duree: 3, reps: 12, affiche: 0.02, vue: "profil", recalageDe: "hip-thrust-genoux",
+      camera: { cible: [0, 45, -10], dist: 420, el: 6 }, ombre: [0, -15, 70, 130], accessoires: [{ type: "tapis", p0: [0, 0, -15] }],
+      muscles: { p: ["fessiers"], s: ["ischios", "abdominaux"] }, tempo: [[0, "Assis en arrière vers les talons"], [0.4, "Pousser les hanches vers l'avant, serrer les fessiers"], [0.75, "Revenir en arrière"]],
+      cles: [K(0, 42, -14, 22), K(0.4, 54, 0, -4), K(0.55, 54, 0, -4), K(0.95, 42, -14, 22)],
+      erreur: { texte: "le bas du dos se cambre au lieu des hanches qui avancent : garder les côtes basses, serrer les fessiers.", zone: ["lombaires"],
+        cles: [K(0, 42, -14, 22), { ...K(0.4, 52, -4, -14), colonne: col(-20, -8, 0) }, { ...K(0.55, 52, -4, -14), colonne: col(-20, -8, 0) }, K(0.95, 42, -14, 22)] } });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
