@@ -4208,6 +4208,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   delete EXERCICES["pompe-genoux-decalee"].clesFemme; if (EXERCICES["pompe-genoux-decalee"].erreur) delete EXERCICES["pompe-genoux-decalee"].erreur.clesFemme;
 }
 
+/* ---------- LOT 152 pour l'appli : pompe + genou vers la poitrine (alterné) ---------- */
+{ // Pompe, puis en haut un genou monte vers la poitrine (jambe du mountain climber), on alterne les jambes
+  const pk = EXERCICES["pompe"].cles[0], bas = EXERCICES["pompe"].cles.reduce((a, c) => c.racine.p[1] < a.racine.p[1] ? c : a), mc = EXERCICES["mountain-climber"].cles[1];
+  const genou = c => { const k = copie(mc); if (c === "D") { k.jambes = { G: copie(pk.jambes.G), D: { ...copie(mc.jambes.G), ik: [-mc.jambes.G.ik[0], mc.jambes.G.ik[1], mc.jambes.G.ik[2]] } }; } return k; };
+  const at = (k, t) => ({ ...copie(k), t });
+  const seq = [[0, pk], [0.12, bas], [0.25, pk], [0.35, genou("G")], [0.45, pk], [0.57, bas], [0.7, pk], [0.8, genou("D")], [0.92, pk]].map(([t, k]) => at(k, t));
+  E("pompe-genou", { nom: "Pompe + genou vers la poitrine (alterné)", duree: 5, reps: 6, affiche: 0.35, vue: "3/4", recalageDe: "pompe-genou",
+    camera: { cible: [0, 30, 0], dist: 400, el: 16 }, ombre: [0, 0, 80, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["pectoraux", "abdominaux"], s: ["triceps", "flechisseurs", "deltoides"] },
+    tempo: [[0, "Descendre en pompe"], [0.25, "Remonter, genou gauche vers la poitrine"], [0.45, "Pompe"], [0.7, "Genou droit"]],
+    cles: seq,
+    erreur: { texte: "le bassin monte très haut quand le genou avance : garder le dos plat, comme en planche.", zone: ["abdominaux"],
+      cles: seq.map((k, i) => (i === 3 || i === 7) ? { ...k, racine: { ...k.racine, p: [0, k.racine.p[1] + 10, k.racine.p[2]], r: [k.racine.r[0] + 10, 0, 0] } } : k) } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

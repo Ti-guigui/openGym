@@ -207,6 +207,8 @@ const BY_ANIM = {
   'pompe-genoux-large': ['3557'], 'pompe-genoux-serree': ['2398'], 'pompe-genoux-diamant': ['1174'],
   // atelier lot 151 : pompe archer, pompe genoux mains décalées
   'pompe-archer': ['3294', '4153'], 'pompe-genoux-decalee': ['5278'],
+  // atelier lot 152 : pompe + genou vers la poitrine
+  'pompe-genou': ['4860', '0654', '8894'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
