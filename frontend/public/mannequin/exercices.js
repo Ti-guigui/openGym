@@ -4554,6 +4554,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [H(0, 0), H(0.5, 6), H(0.98, 0)], erreur: undefined });
     for (const id of ["skip", "sauts-une-jambe"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 178 : saut avec torsion — hanches et pieds tournent d'un côté puis de l'autre, épaules face à l'avant (pieds en coordonnées du monde)
+  { const R = Math.PI / 180, BR = bras2({ fk: { flex: 40, abd: 14 }, coude: 90 });
+    const P = (t, yaw, y) => { const c = Math.cos(yaw * R), sn = Math.sin(yaw * R), h = y > 95 ? 18 : 8;
+      const pied = s => ({ ik: [s * 11 * c, h, -s * 11 * sn + 3], pole: [s * 0.2 * c + sn, 0, c], pied: [y > 95 ? 25 : 0, yaw + s * 6, 0] });
+      return { t, racine: { p: [0, y, 0], r: [8, yaw, 0] }, colonne: col(0, 0, 0, -yaw * 0.9), bras: copie(BR), jambes: { G: pied(1), D: pied(-1) } }; };
+    E("saut-torsion", { nom: "Saut avec torsion des hanches", duree: 1.2, reps: 16, affiche: 0.02, vue: "face", recalageDe: "saut-torsion",
+      camera: { cible: [0, 80, 0], dist: 440, el: 6 }, ombre: [0, 0, 70, 70], muscles: { p: ["obliques", "mollets"], s: ["quadriceps", "abdominaux"] },
+      tempo: [[0, "Réception hanches tournées, épaules face"], [0.25, "Sauter"], [0.5, "Tourner de l'autre côté"]],
+      cles: [P(0, 35, 90), P(0.25, 0, 102), P(0.5, -35, 90), P(0.75, 0, 102), P(0.98, 35, 90)] });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

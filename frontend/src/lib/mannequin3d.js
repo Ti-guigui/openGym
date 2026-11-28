@@ -171,7 +171,7 @@ const BY_ANIM = {
   // atelier lot 131 : inchworm
   'inchworm': ['1471', '3698'],
   // atelier lot 132 : plank jack
-  'plank-jack': ['3930', '7210'],
+  'plank-jack': ['3930', '7210', '2792'],
   // atelier lot 133 : tape-épaule (variantes)
   'tape-epaule-genoux': ['4506'], 'tape-epaule-inclinee': ['3348'], 'tape-epaule-declinee': ['3823'],
   // atelier lot 134 : posture du lézard
@@ -255,6 +255,8 @@ const BY_ANIM = {
   'sauts-patineur': ['3361', '3095', '5153'],
   // atelier lot 177 : skip, sauts sur une jambe
   'skip': ['3199', '6100', '3091', '4918'], 'sauts-une-jambe': ['5482', '11647'],
+  // atelier lot 178 : saut avec torsion
+  'saut-torsion': ['5966', '5124'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
