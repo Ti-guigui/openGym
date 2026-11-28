@@ -289,6 +289,8 @@ const BY_ANIM = {
   'equerre-suspendu': ['11877'], 'battements-suspendu': ['4766'], 'creux-suspendu': ['6547'],
   // atelier lot 195 : pieds à la barre, front lever
   'pieds-barre': ['3891'], 'front-lever-groupe': ['9043', '9044'], 'front-lever': ['9045', '7251'],
+  // atelier lot 196 : traction en équerre, traction archer
+  'traction-equerre': ['3418'], 'traction-archer': ['3293'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

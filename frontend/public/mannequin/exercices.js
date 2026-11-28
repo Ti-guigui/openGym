@@ -4790,6 +4790,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     }
     for (const id of ["pieds-barre", "front-lever-groupe", "front-lever"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 196 : traction en équerre (jambes tendues à l'horizontale) ; traction archer (prise large, on monte vers une main, l'autre bras presque tendu)
+  { const tr = EXERCICES["traction"];
+    const L = cl => cl && cl.map(k => ({ ...copie(k), jambes: { G: { fk: { flex: 86, abd: 2 }, genou: 4, cheville: -20 }, D: { fk: { flex: 86, abd: 2 }, genou: 4, cheville: -20 } } }));
+    E("traction-equerre", { ...copie(tr), nom: "Traction en équerre (L-sit pull-up)", recalageDe: "traction-equerre", cles: L(tr.cles), clesFemme: L(tr.clesFemme), erreur: undefined,
+      muscles: { p: ["dorsaux", "abdominaux"], s: ["biceps", "flechisseurs"] } });
+    const large = (k, x) => { const n = copie(k); n.bras.G.ik = [46, k.bras.G.ik[1], k.bras.G.ik[2]]; n.bras.D.ik = [-46, k.bras.D.ik[1], k.bras.D.ik[2]];
+      n.racine = { ...n.racine, p: [x, k.racine.p[1], k.racine.p[2]] }; return n; };
+    const [b0, h] = [tr.cles[0], tr.cles[1]];
+    E("traction-archer", { ...copie(tr), nom: "Traction archer (vers une main puis l'autre)", recalageDe: "traction-archer", vue: "face", duree: 5, reps: 6, affiche: 0.25, erreur: undefined,
+      tempo: [[0, "Suspendu, prise très large"], [0.25, "Monter vers la main gauche, bras droit tendu"], [0.5, "Redescendre"], [0.75, "Vers la main droite"]],
+      cles: [{ ...large(b0, 0), t: 0 }, { ...large(h, 30), t: 0.25 }, { ...large(h, 30), t: 0.32 }, { ...large(b0, 0), t: 0.5 }, { ...large(h, -30), t: 0.75 }, { ...large(h, -30), t: 0.82 }, { ...large(b0, 0), t: 0.98 }] });
+    for (const id of ["traction-equerre", "traction-archer"]) { delete EXERCICES[id].erreur; }
+    delete EXERCICES["traction-archer"].clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
