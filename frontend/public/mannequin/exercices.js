@@ -4696,6 +4696,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0, bas, BAS, BAS), O(0.25, 1), K(0.5, bas, BAS, BAS), O(0.75, -1), K(0.98, bas, BAS, BAS)], erreur: undefined });
     for (const id of ["releve-genou-alterne-suspendu", "releve-genoux-oblique-suspendu"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 188 : step-up + montée de genou en haut (la jambe arrière ne se pose pas, le genou monte) ; variante avec rotation coude-genou
+  { const su = EXERCICES["step-up-sans-poids"];
+    const GEN = { ik: [-12, 92, 46], pole: [-0.1, 0, 1], pied: [20, -6, 0] };
+    const genou = (cl, rot) => cl && cl.map((k, i) => (i === 3 || i === 4) ? { ...copie(k), jambes: { ...copie(k.jambes), D: copie(GEN) }, ...(rot ? { colonne: col(10, 6, 0, -28), bras: bras2({ fk: { flex: 10, abd: 80, rot: 85 }, coude: 140 }) } : {}) } : (rot ? { ...copie(k), bras: bras2({ fk: { flex: 10, abd: 80, rot: 85 }, coude: 140 }) } : copie(k)));
+    E("step-up-genou", { ...copie(su), nom: "Step-up + montée de genou", recalageDe: "step-up-genou", cles: genou(su.cles), clesFemme: genou(su.clesFemme), affiche: 0.45,
+      muscles: { p: ["quadriceps", "fessiers"], s: ["flechisseurs", "mollets"] }, erreur: su.erreur && { ...copie(su.erreur), cles: genou(su.erreur.cles), clesFemme: genou(su.erreur.clesFemme) } });
+    E("step-up-coude-genou", { ...copie(su), nom: "Step-up + coude au genou opposé (rotation)", recalageDe: "step-up-coude-genou", cles: genou(su.cles, true), clesFemme: genou(su.clesFemme, true), affiche: 0.45,
+      muscles: { p: ["quadriceps", "obliques"], s: ["fessiers", "flechisseurs"] }, erreur: undefined });
+    delete EXERCICES["step-up-coude-genou"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
