@@ -8,6 +8,11 @@ export const RECALAGE = {
     "clean-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "clean-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
     "clean-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-halteres": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "swing-kettlebell-un-bras": {"normal":[{},{},{},{},{},{}]},
     "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}
   },
   "femme": {
@@ -18,6 +23,11 @@ export const RECALAGE = {
     "clean-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "clean-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
     "clean-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-halteres": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
+    "snatch-un-bras": {"normal":[{},{},{},{},{},{},{}]},
+    "swing-kettlebell-un-bras": {"normal":[{},{},{},{},{},{}]},
     "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]}
   }
 };

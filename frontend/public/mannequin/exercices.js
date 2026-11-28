@@ -5002,6 +5002,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           : [[0, "Debout, charges le long du corps"], [0.18, "Pencher, charges à mi-cuisse"], [0.32, "Extension explosive des hanches"], [0.44, "Réception aux épaules en fléchissant"], [0.72, "Redescendre les charges"]], cles: cl });
     }
   }
+  // LOT 210 : arraché (snatch) — même départ que l'épaulé mais la charge part directement au-dessus de la tête ; swing kettlebell à un bras
+  { const haut = (k, c) => ({ ...copie(k.bras[c > 0 ? "G" : "D"]), ik: [c * 18, k.racine.p[1] + 101, k.racine.p[2] + 2], pole: [c, 0, 0] });
+    const arr = src => EXERCICES[src].cles.map((k, i) => { const n = copie(k); if (i >= 3 && i <= 5) { n.bras.G = haut(k, 1); if (n.bras.D.ik) n.bras.D = haut(k, -1); } return n; });
+    const T = [[0, "Debout, charges le long du corps"], [0.18, "Pencher, charges à mi-cuisse"], [0.32, "Extension explosive, tirer haut"], [0.44, "Recevoir bras tendu au-dessus de la tête"], [0.72, "Redescendre"]];
+    for (const [id, src, nom] of [["snatch-halteres", "clean-halteres", "Arraché aux haltères (snatch)"], ["snatch-un-bras", "clean-un-bras", "Arraché un bras (haltère)"],
+      ["snatch-kettlebells", "clean-kettlebells", "Arraché aux kettlebells"], ["snatch-kettlebell-un-bras", "clean-kettlebell-un-bras", "Arraché un bras au kettlebell"]])
+      E(id, { ...copie(EXERCICES[src]), nom, recalageDe: id, cles: arr(src), tempo: T, affiche: 0.6 });
+    const sw = EXERCICES["swing-kettlebell"], LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
+    const KB1 = { ...copie(sw.accessoires[0]), main: "G" };
+    const un = cl => cl && cl.map(k => { const n = copie(k); n.bras.G = { ...n.bras.G, ik: [2, n.bras.G.ik[1], n.bras.G.ik[2]] }; n.bras.D = copie(LIBRE); return n; });
+    E("swing-kettlebell-un-bras", { ...copie(sw), nom: "Swing kettlebell à un bras", recalageDe: "swing-kettlebell-un-bras", accessoires: [KB1], cles: un(sw.cles), clesFemme: un(sw.clesFemme), erreur: undefined });
+    delete EXERCICES["swing-kettlebell-un-bras"].erreur; if (!EXERCICES["swing-kettlebell-un-bras"].clesFemme) delete EXERCICES["swing-kettlebell-un-bras"].clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
