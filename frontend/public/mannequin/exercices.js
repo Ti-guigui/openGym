@@ -4152,6 +4152,28 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 0, 0), { ...P(0.4, 8, 6), colonne: { ...lat(8), cou: { flex: 30, lat: 2 } } }, { ...P(0.55, 8, 6), colonne: { ...lat(8), cou: { flex: 30, lat: 2 } } }, P(0.9, 0, 0)] } });
 }
 
+/* ---------- LOT 149 pour l'appli : crunch jambe tendue levée, crunch + relevé des deux jambes ---------- */
+{ // Mains derrière la tête ; 1) une jambe tendue décollée du sol pendant le crunch, 2) les jambes tendues montent en même temps que les épaules
+  const cr = EXERCICES["crunch"], k = cr.cles, c0 = EXERCICES["ciseaux-allonge"].cles[0];
+  const BRAS = th => bras2({ fk: { flex: 20 + th * 0.8, abd: 10 }, coude: 8 });   // bras tendus vers les genoux, comme le crunch (mains derrière la tête : coudes dans le sol à plat)
+  const base = { camera: copie(cr.camera), ombre: copie(cr.ombre), accessoires: copie(cr.accessoires), vue: "3/4", muscles: { p: ["abdominaux"], s: ["flechisseurs", "obliques"] } };
+  const tendue = { ik: [-12, 16, 86], pole: [0, 1, 0], pied: [0, 0, 0] };
+  const P1 = (i, t) => ({ ...copie(k[i]), t, jambes: { G: copie(k[i].jambes.G), D: copie(tendue) } });
+  E("crunch-jambe-tendue", { ...base, nom: "Crunch avec une jambe tendue levée", duree: 3, reps: 12, affiche: 0.45, recalageDe: "crunch-jambe-tendue",
+    tempo: [[0, "Une jambe tendue décollée du sol"], [0.4, "Enrouler les épaules"], [0.75, "Redescendre, la jambe reste en l'air"]],
+    cles: [P1(0, 0), P1(1, 0.4), P1(2, 0.5), P1(3, 0.95)],
+    erreur: { texte: "la nuque se casse en avant : le menton reste loin de la poitrine, c'est le ventre qui enroule le buste.", zone: ["trapezes"],
+      cles: [P1(0, 0), { ...P1(1, 0.4), colonne: col(4, 14, 40) }, { ...P1(2, 0.5), colonne: col(4, 14, 40) }, P1(3, 0.95)] } });
+  const J = f => ({ fk: { flex: f, abd: 4 }, genou: 2, cheville: 25 });
+  const P2 = (t, th, f) => ({ t, racine: { ...copie(k[0].racine), p: [0, k[0].racine.p[1] - Math.min(th, 12) / 2.4, k[0].racine.p[2]] }, colonne: col(th * 0.25, th, th * 0.4), bras: BRAS(th), jambes: { G: J(f), D: J(f) } });
+  E("crunch-releve-jambes", { ...base, nom: "Crunch avec relevé des jambes tendues", duree: 3, reps: 12, affiche: 0.45, recalageDe: "crunch-releve-jambes",
+    muscles: { p: ["abdominaux"], s: ["flechisseurs"] },
+    tempo: [[0, "Allongé, jambes tendues"], [0.4, "Épaules et jambes montent ensemble"], [0.75, "Redescendre lentement"]],
+    cles: [P2(0, 0, 10), P2(0.2, 15, 30), P2(0.4, 30, 50), P2(0.5, 30, 50), P2(0.72, 15, 30), P2(0.95, 0, 10)],
+    erreur: { texte: "le bas du dos se cambre en redescendant les jambes : plaquer les lombaires au sol, réduire l'amplitude.", zone: ["lombaires"],
+      cles: [P2(0, 0, 10), P2(0.2, 15, 30), P2(0.4, 30, 50), P2(0.5, 30, 50), P2(0.68, 15, 30), { ...P2(0.82, 0, 20), colonne: col(-8, 0, 0) }, P2(0.95, 0, 10)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

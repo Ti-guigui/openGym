@@ -201,6 +201,8 @@ const BY_ANIM = {
   'pompe-rotation': ['4859', '0664', '3964'],
   // atelier lot 148 : crunch sur le côté (+ 5250 vélo, 4354 crunch croisé, 4009 bras tendus)
   'crunch-cote': ['0707', '4812', '4787'],
+  // atelier lot 149 : crunch jambe tendue, crunch + relevé des jambes
+  'crunch-jambe-tendue': ['4331'], 'crunch-releve-jambes': ['4095'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
