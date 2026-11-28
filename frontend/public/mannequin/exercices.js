@@ -4066,6 +4066,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 0), { ...P(0.5, 35, SOUS), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 8, k0.racine.p[2]], tour: 35 } }, P(0.95, 0)] } });
 }
 
+/* ---------- LOT 143 pour l'appli : planche latérale jambe levée ---------- */
+{ // Planche latérale ; la jambe du dessus monte vers le plafond, tendue, puis redescend sans que le bassin bouge
+  const pl = EXERCICES["planche-laterale"], k0 = pl.cles[0];
+  const P = (t, abd) => ({ ...copie(k0), t, jambes: { G: copie(k0.jambes.G), D: { fk: { abd }, genou: 0 } } });
+  E("planche-laterale-jambe", { nom: "Planche latérale jambe levée", duree: 3, reps: 10, affiche: 0.4, vue: "face", recalageDe: "planche-laterale-jambe",
+    camera: copie(pl.camera), ombre: copie(pl.ombre), accessoires: copie(pl.accessoires),
+    muscles: { p: ["obliques", "fessiers"], s: ["abdominaux", "deltoides"] },
+    tempo: [[0, "Planche latérale, corps aligné"], [0.3, "Lever la jambe du dessus, tendue"], [0.7, "Redescendre lentement"]],
+    cles: [P(0, 0), P(0.3, 38), P(0.55, 38), P(0.9, 0)],
+    erreur: { texte: "le bassin s'affaisse quand la jambe monte : pousser la hanche du bas vers le haut pendant tout le mouvement.", zone: ["obliques"],
+      cles: [P(0, 0), { ...P(0.3, 38), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, { ...P(0.55, 38), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, P(0.9, 0)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
