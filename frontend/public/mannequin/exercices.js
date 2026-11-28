@@ -4079,6 +4079,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 0), { ...P(0.3, 38), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, { ...P(0.55, 38), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, P(0.9, 0)] } });
 }
 
+/* ---------- LOT 144 pour l'appli : planche latérale coude-genou ---------- */
+{ // Planche latérale, main du dessus derrière la tête ; le coude et le genou du dessus se rejoignent devant le ventre
+  const pl = EXERCICES["planche-laterale"], k0 = pl.cles[0];
+  const TETE = { fk: { flex: 10, abd: 125, rot: 30 }, coude: 140, doigts: 20 }, CRUNCH = { fk: { flex: 50, abd: 28, rot: 20 }, coude: 140, doigts: 20 };
+  const P = (t, c) => ({ ...copie(k0), t, colonne: c ? col(20, 14, 6) : copie(k0.colonne),
+    bras: { G: copie(k0.bras.G), D: copie(c ? CRUNCH : TETE) }, jambes: { G: copie(k0.jambes.G), D: c ? { fk: { flex: 75, abd: 8 }, genou: 95 } : { fk: { flex: 0, abd: 0 }, genou: 0 } } });   // flex explicite : une clé sans flex prendrait celle de la suivante
+  E("planche-laterale-coude-genou", { nom: "Planche latérale coude au genou", duree: 2.5, reps: 12, affiche: 0.4, vue: "face", recalageDe: "planche-laterale-coude-genou",
+    camera: copie(pl.camera), ombre: copie(pl.ombre), accessoires: copie(pl.accessoires),
+    muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs", "deltoides"] },
+    tempo: [[0, "Planche latérale, main derrière la tête"], [0.4, "Coude et genou se rejoignent"], [0.75, "Tendre à nouveau"]],
+    cles: [P(0, false), P(0.4, true), P(0.9, false)],
+    erreur: { texte: "le bassin tombe à chaque répétition : garder les hanches hautes, c'est le buste qui s'enroule.", zone: ["obliques"],
+      cles: [P(0, false), { ...P(0.4, true), racine: { ...copie(k0.racine), p: [k0.racine.p[0], k0.racine.p[1] - 9, k0.racine.p[2]] } }, P(0.9, false)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
