@@ -4024,6 +4024,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0, 0, 0, -4), P(0.3, -14, -10, -30), P(0.55, -14, -10, -30), P(0.9, 0, 0, -4)] } });
 }
 
+/* ---------- LOT 140 pour l'appli : squat + montée de genou alternée ---------- */
+{ // Squat, puis en remontant un genou monte vers la poitrine ; on alterne les jambes à chaque répétition
+  const sq = EXERCICES["squat"], debout = sq.cles[0], bas = sq.cles[7], MAINS = bras2({ fk: { flex: 32, abd: 16 }, coude: 100 });
+  const GENOU = { fk: { flex: 95, abd: 4 }, genou: 100, cheville: 10 };
+  const K = (t, k, genou) => ({ ...copie(k), t, bras: copie(MAINS), ...(genou ? { jambes: { ...copie(k.jambes), [genou]: copie(GENOU) } } : {}) });
+  E("squat-genou", { nom: "Squat + montée de genou alternée", duree: 4, reps: 6, affiche: 0.38, vue: "3/4", recalageDe: "squat-genou",
+    camera: copie(sq.camera), muscles: { p: ["quadriceps", "fessiers"], s: ["flechisseurs", "abdominaux"] },
+    tempo: [[0, "Descendre en squat"], [0.2, "Remonter et lever le genou droit"], [0.5, "Squat"], [0.7, "Remonter et lever le genou gauche"]],
+    cles: [K(0, debout), K(0.15, bas), K(0.28, debout), K(0.38, debout, "D"), K(0.48, debout), K(0.63, bas), K(0.76, debout), K(0.86, debout, "G"), K(0.96, debout)],
+    erreur: { texte: "le buste s'enroule vers le genou au lieu de rester droit : c'est le genou qui monte, pas les épaules qui descendent.", zone: ["lombaires"],
+      cles: [K(0, debout), K(0.15, bas), K(0.28, debout), { ...K(0.38, debout, "D"), colonne: col(20, 14, 10) }, K(0.48, debout), K(0.63, bas), K(0.76, debout), { ...K(0.86, debout, "G"), colonne: col(20, 14, 10) }, K(0.96, debout)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
