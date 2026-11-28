@@ -2,6 +2,7 @@
 export const RECALAGE = {
   "homme": {
     "abducteurs-machine": {"normal":[{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}}],"erreur":[{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":4,"ik":{"bras.G":0.8,"bras.D":0.8}},{"dy":4,"ik":{"bras.G":0.8,"bras.D":0.8}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}}]},
+    "abduction-allonge": {"normal":[{"dy":2.3},{"dy":2.3},{"dy":2.3},{"dy":2.3}]},
     "abduction-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "adducteurs-machine": {"normal":[{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":7.8,"ik":{"bras.G":4.1,"bras.D":4}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}}],"erreur":[{"dy":8,"ik":{"bras.G":2.9,"bras.D":2.9}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":6.3,"ik":{"bras.G":4.2,"bras.D":4.1}},{"dy":8,"ik":{"bras.G":2.9,"bras.D":2.9}}]},
     "adduction-allonge": {"normal":[{"dy":2.3,"ik":{"jambes.D":2.8}},{"dy":2.3,"ik":{"jambes.D":2.8}},{"dy":2.3,"ik":{"jambes.D":2.8}},{"dy":2.3,"ik":{"jambes.D":2.8}}]},
@@ -79,6 +80,7 @@ export const RECALAGE = {
     "etirement-poignets": {"normal":[{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}}],"erreur":[{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}},{"ik":{"bras.G":3.1,"bras.D":3}}]},
     "extension-dos-sol": {"normal":[{"dy":7.5},{"dy":8,"da":8,"axe":0},{"dy":8,"da":8,"axe":0},{"dy":7.5}],"erreur":[{"dy":7.5},{"dy":8,"da":8,"axe":0},{"dy":8,"da":8,"axe":0},{"dy":7.5}]},
     "extension-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "extension-hanche-ventre": {"normal":[{"dy":7},{"dy":7},{"dy":7},{"dy":7},{"dy":7}],"erreur":[{"dy":7},{"dy":7},{"dy":7},{"dy":7},{"dy":7}]},
     "extension-nuque-assis": {"normal":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}],"erreur":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}]},
     "extension-nuque-barre-assis": {"normal":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}],"erreur":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}]},
     "face-pull": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
@@ -248,6 +250,7 @@ export const RECALAGE = {
   },
   "femme": {
     "abducteurs-machine": {"normal":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}],"erreur":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":0.3,"bras.D":0.3}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}]},
+    "abduction-allonge": {"normal":[{"dy":0.3},{"dy":0.3},{"dy":0.3},{"dy":0.3}]},
     "abduction-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
     "adducteurs-machine": {"normal":[{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}}],"erreur":[{"dy":8,"ik":{"bras.G":1.7,"bras.D":1.6}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":4,"ik":{"bras.G":3.5,"bras.D":3.5}},{"dy":8,"ik":{"bras.G":1.7,"bras.D":1.6}}]},
     "adduction-allonge": {"normal":[{"dy":0.3,"ik":{"jambes.D":2.3}},{"dy":0.3,"ik":{"jambes.D":2.3}},{"dy":0.3,"ik":{"jambes.D":2.3}},{"dy":0.3,"ik":{"jambes.D":2.3}}]},
@@ -325,6 +328,7 @@ export const RECALAGE = {
     "etirement-poignets": {"normal":[{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}}],"erreur":[{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4}}]},
     "extension-dos-sol": {"normal":[{"dy":6.3},{"dy":8,"da":5.4,"axe":0},{"dy":8,"da":5.4,"axe":0},{"dy":6.3}],"erreur":[{"dy":6.3},{"dy":8,"da":5.4,"axe":0},{"dy":8,"da":5.4,"axe":0},{"dy":6.3}]},
     "extension-hanche-debout": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "extension-hanche-ventre": {"normal":[{"dy":6.3},{"dy":6.3},{"dy":6.3},{"dy":6.3},{"dy":6.3}],"erreur":[{"dy":6.3},{"dy":6.3},{"dy":6.3},{"dy":6.3},{"dy":6.3}]},
     "extension-nuque-assis": {"normal":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}],"erreur":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}]},
     "extension-nuque-barre-assis": {"normal":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}],"erreur":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}]},
     "face-pull": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},

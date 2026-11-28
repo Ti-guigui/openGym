@@ -4609,6 +4609,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       erreur: { texte: "le bas du dos se cambre au lieu des hanches qui avancent : garder les côtes basses, serrer les fessiers.", zone: ["lombaires"],
         cles: [K(0, 42, -14, 22), { ...K(0.4, 52, -4, -14), colonne: col(-20, -8, 0) }, { ...K(0.55, 52, -4, -14), colonne: col(-20, -8, 0) }, K(0.95, 42, -14, 22)] } });
   }
+  // LOT 182 : extension de hanche à plat ventre (jambe tendue alternée) ; abduction allongé sur le côté (jambe du dessus tendue)
+  { const sm = EXERCICES["superman"], k0 = sm.cles[0], FRONT = bras2({ fk: { flex: 0, abd: 10 }, coude: 2, prono: 90 });   // bras le long du corps
+    const J = f => ({ fk: { flex: f, abd: 4 }, genou: 2, cheville: -40 });
+    const P = (t, g, d) => ({ t, racine: copie(k0.racine), colonne: col(0, 0, -6), bras: copie(FRONT), jambes: { G: J(g), D: J(d) } });
+    E("extension-hanche-ventre", { ...copie(sm), nom: "Extension de hanche à plat ventre (jambe tendue alternée)", recalageDe: "extension-hanche-ventre", duree: 3, reps: 12, affiche: 0.25,
+      muscles: { p: ["fessiers"], s: ["ischios", "lombaires"] }, tempo: [[0, "À plat ventre, bras le long du corps"], [0.25, "Lever une jambe tendue, bassin au sol"], [0.5, "Changer de jambe"]],
+      cles: [P(0, 0, 0), P(0.25, -14, 0), P(0.42, 0, 0), P(0.6, 0, -14), P(0.85, 0, 0)],
+      erreur: { texte: "le bassin se décolle et tourne pour monter plus haut : garder les deux hanches au sol.", zone: ["lombaires"],
+        cles: [P(0, 0, 0), { ...P(0.25, -26, 0), racine: { ...copie(k0.racine), r: [k0.racine.r[0], 0, 10] } }, P(0.42, 0, 0), { ...P(0.6, 0, -26), racine: { ...copie(k0.racine), r: [k0.racine.r[0], 0, -10] } }, P(0.85, 0, 0)] } });
+    delete EXERCICES["extension-hanche-ventre"].clesFemme; if (EXERCICES["extension-hanche-ventre"].erreur) delete EXERCICES["extension-hanche-ventre"].erreur.clesFemme;
+    const ad = EXERCICES["adduction-allonge"], base = ad.cles[0];
+    const T = (t, a) => ({ ...copie(base), t, jambes: { G: { fk: { flex: 0, abd: 0 }, genou: 2, cheville: 10 }, D: { fk: { flex: 0, abd: a }, genou: 2, cheville: 10 } } });
+    E("abduction-allonge", { ...copie(ad), nom: "Abduction allongé sur le côté (jambe du dessus tendue)", recalageDe: "abduction-allonge",
+      muscles: { p: ["abducteurs", "fessiers"], s: ["obliques"] }, tempo: [[0, "Jambes tendues, empilées"], [0.4, "Monter la jambe du dessus"], [0.75, "Redescendre lentement"]],
+      cles: [T(0, 0), T(0.4, 38), T(0.55, 38), T(0.9, 0)], erreur: undefined });
+    delete EXERCICES["abduction-allonge"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
