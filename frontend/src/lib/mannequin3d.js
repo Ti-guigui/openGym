@@ -166,6 +166,8 @@ const BY_ANIM = {
   'tuck-jump': ['1570', '3700', '3706'],
   // atelier lot 129 : bear crawl
   'bear-crawl': ['3360', '6599'],
+  // atelier lot 130 : position du crabe
+  'crab': ['2842', '5054', '5881'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

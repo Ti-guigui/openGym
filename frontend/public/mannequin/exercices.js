@@ -3815,6 +3815,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   });
 }
 
+/* ---------- LOT 130 pour l'appli : crab (position du crabe) ---------- */
+{ // Assis en appui sur les mains derrière soi (doigts vers les pieds) et les pieds à plat, genoux pliés, fesses décollées du sol
+  const P = (t, y, pitch) => ({ t, racine: { p: [0, y, -6], r: [pitch, 0, 0] }, colonne: col(0, 0, 8),
+    bras: bras2({ ik: [17, 3, -46], pole: [0.1, 1, 0.4], main: MAIN_SOL }),
+    jambes: jambes2({ ik: [13, 4, 44], pole: [0, 1, 1], pied: PIED_PLAT(0) }) });
+  E("crab", {
+    nom: "Position du crabe", duree: 4, reps: 1, affiche: 0.4, vue: "3/4", recalageDe: "crab",
+    camera: { cible: [0, 30, 0], dist: 420, el: 10 }, ombre: [0, 0, 80, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["triceps", "fessiers"], s: ["deltoides", "ischios", "abdominaux"] },
+    tempo: [[0, "Fesses décollées, poitrine ouverte, appui mains et pieds"]],
+    cles: [P(0, 30, -62), P(0.5, 30, -62)],
+    erreur: { texte: "les fesses retombent au sol et les épaules s'enroulent : pousser dans les mains et ouvrir la poitrine.", zone: ["fessiers", "deltoides"],
+      cles: [P(0, 20, -55), P(0.5, 20, -55)] }
+  });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
