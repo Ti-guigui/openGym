@@ -4758,6 +4758,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [S(0, -4, 7), S(0.45, 2, 0), S(0.55, 2, 0), S(0.95, -4, 7)], erreur: undefined });
     for (const id of ["suspension-barre", "traction-scapulaire"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 194 : suspendu — équerre (L-sit) tenue ; battements de jambes ; tenue creuse (jambes un peu devant)
+  { const rj = EXERCICES["releve-jambes-suspendu"], bas = rj.cles[0], haut = rj.cles[1];
+    const J = f => ({ fk: { flex: f, abd: 2 }, genou: 4, cheville: -20 });
+    const K = (t, k, g, d, pitch) => ({ ...copie(k), t, racine: { ...copie(k.racine), r: [pitch, 0, 0] }, jambes: { G: J(g), D: J(d) } });
+    const base = { ...copie(rj), vue: "profil", erreur: undefined };
+    E("equerre-suspendu", { ...base, nom: "Équerre suspendu (L-sit à la barre)", recalageDe: "equerre-suspendu", duree: 8, reps: 1, affiche: 0.5,
+      tempo: [[0, "Monter les jambes tendues à l'horizontale"], [0.25, "Tenir"], [0.9, "Redescendre"]],
+      cles: [K(0, bas, 6, 6, 0), K(0.25, haut, 88, 88, -8), K(0.85, haut, 88, 88, -8), K(0.98, bas, 6, 6, 0)] });
+    E("battements-suspendu", { ...base, nom: "Battements de jambes suspendu", recalageDe: "battements-suspendu", duree: 1.4, reps: 20, affiche: 0.25,
+      tempo: [[0, "Jambes un peu devant"], [0.25, "Petits battements alternés"]],
+      cles: [K(0, bas, 30, 30, -3), K(0.25, bas, 45, 18, -3), K(0.5, bas, 30, 30, -3), K(0.75, bas, 18, 45, -3), K(0.98, bas, 30, 30, -3)] });
+    E("creux-suspendu", { ...base, nom: "Tenue creuse suspendu (hollow hold)", recalageDe: "creux-suspendu", duree: 8, reps: 1, affiche: 0.5,
+      tempo: [[0, "Bassin rentré, jambes un peu devant · tenir"]],
+      cles: [K(0, bas, 6, 6, 0), K(0.25, bas, 32, 32, -6), K(0.85, bas, 32, 32, -6), K(0.98, bas, 6, 6, 0)] });
+    for (const id of ["equerre-suspendu", "battements-suspendu", "creux-suspendu"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

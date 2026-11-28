@@ -285,6 +285,8 @@ const BY_ANIM = {
   'planche-toucher-pied': ['3814', '4023'],
   // atelier lot 193 : suspension à la barre, traction scapulaire (+ 10 ids tractions/suspendu)
   'suspension-barre': ['5055'], 'traction-scapulaire': ['0688', '11015', '4177'],
+  // atelier lot 194 : équerre, battements, tenue creuse suspendu
+  'equerre-suspendu': ['11877'], 'battements-suspendu': ['4766'], 'creux-suspendu': ['6547'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
