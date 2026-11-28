@@ -309,6 +309,8 @@ const BY_ANIM = {
   // atelier lot 206 : marches chargées
   'marche-fermier': ['2133', '2917'], 'marche-fermier-kettlebells': ['3576', '4528'], 'marche-valise': ['2910', '5099'],
   'marche-bras-tete': ['2913', '4244'], 'marche-un-bras-tete': ['3548', '9697'], 'marche-goblet': ['2916'],
+  // atelier lot 207 : marches barre, trap bar, haut/bas
+  'marche-barre-tete': ['2914'], 'marche-trap-bar': ['2912'], 'marche-haut-bas': ['2911'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],

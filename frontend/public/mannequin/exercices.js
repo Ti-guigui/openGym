@@ -4930,7 +4930,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("mollets-ane", { ...base, nom: "Mollets en appui penché (donkey calf raise)", recalageDe: "mollets-ane", cles: [K(0, 0), K(0.3, 1), K(0.5, 1), K(0.8, 0), K(0.98, 0)] });
     E("mollets-ane-une-jambe", { ...base, nom: "Mollets en appui penché, une jambe", recalageDe: "mollets-ane-une-jambe", cles: [K(0, 0, 1), K(0.3, 1, 1), K(0.5, 1, 1), K(0.8, 0, 1), K(0.98, 0, 1)] });
   }
-  // LOT 207 : marches chargées sur place (farmer's walk) — poids le long du corps, valise (un côté), au-dessus de la tête (deux bras / un bras), goblet
+  // LOT 206 : marches chargées sur place (farmer's walk) — poids le long du corps, valise (un côté), au-dessus de la tête (deux bras / un bras), goblet
   { const MAIN = { doigts: 88, phal: 95, pouce: 80 };
     const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const pied = (x, up) => ({ ik: [x, up ? 30 : 8, up ? 20 : 3], pole: [Math.sign(x) * 0.2, 0, 1], pied: [up ? -10 : 0, Math.sign(x) * 6, 0] });
@@ -4949,6 +4949,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       ["marche-un-bras-tete", "Marche un bras tendu au-dessus de la tête", HAUT, LIBRE, -3, [{ type: "haltere", main: "G" }], ["deltoides", "obliques"]],
       ["marche-goblet", "Marche goblet (kettlebell contre la poitrine)", GOB, GOB, 0, [KB("2")], ["abdominaux", "biceps"]] ];
     for (const [id, nom, G, D, lat, acc, p] of V) E(id, { ...base, nom, recalageDe: id, accessoires: acc, muscles: { p, s: ["abdominaux", "mollets"] }, cles: cycle(G, D, lat) });
+  }
+  // LOT 207 : marches chargées (suite) — barre au-dessus de la tête, trap bar, un haltère en haut et un en bas
+  { const mf = EXERCICES["marche-fermier"], MAIN = { doigts: 88, phal: 95, pouce: 80 };
+    const avecBras = (G, D) => mf.cles.map(k => ({ ...copie(k), bras: { G: { ...copie(G), ...MAIN }, D: { ...copie(D), ...MAIN } } }));
+    const v = (id, nom, cles, acc, p) => E(id, { ...copie(mf), nom, recalageDe: id, cles, accessoires: acc, muscles: { p, s: ["abdominaux", "mollets"] } });
+    v("marche-barre-tete", "Marche barre tenue au-dessus de la tête", avecBras({ ik: [30, 198, 2], pole: [1, 0, 0], paume: [0, 0, 1] }, { ik: [-30, 198, 2], pole: [-1, 0, 0], paume: [0, 0, 1] }),
+      [{ type: "barre-olympique", main: "2" }], ["deltoides", "trapezes"]);
+    v("marche-trap-bar", "Marche du fermier à la trap bar", avecBras({ ik: [29, 78, 2], pole: [0.2, 0, -1], paume: [-1, 0, 0] }, { ik: [-29, 78, 2], pole: [-0.2, 0, -1], paume: [1, 0, 0] }),
+      [{ type: "barre-olympique", main: "2", hex: true }], ["trapezes", "avant-bras"]);
+    v("marche-haut-bas", "Marche un haltère en haut, un en bas", avecBras({ ik: [18, 200, 2], pole: [1, 0, 0] }, { ik: [-30, 78, 2], pole: [-0.2, 0, -1], hausse: 0 }),
+      [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }], ["deltoides", "obliques"]);
   }
 }
 
