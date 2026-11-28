@@ -5015,6 +5015,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("swing-kettlebell-un-bras", { ...copie(sw), nom: "Swing kettlebell à un bras", recalageDe: "swing-kettlebell-un-bras", accessoires: [KB1], cles: un(sw.cles), clesFemme: un(sw.clesFemme), erreur: undefined });
     delete EXERCICES["swing-kettlebell-un-bras"].erreur; if (!EXERCICES["swing-kettlebell-un-bras"].clesFemme) delete EXERCICES["swing-kettlebell-un-bras"].clesFemme;
   }
+  // LOT 211 : moulin chargé — haltère / kettlebell tenu bras tendu au-dessus de la tête ; double (une charge en haut, une en bas) ; moulin bas (charge dans la main basse)
+  { const mo = EXERCICES["moulin"], MAIN = { doigts: 88, phal: 95, pouce: 80 };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const tient = (cl, G, D) => cl && cl.map(k => { const n = copie(k); if (G) n.bras.G = { ...n.bras.G, ...MAIN }; if (D) n.bras.D = { ...n.bras.D, ...MAIN }; return n; });
+    for (const [id, nom, G, D, acc] of [["moulin-haltere", "Moulin (windmill) haltère au-dessus de la tête", 1, 0, [{ type: "haltere", main: "G" }]],
+      ["moulin-kettlebell", "Moulin (windmill) au kettlebell", 1, 0, [KB("G")]], ["moulin-double-kettlebell", "Moulin double (un kettlebell en haut, un en bas)", 1, 1, [KB("G"), KB("D")]],
+      ["moulin-bas-haltere", "Moulin bas (haltère dans la main basse)", 0, 1, [{ type: "haltere", main: "D" }]]]) {
+      E(id, { ...copie(mo), nom, recalageDe: id, accessoires: acc, cles: tient(mo.cles, G, D), clesFemme: tient(mo.clesFemme, G, D), erreur: undefined });
+      delete EXERCICES[id].erreur; if (!EXERCICES[id].clesFemme) delete EXERCICES[id].clesFemme; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

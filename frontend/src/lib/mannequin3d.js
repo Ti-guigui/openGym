@@ -318,6 +318,8 @@ const BY_ANIM = {
   'clean-developpe-halteres': ['3400', '4377', '4439', '4740'], 'clean-developpe-un-bras': ['2732'], 'clean-developpe-kettlebell-un-bras': ['4531', '5855', '0537', '4542'],
   // atelier lot 210 : arrachés, swing un bras
   'snatch-halteres': ['10044'], 'snatch-un-bras': ['3888', '6152'], 'snatch-kettlebells': ['0529'], 'snatch-kettlebell-un-bras': ['0542', '4532'], 'swing-kettlebell-un-bras': ['1568', '4527'],
+  // atelier lot 211 : moulins chargés
+  'moulin-haltere': ['4888', '4901'], 'moulin-kettlebell': ['0554', '0517'], 'moulin-double-kettlebell': ['0530'], 'moulin-bas-haltere': ['4746'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
