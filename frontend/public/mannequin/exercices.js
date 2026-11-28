@@ -4474,6 +4474,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: rep(dk.cles), clesFemme: rep(dk.clesFemme), erreur: dk.erreur && { ...copie(dk.erreur), texte: "le bassin bascule du côté de la jambe levée : garder les hanches à la même hauteur.", cles: rep(dk.erreur.cles), clesFemme: rep(dk.erreur.clesFemme) } });
     }
   }
+  // LOT 172 : coups de pied d'arts martiaux en garde — latéral et front snap (genou armé puis détente)
+  { const sq = EXERCICES["squat"], debout = sq.cles[0], GARDE = bras2({ fk: { flex: 35, abd: 18 }, coude: 128 });
+    const K = (t, jD, rz = 0) => { const n = { ...copie(debout), t, bras: copie(GARDE), racine: { ...copie(debout.racine), r: [0, 0, rz] } }; if (jD) n.jambes = { ...copie(debout.jambes), D: jD }; return n; };
+    const ARME_L = { fk: { flex: 70, abd: 30 }, genou: 110, cheville: 10 }, LAT = { fk: { flex: 10, abd: 88 }, genou: 4, cheville: 10 };
+    const ARME_F = { fk: { flex: 85, abd: 4 }, genou: 115, cheville: 10 }, FRONT = { fk: { flex: 80, abd: 4 }, genou: 4, cheville: -20 };
+    const base = { ...copie(sq), duree: 2.5, reps: 10, erreur: undefined, muscles: { p: ["fessiers", "abducteurs", "flechisseurs"], s: ["abdominaux", "quadriceps"] } };
+    E("coup-pied-lateral", { ...base, nom: "Coup de pied latéral (en garde)", recalageDe: "coup-pied-lateral", vue: "face", affiche: 0.4,
+      tempo: [[0, "En garde"], [0.25, "Armer le genou"], [0.4, "Détendre la jambe sur le côté, talon en avant"], [0.6, "Réarmer puis reposer"]],
+      cles: [K(0), K(0.25, copie(ARME_L), -8), K(0.4, copie(LAT), -18), K(0.5, copie(LAT), -18), K(0.65, copie(ARME_L), -8), K(0.95)] });
+    E("coup-pied-front", { ...base, nom: "Coup de pied avant fouetté (front snap kick)", recalageDe: "coup-pied-front", vue: "profil", affiche: 0.4,
+      tempo: [[0, "En garde"], [0.25, "Monter le genou"], [0.4, "Détendre la jambe vers l'avant"], [0.6, "Ramener le pied, reposer"]],
+      cles: [K(0), K(0.25, copie(ARME_F)), K(0.4, copie(FRONT)), K(0.5, copie(FRONT)), K(0.65, copie(ARME_F)), K(0.95)] });
+    for (const id of ["coup-pied-lateral", "coup-pied-front"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
