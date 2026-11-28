@@ -153,7 +153,7 @@ const BY_ANIM = {
   // atelier lot 95 : planche appui haut
   'planche-tape-epaule': ['3699'], 'planche-lever-bras': ['1440', '2894', '2895'],
   // atelier lot 100 : abduction de hanche debout
-  'abduction-hanche-debout': ['0790', '0791', '1427', '3929', '2767', '3853'],
+  'abduction-hanche-debout': ['0710', '0790', '0791', '1427', '3929', '2767', '3853'],
   // atelier lot 101 : hanche debout
   'adduction-hanche-debout': ['2768', '5169', '4029'], 'extension-hanche-debout': ['0792', '2737', '2769', '9324', '0901', '2286'], 'flexion-hanche-debout': ['2770', '1507'],
   // atelier lot 103 : soulevé une jambe
@@ -180,6 +180,8 @@ const BY_ANIM = {
   'grenouille': ['6292'],
   // atelier lot 136 : étirement du scorpion
   'scorpion': ['4631'],
+  // atelier lot 137 : T au sol, pont jambes tendues
+  't-sol': ['3225'], 'pont-jambes-tendues': ['4255'],
   // atelier lot 108 : donkey kick (quadrupède)
   'donkey-kick': ['3034', '6316'],
   // atelier lot 109 : flexion latérale bras le long

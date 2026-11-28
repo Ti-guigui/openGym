@@ -3933,6 +3933,30 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       ...tenue(P(0, null), { ...P(35, [34, 14, -30]), colonne: col(0, 0, -4, -24) }) } });
 }
 
+/* ---------- LOT 137 pour l'appli : T au sol (à plat ventre), pont jambes tendues ---------- */
+{ // T au sol : à plat ventre, bras en croix, pouces vers le haut ; on serre les omoplates pour décoller les bras
+  const sm = EXERCICES["superman"].cles[0];
+  const P = (t, flex) => ({ t, racine: copie(sm.racine), colonne: col(0, 0, -4), bras: bras2({ fk: { flex, abd: 86 }, coude: 4, prono: 90 }), jambes: copie(sm.jambes) });
+  E("t-sol", { nom: "T au sol (bras en croix, à plat ventre)", duree: 3, reps: 12, affiche: 0.45, vue: "3/4", recalageDe: "t-sol",
+    camera: { cible: [0, 20, 0], dist: 400, el: 26 }, ombre: [0, 0, 170, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["trapezes", "deltoides"], s: ["dorsaux", "lombaires"] },
+    tempo: [[0, "Front près du sol, pouces vers le haut"], [0.3, "Serrer les omoplates, décoller les bras"], [0.7, "Reposer doucement"]],
+    cles: [P(0, 0), P(0.3, -22), P(0.55, -22), P(0.9, 0)],
+    erreur: { texte: "la tête et le buste se relèvent pour monter les bras : ce sont les lombaires qui travaillent, pas le haut du dos.", zone: ["lombaires", "trapezes"],
+      cles: [P(0, 0), { ...P(0.3, -22), colonne: col(-14, -10, -20) }, { ...P(0.55, -22), colonne: col(-14, -10, -20) }, P(0.9, 0)] } });
+}
+{ // Pont jambes tendues : sur le dos, talons au sol jambes tendues, bras le long du corps ; le bassin monte jusqu'à l'alignement épaules-talons
+  const P = (t, y, pitch) => ({ t, racine: { p: [0, y, 0], r: [pitch, 0, 0] }, colonne: col(0, 0, 0),
+    bras: bras2({ ik: [22, 3, -24], pole: [1, 0, 0], main: MAIN_SOL }), jambes: jambes2({ ik: [12, 6, 84], pole: [0, 1, 0], pied: [-20, 0, 0] }) });
+  E("pont-jambes-tendues", { nom: "Pont fessier jambes tendues", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "pont-jambes-tendues",
+    camera: { cible: [0, 20, 15], dist: 400, el: 8 }, ombre: [0, 10, 80, 200], accessoires: [{ type: "tapis", p0: [0, 0, 10] }],
+    muscles: { p: ["fessiers", "ischios"], s: ["lombaires", "mollets"] },
+    tempo: [[0, "Talons au sol, jambes tendues"], [0.3, "Pousser dans les talons, monter le bassin"], [0.7, "Redescendre lentement"]],
+    cles: [P(0, 13.5, -95), P(0.3, 28, -112), P(0.55, 28, -112), P(0.9, 13.5, -95)],
+    erreur: { texte: "le bassin monte trop haut et le bas du dos se cambre : s'arrêter à l'alignement épaules-hanches-talons.", zone: ["lombaires"],
+      cles: [P(0, 13.5, -95), { ...P(0.3, 32, -108), colonne: col(-18, -6, 0) }, { ...P(0.55, 32, -108), colonne: col(-18, -6, 0) }, P(0.9, 13.5, -95)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
