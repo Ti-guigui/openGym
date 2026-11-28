@@ -4320,6 +4320,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: hb(b.cles), erreur: b.erreur && { ...copie(b.erreur), cles: hb(b.erreur.cles) } });
     delete EXERCICES[id].clesFemme; if (EXERCICES[id].erreur) delete EXERCICES[id].erreur.clesFemme;
   }
+  // LOT 160 : fente arrière puis la jambe arrière revient en genou haut / en coup de pied tendu (cibles du pied en coordonnées du monde)
+  { const fa = EXERCICES["fente-arriere"], c = fa.cles;
+    const LEVE = { genou: s => ({ ik: [s * 13, 44, 24], pole: [0, 0.3, 1], pied: [20, s * 6, 0] }), pied: s => ({ ik: [s * 13, 62, 78], pole: [0, 1, 0.2], pied: [-20, s * 6, 0] }) };
+    const avec = (k, t, cote, type) => ({ ...copie(k), t, bras: copie(k.bras), jambes: { ...copie(k.jambes), [cote]: LEVE[type](cote === "G" ? 1 : -1) } });
+    const debout = c[0];
+    for (const [id, nom, type, ids] of [["fente-arriere-genou", "Fente arrière + genou haut", "genou"], ["fente-arriere-coup-pied", "Fente arrière + coup de pied avant", "pied"]]) {
+      const cles = [...c.slice(0, 13).map(copie), avec(debout, 0.455, "D", type), ...c.slice(13).map(copie), avec(debout, 0.955, "G", type)];
+      cles.sort((a, b) => a.t - b.t);
+      E(id, { ...copie(fa), nom, recalageDe: id, affiche: 0.455, cles, muscles: { p: ["quadriceps", "fessiers"], s: ["flechisseurs", "ischios", "abdominaux"] },
+        tempo: [[0, "Reculer une jambe, descendre"], [0.36, "Remonter et ramener la jambe devant"], [0.5, "Autre jambe"], [0.86, "Remonter et ramener la jambe devant"]],
+        erreur: undefined });
+      delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur;
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

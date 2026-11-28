@@ -221,6 +221,8 @@ const BY_ANIM = {
   'pont-table-jack': ['10057'], 'fente-basse-bras-haut': ['6007', '6008', '6618'],
   // atelier lot 159 : fentes bras tendus au-dessus de la tête
   'fente-avant-bras-haut': ['9611', '3702'], 'fente-arriere-bras-haut': ['6551'],
+  // atelier lot 160 : fente arrière + genou haut / coup de pied
+  'fente-arriere-genou': ['3952', '3655'], 'fente-arriere-coup-pied': ['0676', '3966'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
