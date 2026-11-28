@@ -4746,6 +4746,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [P(0), P(0.12, "D", 24, 6), P(0.25, "D", 38, 0), P(0.37, "D", 24, 6), P(0.5), P(0.62, "G", 24, 6), P(0.75, "G", 38, 0), P(0.87, "G", 24, 6), P(0.98)], erreur: undefined });
     delete EXERCICES["planche-toucher-pied"].clesFemme; delete EXERCICES["planche-toucher-pied"].erreur;
   }
+  // LOT 193 : suspension passive à la barre (tenue) ; traction scapulaire (épaules qui descendent, corps qui monte de quelques cm)
+  { const rg = EXERCICES["releve-genoux-suspendu"], b = rg.cles[0];
+    const S = (t, dy, h) => { const n = { ...copie(b), t, racine: { ...copie(b.racine), p: [b.racine.p[0], b.racine.p[1] + dy, b.racine.p[2]] } };
+      for (const c of ["G", "D"]) n.bras[c] = { ...n.bras[c], hausse: h }; return n; };
+    E("suspension-barre", { ...copie(rg), nom: "Suspension à la barre (bras tendus)", recalageDe: "suspension-barre", vue: "face", duree: 8, reps: 1, affiche: 0.5,
+      muscles: { p: ["avant-bras", "dorsaux"], s: ["deltoides"] }, tempo: [[0, "Suspendu, bras tendus, corps relâché"]],
+      cles: [S(0, 0, 6), S(0.5, -0.5, 6), S(0.98, 0, 6)], erreur: undefined });
+    E("traction-scapulaire", { ...copie(rg), nom: "Traction scapulaire (épaules qui descendent)", recalageDe: "traction-scapulaire", vue: "face", duree: 2.5, reps: 12, affiche: 0.45,
+      muscles: { p: ["dorsaux", "trapezes"], s: ["avant-bras"] }, tempo: [[0, "Suspendu, épaules aux oreilles"], [0.45, "Tirer les épaules vers le bas, bras tendus"], [0.75, "Relâcher"]],
+      cles: [S(0, -4, 7), S(0.45, 2, 0), S(0.55, 2, 0), S(0.95, -4, 7)], erreur: undefined });
+    for (const id of ["suspension-barre", "traction-scapulaire"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
