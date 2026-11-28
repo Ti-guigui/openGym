@@ -4511,6 +4511,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [K(0), K(0.12, "D", GEN), K(0.25, "D", TAL), K(0.32, "D", MI(-1)), K(0.39), K(0.5), K(0.62, "G", GEN), K(0.75, "G", TAL), K(0.82, "G", MI(1)), K(0.89), K(0.98)], erreur: undefined });
     delete EXERCICES["genou-talon"].clesFemme; delete EXERCICES["genou-talon"].erreur;
   }
+  // LOT 175 : fente sautée — fente basse, saut, les jambes s'inversent en l'air, réception en fente de l'autre côté (cibles des pieds en coordonnées du monde)
+  { const BRAS = (g) => ({ G: { fk: { flex: g ? 40 : -20, abd: 12 }, coude: 70 }, D: { fk: { flex: g ? -20 : 40, abd: 12 }, coude: 70 } });
+    const avant = s => ({ ik: [s * 12, 8, 34], pole: [s * 0.2, 0, 1], pied: [0, s * 6, 0] }), arriere = s => ({ ik: [s * 12, 17, -42], pole: [0, -0.2, 1], pied: [70, s * 4, 0] });
+    const bas = (t, gAvant) => ({ t, racine: { p: [0, 62, -2], r: [6, 0, 0] }, colonne: col(0, 0, 0), bras: BRAS(!gAvant),
+      jambes: { G: gAvant ? avant(1) : arriere(1), D: gAvant ? arriere(-1) : avant(-1) } });
+    const air = t => ({ t, racine: { p: [0, 104, 0], r: [2, 0, 0] }, colonne: col(0, 0, 0), bras: BRAS(true),
+      jambes: { G: { ik: [12, 30, 6], pole: [0.2, 0, 1], pied: [30, 6, 0] }, D: { ik: [-12, 30, -6], pole: [-0.2, 0, 1], pied: [30, -6, 0] } } });
+    E("fente-sautee", { nom: "Fente sautée (changement de jambe en l'air)", duree: 1.8, reps: 12, affiche: 0.02, vue: "profil", recalageDe: "fente-sautee",
+      camera: { cible: [0, 75, 0], dist: 460, el: 6 }, ombre: [0, 0, 80, 120], muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "mollets"] },
+      tempo: [[0, "Fente basse"], [0.25, "Sauter, inverser les jambes"], [0.5, "Réception en fente, autre jambe devant"]],
+      cles: [bas(0, true), air(0.25), bas(0.5, false), air(0.75), bas(0.98, true)] });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
