@@ -4292,6 +4292,27 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     cles: [assis(0), table(0.35), table(0.55), assis(0.9)],
     erreur: { texte: "la tête part en arrière et le bassin reste bas : regarder le plafond, pousser les hanches jusqu'à l'horizontale.", zone: ["fessiers", "trapezes"],
       cles: [assis(0), P(0.35, 36, -3, -74, col(0, 0, -20)), P(0.55, 36, -3, -74, col(0, 0, -20)), assis(0.9)] } });
+  // LOT 158 : pont en table avec écart des pieds (petits sauts)
+  const PJ = (t, x, dy = 0) => { const k = table(t); k.jambes = jambes2({ ik: [x, 5 + dy, 42], pole: [x / 40, 1, 1], pied: PIED_PLAT(0) }); return k; };
+  E("pont-table-jack", { nom: "Pont en table avec écart des pieds", duree: 1.6, reps: 16, affiche: 0.5, vue: "face", recalageDe: "pont-table-jack",
+    camera: { cible: [0, 30, 10], dist: 420, el: 10 }, ombre: [0, 0, 90, 190], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+    muscles: { p: ["fessiers", "triceps"], s: ["adducteurs", "deltoides", "abdominaux"] },
+    tempo: [[0, "Bassin haut, pieds serrés"], [0.5, "Les pieds s'écartent, le bassin reste haut"]],
+    cles: [PJ(0, 13), PJ(0.25, 22, 4), PJ(0.5, 32), PJ(0.75, 22, 4), PJ(0.98, 13)],
+    erreur: { texte: "le bassin retombe à chaque écart : serrer les fessiers pour garder la table.", zone: ["fessiers"],
+      cles: [PJ(0, 13), { ...PJ(0.5, 32), racine: { p: [0, 40, -2], r: [-76, 0, 0] } }, PJ(0.98, 13)] } });
+}
+
+/* ---------- LOT 158 pour l'appli : fente basse bras levés (genou arrière au sol) ---------- */
+{ // Comme l'étirement des fléchisseurs (genou au sol), bras tendus au-dessus de la tête ; le bassin avance doucement
+  const ef = EXERCICES["etirement-flechisseurs"];
+  const HAUT = bras2({ fk: { flex: 170, abd: 12 }, coude: 4 });
+  const up = cles => cles.map(k => ({ ...copie(k), bras: copie(HAUT), colonne: col(-8, -4, -4) }));
+  E("fente-basse-bras-haut", { ...copie(ef), nom: "Fente basse bras levés (genou arrière au sol)", recalageDe: "fente-basse-bras-haut",
+    muscles: { p: ["flechisseurs"], s: ["quadriceps", "fessiers", "deltoides"] },
+    tempo: [[0, "Genou arrière au sol, bras au-dessus de la tête"], [0.4, "Avancer le bassin, poitrine haute · tenir"], [0.75, "Revenir doucement"]],
+    cles: up(ef.cles), erreur: ef.erreur && { ...copie(ef.erreur), cles: up(ef.erreur.cles) } });
+  delete EXERCICES["fente-basse-bras-haut"].clesFemme; if (EXERCICES["fente-basse-bras-haut"].erreur) delete EXERCICES["fente-basse-bras-haut"].erreur.clesFemme;
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

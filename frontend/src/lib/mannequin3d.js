@@ -217,6 +217,8 @@ const BY_ANIM = {
   'pont-marche': ['3561'], 'pont-jambe-verticale': ['2474', '2863'],
   // atelier lot 157 : pont en table
   'pont-table': ['4800'],
+  // atelier lot 158 : pont en table jack, fente basse bras levés
+  'pont-table-jack': ['10057'], 'fente-basse-bras-haut': ['6007', '6008', '6618'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
