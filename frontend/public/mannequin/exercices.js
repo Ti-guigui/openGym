@@ -4977,6 +4977,31 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       ["thruster-un-bras-kettlebell", "Thruster un bras (kettlebell)", 1, [KB("G")]]]) {
       E(id, { ...base, nom, recalageDe: id, cles: cles(un), accessoires: acc }); delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 209 : épaulé (clean) — suspension mi-cuisse, extension explosive, réception en quart de squat, charge aux épaules ; variante épaulé + développé ; deux bras / un bras ; haltères / kettlebell
+  { const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
+    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
+    const POS = { cote: (c, y, z) => ({ ik: [c * 29, 78, 3], pole: [c * 0.2, 0, -1] }), hang: (c, y, z) => ({ ik: [c * 23, y - 30, z + 27], pole: [c * 0.3, 0, -1] }),
+      tire: (c, y, z) => ({ ik: [c * 25, y + 4, z + 19], pole: [c, 1, -0.3] }), rack: (c, y, z) => ({ ik: [c * 22, y + 44, z + 23], pole: [c, -1, 0.3] }),
+      haut: (c, y, z) => ({ ik: [c * 18, y + 101, z + 2], pole: [c, 0, 0] }) };
+    const R = { debout: [[0, 99, 0], 0, col(0, 0, 0)], hang: [[0, 93, -9], 30, col(2, 2, -10)], ext: [[0, 100, 0], -4, col(-4, -2, 0)], recep: [[0, 86, -6], 10, col(0, 0, 0)] };
+    const K = (t, r, pos, un) => { const [p, pitch, cl] = R[r]; const f = POS[pos];
+      return { t, racine: { p: [...p], r: [pitch, 0, 0] }, colonne: copie(cl), bras: { G: { ...f(1, p[1], p[2]), ...MAIN }, D: un ? copie(LIBRE) : { ...f(-1, p[1], p[2]), ...MAIN } }, jambes: copie(PIEDS) }; };
+    const seq = (un, dev) => dev
+      ? [K(0, "debout", "cote", un), K(0.12, "hang", "hang", un), K(0.22, "ext", "tire", un), K(0.3, "recep", "rack", un), K(0.42, "debout", "rack", un), K(0.58, "debout", "haut", un), K(0.66, "debout", "haut", un), K(0.78, "debout", "rack", un), K(0.98, "debout", "cote", un)]
+      : [K(0, "debout", "cote", un), K(0.18, "hang", "hang", un), K(0.32, "ext", "tire", un), K(0.44, "recep", "rack", un), K(0.6, "debout", "rack", un), K(0.72, "debout", "rack", un), K(0.98, "debout", "cote", un)];
+    const H2 = [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }], H1 = [{ type: "haltere", main: "G" }];
+    const V = [["clean-halteres", "Épaulé aux haltères (clean)", 0, 0, H2], ["clean-un-bras", "Épaulé un bras (haltère)", 1, 0, H1], ["clean-kettlebells", "Épaulé aux kettlebells", 0, 0, [KB("G"), KB("D")]],
+      ["clean-kettlebell-un-bras", "Épaulé un bras au kettlebell", 1, 0, [KB("G")]], ["clean-developpe-halteres", "Épaulé + développé aux haltères (clean and press)", 0, 1, H2],
+      ["clean-developpe-un-bras", "Épaulé + développé un bras (haltère)", 1, 1, H1], ["clean-developpe-kettlebell-un-bras", "Épaulé + développé un bras au kettlebell", 1, 1, [KB("G")]]];
+    for (const [id, nom, un, dev, acc] of V) {
+      const cl = seq(un, dev);
+      E(id, { nom, duree: dev ? 4 : 3, reps: 10, affiche: dev ? 0.6 : 0.44, vue: "3/4", recalageDe: id, camera: { cible: [0, 120, 0], dist: 540, el: 6 }, ombre: [0, 0, 60, 60], accessoires: acc,
+        muscles: { p: ["fessiers", "trapezes", "deltoides"], s: ["quadriceps", "lombaires"] },
+        tempo: dev ? [[0, "Debout, charges le long du corps"], [0.12, "Pencher, charges à mi-cuisse"], [0.22, "Extension explosive"], [0.3, "Réception aux épaules"], [0.5, "Pousser au-dessus de la tête"], [0.78, "Redescendre"]]
+          : [[0, "Debout, charges le long du corps"], [0.18, "Pencher, charges à mi-cuisse"], [0.32, "Extension explosive des hanches"], [0.44, "Réception aux épaules en fléchissant"], [0.72, "Redescendre les charges"]], cles: cl });
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

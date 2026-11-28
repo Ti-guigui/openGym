@@ -313,6 +313,9 @@ const BY_ANIM = {
   'marche-barre-tete': ['2914'], 'marche-trap-bar': ['2912'], 'marche-haut-bas': ['2911'],
   // atelier lot 208 : thrusters
   'thruster-halteres': ['2968', '2969'], 'thruster-kettlebells': ['0550'], 'thruster-un-bras': ['4540'], 'thruster-un-bras-kettlebell': ['4541', '4518'],
+  // atelier lot 209 : épaulés
+  'clean-halteres': ['0295', '4449', '4889', '4739'], 'clean-un-bras': ['5101'], 'clean-kettlebells': ['0552'], 'clean-kettlebell-un-bras': ['0535', '4530', '4543', '1567', '1565'],
+  'clean-developpe-halteres': ['3400', '4377', '4439', '4740'], 'clean-developpe-un-bras': ['2732'], 'clean-developpe-kettlebell-un-bras': ['4531', '5855', '0537', '4542'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
