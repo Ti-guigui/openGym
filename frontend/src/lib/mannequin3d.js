@@ -293,6 +293,9 @@ const BY_ANIM = {
   'traction-equerre': ['3418'], 'traction-archer': ['3293'],
   // atelier lot 197 : Y à plat ventre, toucher de talons (+ 6 ids)
   'y-sol': ['6350'], 'toucher-talons': ['0006'],
+  // atelier lot 198 : boxe dans le vide
+  'boxe-jab': ['2272', '4582', '4589'], 'boxe-direct': ['2273', '4583', '4591'], 'boxe-crochet-gauche': ['2271'], 'boxe-crochet-droit': ['3171', '4584', '4592'],
+  'boxe-uppercut-droit': ['2274', '4593'], 'boxe-uppercut-gauche': ['2275', '4590'], 'boxe-jab-direct': ['3531'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

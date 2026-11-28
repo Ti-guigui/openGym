@@ -4819,6 +4819,28 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [H(0, 0), H(0.25, 18), H(0.5, 0), H(0.75, -18), H(0.98, 0)], erreur: undefined });
     delete EXERCICES["toucher-talons"].clesFemme; delete EXERCICES["toucher-talons"].erreur;
   }
+  // LOT 198 : boxe dans le vide — garde (pied gauche devant, poings au menton) et coups : jab, direct, crochets, uppercuts, jab-direct (poings en cibles)
+  { const PIEDS = { G: { ik: [12, 8, 14], pole: [0.2, 0, 1], pied: [0, 12, 0] }, D: { ik: [-14, 8, -16], pole: [-0.2, 0, 1], pied: [20, -20, 0] } };
+    const POING = { doigts: 90, phal: 100, pouce: 80 };
+    const gG = { ik: [11, 146, 24], pole: [0.6, -1, -0.2], ...POING }, gD = { ik: [-9, 144, 20], pole: [-0.6, -1, -0.2], ...POING };
+    const P = (t, G, D, rot = 0, dz = 0) => ({ t, racine: { p: [0, 92, 0 + dz], r: [4, 0, 0] }, colonne: col(0, 2, 0, rot), bras: { G: { ...copie(gG), ...G }, D: { ...copie(gD), ...D } }, jambes: copie(PIEDS) });
+    const coups = {
+      jab: [P(0, {}, {}), P(0.18, { ik: [10, 146, 64], pole: [0.3, -1, 0] }, {}, -8, 3), P(0.36, {}, {}), P(0.98, {}, {})],
+      direct: [P(0, {}, {}), P(0.2, {}, { ik: [2, 146, 66], pole: [-0.3, -1, 0] }, 28, 4), P(0.4, {}, {}), P(0.98, {}, {})],
+      "crochet-gauche": [P(0, {}, {}), P(0.2, { ik: [-2, 142, 46], pole: [1, 0.15, -0.3] }, {}, -30), P(0.4, {}, {}), P(0.98, {}, {})],
+      "crochet-droit": [P(0, {}, {}), P(0.2, {}, { ik: [4, 142, 46], pole: [-1, 0.15, -0.3] }, 30), P(0.4, {}, {}), P(0.98, {}, {})],
+      "uppercut-droit": [P(0, {}, {}), P(0.12, {}, { ik: [-8, 118, 26], pole: [-0.5, -1, 0] }, 10), P(0.26, {}, { ik: [-2, 150, 38], pole: [-0.5, -1, 0] }, 24), P(0.42, {}, {}), P(0.98, {}, {})],
+      "uppercut-gauche": [P(0, {}, {}), P(0.12, { ik: [8, 118, 28], pole: [0.5, -1, 0] }, {}, -10), P(0.26, { ik: [2, 150, 40], pole: [0.5, -1, 0] }, {}, -24), P(0.42, {}, {}), P(0.98, {}, {})],
+      "jab-direct": [P(0, {}, {}), P(0.15, { ik: [10, 146, 64], pole: [0.3, -1, 0] }, {}, -8, 3), P(0.3, {}, {}), P(0.45, {}, { ik: [2, 146, 66], pole: [-0.3, -1, 0] }, 28, 4), P(0.6, {}, {}), P(0.98, {}, {})] };
+    const noms = { jab: "Boxe : jab (bras avant)", direct: "Boxe : direct du bras arrière (cross)", "crochet-gauche": "Boxe : crochet gauche", "crochet-droit": "Boxe : crochet droit",
+      "uppercut-droit": "Boxe : uppercut droit", "uppercut-gauche": "Boxe : uppercut gauche", "jab-direct": "Boxe : jab + direct (enchaînement)" };
+    for (const [k, cles] of Object.entries(coups)) {
+      const id = "boxe-" + k;
+      const frappe = k.startsWith("uppercut") ? cles[2].t : cles[1].t;
+      E(id, { nom: noms[k], duree: 1.6, reps: 20, affiche: frappe, vue: "3/4", recalageDe: id, camera: { cible: [0, 110, 10], dist: 420, el: 6 }, ombre: [0, 0, 70, 80],
+        muscles: { p: ["deltoides", "obliques"], s: ["pectoraux", "triceps", "mollets"] }, tempo: [[0, "En garde, poings au menton"], [cles[1].t, "Frapper, puis revenir en garde"]], cles });
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
