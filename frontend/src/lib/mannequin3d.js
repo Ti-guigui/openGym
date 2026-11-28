@@ -242,11 +242,11 @@ const BY_ANIM = {
   // atelier lot 169 : squat thrust, demi-squat + pointe des pieds
   'squat-thrust': ['3705'], 'squat-mollets': ['4160'],
   // atelier lot 170 : kickback jambe tendue, coup de pied avant
-  'kickback-jambe-tendue': ['3114', '4772', '6209'], 'coup-pied-avant': ['4616', '6013'],
+  'kickback-jambe-tendue': ['3114', '4772', '6209'], 'coup-pied-avant': ['4616', '6013', '2304'],
   // atelier lot 171 : quatre pattes jambe sur le côté
   'quadrupede-cote-plie': ['3035'], 'quadrupede-cote-tendu': ['4896', '4691'],
   // atelier lot 172 : coups de pied latéral et front snap
-  'coup-pied-lateral': ['2307'], 'coup-pied-front': ['2305', '2303'],
+  'coup-pied-lateral': ['2307'], 'coup-pied-front': ['2305', '2303', '2309'], 'coup-pied-circulaire': ['2308'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

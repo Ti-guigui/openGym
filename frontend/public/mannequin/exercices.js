@@ -4486,6 +4486,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("coup-pied-front", { ...base, nom: "Coup de pied avant fouetté (front snap kick)", recalageDe: "coup-pied-front", vue: "profil", affiche: 0.4,
       tempo: [[0, "En garde"], [0.25, "Monter le genou"], [0.4, "Détendre la jambe vers l'avant"], [0.6, "Ramener le pied, reposer"]],
       cles: [K(0), K(0.25, copie(ARME_F)), K(0.4, copie(FRONT)), K(0.5, copie(FRONT)), K(0.65, copie(ARME_F)), K(0.95)] });
+        // LOT 173 : coup de pied circulaire (roundhouse) — genou armé sur le côté, bassin qui pivote, tibia qui fouette
+    const KR = (t, jD, yaw = 0, rz = 0) => { const n = K(t, jD, rz); n.racine = { ...n.racine, r: [0, yaw, rz] }; n.colonne = col(0, 0, 0, -yaw * 0.5); return n; };
+    const ARME_R = { fk: { flex: 60, abd: 62 }, genou: 120, cheville: 10 }, ROND = { fk: { flex: 55, abd: 70 }, genou: 8, cheville: 10 };
+    E("coup-pied-circulaire", { ...base, nom: "Coup de pied circulaire (roundhouse)", recalageDe: "coup-pied-circulaire", vue: "face", affiche: 0.42,
+      tempo: [[0, "En garde"], [0.25, "Armer le genou sur le côté, pivoter sur le pied d'appui"], [0.42, "Fouetter le tibia"], [0.65, "Réarmer puis reposer"]],
+      cles: [KR(0), KR(0.25, copie(ARME_R), -25, -6), KR(0.42, copie(ROND), -40, -12), KR(0.5, copie(ROND), -40, -12), KR(0.65, copie(ARME_R), -25, -6), KR(0.95)] });
+    delete EXERCICES["coup-pied-circulaire"].clesFemme; delete EXERCICES["coup-pied-circulaire"].erreur;
     for (const id of ["coup-pied-lateral", "coup-pied-front"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
 }
