@@ -5072,6 +5072,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Debout, barre devant les cuisses"], [0.22, "Pencher, barre à mi-cuisse"], [0.4, "Extension explosive, tirer la barre à la poitrine, coudes hauts"], [0.62, "Redescendre"]],
       muscles: { p: ["trapezes", "fessiers"], s: ["deltoides", "lombaires"] } });
   }
+  // LOT 215 : tirages d'haltérophilie (sans réception) — tirage d'épaulé et tirage d'arraché (prise large) : extension complète + haussement d'épaules, sur la pointe des pieds
+  { const src = (id) => EXERCICES[id].cles;
+    const pull = (id, nom, base, x) => { const c = src(base), hi = copie(c[2]);
+      for (const [s, b] of [[1, "G"], [-1, "D"]]) hi.bras[b] = { ...hi.bras[b], ik: [s * x, hi.racine.p[1] - 14, hi.racine.p[2] + 14], pole: [s * 0.3, 0, -1] };
+      hi.colonne = col(-4, -4, 0); hi.racine = { ...hi.racine, p: [hi.racine.p[0], hi.racine.p[1] - 1, hi.racine.p[2]] };
+      const cles = [{ ...copie(c[0]), t: 0 }, { ...copie(c[1]), t: 0.25 }, { ...hi, t: 0.42 }, { ...copie(hi), t: 0.5 }, { ...copie(c[1]), t: 0.7 }, { ...copie(c[0]), t: 0.98 }];
+      E(id, { ...copie(EXERCICES[base]), nom, recalageDe: id, cles, affiche: 0.45,
+        tempo: [[0, "Debout, barre devant les cuisses"], [0.25, "Pencher, barre à mi-cuisse"], [0.42, "Extension complète, hausser les épaules"], [0.7, "Redescendre"]],
+        muscles: { p: ["trapezes", "fessiers"], s: ["ischios", "lombaires"] } }); };
+    pull("tirage-epaule-barre", "Tirage d'épaulé à la barre (clean pull)", "clean-barre", 22);
+    pull("tirage-arrache-barre", "Tirage d'arraché à la barre (snatch pull)", "snatch-barre", 36);
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
