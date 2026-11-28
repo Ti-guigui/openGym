@@ -21,7 +21,7 @@ const BY_ANIM = {
   // variants made for the app (atelier PR #86)
   'curl-marteau': ['0313', '0312', '2485', '2402'], 'curl-barre': ['0031', '0447', '2407'], 'developpe-couche-halteres': ['0289', '6057'], 'pompe-diamant': ['0283', '0259'],
   'traction-supination': ['1326', '0140', '0674', '4724', '4725', '1327', '0139', '4102', '5008'], 'rowing-halteres': ['0293', '6059'], 'souleve-roumain-barre': ['0085', '0116', '6552', '8712'], 'squat-bulgare-halteres': ['2290', '0410'],
-  'developpe-militaire-barre': ['1162', '1165', '1226', '3186', '4346'], 'ecarte-halteres': ['0308', '3175', '2337'], 'releve-genoux-suspendu': ['9819'], 'releve-jambes-suspendu': ['0472', '0475', '0474', '2887'],
+  'developpe-militaire-barre': ['1162', '1165', '1226', '3186', '4346'], 'ecarte-halteres': ['0308', '3175', '2337'], 'releve-genoux-suspendu': ['3890', '9819'], 'releve-jambes-suspendu': ['0472', '0475', '0474', '2887'],
   'dips-barres': ['0251', '0814', '1430'], 'split-squat': ['2368', '10906', '6327', '0781', '4000', '2752', '6046', '4290'], 'goblet-squat': ['1760', '4816', '6544'],
   'elevation-laterale-poulie': ['0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379', '2487', '5303', '6061'], 'fente-avant': ['9701', '0612', '3470', '1460', '4949', '4950', '4959', '3356', '4295', '5823'],
   'step-up': ['0431', '0733', '3711', '10864', '4986', '3444', '4579', '4795', '5277', '10048', '1008', '5314'], 'leg-curl-allonge': ['0586'], 'swing-kettlebell': ['0549', '3571', '4167', '3680', '6043', '3368', '3397', '4678', '5864'],
@@ -273,6 +273,8 @@ const BY_ANIM = {
   'torsion-assise-tete': ['2329', '2868'], 'torsion-assise-bras': ['4307'],
   // atelier lot 186 : de genoux à debout (+ 8 ids genoux)
   'genoux-debout': ['10750', '5152', '10058'],
+  // atelier lot 187 : relevés de genoux suspendu alterné / oblique
+  'releve-genou-alterne-suspendu': ['10735'], 'releve-genoux-oblique-suspendu': ['1761'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

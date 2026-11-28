@@ -4681,6 +4681,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "À genoux, buste droit"], [0.15, "Avancer un pied"], [0.3, "Pousser dans le pied avant pour se lever"], [0.55, "Debout"], [0.75, "Redescendre genou au sol"]],
       cles: [genoux(0), lev(0.13), demi(0.28), debout(0.55), demi(0.78), lev(0.88), genoux(0.98)], erreur: undefined });
   }
+  // LOT 187 : suspendu à la barre — relevé de genou alterné ; relevé de genoux en oblique (d'un côté puis de l'autre)
+  { const rg = EXERCICES["releve-genoux-suspendu"], bas = rg.cles[0], haut = rg.cles[1];
+    const BAS = copie(bas.jambes.G), HAUT = copie(haut.jambes.G);
+    const K = (t, k, g, d, extra = {}) => ({ ...copie(k), t, jambes: { G: copie(g), D: copie(d) }, ...extra });
+    E("releve-genou-alterne-suspendu", { ...copie(rg), nom: "Relevé de genou alterné, suspendu", recalageDe: "releve-genou-alterne-suspendu", affiche: 0.25,
+      tempo: [[0, "Suspendu, corps immobile"], [0.25, "Monter un genou vers la poitrine"], [0.5, "Changer de jambe"]],
+      cles: [K(0, bas, BAS, BAS), K(0.25, bas, HAUT, BAS), K(0.5, bas, BAS, BAS), K(0.75, bas, BAS, HAUT), K(0.98, bas, BAS, BAS)], erreur: undefined });
+    const OBL = s => ({ fk: { flex: 95, abd: 2 + s * 0 }, genou: 105, cheville: -20 });
+    const O = (t, s) => K(t, haut, OBL(s), OBL(s), { racine: { ...copie(haut.racine), tour: s * 35 }, colonne: { ...copie(haut.colonne), lomb: { flex: 0, rot: -s * 20 }, thorax: { flex: -6, rot: -s * 10 } } });
+    E("releve-genoux-oblique-suspendu", { ...copie(rg), nom: "Relevé de genoux en oblique, suspendu", recalageDe: "releve-genoux-oblique-suspendu", affiche: 0.25, vue: "face",
+      muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs", "avant-bras"] },
+      tempo: [[0, "Suspendu"], [0.25, "Monter les genoux vers une épaule"], [0.5, "Redescendre"], [0.75, "Vers l'autre épaule"]],
+      cles: [K(0, bas, BAS, BAS), O(0.25, 1), K(0.5, bas, BAS, BAS), O(0.75, -1), K(0.98, bas, BAS, BAS)], erreur: undefined });
+    for (const id of ["releve-genou-alterne-suspendu", "releve-genoux-oblique-suspendu"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
