@@ -4407,6 +4407,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     E("squat-sumo-sol", { ...copie(sm), nom: "Squat sumo, doigts au sol", recalageDe: "squat-sumo-sol", cles: touche(sm.cles), erreur: sm.erreur && { ...copie(sm.erreur), cles: touche(sm.erreur.cles) } });
     delete EXERCICES["squat-sumo-sol"].clesFemme; if (EXERCICES["squat-sumo-sol"].erreur) delete EXERCICES["squat-sumo-sol"].erreur.clesFemme;
   }
+  // LOT 167 : squat + développé (mains aux épaules en bas, bras tendus en haut) ; squat + coup de pied latéral alterné
+  { const sq = EXERCICES["squat"], y0 = sq.cles[0].racine.p[1], yb = Math.min(...sq.cles.map(k => k.racine.p[1]));
+    const press = cles => cles.map(k => { const n = copie(k), f = (y0 - k.racine.p[1]) / (y0 - yb);
+      n.bras = bras2({ fk: { flex: 170 - 160 * f, abd: 12 + 68 * f, rot: 80 * f }, coude: 4 + 126 * f }); return n; });   // en bas : mains aux épaules (rotation externe, comme curl-poulie-haute)
+    E("squat-developpe", { ...copie(sq), nom: "Squat + développé bras au-dessus de la tête", recalageDe: "squat-developpe",
+      muscles: { p: ["quadriceps", "fessiers", "deltoides"], s: ["triceps", "abdominaux"] }, cles: press(sq.cles), erreur: sq.erreur && { ...copie(sq.erreur), cles: press(sq.erreur.cles) } });
+    delete EXERCICES["squat-developpe"].clesFemme; if (EXERCICES["squat-developpe"].erreur) delete EXERCICES["squat-developpe"].erreur.clesFemme;
+    const debout = sq.cles[0], bas = sq.cles[7], MAINS = bras2({ fk: { flex: 32, abd: 16 }, coude: 100 });
+    const K = (t, k, c) => { const n = { ...copie(k), t, bras: copie(MAINS) }; if (c) n.jambes = { ...copie(k.jambes), [c]: { fk: { flex: 4, abd: 48 }, genou: 4, cheville: 10 } }; return n; };
+    E("squat-coup-pied-cote", { ...copie(sq), nom: "Squat + coup de pied sur le côté (alterné)", recalageDe: "squat-coup-pied-cote", duree: 4, reps: 6, affiche: 0.38,
+      muscles: { p: ["quadriceps", "fessiers"], s: ["abducteurs", "abdominaux"] },
+      tempo: [[0, "Squat"], [0.28, "Remonter et donner un coup de pied sur le côté"], [0.5, "Squat"], [0.78, "Autre jambe"]],
+      cles: [K(0, debout), K(0.15, bas), K(0.28, debout), K(0.38, debout, "D"), K(0.48, debout), K(0.63, bas), K(0.76, debout), K(0.86, debout, "G"), K(0.96, debout)], erreur: undefined });
+    delete EXERCICES["squat-coup-pied-cote"].clesFemme; delete EXERCICES["squat-coup-pied-cote"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
