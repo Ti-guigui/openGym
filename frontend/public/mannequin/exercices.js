@@ -4137,6 +4137,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: seq.map(k => ({ ...copie(k), colonne: col(16, 0, 0) })) } });
 }
 
+/* ---------- LOT 148 pour l'appli : crunch sur le côté ---------- */
+{ // Allongé sur le côté gauche, genoux pliés, main droite derrière la tête ; le buste et les jambes se rapprochent par une flexion latérale
+  const lat = (l) => ({ lomb: { flex: 0, lat: -l * 0.5 }, thorax: { flex: 0, lat: -l * 0.5 }, cou: { flex: 0, lat: -l * 0.3 } });
+  const TETE = { fk: { flex: 10, abd: 125, rot: 30 }, coude: 140, doigts: 20 }, DEVANT = { fk: { flex: 80, abd: 10 }, coude: 30 };
+  const J = (abd) => ({ fk: { flex: 40, abd }, genou: 80, cheville: 10 });
+  const P = (t, l, a) => ({ t, racine: { p: [0, 23 - l * 0.28, 0], r: [0, 0, -90] }, colonne: lat(l), bras: { G: copie(DEVANT), D: copie(TETE) }, jambes: { G: J(-a), D: J(a) } });
+  E("crunch-cote", { nom: "Crunch sur le côté (allongé)", duree: 3, reps: 12, affiche: 0.4, vue: "face", recalageDe: "crunch-cote",
+    camera: { cible: [-10, 20, 0], dist: 400, el: 18 }, ombre: [-10, 0, 200, 80], accessoires: [{ type: "tapis", p0: [-10, 0, 0], ry: 90 }],
+    muscles: { p: ["obliques"], s: ["abdominaux"] },
+    tempo: [[0, "Sur le côté, genoux pliés"], [0.4, "Rapprocher épaules et jambes"], [0.75, "Redescendre lentement"]],
+    cles: [P(0, 0, 0), P(0.4, 24, 16), P(0.55, 24, 16), P(0.9, 0, 0)],
+    erreur: { texte: "on tire sur la nuque avec la main : la tête part en avant au lieu que le côté du ventre travaille.", zone: ["trapezes"],
+      cles: [P(0, 0, 0), { ...P(0.4, 8, 6), colonne: { ...lat(8), cou: { flex: 30, lat: 2 } } }, { ...P(0.55, 8, 6), colonne: { ...lat(8), cou: { flex: 30, lat: 2 } } }, P(0.9, 0, 0)] } });
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */

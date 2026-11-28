@@ -74,7 +74,7 @@ const BY_ANIM = {
   'rowing-serre-smith': ['0761', '2671'], 'rowing-large-smith': ['0762'],
   'mollets-assis-barre': ['0088', '4155', '5483', '1371', '2666', '4370', '1379'], 'developpe-kettlebell': ['0553', '3572'], 'curl-poulie-un-bras': ['0190', '2656', '1203'],
   'developpe-couche-neutre': ['0352', '0340', '1177'], 'developpe-incline-neutre': ['0324', '0321'], 'developpe-couche-serre-halteres': ['0296', '1731', '3075'],
-  'developpe-couche-un-bras': ['0343', '0342'], 'crunch-bras-tendus': ['0267'],
+  'developpe-couche-un-bras': ['0343', '0342'], 'crunch-bras-tendus': ['0267', '4009'],
   'curl-incline': ['0315', '0318', '4973', '0317', '3764', '4743'], 'curl-marteau-incline': ['0320'], 'elevation-laterale-pouces': ['0311'], 'elevation-frontale-haute': ['0419'],
   'curl-poignets': ['0401'], 'curl-poignets-inverse': ['0385'], 'curl-poignets-barre': ['0126', '0125', '0247', '1016', '5862'], 'curl-poignets-inverse-barre': ['0082', '2683'],
   'curl-poignets-neutre': ['0397', '4154'], 'curl-concentration': ['0297', '6063', '0976', '1631', '5856'], 'curl-concentration-inverse': ['0403'],
@@ -139,7 +139,7 @@ const BY_ANIM = {
   'rotation-externe-elastique': ['0921', '2151', '6441', '8361', '0935', '8363', '0864', '3684', '0235'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015', '1213'],
   // atelier lot 84 : abdos au sol
-  'crunch-croise': ['0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495', '4620', '6016'], 'velo-abdos': ['0003', '0147', '2395', '2420', '4699', '7212'],
+  'crunch-croise': ['4354', '0263', '0470', '0635', '0443', '0262', '0823', '3621', '1495', '4620', '6016'], 'velo-abdos': ['5250', '0003', '0147', '2395', '2420', '4699', '7212'],
   // atelier lot 85 : abdos genoux en l'air
   'crunch-genoux-leves': ['0268', '0871'], 'cocoons': ['0260'],
   // atelier lot 86 : abdos au sol (toe touch, V-up)
@@ -199,6 +199,8 @@ const BY_ANIM = {
   'planche-vers-laterale': ['3954'],
   // atelier lot 147 : pompe + rotation en planche latérale
   'pompe-rotation': ['4859', '0664', '3964'],
+  // atelier lot 148 : crunch sur le côté (+ 5250 vélo, 4354 crunch croisé, 4009 bras tendus)
+  'crunch-cote': ['0707', '4812', '4787'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
