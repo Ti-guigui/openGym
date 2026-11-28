@@ -4334,6 +4334,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur;
     }
   }
+  // LOT 161 : fente sprinter — fente arrière, bras qui balancent comme en course (bras opposé à la jambe avant devant), selon la profondeur
+  { const fa = EXERCICES["fente-arriere"], y0 = fa.cles[0].racine.p[1], yb = Math.min(...fa.cles.map(k => k.racine.p[1]));
+    const B = (f, avant) => avant ? { fk: { flex: 8 + 62 * f, abd: 12 }, coude: 25 + 65 * f } : { fk: { flex: 8 - 48 * f, abd: 12 }, coude: 25 + 60 * f };
+    const sprint = cles => cles.map(k => { const n = copie(k), f = Math.max(0, Math.min(1, (y0 - k.racine.p[1]) / (y0 - yb))), dDerriere = k.t < 0.5;
+      n.bras = { G: B(f, !dDerriere), D: B(f, dDerriere) }; return n; });
+    E("fente-sprinter", { ...copie(fa), nom: "Fente sprinter (bras de course)", recalageDe: "fente-sprinter", cles: sprint(fa.cles),
+      muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "deltoides", "mollets"] }, erreur: fa.erreur && { ...copie(fa.erreur), cles: sprint(fa.erreur.cles) } });
+    delete EXERCICES["fente-sprinter"].clesFemme; if (EXERCICES["fente-sprinter"].erreur) delete EXERCICES["fente-sprinter"].erreur.clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
