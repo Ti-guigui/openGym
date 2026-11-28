@@ -4655,6 +4655,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           cles: [P(0, 0), P(0.12, 25), { ...P(0.25, 50), colonne: col(0, 0, 0, -32) }, P(0.38, 25), P(0.5, 0), P(0.62, -25), { ...P(0.75, -50), colonne: col(0, 0, 0, 32) }, P(0.88, -25), P(0.98, 0)] } });
     }
   }
+  // LOT 185 : torsion assis au sol, buste droit, genoux pliés — mains derrière la tête / bras tendus devant
+  { const JB = { G: { ik: [12, 8, 42], pole: [0.2, 1, 0.2], pied: [0, 6, 0] }, D: { ik: [-12, 8, 42], pole: [-0.2, 1, 0.2], pied: [0, -6, 0] } };
+    const TETE = bras2({ fk: { flex: 10, abd: 80, rot: 85 }, coude: 140, doigts: 20 }), DEVANT = bras2({ fk: { flex: 88, abd: 10 }, coude: 4 });   // mains près des oreilles, coudes ouverts
+    for (const [id, nom, BR] of [["torsion-assise-tete", "Torsion assis, mains derrière la tête", TETE], ["torsion-assise-bras", "Torsion assis, bras tendus devant", DEVANT]]) {
+      const P = (t, rot, plie = 0) => ({ t, racine: { p: [0, 14, 0], r: [-8 + plie, 0, 0] }, colonne: col(4 + plie, plie * 0.6, 4, rot), bras: copie(BR), jambes: copie(JB) });
+      E(id, { nom, duree: 4, reps: 8, affiche: 0.25, vue: "face", recalageDe: id, camera: { cible: [0, 40, 15], dist: 400, el: 10 }, ombre: [0, 0, 80, 120],
+        accessoires: [{ type: "tapis", p0: [0, 0, 10] }], muscles: { p: ["obliques"], s: ["abdominaux", "lombaires"] },
+        tempo: [[0, "Assis, dos long"], [0.25, "Tourner le buste d'un côté"], [0.5, "Revenir au centre"], [0.75, "De l'autre côté"]],
+        cles: [P(0, 0), P(0.25, 50), P(0.5, 0), P(0.75, -50), P(0.98, 0)],
+        erreur: { texte: "le dos s'arrondit en tournant : grandir le dos avant chaque rotation, la poitrine ouverte.", zone: ["lombaires"],
+          cles: [P(0, 0), P(0.25, 50, 22), P(0.5, 0), P(0.75, -50, 22), P(0.98, 0)] } });
+    }
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

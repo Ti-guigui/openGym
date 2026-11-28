@@ -269,6 +269,8 @@ const BY_ANIM = {
   'moulin': ['3908'], 'coude-genou-debout': ['3086'],
   // atelier lot 184 : essuie-glaces
   'essuie-glace': ['1249'], 'essuie-glace-plie': ['1248'],
+  // atelier lot 185 : torsions assis
+  'torsion-assise-tete': ['2329', '2868'], 'torsion-assise-bras': ['4307'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],
