@@ -329,6 +329,8 @@ const BY_ANIM = {
   'snatch-barre': ['1531', '1536', '1533', '1530', '1522', '1526', '1523'], 'tirage-haut-barre': ['10106', '10107', '5705'],
   // atelier lot 215 : tirages d'haltérophilie
   'tirage-epaule-barre': ['1517'], 'tirage-arrache-barre': ['0776'],
+  // atelier lot 216 : rotations chargées
+  'russian-twist-haltere': ['3449', '4750', '4249'], 'russian-twist-kettlebell': ['4393', '10327', '8371'], 'squat-bucheron-haltere': ['5108'], 'squat-bucheron-kettlebell': ['8025'], 'halo-kettlebell': ['2939', '8331'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],

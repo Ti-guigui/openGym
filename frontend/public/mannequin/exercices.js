@@ -5084,6 +5084,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     pull("tirage-epaule-barre", "Tirage d'épaulé à la barre (clean pull)", "clean-barre", 22);
     pull("tirage-arrache-barre", "Tirage d'arraché à la barre (snatch pull)", "snatch-barre", 36);
   }
+  // LOT 216 : rotations chargées — russian twist (haltère / kettlebell tenu à deux mains), squat bûcheron (haltère / kettlebell), halo kettlebell (la charge tourne autour de la tête)
+  { const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const H2 = { type: "haltere", main: "2" };
+    for (const [id, nom, src, acc] of [["russian-twist-haltere", "Rotation russe avec haltère", "russian-twist", H2], ["russian-twist-kettlebell", "Rotation russe avec kettlebell", "russian-twist", KB("2")],
+      ["squat-bucheron-haltere", "Squat bûcheron avec haltère", "squat-bucheron", H2], ["squat-bucheron-kettlebell", "Squat bûcheron avec kettlebell", "squat-bucheron", KB("2")]]) {
+      const b = EXERCICES[src], loin = cl => cl && cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c] = { ...n.bras[c], ik: [n.bras[c].ik[0], n.bras[c].ik[1], n.bras[c].ik[2] + 9] }; return n; });
+      E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...(b.accessoires || []).filter(a => a.type === "tapis"), acc], cles: loin(b.cles), ...(b.clesFemme ? { clesFemme: loin(b.clesFemme) } : {}) }); }
+    const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
+    const pts = [[0, 150, 34], [27, 164, 8], [0, 170, -20], [-27, 164, 8], [0, 150, 34]];
+    const K = (t, [x, y, z]) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0),
+      bras: { G: { ik: [x + 4, y, z], pole: [1, -0.6, -0.3], ...MAIN }, D: { ik: [x - 4, y, z], pole: [-1, -0.6, -0.3], ...MAIN } }, jambes: copie(PIEDS) });
+    E("halo-kettlebell", { nom: "Halo au kettlebell (autour de la tête)", duree: 3, reps: 10, affiche: 0.5, vue: "3/4", recalageDe: "halo-kettlebell", camera: { cible: [0, 120, 0], dist: 480, el: 6 }, ombre: [0, 0, 60, 60],
+      accessoires: [KB("2")], muscles: { p: ["deltoides", "trapezes"], s: ["abdominaux", "triceps"] },
+      tempo: [[0, "Kettlebell tenu devant le visage, coudes fléchis"], [0.25, "Le faire passer d'un côté de la tête"], [0.5, "Derrière la nuque"], [0.75, "De l'autre côté, puis revenir devant"]],
+      cles: pts.map((q, k) => K([0, 0.25, 0.5, 0.75, 0.98][k], q)) });
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
