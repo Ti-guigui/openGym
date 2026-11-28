@@ -125,7 +125,7 @@ const BY_ANIM = {
   'cercles-bras': ['3905'], 'cercles-coudes': ['0256'], 'dos-rond-bras-devant': ['1795', '1365', '1794', '4875'], 'etirement-bras-leve-rotation': ['1796'],
   'inclinaison-bras-cotes': ['0794'], 'ischios-talon-devant': ['1909', '3468', '1908'], 'pliure-avant-jambes-croisees': ['1917'], 'demi-squat-inclinaison': ['6006'],
   'rotation-buste-debout': ['1813', '6540', '2110'], 'mains-jointes-dos': ['1970', '1480', '3516'], 'squat-profond-coudes': ['4387', '1931', '1893'], 'flechisseurs-hanche-debout': ['1949'],
-  'cambrure-debout': ['2108', '3517'], 'cercles-hanches': ['4286'], 'cercles-genoux': ['4278', '0257'], 'bras-enroules': ['3995'], 'petit-soldat': ['5978'],
+  'cambrure-debout': ['2108', '3517'], 'cercles-hanches': ['3411', '4615', '4286'], 'cercles-genoux': ['4278', '0257'], 'bras-enroules': ['3995'], 'petit-soldat': ['5978'],
   'baton-inclinaison': ['5405', '5400', '2120'], 'baton-derriere-dos': ['5401', '9180'], 'baton-rotation': ['5403'], 'baton-passe-dessus': ['5404', '4607', '10936'],
   'good-morning-baton': ['4604', '4605'], 'squat-tete-baton': ['4606'], 'elevation-frontale-baton': ['9187', '9980'],
   'souleve-terre-trap-bar': ['0811', '4105', '4842'], 'rowing-trap-bar': ['4104'], 'squat-saute-trap-bar': ['4166'],
@@ -214,7 +214,7 @@ const BY_ANIM = {
   // atelier lot 154 : pompe hindoue
   'pompe-hindoue': ['3217', '3662'],
   // atelier lot 156 : pont avec marche, pont jambe vers le plafond
-  'pont-marche': ['3561'], 'pont-jambe-verticale': ['2474', '2863'],
+  'pont-marche': ['3561', '3394'], 'pont-jambe-verticale': ['2474', '2863'],
   // atelier lot 157 : pont en table
   'pont-table': ['4800'],
   // atelier lot 158 : pont en table jack, fente basse bras levés
@@ -259,6 +259,8 @@ const BY_ANIM = {
   'saut-torsion': ['5966', '5124'],
   // atelier lot 179 : saut de grenouille
   'saut-grenouille': ['3088', '0461'],
+  // atelier lot 180 : clamshell, adduction allongé sur le côté
+  'clamshell': ['2461', '4870'], 'adduction-allonge': ['3667', '5998'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

@@ -4575,6 +4575,25 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [{ ...copie(bas), t: 0 }, air(0.4), { ...copie(bas), t: 0.75 }, { ...copie(bas), t: 0.98 }], erreur: undefined });
     delete EXERCICES["saut-grenouille"].clesFemme; delete EXERCICES["saut-grenouille"].erreur;
   }
+  // LOT 180 : allongé sur le côté — clamshell (genou du dessus s'ouvre, pieds joints) ; adduction (jambe du dessous qui monte)
+  { const base = { racine: { p: [0, 22, 0], r: [0, 0, -90] }, colonne: { lomb: { flex: 0, lat: 0 }, thorax: { flex: 0, lat: 0 }, cou: { flex: 0, lat: -10 } },
+      bras: { G: { fk: { flex: 160, abd: 10 }, coude: 120 }, D: { fk: { flex: 60, abd: 10 }, coude: 60 } } };
+    // cibles des pieds en coordonnées du monde (corps couché selon x, tête vers +x, ventre vers +z) : genoux pliés devant, pieds empilés derrière
+    const C = (t, a) => ({ t, ...copie(base), jambes: { G: { ik: [-52, 8, 6], pole: [0, -0.3, 1], pied: [0, 0, 0] },
+      D: { ik: [-52, 19, 6], pole: [0, a / 40, 1 - a / 80], pied: [0, 0, 0] } } });
+    const cam = { camera: { cible: [-10, 25, 0], dist: 400, el: 20 }, ombre: [-10, 0, 200, 80], accessoires: [{ type: "tapis", p0: [-10, 0, 0], ry: 90 }], vue: "face" };
+    E("clamshell", { ...cam, nom: "Clamshell (allongé sur le côté, genou qui s'ouvre)", duree: 2.5, reps: 15, affiche: 0.4, recalageDe: "clamshell",
+      muscles: { p: ["fessiers", "abducteurs"], s: [] }, tempo: [[0, "Genoux pliés, pieds joints"], [0.4, "Ouvrir le genou du dessus, pieds collés"], [0.75, "Refermer lentement"]],
+      cles: [C(0, 0), C(0.4, 38), C(0.55, 38), C(0.9, 0)],
+      erreur: { texte: "le bassin roule vers l'arrière pour ouvrir plus grand : garder les hanches empilées.", zone: ["fessiers"],
+        cles: [C(0, 0), { ...C(0.4, 38), racine: { p: [0, 22, 0], r: [0, 0, -72] } }, { ...C(0.55, 38), racine: { p: [0, 22, 0], r: [0, 0, -72] } }, C(0.9, 0)] } });
+    const TEND = abd => ({ fk: { flex: 0, abd }, genou: 2, cheville: 10 });
+    const A = (t, a) => ({ t, ...copie(base), jambes: { G: TEND(-a), D: { ik: [-30, 5, 42], pole: [0, 1, 0.3], pied: [0, 0, 0] } } });   // jambe du dessus pliée devant, pied posé
+    E("adduction-allonge", { ...cam, nom: "Adduction allongé sur le côté (jambe du dessous qui monte)", duree: 2.5, reps: 15, affiche: 0.4, recalageDe: "adduction-allonge",
+      muscles: { p: ["adducteurs"], s: ["abdominaux"] }, tempo: [[0, "Jambe du dessous tendue"], [0.4, "La monter de quelques centimètres"], [0.75, "Redescendre sans poser"]],
+      cles: [A(0, 0), A(0.4, 22), A(0.55, 22), A(0.9, 0)], erreur: undefined });
+    delete EXERCICES["adduction-allonge"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
