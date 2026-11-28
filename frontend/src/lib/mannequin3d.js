@@ -23,7 +23,7 @@ const BY_ANIM = {
   'traction-supination': ['1326', '0140', '0674', '4724', '4725', '1327', '0139', '4102', '5008'], 'rowing-halteres': ['0293', '6059'], 'souleve-roumain-barre': ['0085', '0116', '6552', '8712'], 'squat-bulgare-halteres': ['2290', '0410'],
   'developpe-militaire-barre': ['1162', '1165', '1226', '3186', '4346'], 'ecarte-halteres': ['0308', '3175', '2337'], 'releve-genoux-suspendu': ['9819'], 'releve-jambes-suspendu': ['0472', '0475', '0474', '2887'],
   'dips-barres': ['0251', '0814', '1430'], 'split-squat': ['0781', '4000', '2752', '6046', '4290'], 'goblet-squat': ['1760', '4816', '6544'],
-  'elevation-laterale-poulie': ['0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379', '2487', '5303', '6061'], 'fente-avant': ['0612', '3470', '1460', '4949', '4950', '4959', '3356', '4295', '5823'],
+  'elevation-laterale-poulie': ['0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379', '2487', '5303', '6061'], 'fente-avant': ['9701', '0612', '3470', '1460', '4949', '4950', '4959', '3356', '4295', '5823'],
   'step-up': ['0431', '0733', '3711', '10864', '4986', '3444', '4579', '4795', '5277', '10048', '1008', '5314'], 'leg-curl-allonge': ['0586'], 'swing-kettlebell': ['0549', '3571', '4167', '3680', '6043', '3368', '3397', '4678', '5864'],
   'pont-fessier-barre': ['1409', '2964'], 'hip-thrust-une-jambe': ['1061', '2071', '4792', '1062'], 'souleve-terre-kettlebell': ['3322', '9609'], 'rowing-kettlebell': ['0541'],
   'goblet-squat-kettlebell': ['0534', '10673', '0533', '5496', '2993'], 'dips-chaises': ['3387', '0830', '0812', '0813', '0815', '1399', '1753', '4352'], 'fente-croisee': ['1510', '6318', '3769'], 'l-sit': ['3419'], 'etirement-flechisseurs': ['1053', '6771', '4930', '4296', '11904'],
@@ -219,6 +219,8 @@ const BY_ANIM = {
   'pont-table': ['4800'],
   // atelier lot 158 : pont en table jack, fente basse bras levés
   'pont-table-jack': ['10057'], 'fente-basse-bras-haut': ['6007', '6008', '6618'],
+  // atelier lot 159 : fentes bras tendus au-dessus de la tête
+  'fente-avant-bras-haut': ['9611', '3702'], 'fente-arriere-bras-haut': ['6551'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

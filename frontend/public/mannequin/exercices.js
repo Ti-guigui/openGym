@@ -4313,6 +4313,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     tempo: [[0, "Genou arrière au sol, bras au-dessus de la tête"], [0.4, "Avancer le bassin, poitrine haute · tenir"], [0.75, "Revenir doucement"]],
     cles: up(ef.cles), erreur: ef.erreur && { ...copie(ef.erreur), cles: up(ef.erreur.cles) } });
   delete EXERCICES["fente-basse-bras-haut"].clesFemme; if (EXERCICES["fente-basse-bras-haut"].erreur) delete EXERCICES["fente-basse-bras-haut"].erreur.clesFemme;
+  // LOT 159 : fentes avant / arrière bras tendus au-dessus de la tête (mêmes jambes et bassin)
+  for (const [id, base, nom] of [["fente-avant-bras-haut", "fente-avant", "Fente avant bras tendus au-dessus de la tête"], ["fente-arriere-bras-haut", "fente-arriere", "Fente arrière bras tendus au-dessus de la tête"]]) {
+    const b = EXERCICES[base], hb = cles => cles.map(k => ({ ...copie(k), bras: copie(HAUT) }));
+    E(id, { ...copie(b), nom, recalageDe: id, muscles: { p: ["quadriceps", "fessiers"], s: ["deltoides", "abdominaux", "ischios"] },
+      cles: hb(b.cles), erreur: b.erreur && { ...copie(b.erreur), cles: hb(b.erreur.cles) } });
+    delete EXERCICES[id].clesFemme; if (EXERCICES[id].erreur) delete EXERCICES[id].erreur.clesFemme;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
