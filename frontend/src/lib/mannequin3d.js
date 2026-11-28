@@ -143,7 +143,7 @@ const BY_ANIM = {
   // atelier lot 85 : abdos genoux en l'air
   'crunch-genoux-leves': ['0268', '0871'], 'cocoons': ['0260'],
   // atelier lot 86 : abdos au sol (toe touch, V-up)
-  'crunch-jambes-verticales': ['0273', '3212', '3231', '5275', '6002'], 'releve-v': ['0502', '0507'],
+  'crunch-jambes-verticales': ['5050', '0273', '3212', '3231', '5275', '6002'], 'releve-v': ['0502', '0507'],
   // atelier lot 88 : relevé de jambes assis
   'releve-jambes-assis': ['0689'],
   // atelier lot 89 : abdos assis
@@ -281,6 +281,8 @@ const BY_ANIM = {
   'dips-sol': ['5110', '5130'], 'sit-up-jambes-tendues': ['4008'],
   // atelier lot 191 : toucher du pied alterné, planche inversée jambe levée
   'toucher-pied-alterne': ['10188', '3250'], 'planche-inversee-jambe': ['3663'],
+  // atelier lot 192 : planche toucher du pied
+  'planche-toucher-pied': ['3814', '4023'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['3496', '4826', '0619'], 'releve-jambes-alterne': ['0623'], 'planche-un-bras': ['3983'],

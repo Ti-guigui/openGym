@@ -4737,6 +4737,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cles: [L(0, 0), L(0.25, 30), L(0.45, 0), L(0.98, 0)], erreur: undefined });
     for (const id of ["toucher-pied-alterne", "planche-inversee-jambe"]) { delete EXERCICES[id].clesFemme; delete EXERCICES[id].erreur; }
   }
+  // LOT 192 : planche haute, un pied va toucher le sol sur le côté puis revient, en alternance (pieds en coordonnées du monde)
+  { const pk = EXERCICES["pompe"].cles[0], g0 = pk.jambes.G, d0 = pk.jambes.D;
+    const P = (t, cote, x, dy) => { const n = { ...copie(pk), t }; if (cote) { const j0 = cote === "G" ? g0 : d0, s = cote === "G" ? 1 : -1;
+      n.jambes = { ...copie(pk.jambes), [cote]: { ...copie(j0), ik: [s * x, j0.ik[1] + dy, j0.ik[2]] } }; } return n; };
+    E("planche-toucher-pied", { ...copie(EXERCICES["plank-jack"]), nom: "Planche, toucher du pied sur le côté (alterné)", recalageDe: "planche-toucher-pied", duree: 3, reps: 10, affiche: 0.25,
+      tempo: [[0, "Planche haute, bassin stable"], [0.25, "Un pied va toucher le sol sur le côté"], [0.5, "Revenir, autre pied"]],
+      cles: [P(0), P(0.12, "D", 24, 6), P(0.25, "D", 38, 0), P(0.37, "D", 24, 6), P(0.5), P(0.62, "G", 24, 6), P(0.75, "G", 38, 0), P(0.87, "G", 24, 6), P(0.98)], erreur: undefined });
+    delete EXERCICES["planche-toucher-pied"].clesFemme; delete EXERCICES["planche-toucher-pied"].erreur;
+  }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
