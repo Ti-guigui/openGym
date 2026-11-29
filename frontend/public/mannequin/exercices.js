@@ -5919,6 +5919,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["pectoraux"], s: ["deltoides", "biceps"] },
         tempo: [[0, "Paumes l'une contre l'autre devant la poitrine, coudes écartés"], [0.5, "Presser fort les paumes · tenir"], [0.8, "Relâcher un peu, puis recommencer"]],
         cles: [P(0, 26), P(0.5, 30), P(0.8, 26), P(0.98, 26)] }); }
+    // LOT 364 : flexion-extension de la nuque assis — dos droit, on rentre le menton vers la poitrine puis on regarde vers le plafond
+    { const P = (t, cou) => ({ t, racine: { p: [0, 53.5, -4], r: [-4, 0, 0] }, colonne: col(0, 0, cou), bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: jambes2({ ik: [13, 8, 36], pole: [0.15, 1, 0.2], pied: PIED_PLAT(6) }) });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("flexion-extension-nuque", { nom: "Flexion et extension de la nuque assis", duree: 4, reps: 8, affiche: 0.25, vue: "profil", recalageDe: "flexion-extension-nuque",
+        camera: { cible: [0, 100, 0], dist: 300, el: 4 }, ombre: [0, 0, 70, 110], accessoires: [SIEGE],
+        muscles: { p: ["trapezes"], s: [] },
+        tempo: [[0, "Assis, dos droit, regard devant"], [0.25, "Rentrer le menton vers la poitrine"], [0.65, "Puis regarder doucement vers le plafond"]],
+        cles: [P(0, 0), P(0.25, 38), P(0.45, 0), P(0.65, -32), P(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
