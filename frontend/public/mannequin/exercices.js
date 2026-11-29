@@ -5189,6 +5189,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     // LOT 257 : marche valise à la barre (une barre tenue en son milieu, d'une main, le long du corps)
     V("marche-valise-barre", "marche-valise", "Marche valise avec une barre", () => {}, [{ type: "barre-olympique", main: "G" }]);
     V("marche-fermier-barres", "marche-fermier", "Marche du fermier avec deux barres", () => {}, [{ type: "barre-olympique", main: "G" }, { type: "barre-olympique", main: "D" }]);
+  // LOT 260 : crunch debout à la poulie haute (corde tenue de chaque côté de la tête, on enroule le buste vers le bas)
+  { const MAINS = bras2({ fk: { flex: 115, abd: 22 }, coude: 150, prono: 60, ...PRISE });   // poings près des tempes
+    const P = (t, pitch, lomb, thorax, cou) => ({ t, racine: { p: [0, 99 - pitch * 0.15, 0], r: [pitch, 0, 0] }, colonne: col(lomb, thorax, cou), bras: copie(MAINS), jambes: copie(DEBOUT) });
+    const haut = P(0, 4, 0, 0, 0), bas = P(0.4, 14, 26, 34, 14);
+    E("crunch-poulie-debout", { nom: "Crunch debout à la poulie haute (corde)", duree: 3, reps: 15, affiche: 0.4, vue: "profil", recalageDe: "crunch-poulie-debout",
+      camera: { cible: [0, 120, 20], dist: 470, el: 6 }, ombre: [0, 0, 70, 120],
+      accessoires: [machine(PILE(0, 92)), { type: "cable", de: [0, 212, 86], main: "2", poignee: 14 }],
+      muscles: { p: ["abdominaux"], s: ["obliques"] },
+      tempo: [[0, "Debout face à la poulie, corde près des oreilles"], [0.4, "Enrouler le buste vers le bas · 1 s"], [0.5, "Remonter en 2 s"]],
+      cles: [haut, bas, { ...copie(bas), t: 0.5 }, { ...copie(haut), t: 0.95 }] }); }
   // LOT 228 : disque de fonte tenu à deux mains (cylindre plat, face vers l'avant) — élévation frontale, curl, rowing penché
   const DISQUE = { type: "machine", pieces: [{ c: [17, 3], r: [90, 0, 0], m: "fonte" }, { c: [3, 4], r: [90, 0, 0], p: [0, 0, 0], m: "cadre" }], main: "2" };
   const serre = n => { for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[0] = Math.sign(n.bras[c].ik[0]) * 15; };   // mains sur le bord du disque
