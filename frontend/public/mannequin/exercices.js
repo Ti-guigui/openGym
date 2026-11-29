@@ -5673,6 +5673,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["mollets"], s: [] },
         tempo: [[0, "Assis, mains derrière, bassin décollé, mollets sur le rouleau"], [0.5, "Avancer et reculer pour masser du genou à la cheville"]],
         cles: [P(0, -6), P(0.5, 12), P(0.98, -6)] }); }
+    // LOT 328 : glissements au mur — dos contre le mur, bras en W (coudes pliés), on glisse les mains vers le haut en Y en gardant les avant-bras au mur
+    { const P = (t, mx, my, ex) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, -4),
+        bras: { G: { ik: [mx, my, -6], pole: [1, -ex, -0.3] }, D: { ik: [-mx, my, -6], pole: [-1, -ex, -0.3] } }, jambes: copie(DEBOUT) });
+      const MUR = { type: "machine", pieces: [{ b: [140, 230, 4], p: [0, 115, -19], m: "cadre" }] };
+      E("glissement-mur", { nom: "Glissements des bras au mur (W vers Y)", duree: 3, reps: 10, affiche: 0, vue: "face", recalageDe: "glissement-mur",
+        camera: { cible: [0, 130, 0], dist: 440, el: 4 }, ombre: [0, 0, 70, 70], accessoires: [MUR],
+        muscles: { p: ["trapezes", "deltoides"], s: ["dorsaux"] },
+        tempo: [[0, "Dos, tête et bras contre le mur, coudes pliés en W"], [0.45, "Glisser les mains vers le haut en Y sans décoller les bras"], [0.6, "Redescendre en W"]],
+        cles: [P(0, 34, 152, 0.3), P(0.45, 30, 198, 1), P(0.55, 30, 198, 1), P(0.95, 34, 152, 0.3)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
