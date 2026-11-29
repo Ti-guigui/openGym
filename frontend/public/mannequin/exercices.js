@@ -5664,6 +5664,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["ischios"] },
         tempo: [[0, "Assis sur le rouleau, mains au sol derrière, pieds à plat"], [0.5, "Rouler doucement d'avant en arrière sous les fessiers"]],
         cles: [P(0, -4), P(0.5, 5), P(0.98, -4)] }); }
+    // LOT 327 : rouleau de massage sous les mollets — assis, mains au sol derrière, bassin décollé, mollets sur le rouleau, le corps avance et recule
+    { const P = (t, z) => ({ t, racine: { p: [0, 24, z], r: [-30, 0, 0] }, colonne: col(0, 8, 6),
+        bras: bras2({ ik: [20, 21, -26], pole: [0.3, 0, -1] }), jambes: jambes2({ ik: [11, 15, z + 86], pole: [0, 1, 0], pied: [20, 0, 0] }) });
+      const ROULEAU = { type: "machine", pieces: [{ c: [7, 44], r: [0, 0, 90], p: [0, 7, 62], m: "cuir" }] };
+      E("rouleau-mollets", { nom: "Rouleau de massage sous les mollets", duree: 3, reps: 10, affiche: 0.25, vue: "profil", recalageDe: "rouleau-mollets",
+        camera: { cible: [0, 25, 30], dist: 340, el: 10 }, ombre: [0, 0, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 20] }, ROULEAU],
+        muscles: { p: ["mollets"], s: [] },
+        tempo: [[0, "Assis, mains derrière, bassin décollé, mollets sur le rouleau"], [0.5, "Avancer et reculer pour masser du genou à la cheville"]],
+        cles: [P(0, -6), P(0.5, 12), P(0.98, -6)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
