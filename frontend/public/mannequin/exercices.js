@@ -5540,6 +5540,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const PNEU = { type: "machine", pieces: [{ c: [42, 24], p: [0, 12, 78], m: "cuir" }] };
       E("masse-pneu", { ...copie(b), nom: "Coups de masse sur un pneu", recalageDe: b.recalageDe || "slam-medecine", accessoires: [PNEU, MASSE], camera: { ...b.camera, dist: (b.camera?.dist || 520) + 60 },
         tempo: [[0, "Masse levée au-dessus de l'épaule"], [0.35, "Frapper le pneu en pliant les hanches"], [0.6, "Remonter la masse"]], muscles: { p: ["abdominaux", "dorsaux"], s: ["deltoides", "avant-bras", "fessiers"] } }); }
+    // LOT 295 : bosu (dôme de 20 cm) — squat debout sur le dôme
+    { const BOSU = (z) => ({ type: "machine", pieces: [{ c: [30, 4], p: [0, 2, z], m: "fonte" }, { c: [27, 10], p: [0, 9, z], m: "cuir" }, { c: [18, 6], p: [0, 16, z], m: "cuir" }] });   // dôme en marches (pas de demi-sphère)
+      const hausse = (cl, f) => cl && cl.map(k => { const n = copie(k); f(n); return n; });
+      const sq = EXERCICES["squat"], H = 19;
+      const surDome = n => { n.racine.p[1] += H; for (const c of ["G", "D"]) if (n.jambes[c].ik) n.jambes[c].ik[1] += H; };
+      E("squat-bosu", { ...copie(sq), nom: "Squat debout sur un bosu", recalageDe: "squat-bosu", accessoires: [BOSU(4)], cles: hausse(sq.cles, surDome),
+        ...(sq.clesFemme ? { clesFemme: hausse(sq.clesFemme, surDome) } : {}), erreur: sq.erreur && { ...copie(sq.erreur), cles: hausse(sq.erreur.cles, surDome), ...(sq.erreur.clesFemme ? { clesFemme: hausse(sq.erreur.clesFemme, surDome) } : {}) } });
+ }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
