@@ -5183,7 +5183,9 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   // LOT 255 : squat Zercher — barre posée dans le creux des coudes (elle suit les coudes), avant-bras relevés, poings devant la poitrine
   { const BARRE_COUDES = { type: "machine", pieces: [{ c: [1.4, 210], r: [0, 0, 90], m: "acier" }, { c: [22, 5], r: [0, 0, 90], p: [80, 0, 0], m: "fonte" }, { c: [22, 5], r: [0, 0, 90], p: [-80, 0, 0], m: "fonte" }],
       suit: ["coudeG", "coudeD"], decal: [0, 3, 0] };
-    V("squat-zercher", "squat", "Squat Zercher (barre dans le creux des coudes)", n => { n.bras = bras2({ fk: { flex: 62, abd: 14 }, coude: 128, prono: 0, ...PRISE }); }, [BARRE_COUDES]); }
+    V("squat-zercher", "squat", "Squat Zercher (barre dans le creux des coudes)", n => { n.bras = bras2({ fk: { flex: 62, abd: 14 }, coude: 128, prono: 0, ...PRISE }); }, [BARRE_COUDES]);
+    // LOT 256 : marche Zercher (même prise, sur la marche sur place des portés)
+    V("marche-zercher", "marche-fermier", "Marche avec barre en position Zercher", n => { n.bras = bras2({ fk: { flex: 62, abd: 14 }, coude: 128, prono: 0, ...PRISE }); }, [BARRE_COUDES]); }
   // LOT 228 : disque de fonte tenu à deux mains (cylindre plat, face vers l'avant) — élévation frontale, curl, rowing penché
   const DISQUE = { type: "machine", pieces: [{ c: [17, 3], r: [90, 0, 0], m: "fonte" }, { c: [3, 4], r: [90, 0, 0], p: [0, 0, 0], m: "cadre" }], main: "2" };
   const serre = n => { for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[0] = Math.sign(n.bras[c].ik[0]) * 15; };   // mains sur le bord du disque
