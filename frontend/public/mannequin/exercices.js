@@ -5102,6 +5102,30 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
 }
 
+/* ---------- LOT 217 pour l'appli : kettlebell contre la poitrine sur fentes / split squat / step-up, rowing aux deux kettlebells ---------- */
+{
+  const appl = (cles, f) => cles && cles.map((k, i) => { const n = copie(k); f(n, i); return n; });
+  const KB = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+    { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
+  const POIDS = a => a.type === "haltere" || a.type === "barre-olympique" || (a.type === "machine" && a.main);   // la box du step-up reste
+  const V = (id, base, nom, f, acc) => {
+    const b = EXERCICES[base], e = b.erreur;
+    E(id, { ...copie(b), recalageDe: b.recalageDe || base, nom, accessoires: [...(b.accessoires || []).filter(a => !POIDS(a)), ...acc],
+      cles: appl(b.cles, f), clesFemme: appl(b.clesFemme, f), erreur: e && { ...copie(e), cles: appl(e.cles, f), clesFemme: appl(e.clesFemme, f) } });
+    for (const o of [EXERCICES[id], EXERCICES[id].erreur]) if (o && !o.clesFemme) delete o.clesFemme;
+  };
+  // Même repère que le goblet du lot 36 : mains 38 cm au-dessus du bassin, 24 cm devant, suivant l'inclinaison du buste
+  const goblet = n => { const a = ((n.racine.r[0] || 0) + (n.colonne.lomb?.flex || 0) + (n.colonne.thorax?.flex || 0)) * D, [, y, z] = n.racine.p;
+    n.bras = bras2({ ik: [15, y + 38 * Math.cos(a), z + 24 * Math.cos(a) + 42 * Math.sin(a)], pole: [1, -1, 0.2], ...PRISE }); };
+  for (const [id, base, nom] of [["fente-arriere-goblet-kettlebell", "fente-arriere", "Fente arrière, kettlebell contre la poitrine"],
+    ["fente-laterale-goblet-kettlebell", "fente-laterale", "Fente latérale, kettlebell contre la poitrine"],
+    ["split-squat-goblet-kettlebell", "split-squat", "Split squat, kettlebell contre la poitrine"],
+    ["step-up-goblet-kettlebell", "step-up", "Step-up, kettlebell contre la poitrine"]]) V(id, base, nom, goblet, [KB("2")]);
+  V("rowing-kettlebells", "rowing-halteres", "Rowing buste penché aux deux kettlebells",
+    n => { for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[2] += 4; },   // kettlebells plus basses que les haltères : un peu plus devant les cuisses
+    [KB("G"), KB("D")]);
+}
+
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
    par la rotation de l'avant-bras. Vers les pieds au développé couché, vers l'avant au tirage, vers le corps au soulevé de terre,
    face à face en prise neutre… « G » : seule la main gauche (la droite sert d'appui). */
@@ -5138,7 +5162,7 @@ const ORIENTATION = {
   "developpe-couche-smith-inverse": ARRIERE, "developpe-incline-smith-inverse": ARRIERE, "rowing-serre-smith": ARRIERE, "rowing-large-smith": ARRIERE,
   "mollets-assis-barre": BAS, "developpe-kettlebell": AVANT, "kickback-assis": DEDANS, "kickback-assis-un-bras": [DEDANS, "G"], "split-squat-barre": AVANT, "fente-croisee-halteres": DEDANS, "fente-laterale-halteres": DEDANS, "fente-laterale-barre": AVANT, "pullover-barre": AVANT, "hip-thrust-haltere": BAS, "hip-thrust-une-jambe-haltere": BAS, "pont-fessier-haltere": BAS, "fente-avant-kettlebells": DEDANS,
   "squat-sumo-kettlebell": ARRIERE, "squat-sumo-haltere": ARRIERE, "squat-sumo-barre": AVANT, "fente-avant-front": [0, 1, 0.3], "fente-arriere-front": [0, 1, 0.3], "split-squat-front": [0, 1, 0.3],
-  "split-squat-goblet": DEDANS, "fente-croisee-goblet": DEDANS, "squat-bulgare-goblet": DEDANS, "squat-sumo-goblet": DEDANS, "squat-banc-goblet": DEDANS, "chaise-mur-goblet": DEDANS, "developpe-genoux-un-bras": [AVANT, "G"], "ecarte-incline": [-0.7, 0.7, 0], "rowing-incline-halteres": DEDANS, "oiseau-incline": DEDANS, "developpe-decline-halteres": AVANT, "developpe-decline-barre": AVANT, "developpe-decline-marteau": DEDANS, "ecarte-decline": [-0.7, 0.7, 0], "developpe-genoux-un-bras-kettlebell": [AVANT, "G"], "souleve-terre-sumo-kettlebell": ARRIERE,
+  "split-squat-goblet": DEDANS, "fente-arriere-goblet-kettlebell": DEDANS, "fente-laterale-goblet-kettlebell": DEDANS, "split-squat-goblet-kettlebell": DEDANS, "step-up-goblet-kettlebell": DEDANS, "rowing-kettlebells": DEDANS, "fente-croisee-goblet": DEDANS, "squat-bulgare-goblet": DEDANS, "squat-sumo-goblet": DEDANS, "squat-banc-goblet": DEDANS, "chaise-mur-goblet": DEDANS, "developpe-genoux-un-bras": [AVANT, "G"], "ecarte-incline": [-0.7, 0.7, 0], "rowing-incline-halteres": DEDANS, "oiseau-incline": DEDANS, "developpe-decline-halteres": AVANT, "developpe-decline-barre": AVANT, "developpe-decline-marteau": DEDANS, "ecarte-decline": [-0.7, 0.7, 0], "developpe-genoux-un-bras-kettlebell": [AVANT, "G"], "souleve-terre-sumo-kettlebell": ARRIERE,
   "developpe-couche-neutre": DEDANS, "developpe-incline-neutre": DEDANS, "developpe-couche-serre-halteres": DEDANS, "developpe-couche-un-bras": [AVANT, "G"],
   "developpe-couche-poulie": AVANT, "developpe-incline-poulie": AVANT, "ecarte-poulie": [-0.7, 0.7, 0], "ecarte-incline-poulie": [-0.7, 0.7, 0], "ecarte-decline-poulie": [-0.7, 0.7, 0],
   "developpe-militaire-poulie": AVANT, "developpe-militaire-alterne-poulie": AVANT, "developpe-decline-poulie": AVANT, "souleve-de-terre-poulie": ARRIERE, "rowing-poulie-un-bras": [DEDANS, "G"], "developpe-incline-poulie-un-bras": [AVANT, "G"], "developpe-decline-poulie-un-bras": [AVANT, "G"], "ecarte-decline-poulie-un-bras": [[-0.7, 0.7, 0], "G"], "triceps-poulie-un-bras": [[0, -0.7, -0.7], "G"], "pull-through-poulie": DEDANS, "mollets-elastique": DEDANS, "tirage-genoux-elastique": AVANT, "tirage-genoux-un-bras-elastique": [AVANT, "G"], "tirage-serre-assis-elastique": DEDANS, "developpe-debout-elastique": DEDANS, "developpe-debout-alterne-elastique": DEDANS, "ecarte-debout-elastique": DEDANS, "triceps-elastique": [0, -0.7, -0.7], "tirage-bras-tendus-elastique": [0, -0.7, -0.7], "face-pull-elastique": DEDANS, "rowing-assis-elastique": DEDANS, "kickback-elastique": DEDANS, "elevation-laterale-elastique": [-0.6, -0.8, 0], "developpe-epaules-elastique": AVANT, "rowing-penche-elastique": DEDANS, "souleve-jambes-tendues-elastique": ARRIERE, "rowing-debout-elastique": ARRIERE, "kickback-poulie": [DEDANS, "G"], "kickback-poulie-debout": DEDANS, "mollets-poulie": DEDANS, "rowing-assis-un-bras": [DEDANS, "G"]

@@ -331,6 +331,8 @@ const BY_ANIM = {
   'tirage-epaule-barre': ['1517'], 'tirage-arrache-barre': ['0776'],
   // atelier lot 216 : rotations chargées
   'russian-twist-haltere': ['3449', '4750', '4249'], 'russian-twist-kettlebell': ['4393', '10327', '8371'], 'squat-bucheron-haltere': ['5108'], 'squat-bucheron-kettlebell': ['8025'], 'halo-kettlebell': ['2939', '8331'],
+  // atelier lot 217 : kettlebell contre la poitrine, rowing aux deux kettlebells
+  'fente-arriere-goblet-kettlebell': ['3575', '5070'], 'fente-laterale-goblet-kettlebell': ['4045', '4098'], 'split-squat-goblet-kettlebell': ['4059'], 'step-up-goblet-kettlebell': ['4400', '4440'], 'rowing-kettlebells': ['1345', '6156'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
