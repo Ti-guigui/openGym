@@ -5744,6 +5744,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["adducteurs"] },
         tempo: [[0, "Assis, genou immobile"], [0.25, "Le pied part vers l'intérieur (rotation externe)"], [0.75, "Puis vers l'extérieur (rotation interne)"]],
         cles: [P(0, 0), P(0.25, 32), P(0.5, 0), P(0.75, -32), P(0.98, 0)] }); }
+    // LOT 337 : flexion du genou assis — assis, le talon glisse au sol vers l'arrière sous le siège puis revient devant
+    { const P = (t, z, a) => ({ t, racine: { p: [0, 53.5, -4], r: [-4, 0, 0] }, colonne: col(0, 0, -6), bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: { G: { ik: [12, 8 + a * 0.32, z], pole: [0.1, 1, 0.2], pied: [a, 0, 0] }, D: { ik: [-13, 8, 36], pole: [-0.15, 1, 0.2], pied: PIED_PLAT(-6) } } });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("flexion-genou-assis", { nom: "Flexion du genou assis (talon qui glisse)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "flexion-genou-assis",
+        camera: { cible: [0, 50, 10], dist: 400, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [SIEGE],
+        muscles: { p: ["ischios"], s: ["mollets"] },
+        tempo: [[0, "Assis, pied posé devant"], [0.45, "Glisser le talon vers l'arrière, le plus loin possible sous le siège"], [0.6, "Revenir devant"]],
+        cles: [P(0, 40, 0), P(0.45, 6, 25), P(0.55, 6, 25), P(0.95, 40, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
