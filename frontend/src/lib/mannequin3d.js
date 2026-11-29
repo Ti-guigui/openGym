@@ -340,7 +340,7 @@ const BY_ANIM = {
   // atelier lot 228 : disque
   'elevation-frontale-disque': ['4847', '7588'], 'curl-disque': ['6698'], 'rowing-disque': ['3860'], 'marche-disque-tete': ['5498'], 'fente-arriere-disque-tete': ['11657'], 'fente-avant-disque-tete': ['9610'],
   // atelier lot 231 : ballon lesté
-  'russian-twist-medecine': ['0014'], 'wall-ball': ['2458', '5161'],
+  'russian-twist-medecine': ['0014'], 'wall-ball': ['2458', '5161'], 'fente-avant-medecine-tete': ['1692'], 'squat-bucheron-medecine': ['1697'], 'halo-medecine': ['4375'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
