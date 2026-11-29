@@ -336,7 +336,7 @@ const BY_ANIM = {
   // atelier lot 218
   'extension-nuque-kettlebell': ['5860'], 'squat-banc-goblet-kettlebell': ['4963'], 'pistol-squat-kettlebell': ['0544'],
   // atelier lot 219
-  'split-squat-halteres': ['2960'], 'floor-press-halteres': ['3668'], 'ecarte-sol-halteres': ['4149'], 'extension-triceps-sol-halteres': ['4151'], 'floor-press-barre': ['3724'], 'floor-press-inverse-barre': ['3917'], 'thruster-barre': ['3305', '1540'], 'rowing-penche-poulie': ['3859', '4011', '4368', '4367'],
+  'split-squat-halteres': ['2960'], 'floor-press-halteres': ['3668'], 'ecarte-sol-halteres': ['4149'], 'extension-triceps-sol-halteres': ['4151'], 'floor-press-barre': ['3724'], 'floor-press-inverse-barre': ['3917'], 'thruster-barre': ['3305', '1540'], 'rowing-penche-poulie': ['3859', '4011', '4368', '4367'], 'squat-poulie': ['11268'], 'fente-laterale-poulie': ['3350', '3355', '11255'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
