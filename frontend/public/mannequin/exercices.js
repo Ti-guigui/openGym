@@ -5169,6 +5169,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   // LOT 250 : rowing buste penché à un bras à l'élastique (sous le pied gauche) — même buste que le rowing aux haltères, le bras droit reste pendu
   { const b = EXERCICES["rowing-halteres"], pendu = copie(b.cles[0].bras.D);
     V("rowing-un-bras-elastique", "rowing-halteres", "Rowing buste penché à un bras à l'élastique", n => { n.bras.D = copie(pendu); }, ELAST("rowing-halteres", ["G"])); }
+  // LOT 251 : renegade row — planche bras tendus, mains sur les haltères, un coude remonte le long du corps puis l'autre
+  { const b = EXERCICES["pompe"], haut = copie(b.cles.reduce((m, k) => k.racine.p[1] > m.racine.p[1] ? k : m));
+    const tire = c => { const k = copie(haut), m = k.bras[c]; k.bras[c] = { ...m, ik: [m.ik[0] * 0.9, m.ik[1] + 26, m.ik[2] - 16], pole: [Math.sign(m.ik[0]), 1, -0.3], main: undefined, ...PRISE }; return k; };
+    const T = (k, t) => ({ ...copie(k), t });
+    for (const [id, nom, acc] of [["renegade-row-halteres", "Renegade row aux haltères", [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]], ["renegade-row-kettlebells", "Renegade row aux kettlebells", [KB("G"), KB("D")]]])
+      E(id, { ...copie(b), nom, recalageDe: id, erreur: undefined, affiche: 0.25, duree: 3, accessoires: [...b.accessoires.filter(a => a.type === "tapis"), ...acc],
+        muscles: { p: ["dorsaux", "abdominaux"], s: ["biceps", "deltoides", "obliques"] },
+        tempo: [[0, "Planche bras tendus, mains sur les poids"], [0.25, "Tirer un coude vers la hanche, bassin immobile"], [0.5, "Reposer, puis l'autre bras"]],
+        cles: [T(haut, 0), T(tire("G"), 0.25), T(haut, 0.5), T(tire("D"), 0.75), T(haut, 0.98)] }); }
   // LOT 228 : disque de fonte tenu à deux mains (cylindre plat, face vers l'avant) — élévation frontale, curl, rowing penché
   const DISQUE = { type: "machine", pieces: [{ c: [17, 3], r: [90, 0, 0], m: "fonte" }, { c: [3, 4], r: [90, 0, 0], p: [0, 0, 0], m: "cadre" }], main: "2" };
   const serre = n => { for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[0] = Math.sign(n.bras[c].ik[0]) * 15; };   // mains sur le bord du disque
