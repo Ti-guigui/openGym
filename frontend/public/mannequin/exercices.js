@@ -5763,7 +5763,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("rotation-interne-haltere", { ...copie(b), nom: "Rotation interne de l'épaule avec haltère",
         tempo: [[0, "Coude collé au corps, avant-bras ouvert vers l'extérieur"], [0.4, "Ramener l'avant-bras devant le ventre"], [0.55, "Revenir lentement"]],
         cles: copie(b.cles).map(k => { k.bras.G.fk.rot = -k.bras.G.fk.rot; return k; }) });
-    }   // prono-supination abandonnée : « prono » sans effet en fk, l'haltère restait vertical
+      // LOT 340 : prono-supination — « prono » va de −30 (paume en haut) à 180 (paume en bas), 90 = prise neutre ; paume en haut et paume en bas donnent toutes deux une poignée horizontale
+      const PS = (t, prono) => { const k = copie(b.cles[0]); k.t = t; k.bras.G.fk.rot = 10; k.bras.G.prono = prono; return k; };
+      E("prono-supination-haltere", { ...copie(b), nom: "Prono-supination de l'avant-bras avec haltère", affiche: 0.25,
+        muscles: { p: ["avant-bras"], s: [] },
+        tempo: [[0, "Coude au corps plié à 90°, paume vers le haut"], [0.45, "Tourner l'avant-bras jusqu'à paume vers le bas"], [0.55, "Revenir paume vers le haut"]],
+        cles: [PS(0, -25), PS(0.22, 80), PS(0.45, 175), PS(0.55, 175), PS(0.75, 80), PS(0.95, -25)] }); }
 
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
