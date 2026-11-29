@@ -5862,6 +5862,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "mollets"] },
         tempo: [[0, "Sur une jambe, l'autre pliée derrière, bras devant"], [0.45, "Descendre jusqu'à effleurer le sol avec le genou arrière"], [0.55, "Remonter en poussant sur le talon"]],
         cles: [P(0, 96, -2, 4, -10), P(0.45, 56, -12, 30, 10), P(0.55, 56, -12, 30, 10), P(0.95, 96, -2, 4, -10)] }); }
+    // LOT 356 : balancier de jambe avant-arrière — une main sur un appui, la jambe extérieure se balance tendue d'avant en arrière
+    { const P = (t, fl) => ({ t, racine: { p: [0, 98, 0], r: [fl < 0 ? 4 : -2, 0, 0] }, colonne: col(0, 0, -4),
+        bras: { G: { ik: [36, 108, 4], pole: [1, -1, 0], ...PRISE }, D: { fk: { flex: 20, abd: 25 }, coude: 20 } },
+        jambes: { G: { ik: [11, 8, 2], pole: [0.1, 0, 1], pied: PIED_PLAT(6) }, D: { fk: { flex: fl, abd: 3 }, genou: 6, cheville: 10 } } });
+      const APPUI = { type: "machine", pieces: [{ c: [3, 110], p: [42, 55, 4], m: "cadre" }] };
+      E("balancier-jambe", { nom: "Balancier de jambe avant-arrière", duree: 2, reps: 15, affiche: 0.25, vue: "profil", recalageDe: "balancier-jambe",
+        camera: { cible: [0, 85, 0], dist: 440, el: 4 }, ombre: [0, 0, 70, 90], accessoires: [APPUI],
+        muscles: { p: ["flechisseurs", "ischios"], s: ["fessiers"] },
+        tempo: [[0, "Une main sur l'appui, debout sur la jambe intérieure"], [0.25, "Balancer la jambe tendue vers l'avant"], [0.75, "Puis vers l'arrière, sans cambrer"]],
+        cles: [P(0, 0), P(0.25, 62), P(0.5, 0), P(0.75, -28), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
