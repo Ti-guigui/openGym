@@ -5186,6 +5186,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   for (const [id, base, nom] of [["fente-avant-medecine-tete", "fente-avant-bras-haut", "Fente avant, ballon lesté au-dessus de la tête"],
     ["squat-bucheron-medecine", "squat-bucheron", "Squat bûcheron avec ballon lesté"], ["halo-medecine", "halo-kettlebell", "Ballon lesté autour de la tête"]]) V(id, base, nom, autourBalle, [BALLE]);
   { const c = EXERCICES["fente-avant-medecine-tete"].camera; EXERCICES["fente-avant-medecine-tete"].camera = { ...c, cible: [c.cible[0], c.cible[1] + 20, c.cible[2]], dist: c.dist + 70 }; }
+  // LOT 233 : leg curl sur swiss ball — épaules au sol, talons sur le ballon (rayon 30) qui roule vers les fesses
+  { const R = 30, BALLON = { type: "machine", pieces: [{ s: R, m: "cuir" }], suit: ["chevilleG", "chevilleD"], decal: [0, -(R + 6), -3] };
+    const P = (t, ang, z) => { const S = [13.5, -43], phi = -90 - ang, y = S[0] - 38 * Math.cos(phi * D) - 5 * Math.cos(phi * D), zz = S[1] - 43 * Math.sin(phi * D);
+      return { t, racine: { p: [0, y, zz], r: [phi, 0, 0] }, colonne: col(0, 0, 10 + ang * 0.5), bras: bras2({ fk: { flex: -ang - 7, abd: 14 }, coude: 0, poignet: 0 }),
+        jambes: jambes2({ ik: [12, 2 * R + 6, z], pole: [0.15, 1, 0] }) }; };
+    E("leg-curl-ballon", { nom: "Leg curl sur swiss ball", duree: 3.5, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "leg-curl-ballon",
+      camera: { cible: [0, 35, 20], dist: 340, el: 10 }, ombre: [0, 10, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, BALLON],
+      muscles: { p: ["ischios"], s: ["fessiers", "mollets", "abdominaux"] },
+      tempo: [[0, "Bassin levé, jambes tendues, talons sur le ballon"], [0.4, "Ramener le ballon vers les fesses · 1 s"], [0.55, "Dérouler les jambes en 2 s"]],
+      cles: [P(0, 18, 78), P(0.4, 46, 48), P(0.55, 46, 48), P(0.95, 18, 78)] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
