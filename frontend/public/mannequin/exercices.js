@@ -5805,6 +5805,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["lombaires", "abdominaux"], s: [] },
         tempo: [[0, "Debout, mains sur les hanches"], [0.3, "Enrouler le dos vers l'avant"], [0.7, "Se redresser puis se cambrer doucement vers l'arrière"]],
         cles: [P(0, 0, 0, 0, 0), P(0.3, 10, 28, 24, 20), P(0.5, 0, 0, 0, 0), P(0.7, -4, -16, -10, -14), P(0.95, 0, 0, 0, 0)] }); }
+    // LOT 345 : roulade en boule (Pilates « rolling like a ball ») — assis en boule, mains sur les tibias, on roule en arrière jusqu'aux omoplates puis on revient en équilibre
+    { const P = (t, y, z, pitch) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(30, 24, 26),
+        bras: bras2({ fk: { flex: 48, abd: 16 }, coude: 75 }), jambes: { G: { fk: { flex: 128, abd: 6 }, genou: 140, cheville: 20 }, D: { fk: { flex: 128, abd: 6 }, genou: 140, cheville: 20 } } });
+      E("roulade-boule", { nom: "Roulade en boule (Pilates)", duree: 2.4, reps: 10, affiche: 0, vue: "profil", recalageDe: "roulade-boule",
+        camera: { cible: [0, 30, 0], dist: 360, el: 8 }, ombre: [0, 0, 80, 140], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["abdominaux"], s: ["lombaires"] },
+        tempo: [[0, "En boule, en équilibre sur les fesses, pieds décollés"], [0.45, "Rouler en arrière jusqu'aux omoplates"], [0.6, "Revenir en équilibre sans poser les pieds"]],
+        cles: [P(0, 12, 0, -28), P(0.45, 8, -14, -95), P(0.55, 8, -14, -95), P(0.95, 12, 0, -28)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
