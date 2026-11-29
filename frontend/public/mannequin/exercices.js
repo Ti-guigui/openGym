@@ -5839,6 +5839,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("planche-complete", { ...copie(b), nom: "Planche complète (gymnastique)", recalageDe: "planche-complete",
         tempo: [[0, "Mains au sol, bras tendus, épaules en avant, corps horizontal, jambes serrées · tenir"]],
         cles: copie(b.cles).map(k => { for (const c of ["G", "D"]) k.jambes[c].fk.abd = 3; return k; }) }); }
+    // LOT 352 : planche penchée (lean planche) — position haute de pompe, pieds sur les pointes, épaules avancées loin devant les mains
+    { const b = EXERCICES["pompe"], H = b.cles[0];
+      const P = t => { const k = copie(H); k.t = t; k.racine.p[2] += 13; k.racine.p[1] += 1; return k; };
+      E("planche-penchee", { ...copie(b), nom: "Planche penchée (lean planche)", recalageDe: "planche-penchee", duree: 6, reps: 1, affiche: 0.5, erreur: undefined,
+        tempo: [[0, "Position haute de pompe, avancer les épaules loin devant les mains, bras tendus · tenir"]], cles: [P(0), P(0.5), P(0.98)] });
+      delete EXERCICES["planche-penchee"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
