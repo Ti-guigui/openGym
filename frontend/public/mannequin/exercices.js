@@ -5758,6 +5758,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("rotation-externe-haltere", { ...copie(b), nom: "Rotation externe de l'épaule avec haltère", recalageDe: b.recalageDe || "rotation-externe-elastique",
         accessoires: [{ type: "haltere", main: "G" }] });
       for (const k of EXERCICES["rotation-externe-haltere"].cles) k.bras.G.fk.rot = Math.max(k.bras.G.fk.rot, -40); }   // l'haltère traverserait le ventre à −60°
+    // LOT 339 : rotation interne avec haltère (geste inverse de la rotation externe)
+    { const b = EXERCICES["rotation-externe-haltere"];
+      E("rotation-interne-haltere", { ...copie(b), nom: "Rotation interne de l'épaule avec haltère",
+        tempo: [[0, "Coude collé au corps, avant-bras ouvert vers l'extérieur"], [0.4, "Ramener l'avant-bras devant le ventre"], [0.55, "Revenir lentement"]],
+        cles: copie(b.cles).map(k => { k.bras.G.fk.rot = -k.bras.G.fk.rot; return k; }) });
+    }   // prono-supination abandonnée : « prono » sans effet en fk, l'haltère restait vertical
+
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
