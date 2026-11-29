@@ -90,7 +90,7 @@ const BY_ANIM = {
   'fente-avant-front': ['3399', '4382', '4409', '3398', '4441'], 'fente-arriere-front': ['4390'], 'split-squat-front': ['4397'],
   'split-squat-goblet': ['3691', '5028'], 'fente-croisee-goblet': ['3683', '3732'], 'squat-bulgare-goblet': ['7549'], 'squat-sumo-goblet': ['7547'],
   'squat-banc-goblet': ['3692'], 'chaise-mur-goblet': ['1558', '7559'], 'souleve-terre-sumo-kettlebell': ['4046', '4403'], 'planche-inversee': ['5045', '0867', '4934'], 'crunch-poulie-genoux': ['0175', '11270', '5741'],
-  'developpe-genoux-un-bras': ['11016', '11017'], 'developpe-genoux-un-bras-kettlebell': ['2932', '2934'], 'ecarte-incline': ['6162', '0319'], 'rowing-incline-halteres': ['0327'], 'oiseau-incline': ['0326'], 'elevation-frontale-supination': ['11014'],
+  'developpe-genoux-un-bras': ['11016', '11017'], 'developpe-genoux-un-bras-kettlebell': ['2932', '2934'], 'ecarte-incline': ['6162', '0319'], 'rowing-incline-halteres': ['9699', '3320', '2511', '1331', '1330', '0327'], 'oiseau-incline': ['2500', '3694', '3943', '0326'], 'elevation-frontale-supination': ['11014'],
   'developpe-decline-halteres': ['0301'], 'developpe-decline-barre': ['5010', '0033', '0036'], 'developpe-decline-marteau': ['0303'], 'ecarte-decline': ['0302'], 'crunch-decline': ['0277'], 'sit-up-decline': ['1864', '0282', '5515', '0281'],
   'developpe-couche-poulie': ['0151', '11256'], 'developpe-incline-poulie': ['0169', '11264'], 'ecarte-poulie': ['0185', '11273'], 'ecarte-incline-poulie': ['0171'],
   'ecarte-decline-poulie': ['0158'], 'developpe-militaire-poulie': ['0219'], 'developpe-militaire-alterne-poulie': ['0148'],
