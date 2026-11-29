@@ -5735,6 +5735,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["abducteurs"] },
         tempo: [[0, "Assis, genoux et pieds serrés"], [0.45, "Écarter les genoux le plus possible"], [0.6, "Ramener lentement"]],
         cles: [P(0, 2), P(0.45, 34), P(0.55, 34), P(0.95, 2)] }); }
+    // LOT 336 : rotations de hanche assis — genou fixe, le pied part vers l'intérieur (rot > 0 = rotation externe) puis vers l'extérieur (rotation interne / externe de la hanche)
+    { const P = (t, rot) => ({ t, racine: { p: [0, 53.5, -4], r: [-4, 0, 0] }, colonne: col(0, 0, -6), bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: { G: { fk: { flex: 86, abd: 6, rot }, genou: 88, cheville: 0 }, D: { ik: [-14, 8, 34], pole: [-0.15, 1, 0.2], pied: PIED_PLAT(-6) } } });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("rotation-hanche-assis", { nom: "Rotations de hanche assis", duree: 3, reps: 12, affiche: 0.25, vue: "face", recalageDe: "rotation-hanche-assis",
+        camera: { cible: [0, 50, 0], dist: 400, el: 8 }, ombre: [0, 0, 70, 90], accessoires: [SIEGE],
+        muscles: { p: ["fessiers"], s: ["adducteurs"] },
+        tempo: [[0, "Assis, genou immobile"], [0.25, "Le pied part vers l'intérieur (rotation externe)"], [0.75, "Puis vers l'extérieur (rotation interne)"]],
+        cles: [P(0, 0), P(0.25, 32), P(0.5, 0), P(0.75, -32), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
