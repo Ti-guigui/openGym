@@ -5432,6 +5432,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("leg-curl-sangles", { ...copie(b), nom: "Leg curl aux sangles de suspension", recalageDe: "leg-curl-sangles",
         accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "cable", de: [8, 232, 64], suit: ["chevilleG"], r: 1.3, couleur: 0xe8b13a }, { type: "cable", de: [-8, 232, 64], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }],
         cles: bas(b.cles) }); }
+    // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
+    { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
+      E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
+        accessoires: [{ type: "tapis", p0: [0, 0, 10] }, { type: "cable", de: [8, 232, -64], suit: ["chevilleG"], r: 1.3, couleur: 0xe8b13a }, { type: "cable", de: [-8, 232, -64], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }],
+        cles: bas(b.cles) }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
