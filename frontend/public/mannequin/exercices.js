@@ -5604,6 +5604,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["dorsaux", "quadriceps"], s: ["biceps", "fessiers", "ischios", "lombaires"] },
         tempo: [[0, "Attaque : genoux pliés, bras tendus"], [0.25, "Pousser avec les jambes"], [0.4, "Buste en arrière, tirer la poignée sous les côtes"], [0.7, "Revenir : bras, buste, puis jambes"]],
         cles: [attaque, milieu, fin, { ...copie(fin), t: 0.5 }, { ...copie(milieu), t: 0.75 }, { ...copie(attaque), t: 0.98 }] }); }
+    // LOT 302 : ergomètre de ski (poignées tirées du haut vers les hanches en pliant les hanches) et vélo à bras (manivelles tournées à hauteur des épaules, assis)
+    { const SKI = { type: "machine", pieces: [{ b: [12, 210, 12], p: [0, 105, 84], m: "cadre" }, { b: [50, 6, 20], p: [0, 206, 80], m: "cadre" }, { b: [60, 4, 90], p: [0, 2, 20], m: "cadre" }] };
+      const CAB = c => ({ type: "cable", de: [c === "G" ? 18 : -18, 204, 76], main: c, poignee: 10 });
+      const S = (t, y, pitch, m) => ({ t, racine: { p: [0, y, -2], r: [pitch, 0, 0] }, colonne: col(pitch > 20 ? 10 : 0, 0, -10),
+        bras: { G: { ik: [18, ...m], pole: [1, -0.5, -0.5], ...PRISE }, D: { ik: [-18, ...m], pole: [-1, -0.5, -0.5], ...PRISE } }, jambes: jambes2({ ik: [14, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }) });
+      const haut = S(0, 99, 4, [176, 38]), bas = S(0.4, 90, 38, [86, 4]);
+      E("ergometre-ski", { nom: "Ergomètre de ski", duree: 2, reps: 20, affiche: 0.4, vue: "profil", recalageDe: "ergometre-ski", camera: { cible: [0, 110, 30], dist: 560, el: 6 }, ombre: [0, 20, 70, 140],
+        accessoires: [SKI, CAB("G"), CAB("D")], muscles: { p: ["dorsaux", "triceps"], s: ["abdominaux", "fessiers", "deltoides"] },
+        tempo: [[0, "Debout, bras levés, poignées en main"], [0.4, "Tirer vers les hanches en pliant les hanches et les genoux"], [0.6, "Remonter, bras tendus vers le haut"]],
+        cles: [haut, bas, { ...copie(bas), t: 0.5 }, { ...copie(haut), t: 0.95 }] });
+      const C = [0, 122, 48], R = 14, mv = (a, s) => [s * 20, C[1] + R * Math.cos(a * D), C[2] + R * Math.sin(a * D)];
+      const B = (t, a) => ({ t, racine: { p: [0, 58, -4], r: [-6, 0, 0] }, colonne: col(0, 0, -6),
+        bras: { G: { ik: mv(a, 1), pole: [1, -1, -0.5], ...PRISE }, D: { ik: mv(a + 180, -1), pole: [-1, -1, -0.5], ...PRISE } }, jambes: jambes2({ ik: [16, 8, 40], pole: [0.2, 0, 1], pied: PIED_PLAT(8) }) });
+      const MANIV = { type: "machine", pieces: [{ b: [36, 6, 36], p: [0, 50, -6], m: "cuir" }, { b: [6, 50, 6], p: [0, 25, -6], m: "cadre" }, { b: [8, 120, 8], p: [0, 62, 62], m: "cadre" }, { c: [10, 8], r: [0, 0, 90], p: [0, 122, 56], m: "fonte" }] };
+      E("velo-bras", { nom: "Vélo à bras (manivelles)", duree: 1.6, reps: 30, affiche: 0.25, vue: "profil", recalageDe: "velo-bras", camera: { cible: [0, 90, 20], dist: 480, el: 6 }, ombre: [0, 10, 70, 120],
+        accessoires: [MANIV], muscles: { p: ["deltoides"], s: ["biceps", "triceps", "pectoraux"] },
+        tempo: [[0, "Assis, mains sur les manivelles"], [0.25, "Tourner en continu, bras en opposition"], [0.5, "Garder le dos droit"]],
+        cles: [B(0, 0), B(0.25, 90), B(0.5, 180), B(0.75, 270), B(0.98, 360)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
