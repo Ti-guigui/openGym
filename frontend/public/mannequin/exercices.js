@@ -5467,6 +5467,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("tirage-traineau", { ...copie(b), nom: "Traîneau tiré à reculons", recalageDe: "tirage-traineau", erreur: undefined, vue: "profil",
         camera: { cible: [0, 80, 60], dist: 600, el: 8 }, accessoires: [TRAINEAU, SANGLE("G"), SANGLE("D")], muscles: { p: ["quadriceps", "dorsaux"], s: ["biceps", "mollets", "abdominaux"] },
         tempo: [[0, "Penché en arrière, bras tendus, sangles tendues"], [0.25, "Reculer une jambe après l'autre"], [0.5, "Garder le dos droit"]], cles: recule(b.cles) }); }
+    // LOT 284 : rowing et curl en tirant le traîneau (sangles reliées au traîneau posé devant, au lieu de la poulie)
+    { const TRAIN = { type: "machine", pieces: [{ b: [64, 12, 80], p: [0, 6, 190], m: "fonte" }, { c: [22, 6], r: [90, 0, 0], p: [0, 26, 195], m: "fonte" }] };
+      for (const [id, base, nom] of [["rowing-traineau", "rowing-debout-devant-poulie", "Rowing en tirant le traîneau"], ["curl-traineau", "curl-poulie", "Curl biceps en tirant le traîneau"]]) {
+        const b = EXERCICES[base], cab = b.accessoires.find(a => a.type === "cable");
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, camera: { ...b.camera, dist: (b.camera?.dist || 470) + 120 },
+          accessoires: [TRAIN, { ...copie(cab), de: [0, 14, 150], r: 1.3, couleur: 0x333a44 }] }); } }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
