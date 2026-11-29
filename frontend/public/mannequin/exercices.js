@@ -5238,6 +5238,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     V("pompe-declinee-ballon", "pompe-declinee", "Pompe déclinée, pieds sur le swiss ball", () => {}, []); sans("pompe-declinee-ballon", balle(30, [0, 30, -86]));
     V("pompe-mains-ballon", "pompe-inclinee", "Pompe mains sur le swiss ball", n => { for (const c of ["G", "D"]) n.bras[c] = { ...n.bras[c], ik: [Math.sign(n.bras[c].ik[0]) * 14, 51, 40] }; }, []);
     sans("pompe-mains-ballon", balle(26, [0, 26, 40])); }
+  // LOT 239 : assis sur le swiss ball au lieu du banc (curl, curl marteau, développé épaules, élévations latérales)
+  { const BALLE_ASSISE = { type: "machine", pieces: [{ s: 24, p: [0, 24, -4], m: "cuir" }] };
+    for (const [id, base, nom] of [["curl-assis-ballon", "curl-assis", "Curl biceps assis sur swiss ball"], ["curl-assis-alterne-ballon", "curl-assis-alterne", "Curl alterné assis sur swiss ball"],
+      ["developpe-epaules-ballon", "developpe-epaules-assis", "Développé épaules assis sur swiss ball"], ["elevations-laterales-ballon", "elevations-laterales-assis", "Élévations latérales assis sur swiss ball"]]) {
+      const b = EXERCICES[base]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, accessoires: [...b.accessoires.filter(a => a.type !== "banc"), BALLE_ASSISE] }); } }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
@@ -5255,7 +5260,7 @@ const ORIENTATION = {
   "pont-fessier-barre": BAS, "hip-thrust-une-jambe": BAS, "souleve-terre-kettlebell": ARRIERE, "rowing-kettlebell": [DEDANS, "G"], "goblet-squat-kettlebell": DEDANS,
   "developpe-couche-serre": AVANT, "developpe-incline-barre": AVANT, "good-morning": AVANT, "front-squat": [0, 1, 0.3],
   "rowing-debout": ARRIERE, "barre-front": AVANT, "pullover-haltere": DEDANS,
-  "tirage-vertical-serre": DEDANS, "developpe-epaules-assis": AVANT,
+  "tirage-vertical-serre": DEDANS, "developpe-epaules-assis": AVANT, "developpe-epaules-ballon": AVANT,
   "fente-arriere-barre": AVANT, "fente-avant-barre": AVANT, "fente-avant-halteres": DEDANS, "rowing-debout-halteres": ARRIERE,
   "souleve-terre-halteres": DEDANS, "souleve-terre-sumo": ARRIERE, "squat-halteres": DEDANS, "rowing-debout-poulie": ARRIERE,
   "elevation-frontale-barre": BAS, "elevation-frontale-poulie": BAS, "squat-large-barre": AVANT,
