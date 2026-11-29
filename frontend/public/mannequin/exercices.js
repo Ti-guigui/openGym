@@ -5507,6 +5507,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("thruster-landmine", { ...copie(sq), nom: "Thruster landmine", recalageDe: "thruster-landmine", erreur: undefined, affiche: 0.6, duree: 3,
         tempo: [[0, "Debout, bout de barre contre la poitrine"], [0.3, "Descendre en squat"], [0.6, "Remonter et pousser la barre vers l'avant-haut"]],
         muscles: { p: ["quadriceps", "deltoides"], s: ["fessiers", "triceps", "pectoraux"] }, cles: [T(haut, 0), T(bas, 0.3), T(haut, 0.5), T(pousse, 0.65), T(haut, 0.9)] }); }
+    // LOT 291 : cordes ondulatoires — demi-squat, buste penché, les bras montent et descendent en alternance (deux cordes fixées loin devant)
+    { const CORDE = c => ({ type: "cable", de: [c === "G" ? 14 : -14, 6, 320], main: c, r: 1.9, couleur: 0x2f3a46, poignee: 8 });
+      const P = (t, hg, hd) => ({ t, racine: { p: [0, 84, -8], r: [22, 0, 0] }, colonne: col(0, 0, -16),
+        bras: { G: { ik: [17, hg, 40], pole: [1, -1, -0.4], ...PRISE }, D: { ik: [-17, hd, 40], pole: [-1, -1, -0.4], ...PRISE } },
+        jambes: jambes2({ ik: [17, 8, 8], pole: [0.3, 0, 1], pied: PIED_PLAT(6) }) });
+      E("cordes-ondulatoires", { nom: "Cordes ondulatoires (battle ropes)", duree: 1.2, reps: 30, affiche: 0.25, vue: "3/4", recalageDe: "cordes-ondulatoires",
+        camera: { cible: [0, 80, 60], dist: 560, el: 10 }, ombre: [0, 40, 80, 220], accessoires: [CORDE("G"), CORDE("D")],
+        muscles: { p: ["deltoides", "abdominaux"], s: ["avant-bras", "quadriceps", "fessiers"] },
+        tempo: [[0, "Demi-squat, buste penché, une corde dans chaque main"], [0.25, "Un bras monte pendant que l'autre descend"], [0.5, "Alterner vite, sans s'arrêter"]],
+        cles: [P(0, 112, 84), P(0.25, 98, 98), P(0.5, 84, 112), P(0.75, 98, 98), P(0.98, 112, 84)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
