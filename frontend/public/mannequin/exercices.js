@@ -5436,6 +5436,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const b = EXERCICES["squat-bulgare"];
       E("squat-bulgare-sangle", { ...copie(b), nom: "Squat bulgare, pied arrière dans la sangle de suspension", recalageDe: b.recalageDe || "squat-bulgare",
         accessoires: [{ type: "cable", de: [-12, 232, -70], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }] }); }
+    // LOT 276 : pont fessier, talons dans les sangles (pieds à 40 cm du sol)
+    { const b = EXERCICES["pont-fessier"], haut = cl => cl && cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c] = { ...n.jambes[c], ik: [n.jambes[c].ik[0], 40, 64], pied: undefined }; return n; });
+      E("pont-fessier-sangles", { ...copie(b), nom: "Pont fessier, talons dans les sangles de suspension", recalageDe: "pont-fessier-sangles",
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "cable", de: [10, 232, 72], suit: ["chevilleG"], r: 1.3, couleur: 0xe8b13a }, { type: "cable", de: [-10, 232, 72], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }],
+        cles: haut(b.cles), clesFemme: haut(b.clesFemme), erreur: b.erreur && { ...copie(b.erreur), cles: haut(b.erreur.cles), clesFemme: haut(b.erreur.clesFemme) } });
+      for (const o of [EXERCICES["pont-fessier-sangles"], EXERCICES["pont-fessier-sangles"].erreur]) if (o && !o.clesFemme) delete o.clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
