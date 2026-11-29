@@ -5469,7 +5469,8 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Penché en arrière, bras tendus, sangles tendues"], [0.25, "Reculer une jambe après l'autre"], [0.5, "Garder le dos droit"]], cles: recule(b.cles) }); }
     // LOT 284 : rowing et curl en tirant le traîneau (sangles reliées au traîneau posé devant, au lieu de la poulie)
     { const TRAIN = { type: "machine", pieces: [{ b: [64, 12, 80], p: [0, 6, 190], m: "fonte" }, { c: [22, 6], r: [90, 0, 0], p: [0, 26, 195], m: "fonte" }] };
-      for (const [id, base, nom] of [["rowing-traineau", "rowing-debout-devant-poulie", "Rowing en tirant le traîneau"], ["curl-traineau", "curl-poulie", "Curl biceps en tirant le traîneau"]]) {
+      for (const [id, base, nom] of [["rowing-traineau", "rowing-debout-devant-poulie", "Rowing en tirant le traîneau"], ["curl-traineau", "curl-poulie", "Curl biceps en tirant le traîneau"],
+        ["tirage-menton-traineau", "rowing-debout-poulie", "Tirage menton en tirant le traîneau"]]) {   // LOT 285 : tirage menton
         const b = EXERCICES[base], cab = b.accessoires.find(a => a.type === "cable");
         E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, camera: { ...b.camera, dist: (b.camera?.dist || 470) + 120 },
           accessoires: [TRAIN, { ...copie(cab), de: [0, 14, 150], r: 1.3, couleur: 0x333a44 }] }); } }
