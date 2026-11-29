@@ -594,7 +594,7 @@ export function accessoire(type, o = {}) {
     const MATS = { cadre: mat, cuir: new THREE.MeshStandardMaterial({ color: 0x2b2f35, roughness: 0.6 }),
       fonte: new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
     for (const q of o.pieces || []) {
-      const m = new THREE.Mesh(q.b ? new THREE.BoxGeometry(...q.b) : new THREE.CylinderGeometry(q.c[0], q.c[0], q.c[1], 20), MATS[q.m || "cadre"]);
+      const m = new THREE.Mesh(q.b ? new THREE.BoxGeometry(...q.b) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : new THREE.CylinderGeometry(q.c[0], q.c[0], q.c[1], 20), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), c : cylindre [rayon, hauteur]
       m.position.set(...(q.p || [0, 0, 0]));
       if (q.r) m.rotation.set(q.r[0] * D, q.r[1] * D, q.r[2] * D, "YXZ");
       g.add(m);
