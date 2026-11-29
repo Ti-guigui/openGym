@@ -5935,15 +5935,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("flexion-nuque-allonge", { ...copie(b), nom: "Flexion de la nuque allongé sur le dos", recalageDe: "flexion-nuque-allonge", affiche: 0.45,
         muscles: { p: ["abdominaux"], s: [] },
         tempo: [[0, "Allongé sur le dos, bras le long du corps"], [0.45, "Décoller la tête, menton rentré vers la poitrine · 2 s"], [0.6, "Reposer la tête lentement"]],
-        cles: [P(0, 0), P(0.45, 45), P(0.6, 45), P(0.95, 0)] }); }
+        cles: [P(0, 0), P(0.45, 58), P(0.6, 58), P(0.95, 0)] });
+      for (const k of EXERCICES["flexion-nuque-allonge"].cles) if (k.colonne.cou.flex > 0) k.colonne.thorax = { flex: 8, rot: 0 }; }
     // LOT 366 : extension de la nuque à plat ventre — front vers le sol, puis on relève la tête en regardant devant, sans décoller la poitrine
     { const b = EXERCICES["extension-hanche-ventre"], k0 = b.cles[0];
       const P = (t, cou) => { const k = copie(k0); k.t = t; k.colonne = { ...copie(k0.colonne), cou: { flex: cou } }; return k; };
       E("extension-nuque-ventre", { ...copie(b), nom: "Extension de la nuque à plat ventre", recalageDe: "extension-nuque-ventre", affiche: 0.45, erreur: undefined,
         muscles: { p: ["trapezes"], s: ["lombaires"] },
         tempo: [[0, "À plat ventre, front vers le sol"], [0.45, "Relever la tête, regard devant · 2 s"], [0.6, "Reposer lentement"]],
-        cles: [P(0, 10), P(0.45, -38), P(0.6, -38), P(0.95, 10)] });
+        cles: [P(0, -10), P(0.45, -48), P(0.6, -48), P(0.95, -10)] });
+      for (const k of EXERCICES["extension-nuque-ventre"].cles) if (k.colonne.cou.flex < 0) k.colonne.thorax = { flex: -8, rot: 0 };
       delete EXERCICES["extension-nuque-ventre"].erreur; delete EXERCICES["extension-nuque-ventre"].clesFemme; }
+    // LOT 367 : rotations et inclinaisons de la tête assis — tourner la tête à gauche, à droite, puis incliner l'oreille vers chaque épaule (cou : rot, lat)
+    { const b = EXERCICES["flexion-extension-nuque"], k0 = b.cles[0];
+      const P = (t, rot, lat) => { const k = copie(k0); k.t = t; k.colonne = { ...copie(k0.colonne), cou: { flex: 0, rot, lat } }; return k; };
+      E("rotation-inclinaison-nuque", { ...copie(b), nom: "Rotations et inclinaisons de la tête assis", recalageDe: "rotation-inclinaison-nuque", vue: "face", duree: 8, affiche: 0.12,
+        tempo: [[0, "Assis, dos droit"], [0.12, "Tourner la tête d'un côté, puis de l'autre"], [0.6, "Incliner l'oreille vers chaque épaule"]],
+        cles: [P(0, 0, 0), P(0.12, 60, 0), P(0.24, 0, 0), P(0.36, -60, 0), P(0.48, 0, 0), P(0.62, 0, 30), P(0.76, 0, 0), P(0.88, 0, -30), P(0.98, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
