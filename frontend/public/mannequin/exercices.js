@@ -5592,6 +5592,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         { b: [66, 18, 10], p: [0, 118, 90], m: "cadre" }] };
       E("course-tapis", { ...copie(b), nom: "Course sur tapis roulant", recalageDe: b.recalageDe || "course", accessoires: [TAPIS], cles: monte(b.cles),
         ...(b.clesFemme ? { clesFemme: monte(b.clesFemme) } : {}), erreur: b.erreur && { ...copie(b.erreur), cles: monte(b.erreur.cles) } }); }
+    // LOT 301 : rameur (ergomètre) — attaque genoux pliés bras tendus, poussée des jambes, buste en arrière, poignée tirée sous les côtes
+    { const P = (t, z, pitch, mains) => ({ t, racine: { p: [0, 36, z], r: [pitch, 0, 0] }, colonne: col(0, 0, -6),
+        bras: { G: { ik: [11, ...mains], pole: [1, -1, -0.6], ...PRISE }, D: { ik: [-11, ...mains], pole: [-1, -1, -0.6], ...PRISE } },
+        jambes: jambes2({ ik: [11, 24, 96], pole: [0.2, 1, 0.3], pied: [ -20, 0, 0] }) });
+      const attaque = P(0, 36, 22, [62, 78]), fin = P(0.4, -14, -18, [68, 14]), milieu = P(0.25, 6, -6, [66, 66]);
+      const RAMEUR = { type: "machine", pieces: [{ b: [16, 6, 190], p: [0, 18, 20], m: "cadre" }, { b: [34, 30, 6], p: [0, 22, 104], m: "cadre" }, { c: [24, 12], r: [0, 0, 90], p: [0, 40, 128], m: "fonte" }] };
+      const SIEGE = { type: "machine", pieces: [{ b: [30, 6, 26], m: "cuir" }], suit: ["bassin"], decal: [0, -13, 0] };   // le siège glisse avec le bassin
+      E("rameur", { nom: "Rameur (ergomètre)", duree: 2.5, reps: 20, affiche: 0.4, vue: "profil", recalageDe: "rameur",
+        camera: { cible: [0, 50, 40], dist: 520, el: 8 }, ombre: [0, 30, 70, 220], accessoires: [RAMEUR, SIEGE, { type: "cable", de: [0, 42, 120], main: "2", poignee: 34 }],
+        muscles: { p: ["dorsaux", "quadriceps"], s: ["biceps", "fessiers", "ischios", "lombaires"] },
+        tempo: [[0, "Attaque : genoux pliés, bras tendus"], [0.25, "Pousser avec les jambes"], [0.4, "Buste en arrière, tirer la poignée sous les côtes"], [0.7, "Revenir : bras, buste, puis jambes"]],
+        cles: [attaque, milieu, fin, { ...copie(fin), t: 0.5 }, { ...copie(milieu), t: 0.75 }, { ...copie(attaque), t: 0.98 }] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
