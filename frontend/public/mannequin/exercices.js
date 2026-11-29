@@ -5223,6 +5223,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["lombaires"], s: ["fessiers", "ischios"] },
       tempo: [[0, "Ventre sur le ballon, buste enroulé vers le sol"], [0.4, "Remonter jusqu'à l'alignement · 1 s"], [0.55, "Redescendre en 2 s"]],
       cles: [bas, haut, { ...copie(haut), t: 0.55 }, { ...copie(bas), t: 0.95 }] }); }
+  // LOT 237 : genoux à la poitrine, tibias sur le swiss ball (pull-in) — appui sur les mains, le ballon roule sous les chevilles
+  { const R = 30, BALLON = { type: "machine", pieces: [{ s: R, m: "cuir" }], suit: ["chevilleG", "chevilleD"], decal: [0, -(R + 5), 0] };
+    const P = (t, y, pitch, lomb, zf) => ({ t, racine: { p: [0, y, 0], r: [pitch, 0, 0] }, colonne: col(lomb, 0, -10),
+      bras: bras2({ ik: [20, 6, 50], pole: [0.3, 0, -1], main: MAIN_SOL }), jambes: jambes2({ ik: [10, 2 * R + 6, zf], pole: [0.1, -1, 0.3] }) });
+    E("pull-in-ballon", { nom: "Genoux à la poitrine sur swiss ball (pull-in)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "pull-in-ballon",
+      camera: { cible: [0, 45, -10], dist: 380, el: 8 }, ombre: [0, -10, 70, 220], accessoires: [{ type: "tapis", p0: [0, 0, 10] }, BALLON],
+      muscles: { p: ["abdominaux"], s: ["flechisseurs", "deltoides"] },
+      tempo: [[0, "Planche bras tendus, tibias sur le ballon"], [0.45, "Ramener les genoux vers la poitrine · 1 s"], [0.55, "Repousser le ballon, corps gainé · 2 s"]],
+      cles: [P(0, 59, 90, 0, -88), P(0.45, 82, 100, 30, -40), P(0.55, 82, 100, 30, -40), P(0.95, 59, 90, 0, -88)] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
