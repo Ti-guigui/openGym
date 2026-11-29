@@ -5622,6 +5622,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [MANIV], muscles: { p: ["deltoides"], s: ["biceps", "triceps", "pectoraux"] },
         tempo: [[0, "Assis, mains sur les manivelles"], [0.25, "Tourner en continu, bras en opposition"], [0.5, "Garder le dos droit"]],
         cles: [B(0, 0), B(0.25, 90), B(0.5, 180), B(0.75, 270), B(0.98, 360)] }); }
+    // LOT 323 : rowing debout au montant (porte, poteau) — pieds près du poteau, corps penché en arrière bras tendus, on se tire vers les mains
+    { const R = (t, z, y, pitch, lomb) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(lomb, 0, -4),
+        bras: { G: { ik: [6, 112, 30], pole: [1, -1, -0.3], ...PRISE }, D: { ik: [-6, 112, 30], pole: [-1, -1, -0.3], ...PRISE } },
+        jambes: jambes2({ ik: [11, 8, 14], pole: [0.1, 0, 1], pied: PIED_PLAT(14) }) });
+      const loin = R(0, -16, 90, -22, 0), pres = R(0.45, -2, 95, -6, 0);
+      const POTEAU = { type: "machine", pieces: [{ c: [3, 220], p: [0, 110, 34], m: "cadre" }] };
+      E("rowing-poteau", { nom: "Rowing debout au poteau (poids du corps)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "rowing-poteau",
+        camera: { cible: [0, 100, 0], dist: 470, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [POTEAU],
+        muscles: { p: ["dorsaux", "trapezes"], s: ["biceps", "deltoides"] },
+        tempo: [[0, "Pieds près du poteau, corps penché en arrière, bras tendus"], [0.45, "Se tirer vers les mains, omoplates serrées"], [0.6, "Redescendre lentement"]],
+        cles: [loin, pres, { ...copie(pres), t: 0.55 }, { ...copie(loin), t: 0.95 }] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
