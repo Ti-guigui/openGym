@@ -49,7 +49,7 @@ const BY_ANIM = {
   'pompe-mur': ['2740', '0659', '0658'], 'bateau': ['4392', '0136'],
   // atelier lot 13
   'step-up-barre': ['3728', '0114'], 'squat-serre-barre': ['0063', '5633'], 'developpe-couche-large': ['0122'], 'rowing-debout-large': ['0123'],
-  'curl-barre-large': ['1629', '0113'], 'triceps-poulie-supination': ['0207', '1606', '2406'], 'developpe-assis-barre': ['0091', '1045'],
+  'curl-barre-large': ['1629', '0113'], 'triceps-poulie-supination': ['0207', '1606', '2406'], 'developpe-assis-barre': ['3990', '0091', '1045'],
   // atelier lot 14
   'squat-banc-barre': ['4962', '4061', '0026', '1509'], 'squat-banc-halteres': ['0291'], 'squat-barre-tete': ['0069', '3709', '4186', '11252', '4294'], 'squat-saute-barre': ['0053'],
   'rowing-barre-serre': ['0062'], 'tirage-vertical-supination': ['2736', '0245', '0673', '10503', '1013'], 'rowing-assis-large': ['0160', '0159', '0218'], 'tirage-bras-tendus': ['0232', '1229', '0199', '0238', '8297', '0237', '1067', '6036'],
@@ -79,7 +79,7 @@ const BY_ANIM = {
   'curl-poignets': ['0401'], 'curl-poignets-inverse': ['6362', '0385'], 'curl-poignets-barre': ['6360', '0126', '0125', '0247', '1016', '5862'], 'curl-poignets-inverse-barre': ['6263', '0082', '2683'],
   'curl-poignets-neutre': ['1415', '0397', '4154'], 'curl-concentration': ['0297', '6063', '0976', '1631', '5856'], 'curl-concentration-inverse': ['0403'],
   'kickback-assis': ['0394'], 'kickback-assis-un-bras': ['0398'], 'curl-concentration-debout': ['0421', '0418', '2414'],
-  'extension-nuque-un-bras': ['4343', '0423', '5863'], 'extension-nuque-barre': ['0109'], 'extension-nuque-assis': ['0389', '2188', '2189', '7892'], 'extension-nuque-barre-assis': ['0092', '0453', '4092'],
+  'extension-nuque-un-bras': ['4343', '0423', '5863'], 'extension-nuque-barre': ['1749', '0109'], 'extension-nuque-assis': ['0389', '2188', '2189', '7892'], 'extension-nuque-barre-assis': ['0092', '0453', '4092'],
   'mollets-une-jambe': ['4796', '5052', '5003', '1387', '10548', '3712', '4761'], 'mollets-une-jambe-haltere': ['0727', '0409', '1178', '3713', '3973'], 'curl-zottman': ['0439'],
   'split-squat-barre': ['0768', '6329', '2809', '2810', '3030', '10054'], 'fente-croisee-halteres': ['0881', '8664', '3723', '6606'], 'developpe-arnold': ['4108', '4067', '0287', '2137', '0523'],
   'fente-laterale-halteres': ['4562', '4732', '4853', '1215', '3448'], 'fente-laterale-barre': ['1410', '0097', '0098'], 'curl-bras-ecartes': ['1228', '2321'],
@@ -133,8 +133,8 @@ const BY_ANIM = {
   'haussement-halteres': ['0406', '10901'], 'haussement-barre': ['0095', '5662'], 'haussement-barre-large': ['5224', '4862'], 'haussement-barre-dos': ['3730', '5226'],
   'haussement-smith': ['0767', '5223'], 'haussement-sans-poids': ['4361'], 'haussement-trap-bar': ['4103'],
   'haussement-poulie': ['0220'], 'haussement-elastique': ['1018'], 'haussement-assis-halteres': ['4053'], 'haussement-smith-dos': ['0746', '5225'], 'haussement-kettlebells': ['6194'],
-  'curl-ez': ['2404', '5450'], 'curl-ez-large': ['2741'], 'barre-front-ez': ['5873', '4130'], 'developpe-serre-ez': ['2432', '0450'], 'curl-poignets-ez': ['5579'],
-  'curl-poignets-inverse-ez': ['6364'], 'rowing-debout-ez': ['7114'], 'rowing-ez-supination': ['1344'], 'pullover-ez': ['3010'],
+  'curl-ez': ['1458', '2404', '5450'], 'curl-ez-large': ['2741'], 'barre-front-ez': ['1748', '5873', '4130'], 'developpe-serre-ez': ['2432', '0450'], 'curl-poignets-ez': ['6358', '5579'],
+  'curl-poignets-inverse-ez': ['6361', '6365', '6364'], 'rowing-debout-ez': ['7114'], 'rowing-ez-supination': ['1344'], 'pullover-ez': ['3010'],
   'pull-through-elastique': ['0991', '5837', '1087'], 'curl-poignets-inverse-elastique': ['0994'], 'pallof-elastique': ['0979', '4240', '1202', '4356'],
   'rotation-externe-elastique': ['0921', '2151', '6441', '8361', '0935', '8363', '0864', '3684', '0235'], 'rotation-interne-elastique': ['0924', '8360'],
   'pallof-squat-elastique': ['3774', '3796', '3524'], 'pallof-fente-elastique': ['3775', '3797', '10184'], 'pallof-verticale-elastique': ['1015', '1213'],
