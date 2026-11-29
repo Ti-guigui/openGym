@@ -26,7 +26,7 @@ const BY_ANIM = {
   'elevation-laterale-poulie': ['3880', '0178', '0192'], 'oiseau-halteres': ['0380', '0383', '0378', '2292', '0379', '2487', '5303', '6061'], 'fente-avant': ['9701', '0612', '3470', '1460', '4949', '4950', '4959', '3356', '4295', '5823'],
   'step-up': ['2925', '4821', '9490', '10120', '0431', '0733', '3711', '10864', '4986', '3444', '4579', '4795', '5277', '10048', '1008', '5314'], 'leg-curl-allonge': ['1590', '0586'], 'swing-kettlebell': ['0549', '3571', '4167', '3680', '6043', '3368', '3397', '4678', '5864'],
   'pont-fessier-barre': ['5451', '1409', '2964'], 'hip-thrust-une-jambe': ['5671', '5774', '4902', '1061', '2071', '4792', '1062'], 'souleve-terre-kettlebell': ['3322', '9609'], 'rowing-kettlebell': ['0541'],
-  'goblet-squat-kettlebell': ['4123', '0534', '10673', '0533', '5496', '2993'], 'dips-chaises': ['3387', '0830', '0812', '0813', '0815', '1399', '1753', '4352'], 'fente-croisee': ['1510', '6318', '3769'], 'l-sit': ['3419'], 'etirement-flechisseurs': ['1053', '6771', '4930', '4296', '11904'],
+  'goblet-squat-kettlebell': ['5301', '4123', '0534', '10673', '0533', '5496', '2993'], 'dips-chaises': ['3387', '0830', '0812', '0813', '0815', '1399', '1753', '4352'], 'fente-croisee': ['1510', '6318', '3769'], 'l-sit': ['3419'], 'etirement-flechisseurs': ['1053', '6771', '4930', '4296', '11904'],
   'developpe-couche-serre': ['0055', '4856', '2187', '0030'], 'developpe-incline-barre': ['5011', '0047'], 'good-morning': ['4851', '0044', '0115', '0749', '1519', '1513', '4817', '6424', '6425'], 'front-squat': ['7578', '0042', '0029', '3311', '4848', '0039', '1433', '1595', '2966', '3309', '3349', '3354', '6044'],
   'rowing-debout': ['0120', '0119', '0121', '4408'], 'barre-front': ['0057', '0060', '0061'], 'pullover-haltere': ['1444', '2566', '0375', '0433', '2365', '3176', '4326', '3188', '5330', '7113', '6060'], 'crunch': ['9010', '0831', '0274', '4727', '0275', '2344', '0634', '0832', '6052', '3422', '4253', '1250', '3821', '4252'], 'extension-triceps-nuque': ['0430', '6067', '4667'],
   'elevation-frontale': ['0310', '0309', '3428', '6073', '0834', '1075', '5859'], 'tirage-vertical-serre': ['1047', '7583', '0818', '2616'], 'developpe-epaules-assis': ['0405', '3122'], 'squat-sumo': ['6796', '4805', '1064', '4936', '5004', '3142', '8608'],
@@ -68,7 +68,7 @@ const BY_ANIM = {
   'developpe-militaire-un-bras': ['0361', '0360', '2381', '0590'], 'elevation-laterale-un-bras': ['0356', '0355', '2690'], 'rowing-debout-un-bras': ['0363'], 'curl-inverse-un-bras': ['0425'],
   'elevation-frontale-alterne': ['4341', '0415', '6075'],
   'developpe-neutre-un-bras': ['0424'], 'developpe-kettlebell-un-bras': ['0539'], 'developpe-kettlebell-alterne': ['0520'],
-  'developpe-kettlebell-assis': ['0546', '1438'], 'rowing-kettlebell-alterne': ['0522'],
+  'developpe-kettlebell-assis': ['0546', '1438'], 'rowing-kettlebell-alterne': ['7230', '0522'],
   'militaire-smith': ['0774', '0766', '1224'], 'developpe-assis-smith': ['0765'], 'rowing-debout-smith': ['0775'], 'souleve-de-terre-smith': ['0752'],
   'developpe-incline-smith': ['0757', '10116'], 'developpe-couche-smith-inverse': ['0764'], 'developpe-incline-smith-inverse': ['0758'],
   'rowing-serre-smith': ['0761', '2671'], 'rowing-large-smith': ['0762'],
@@ -82,7 +82,7 @@ const BY_ANIM = {
   'extension-nuque-un-bras': ['4343', '0423', '5863'], 'extension-nuque-barre': ['0109'], 'extension-nuque-assis': ['0389', '2188', '2189', '7892'], 'extension-nuque-barre-assis': ['0092', '0453', '4092'],
   'mollets-une-jambe': ['4796', '5052', '5003', '1387', '10548', '3712', '4761'], 'mollets-une-jambe-haltere': ['0727', '0409', '1178', '3713', '3973'], 'curl-zottman': ['0439'],
   'split-squat-barre': ['6329', '2809', '2810', '3030', '10054'], 'fente-croisee-halteres': ['0881', '8664', '3723', '6606'], 'developpe-arnold': ['4108', '4067', '0287', '2137', '0523'],
-  'fente-laterale-halteres': ['4853', '1215', '3448'], 'fente-laterale-barre': ['1410', '0097', '0098'], 'curl-bras-ecartes': ['1228', '2321'],
+  'fente-laterale-halteres': ['4562', '4732', '4853', '1215', '3448'], 'fente-laterale-barre': ['1410', '0097', '0098'], 'curl-bras-ecartes': ['1228', '2321'],
   'pullover-barre': ['0073', '4339', '1316', '7565', '2285', '8750'],
   'hip-thrust-haltere': ['6735', '3873', '4742', '5754', '2760', '4448'], 'hip-thrust-une-jambe-haltere': ['4755', '8075'], 'pont-fessier-haltere': ['5554', '3335', '4751', '4887', '2154', '2555'],
   'fente-avant-kettlebells': ['3574', '5336'],
@@ -94,7 +94,7 @@ const BY_ANIM = {
   'developpe-decline-halteres': ['0301'], 'developpe-decline-barre': ['5010', '0033', '0036'], 'developpe-decline-marteau': ['0303'], 'ecarte-decline': ['0302'], 'crunch-decline': ['0277'], 'sit-up-decline': ['1864', '0282', '5515', '0281'],
   'developpe-couche-poulie': ['0151', '11256'], 'developpe-incline-poulie': ['0169', '11264'], 'ecarte-poulie': ['0185', '11273'], 'ecarte-incline-poulie': ['0171'],
   'ecarte-decline-poulie': ['0158'], 'developpe-militaire-poulie': ['0219'], 'developpe-militaire-alterne-poulie': ['0148'],
-  'developpe-decline-poulie': ['1261'], 'souleve-de-terre-poulie': ['0157'], 'rowing-poulie-un-bras': ['0189', '11269'],
+  'developpe-decline-poulie': ['1261'], 'souleve-de-terre-poulie': ['0157'], 'rowing-poulie-un-bras': ['7564', '0189', '11269'],
   'developpe-incline-poulie-un-bras': ['1265'], 'developpe-decline-poulie-un-bras': ['1260'], 'ecarte-decline-poulie-un-bras': ['1262'],
   'triceps-poulie-un-bras': ['1609', '1227', '1723', '0231'], 'curl-inverse-poulie-un-bras': ['1413'],
   'pull-through-poulie': ['2744', '3352', '0196', '1206', '2324'],
@@ -332,7 +332,7 @@ const BY_ANIM = {
   // atelier lot 216 : rotations chargées
   'russian-twist-haltere': ['3449', '4750', '4249'], 'russian-twist-kettlebell': ['4393', '10327', '8371'], 'squat-bucheron-haltere': ['5108'], 'squat-bucheron-kettlebell': ['8025'], 'halo-kettlebell': ['2939', '8331'],
   // atelier lot 217 : kettlebell contre la poitrine, rowing aux deux kettlebells
-  'fente-arriere-goblet-kettlebell': ['3575', '5070'], 'fente-laterale-goblet-kettlebell': ['4045', '4098'], 'split-squat-goblet-kettlebell': ['4059'], 'step-up-goblet-kettlebell': ['4400', '4440', '4134'], 'rowing-kettlebells': ['1345', '6156'],
+  'fente-arriere-goblet-kettlebell': ['3575', '5070'], 'fente-laterale-goblet-kettlebell': ['6193', '4045', '4098'], 'split-squat-goblet-kettlebell': ['4059'], 'step-up-goblet-kettlebell': ['4400', '4440', '4134'], 'rowing-kettlebells': ['1345', '6156'],
   // atelier lot 218
   'extension-nuque-kettlebell': ['5860'], 'squat-banc-goblet-kettlebell': ['4963'], 'pistol-squat-kettlebell': ['0544'],
   // atelier lot 219
