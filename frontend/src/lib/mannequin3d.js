@@ -157,7 +157,7 @@ const BY_ANIM = {
   // atelier lot 101 : hanche debout
   'adduction-hanche-debout': ['2768', '5169', '4029'], 'extension-hanche-debout': ['0792', '2737', '2769', '9324', '0901', '2286'], 'flexion-hanche-debout': ['2770', '1507'],
   // atelier lot 103 : soulevé une jambe
-  'souleve-roumain-une-jambe': ['7648', '1757', '3928', '10915', '10862', '10916', '6042', '0886', '1155', '1693', '1756', '3338'],
+  'souleve-roumain-une-jambe': ['4971', '7648', '1757', '3928', '10915', '10862', '10916', '6042', '0886', '1155', '1693', '1756', '3338'],
   // atelier lot 104 : leg curl debout
   'leg-curl-debout': ['4033', '1547', '0795'],
   // atelier lot 106 : pistol squat
@@ -338,7 +338,7 @@ const BY_ANIM = {
   // atelier lot 219
   'split-squat-halteres': ['2960'], 'floor-press-halteres': ['3668'], 'ecarte-sol-halteres': ['4149'], 'extension-triceps-sol-halteres': ['4151'], 'floor-press-barre': ['3724'], 'floor-press-inverse-barre': ['3917'], 'thruster-barre': ['3305', '1540'], 'rowing-penche-poulie': ['3859', '4011', '4368', '4367'], 'squat-poulie': ['11268'], 'fente-laterale-poulie': ['3350', '3355', '11255'], 'squat-elastique': ['0784', '1004', '4683'], 'split-squat-elastique': ['4135', '4679', '1001'], 'thruster-elastique': ['2970'], 'fentes-elastique': ['0909'], 'squat-saute-elastique': ['3878'], 'rowing-debout-un-bras-elastique': ['4695'], 'developpe-un-bras-elastique': ['2996'],
   // atelier lot 228 : disque
-  'elevation-frontale-disque': ['4847', '7588'], 'curl-disque': ['6698'], 'rowing-disque': ['3860'], 'marche-disque-tete': ['5498'], 'fente-arriere-disque-tete': ['11657'], 'fente-avant-disque-tete': ['9610'], 'halo-disque': ['6549'],
+  'elevation-frontale-disque': ['4847', '7588'], 'curl-disque': ['6698'], 'rowing-disque': ['3860'], 'marche-disque-tete': ['5498'], 'fente-arriere-disque-tete': ['11657'], 'fente-avant-disque-tete': ['9610'], 'halo-disque': ['6549'], 'souleve-une-jambe-kettlebell': ['4523', '1569'], 'souleve-une-jambe-halteres': ['2805', '2806'],
   // atelier lot 231 : ballon lesté
   'russian-twist-medecine': ['0014'], 'wall-ball': ['2458', '5161'], 'fente-avant-medecine-tete': ['1692'], 'squat-bucheron-medecine': ['1697'], 'halo-medecine': ['4375'], 'slam-medecine': ['1354'],
   // atelier lot 233 : swiss ball
