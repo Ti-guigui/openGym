@@ -5770,6 +5770,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Coude au corps plié à 90°, paume vers le haut"], [0.45, "Tourner l'avant-bras jusqu'à paume vers le bas"], [0.55, "Revenir paume vers le haut"]],
         cles: [PS(0, -25), PS(0.22, 80), PS(0.45, 175), PS(0.55, 175), PS(0.75, 80), PS(0.95, -25)] }); }
 
+    // LOT 341 : mobilité de l'épaule debout — flexion (bras devant jusqu'en haut), abduction (bras sur les côtés jusqu'en haut), puis ouverture horizontale (bras devant qui s'écartent)
+    { const P = (t, m, pz = -0.3) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0),
+        bras: { G: { ik: [m[0], m[1], m[2]], pole: [1, -0.6, pz] }, D: { ik: [-m[0], m[1], m[2]], pole: [-1, -0.6, pz] } }, jambes: copie(DEBOUT) });
+      const BAS = [18, 82, 6], HAUT = [16, 206, 10], COTE = [44, 196, 0], DEV = [18, 142, 60], OUV = [72, 142, 4];
+      E("mobilite-epaule", { nom: "Mobilité de l'épaule debout (flexion, abduction, ouverture)", duree: 8, reps: 4, affiche: 0.68, vue: "face", recalageDe: "mobilite-epaule",
+        camera: { cible: [0, 130, 0], dist: 440, el: 4 }, ombre: [0, 0, 70, 70],
+        muscles: { p: ["deltoides"], s: ["trapezes", "pectoraux"] },
+        tempo: [[0, "Lever les bras devant jusqu'en haut"], [0.33, "Lever les bras sur les côtés jusqu'en haut"], [0.62, "Bras tendus devant, les écarter puis les ramener"]],
+        cles: [P(0, BAS), P(0.14, HAUT), P(0.28, BAS), P(0.42, COTE), P(0.56, BAS), P(0.64, DEV), P(0.76, OUV), P(0.86, DEV), P(0.97, BAS)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
