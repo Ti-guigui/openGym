@@ -5779,6 +5779,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["deltoides"], s: ["trapezes", "pectoraux"] },
         tempo: [[0, "Lever les bras devant jusqu'en haut"], [0.33, "Lever les bras sur les côtés jusqu'en haut"], [0.62, "Bras tendus devant, les écarter puis les ramener"]],
         cles: [P(0, BAS), P(0.14, HAUT), P(0.28, BAS), P(0.42, COTE), P(0.56, BAS), P(0.64, DEV), P(0.76, OUV), P(0.86, DEV), P(0.97, BAS)] }); }
+    // LOT 342 : mobilité du coude et du poignet debout — coudes qui se plient et se tendent, puis poignets qui fléchissent et s'étendent, bras devant
+    { const P = (t, flex, coude, poignet) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0),
+        bras: bras2({ fk: { flex, abd: 10 }, coude, poignet }), jambes: copie(DEBOUT) });
+      E("mobilite-coude-poignet", { nom: "Mobilité du coude et du poignet", duree: 7, reps: 4, affiche: 0.12, vue: "profil", recalageDe: "mobilite-coude-poignet",
+        camera: { cible: [0, 120, 20], dist: 420, el: 4 }, ombre: [0, 0, 70, 70],
+        muscles: { p: ["biceps", "avant-bras"], s: ["triceps"] },
+        tempo: [[0, "Plier et tendre les coudes, bras le long du corps"], [0.45, "Bras devant : fléchir puis étendre les poignets"]],
+        cles: [P(0, 0, 5, 0), P(0.12, 0, 140, 0), P(0.24, 0, 5, 0), P(0.36, 0, 140, 0), P(0.46, 80, 5, 0), P(0.6, 80, 5, 70), P(0.74, 80, 5, -65), P(0.86, 80, 5, 70), P(0.97, 0, 5, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
