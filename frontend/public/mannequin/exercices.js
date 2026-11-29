@@ -5574,6 +5574,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 80, 20], dist: 480, el: 6 }, ombre: [0, 20, 70, 140], accessoires: [VELO], muscles: { p: ["quadriceps", "mollets"], s: ["fessiers", "ischios"] },
         tempo: [[0, "Assis, dos droit, mains sur le guidon"], [0.25, "Pousser la pédale vers l'avant puis vers le bas"], [0.5, "Les jambes tournent en continu"]],
         cles: [P(0, 0), P(0.25, 90), P(0.5, 180), P(0.75, 270), P(0.98, 360)] }); }
+    // LOT 299 : vélo elliptique — debout sur les pédales qui décrivent une ellipse, mains sur les poignées qui vont et viennent en opposition
+    { const pied = a => [26 + 9 * Math.sin(a * D), 6 + 24 * Math.cos(a * D)];
+      const P = (t, a) => { const g = pied(a), d = pied(a + 180), mg = 44 - 12 * Math.cos(a * D), md = 44 + 12 * Math.cos(a * D);
+        return { t, racine: { p: [0, 112, -2], r: [6, 0, 0] }, colonne: col(0, 2, -6),
+          bras: { G: { ik: [22, 126, mg], pole: [1, -1, -0.5], ...PRISE }, D: { ik: [-22, 126, md], pole: [-1, -1, -0.5], ...PRISE } },
+          jambes: { G: { ik: [12, g[0], g[1]], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: { ik: [-12, d[0], d[1]], pole: [-0.2, 0, 1], pied: PIED_PLAT(6) } } }; };
+      const ELL = { type: "machine", pieces: [{ b: [56, 6, 120], p: [0, 3, 6], m: "cadre" }, { b: [10, 110, 10], p: [0, 58, 70], m: "cadre" }, { c: [22, 10], r: [0, 0, 90], p: [0, 30, 70], m: "fonte" },
+        { b: [4, 70, 4], p: [22, 92, 52], m: "acier" }, { b: [4, 70, 4], p: [-22, 92, 52], m: "acier" }] };
+      E("velo-elliptique", { nom: "Vélo elliptique", duree: 1.6, reps: 30, affiche: 0.25, vue: "profil", recalageDe: "velo-elliptique",
+        camera: { cible: [0, 95, 20], dist: 520, el: 6 }, ombre: [0, 10, 70, 150], accessoires: [ELL], muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "ischios", "dorsaux"] },
+        tempo: [[0, "Debout sur les pédales, mains sur les poignées"], [0.25, "Les jambes décrivent une ellipse"], [0.5, "Les bras poussent et tirent en opposition"]],
+        cles: [P(0, 0), P(0.25, 90), P(0.5, 180), P(0.75, 270), P(0.98, 360)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
