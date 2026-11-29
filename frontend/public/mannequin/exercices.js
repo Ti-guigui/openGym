@@ -5199,6 +5199,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["abdominaux"], s: ["obliques"] },
       tempo: [[0, "Debout face à la poulie, corde près des oreilles"], [0.4, "Enrouler le buste vers le bas · 1 s"], [0.5, "Remonter en 2 s"]],
       cles: [haut, bas, { ...copie(bas), t: 0.5 }, { ...copie(haut), t: 0.95 }] }); }
+  // LOT 261 : mêmes crunchs avec un élastique accroché en hauteur (porte) au lieu de la poulie
+  for (const [id, base, nom] of [["crunch-elastique-debout", "crunch-poulie-debout", "Crunch debout à l'élastique"], ["crunch-elastique-genoux", "crunch-poulie-genoux", "Crunch à genoux à l'élastique"]]) {
+    const b = EXERCICES[base];
+    E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, accessoires: b.accessoires.filter(a => a.type !== "machine" || a.main).map(a => a.type === "cable" ? { ...copie(a), r: 0.9, couleur: 0xd04a3a } : copie(a)) }); }
   // LOT 228 : disque de fonte tenu à deux mains (cylindre plat, face vers l'avant) — élévation frontale, curl, rowing penché
   const DISQUE = { type: "machine", pieces: [{ c: [17, 3], r: [90, 0, 0], m: "fonte" }, { c: [3, 4], r: [90, 0, 0], p: [0, 0, 0], m: "cadre" }], main: "2" };
   const serre = n => { for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[0] = Math.sign(n.bras[c].ik[0]) * 15; };   // mains sur le bord du disque
