@@ -5682,6 +5682,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["trapezes", "deltoides"], s: ["dorsaux"] },
         tempo: [[0, "Dos, tête et bras contre le mur, coudes pliés en W"], [0.45, "Glisser les mains vers le haut en Y sans décoller les bras"], [0.6, "Redescendre en W"]],
         cles: [P(0, 34, 152, 0.3), P(0.45, 30, 198, 1), P(0.55, 30, 198, 1), P(0.95, 34, 152, 0.3)] }); }
+    // LOT 329 : extension du genou assis (sans machine) — assis au bord d'un siège, on tend une jambe devant soi puis on la repose
+    { const P = (t, genou) => ({ t, racine: { p: [0, 51, -4], r: [-4, 0, 0] }, colonne: col(0, 0, -6),
+        bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: { G: { fk: { flex: 88, abd: 4 }, genou, cheville: genou < 30 ? -10 : 0 }, D: { ik: [-13, 8, 38], pole: [-0.15, 1, 0.2], pied: PIED_PLAT(-6) } } });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("extension-genou-assis", { nom: "Extension du genou assis (sans machine)", duree: 3, reps: 12, affiche: 0.45, vue: "profil", recalageDe: "extension-genou-assis",
+        camera: { cible: [0, 55, 15], dist: 400, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [SIEGE],
+        muscles: { p: ["quadriceps"], s: [] },
+        tempo: [[0, "Assis au bord du siège, mains sur les côtés"], [0.45, "Tendre la jambe devant soi, contracter la cuisse · 1 s"], [0.6, "Reposer le pied lentement"]],
+        cles: [P(0, 92), P(0.45, 4), P(0.55, 4), P(0.95, 92)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
