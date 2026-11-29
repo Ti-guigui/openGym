@@ -5936,6 +5936,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abdominaux"], s: [] },
         tempo: [[0, "Allongé sur le dos, bras le long du corps"], [0.45, "Décoller la tête, menton rentré vers la poitrine · 2 s"], [0.6, "Reposer la tête lentement"]],
         cles: [P(0, 0), P(0.45, 45), P(0.6, 45), P(0.95, 0)] }); }
+    // LOT 366 : extension de la nuque à plat ventre — front vers le sol, puis on relève la tête en regardant devant, sans décoller la poitrine
+    { const b = EXERCICES["extension-hanche-ventre"], k0 = b.cles[0];
+      const P = (t, cou) => { const k = copie(k0); k.t = t; k.colonne = { ...copie(k0.colonne), cou: { flex: cou } }; return k; };
+      E("extension-nuque-ventre", { ...copie(b), nom: "Extension de la nuque à plat ventre", recalageDe: "extension-nuque-ventre", affiche: 0.45, erreur: undefined,
+        muscles: { p: ["trapezes"], s: ["lombaires"] },
+        tempo: [[0, "À plat ventre, front vers le sol"], [0.45, "Relever la tête, regard devant · 2 s"], [0.6, "Reposer lentement"]],
+        cles: [P(0, 10), P(0.45, -38), P(0.6, -38), P(0.95, 10)] });
+      delete EXERCICES["extension-nuque-ventre"].erreur; delete EXERCICES["extension-nuque-ventre"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
