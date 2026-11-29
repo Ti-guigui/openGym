@@ -5879,6 +5879,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abducteurs", "adducteurs"], s: ["fessiers"] },
         tempo: [[0, "Une main sur l'appui, debout sur la jambe intérieure"], [0.25, "Écarter la jambe tendue sur le côté"], [0.75, "Puis la balancer devant l'autre jambe"]],
         cles: [P(0, 0), P(0.25, 40), P(0.5, 0), P(0.75, -18), P(0.98, 0)] }); }
+    // LOT 358 : cercles de hanche genou plié (ouverture de hanche debout) — appui à la main, genou monté devant, il s'ouvre sur le côté puis redescend
+    { const b = EXERCICES["balancier-jambe"];
+      const P = (t, fl, abd) => { const k = copie(b.cles[0]); k.t = t; k.racine.r = [0, 0, 0]; k.jambes.D = { fk: { flex: fl, abd, rot: abd * 0.6 }, genou: 95, cheville: 15 }; return k; };
+      E("cercle-hanche-genou", { ...copie(b), nom: "Cercles de hanche genou plié (debout)", recalageDe: "cercle-hanche-genou", vue: "face", affiche: 0.25,
+        muscles: { p: ["flechisseurs", "fessiers"], s: ["adducteurs"] },
+        tempo: [[0, "Une main sur l'appui, monter le genou devant"], [0.25, "L'ouvrir sur le côté"], [0.5, "Le ramener derrière puis devant : un grand cercle"]],
+        cles: [P(0, 75, 0), P(0.25, 55, 38), P(0.5, 15, 22), P(0.75, 45, -8), P(0.98, 75, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
