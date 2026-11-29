@@ -5246,7 +5246,28 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       camera: { cible: [0, 115, -20], dist: 520, el: 6 }, ombre: [0, -30, 70, 160], accessoires: [SANGLE("G", 34), SANGLE("D", 34)],
       muscles: { p: ["biceps"], s: ["avant-bras", "abdominaux"] },
       tempo: [[0, "Penché en arrière, bras tendus, paumes vers le haut"], [0.4, "Plier les coudes, mains vers le front · 1 s"], [0.5, "Rendre en 2 s"]],
-      cles: [cBas, cHaut, { ...copie(cHaut), t: 0.5 }, { ...copie(cBas), t: 0.95 }] }); }
+      cles: [cBas, cHaut, { ...copie(cHaut), t: 0.5 }, { ...copie(cBas), t: 0.95 }] });
+    // LOT 269 : oiseau et Y (penché en arrière, bras tendus qui s'ouvrent), écarté (penché en avant)
+    const TENDU = { coude: 6, ...PRISE };
+    const ARR = (t, a, f) => { const g = corps(a, false), v = ANCRE.map((x, i) => x - g.ep[i]), n = Math.hypot(...v), u = v.map(x => x / n);
+      const [G, D] = f(g, u); return { ...base(t, g, { G: { ik: G, pole: [1, -0.4, -0.2], ...TENDU }, D: { ik: D, pole: [-1, -0.4, -0.2], ...TENDU } }), jambes: jambes2({ ik: [12, 8, 0], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }) }; };
+    const joint = (g, u) => [[5, g.ep[1] + u[1] * 58, g.ep[2] + u[2] * 58], [-5, g.ep[1] + u[1] * 58, g.ep[2] + u[2] * 58]];
+    const ouvert = (g) => [[62, g.ep[1] + 2, g.ep[2] + 12], [-62, g.ep[1] + 2, g.ep[2] + 12]];
+    const enY = (g) => [[42, g.ep[1] + 46, g.ep[2] + 24], [-42, g.ep[1] + 46, g.ep[2] + 24]];
+    for (const [id, nom, fin, musc] of [["oiseau-sangles", "Oiseau aux sangles de suspension", ouvert, { p: ["deltoides", "trapezes"], s: ["dorsaux"] }], ["y-sangles", "Élévation en Y aux sangles de suspension", enY, { p: ["deltoides", "trapezes"], s: ["dorsaux"] }]]) {
+      const d = ARR(0, 32, joint), f = ARR(0.4, 22, fin);
+      E(id, { nom, duree: 3, reps: 12, affiche: 0.4, vue: "3/4", recalageDe: id, camera: { cible: [0, 120, -20], dist: 540, el: 8 }, ombre: [0, -30, 80, 160],
+        accessoires: [SANGLE("G", 34), SANGLE("D", 34)], muscles: musc,
+        tempo: [[0, "Penché en arrière, bras tendus vers l'ancrage"], [0.4, "Ouvrir les bras, poitrine vers l'avant · 1 s"], [0.5, "Revenir en 2 s"]],
+        cles: [d, f, { ...copie(f), t: 0.5 }, { ...copie(d), t: 0.95 }] }); }
+    const AV = (t, a, x, L) => { const g = corps(a, true), dd = [0, -g.sn, g.c], m = s => [s * x, g.ep[1] + dd[1] * L, g.ep[2] + dd[2] * L];
+      return base(t, g, { G: { ik: m(1), pole: [1, 0.5, -0.4], ...TENDU }, D: { ik: m(-1), pole: [-1, 0.5, -0.4], ...TENDU } }); };
+    const eH = AV(0, 28, 10, 56), eB = AV(0.45, 38, 60, 22);
+    E("ecarte-sangles", { nom: "Écarté aux sangles de suspension", duree: 3.5, reps: 10, affiche: 0.45, vue: "3/4", recalageDe: "ecarte-sangles",
+      camera: { cible: [0, 110, 20], dist: 540, el: 8 }, ombre: [0, 30, 80, 160], accessoires: [SANGLE("G", -30), SANGLE("D", -30)],
+      muscles: { p: ["pectoraux"], s: ["deltoides", "abdominaux"] },
+      tempo: [[0, "Penché en avant, bras tendus devant"], [0.45, "Ouvrir les bras, la poitrine descend · 2 s"], [0.55, "Refermer · 1 s"]],
+      cles: [eH, eB, { ...copie(eB), t: 0.55 }, { ...copie(eH), t: 0.95 }] }); }
   // LOT 261 : mêmes crunchs avec un élastique accroché en hauteur (porte) au lieu de la poulie
   for (const [id, base, nom] of [["crunch-elastique-debout", "crunch-poulie-debout", "Crunch debout à l'élastique"], ["crunch-elastique-genoux", "crunch-poulie-genoux", "Crunch à genoux à l'élastique"],
     // LOT 262 : extension nuque un bras et curl bras à l'horizontale — élastique à la place du câble
