@@ -5787,6 +5787,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["biceps", "avant-bras"], s: ["triceps"] },
         tempo: [[0, "Plier et tendre les coudes, bras le long du corps"], [0.45, "Bras devant : fléchir puis étendre les poignets"]],
         cles: [P(0, 0, 5, 0), P(0.12, 0, 140, 0), P(0.24, 0, 5, 0), P(0.36, 0, 140, 0), P(0.46, 80, 5, 0), P(0.6, 80, 5, 70), P(0.74, 80, 5, -65), P(0.86, 80, 5, 70), P(0.97, 0, 5, 0)] }); }
+    // LOT 343 : mobilité de la cheville assis — pied gauche décollé, la pointe du pied descend puis remonte
+    { const P = (t, pied) => ({ t, racine: { p: [0, 53.5, -4], r: [-4, 0, 0] }, colonne: col(0, 0, -6), bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: { G: { fk: { flex: 84, abd: 5 }, genou: 45, cheville: 0 }, D: { ik: [-13, 8, 36], pole: [-0.15, 1, 0.2], pied: PIED_PLAT(-6) } } });
+      // la cheville n'a qu'un axe dans le moteur (flex −50…30) : on fait pointer puis relever le pied
+      const cles = [[0, 28], [0.25, -42], [0.5, 28], [0.75, -42], [0.98, 28]].map(([t, f]) => { const k = P(t); k.jambes.G.cheville = f; return k; });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("mobilite-cheville", { nom: "Mobilité de la cheville assis (pointe et flexion du pied)", duree: 4, reps: 8, affiche: 0, vue: "profil", recalageDe: "mobilite-cheville",
+        camera: { cible: [0, 40, 25], dist: 360, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [SIEGE],
+        muscles: { p: ["tibial", "mollets"], s: [] },
+        tempo: [[0, "Assis, un pied décollé du sol, pointe tendue"], [0.25, "Ramener les orteils vers soi"], [0.5, "Pointer de nouveau"]], cles }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
