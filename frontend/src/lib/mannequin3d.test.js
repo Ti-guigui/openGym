@@ -19,7 +19,7 @@ describe('3D animations table', () => {
   it('gives nothing for custom or unknown exercises', () => {
     expect(anim3dOf({ id: '0662' })).toBe('pompe')
     expect(anim3dOf({ id: '0662', custom: true })).toBe(null)
-    expect(anim3dOf({ id: '3366' })).toBe(null)   // shrimp squat: no 3D animation
+    expect(anim3dOf({ id: '3303' })).toBe(null)   // human flag: no 3D animation yet
     expect(anim3dOf(null)).toBe(null)
   })
 })
