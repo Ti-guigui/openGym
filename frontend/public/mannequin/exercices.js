@@ -5726,6 +5726,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["trapezes", "deltoides"], s: ["dorsaux", "lombaires"] },
         tempo: [[0, "Buste penché, dos plat, bras pendants"], [0.2, "Lever les bras en Y, pouces vers le haut"], [0.5, "Ouvrir en T"], [0.8, "Coudes pliés en W, serrer les omoplates"]],
         cles: [P(0, BAS), P(0.2, Y), P(0.33, BAS), P(0.5, T), P(0.66, BAS), P(0.82, W, 1), P(0.97, BAS)] }); }
+    // LOT 335 : abduction des genoux assis — assis au bord du siège, pieds au sol, on écarte les genoux puis on les ramène (moyen fessier)
+    { const P = (t, abd) => ({ t, racine: { p: [0, 53.5, -4], r: [-4, 0, 0] }, colonne: col(0, 0, -6), bras: bras2({ ik: [22, 47, -6], pole: [0.4, 0, -1] }),
+        jambes: { G: { fk: { flex: 86, abd }, genou: 86, cheville: 4 }, D: { fk: { flex: 86, abd }, genou: 86, cheville: 4 } } });
+      const SIEGE = { type: "machine", pieces: [{ b: [42, 4, 40], p: [0, 44, -8], m: "cuir" }, { b: [38, 42, 4], p: [0, 21, -24], m: "cadre" }, { b: [38, 42, 4], p: [0, 21, 8], m: "cadre" }] };
+      E("abduction-assis", { nom: "Abduction des genoux assis", duree: 2.5, reps: 15, affiche: 0.45, vue: "face", recalageDe: "abduction-assis",
+        camera: { cible: [0, 50, 0], dist: 400, el: 8 }, ombre: [0, 0, 70, 90], accessoires: [SIEGE],
+        muscles: { p: ["fessiers"], s: ["abducteurs"] },
+        tempo: [[0, "Assis, genoux et pieds serrés"], [0.45, "Écarter les genoux le plus possible"], [0.6, "Ramener lentement"]],
+        cles: [P(0, 2), P(0.45, 34), P(0.55, 34), P(0.95, 2)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
