@@ -5412,6 +5412,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     const T = (k, t) => ({ ...copie(k), t });
     E(id, { ...copie(b), nom, recalageDe: id, affiche: 0.5, erreur: undefined, tempo: [[0, "Hanches basses, dos plat"], [0.3, "Se redresser en poussant dans le sol"], [0.45, "Tirer, coudes hauts, jusqu'au menton"], [0.6, "Redescendre"]],
       muscles: { p: ["trapezes", "fessiers"], s: ["deltoides", "quadriceps", "ischios"] }, cles: [T(bas, 0), T(debout, 0.3), T(tire, 0.45), T(tire, 0.55), T(debout, 0.7), T(bas, 0.95)] }); }
+    // LOT 270 : leg curl aux sangles — même mouvement que sur le swiss ball, talons dans les sangles à 40 cm du sol (les sangles suivent les chevilles)
+    { const b = EXERCICES["leg-curl-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 40; return n; });
+      E("leg-curl-sangles", { ...copie(b), nom: "Leg curl aux sangles de suspension", recalageDe: "leg-curl-sangles",
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "cable", de: [8, 232, 64], suit: ["chevilleG"], r: 1.3, couleur: 0xe8b13a }, { type: "cable", de: [-8, 232, 64], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }],
+        cles: bas(b.cles) }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
