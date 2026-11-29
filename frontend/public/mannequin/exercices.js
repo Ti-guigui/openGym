@@ -5797,6 +5797,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 40, 25], dist: 360, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [SIEGE],
         muscles: { p: ["tibial", "mollets"], s: [] },
         tempo: [[0, "Assis, un pied décollé du sol, pointe tendue"], [0.25, "Ramener les orteils vers soi"], [0.5, "Pointer de nouveau"]], cles }); }
+    // LOT 344 : flexion-extension du tronc debout — mains sur les hanches, on enroule le dos vers l'avant puis on se cambre doucement vers l'arrière
+    { const P = (t, pitch, lomb, thorax, cou) => ({ t, racine: { p: [0, 99, 0], r: [pitch, 0, 0] }, colonne: col(lomb, thorax, cou),
+        bras: bras2({ ik: [17, 100, -2], pole: [1, 0, -0.5] }), jambes: copie(DEBOUT) });
+      E("flexion-extension-tronc", { nom: "Flexion et extension du tronc debout", duree: 5, reps: 6, affiche: 0.3, vue: "profil", recalageDe: "flexion-extension-tronc",
+        camera: { cible: [0, 110, 0], dist: 440, el: 4 }, ombre: [0, 0, 70, 70],
+        muscles: { p: ["lombaires", "abdominaux"], s: [] },
+        tempo: [[0, "Debout, mains sur les hanches"], [0.3, "Enrouler le dos vers l'avant"], [0.7, "Se redresser puis se cambrer doucement vers l'arrière"]],
+        cles: [P(0, 0, 0, 0, 0), P(0.3, 10, 28, 24, 20), P(0.5, 0, 0, 0, 0), P(0.7, -4, -16, -10, -14), P(0.95, 0, 0, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
