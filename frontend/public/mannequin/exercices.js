@@ -5853,6 +5853,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["lombaires", "ischios"], s: [] },
         tempo: [[0, "Debout, menton rentré"], [0.45, "Enrouler la colonne vertèbre par vertèbre jusqu'en bas, bras pendants · 4 s"], [0.55, "Se dérouler lentement, la tête en dernier · 4 s"]],
         cles: [P(0, 0, 0, 0, 0), P(0.2, 4, 10, 18, 30), P(0.45, 40, 30, 26, 30), P(0.55, 40, 30, 26, 30), P(0.8, 4, 10, 18, 30), P(0.98, 0, 0, 0, 0)] }); }
+    // LOT 355 : squat crevette (shrimp squat) — sur une jambe, l'autre pliée derrière, on descend jusqu'à effleurer le sol du genou arrière
+    { const P = (t, y, z, pitch, fl) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(4, 2, -8),
+        bras: bras2({ fk: { flex: 70, abd: 10 }, coude: 10 }),
+        jambes: { G: { ik: [11, 8, 4], pole: [0.1, 0, 1], pied: PIED_PLAT(6) }, D: { fk: { flex: fl, abd: 4 }, genou: 120, cheville: 30 } } });
+      E("squat-crevette", { nom: "Squat crevette (shrimp squat)", duree: 4, reps: 6, affiche: 0.45, vue: "profil", recalageDe: "squat-crevette",
+        camera: { cible: [0, 70, 0], dist: 440, el: 6 }, ombre: [0, 0, 70, 90],
+        muscles: { p: ["quadriceps", "fessiers"], s: ["ischios", "mollets"] },
+        tempo: [[0, "Sur une jambe, l'autre pliée derrière, bras devant"], [0.45, "Descendre jusqu'à effleurer le sol avec le genou arrière"], [0.55, "Remonter en poussant sur le talon"]],
+        cles: [P(0, 96, -2, 4, -10), P(0.45, 56, -12, 30, 10), P(0.55, 56, -12, 30, 10), P(0.95, 96, -2, 4, -10)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
