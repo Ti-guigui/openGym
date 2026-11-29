@@ -5886,6 +5886,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["flechisseurs", "fessiers"], s: ["adducteurs"] },
         tempo: [[0, "Une main sur l'appui, monter le genou devant"], [0.25, "L'ouvrir sur le côté"], [0.5, "Le ramener derrière puis devant : un grand cercle"]],
         cles: [P(0, 75, 0), P(0.25, 55, 38), P(0.5, 15, 22), P(0.75, 45, -8), P(0.98, 75, 0)] }); }
+    // LOT 359 : fire hydrant (à quatre pattes) — le genou droit plié s'écarte sur le côté jusqu'à la hauteur de la hanche
+    { const b = EXERCICES["donkey-kick"], k0 = b.cles[0];
+      const P = (t, abd) => { const k = copie(k0); k.t = t; k.jambes.D = abd ? { fk: { flex: 72, abd, rot: -15 }, genou: 92, cheville: 5 } : copie(k0.jambes.D); return k; };
+      E("fire-hydrant", { ...copie(b), nom: "Fire hydrant (à quatre pattes)", recalageDe: "fire-hydrant", vue: "face", erreur: undefined,
+        muscles: { p: ["fessiers"], s: ["abducteurs"] },
+        tempo: [[0, "À quatre pattes, dos plat"], [0.4, "Écarter le genou plié sur le côté, à hauteur de hanche"], [0.55, "Revenir sans poser le genou"]],
+        cles: [P(0, 0), P(0.4, 55), P(0.55, 55), P(0.95, 0)] });
+      delete EXERCICES["fire-hydrant"].erreur; delete EXERCICES["fire-hydrant"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
