@@ -5644,6 +5644,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["lombaires", "trapezes"], s: ["dorsaux"] },
         tempo: [[0, "Rouleau sous les omoplates, bras croisés sur la poitrine, fesses levées"], [0.5, "Rouler doucement vers le milieu du dos, puis revenir"]],
         cles: [P(0, 18, 0), P(0.5, 26, 8), P(0.98, 18, 0)] }); }
+    // LOT 325 : rouleau de massage sous les quadriceps — appui sur les avant-bras, cuisses sur le rouleau, le corps glisse des hanches aux genoux
+    { const ZR = -40, mainsZ = appui(33, 23, 43, 28, ZR).zs + 23;
+      const P = (t, L) => { const a = appui(33, 23, 43, L, ZR);
+        return { t, racine: { p: [0, a.y, a.z], r: [a.pitch, 0, 0] }, colonne: col(0, 0, -10),
+          bras: bras2({ ik: [15, 4, mainsZ], pole: [0.1, -1, -0.4], main: MAIN_SOL }), jambes: { G: { fk: { flex: -11, abd: 3 }, genou: 0, cheville: 35 }, D: { fk: { flex: -11, abd: 3 }, genou: 0, cheville: 35 } } }; };
+      const ROULEAU = { type: "machine", pieces: [{ c: [7, 44], r: [0, 0, 90], p: [0, 7, ZR], m: "cuir" }] };
+      E("rouleau-quadriceps", { nom: "Rouleau de massage sous les quadriceps", duree: 3, reps: 10, affiche: 0.5, vue: "profil", recalageDe: "rouleau-quadriceps",
+        camera: { cible: [0, 25, 0], dist: 320, el: 10 }, ombre: [0, 0, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, ROULEAU],
+        muscles: { p: ["quadriceps"], s: ["flechisseurs"] },
+        tempo: [[0, "En appui sur les avant-bras, rouleau sous le haut des cuisses"], [0.5, "Rouler jusqu'au-dessus des genoux, puis revenir"]],
+        cles: [P(0, 12), P(0.5, 38), P(0.98, 12)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
