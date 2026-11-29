@@ -5253,6 +5253,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     SUR("kickback-ballon", "kickback-assis", "Kickback assis sur swiss ball", { type: "machine", pieces: [{ s: 24, p: [0, 24, -4], m: "cuir" }] });
     SUR("extension-nuque-ballon", "extension-nuque-assis", "Extension des triceps à la nuque, assis sur swiss ball", { type: "machine", pieces: [{ s: 24, p: [0, 24, -4], m: "cuir" }] });
     SUR("developpe-un-bras-ballon", "developpe-couche-un-bras", "Développé à un bras, dos sur swiss ball", { type: "machine", pieces: [{ s: 25, p: [0, 25, -38], m: "cuir" }] }); }
+  // LOT 242 : hyperextension inversée sur swiss ball — ventre sur le ballon, mains au sol devant, les jambes tendues montent jusqu'à l'horizontale
+  { const R = 30, P = (t, fy, fz) => ({ t, racine: { p: [0, 60, -6], r: [100, 0, 0] }, colonne: col(10, 6, -12),
+      bras: bras2({ ik: [20, 4, 48], pole: [0.4, 0, -1], main: MAIN_SOL }), jambes: jambes2({ ik: [11, fy, fz], pole: [0.1, -1, 0], pied: PIED_ORTEILS }) });
+    const bas = P(0, 15, -84), haut = P(0.4, 64, -96);
+    E("hyper-inverse-ballon", { nom: "Hyperextension inversée sur swiss ball", duree: 3.5, reps: 12, affiche: 0.4, vue: "profil", recalageDe: "hyper-inverse-ballon",
+      camera: { cible: [0, 45, -15], dist: 380, el: 8 }, ombre: [0, -15, 70, 220], accessoires: [{ type: "machine", pieces: [{ s: R, p: [0, R, 4], m: "cuir" }] }],
+      muscles: { p: ["fessiers", "lombaires"], s: ["ischios"] },
+      tempo: [[0, "Ventre sur le ballon, pointes de pieds au sol"], [0.4, "Monter les jambes tendues à l'horizontale · 1 s"], [0.55, "Redescendre en 2 s"]],
+      cles: [bas, haut, { ...copie(haut), t: 0.55 }, { ...copie(bas), t: 0.95 }] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
