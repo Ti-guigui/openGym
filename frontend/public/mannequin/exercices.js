@@ -5701,6 +5701,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["tibial"], s: [] },
         tempo: [[0, "Dos au mur, pieds avancés, talons au sol"], [0.45, "Relever les orteils le plus haut possible"], [0.6, "Reposer lentement"]],
         cles: [P(0, 0), P(0.45, -30), P(0.55, -30), P(0.95, 0)] }); }
+    // LOT 331 : marche — foulée de marche (double appui, pas de phase de vol), bras le long du corps qui se balancent
+    { const PAS = [[20, 3, 0, 1], [10, 12, 2, 1], [0, 6, 2, 1], [-10, 6, 6, 1], [-16, 24, -12, 1], [-4, 52, -6, 0], [14, 58, 4, 0], [24, 18, 4, 0]];
+      const cles = foulee(PAS, { pitch: 2, balancier: 16 }).map((k, i) => { for (const c of ["G", "D"]) { k.bras[c].coude = 12; delete k.bras[c].doigts; }
+        // en double appui, le bassin se règle sur la jambe la plus basse (sinon il flotte au-dessus d'un pied)
+        const G = PAS[i], Dp = PAS[(i + 4) % 8], h = [G, Dp].filter(x => x[3]).map(x => hauteurAppui(x[0], x[1]));
+        k.racine.p[1] = Math.min(...h) - 0.5; return k; });
+      E("marche", { nom: "Marche", duree: 1.1, reps: 30, affiche: 0, vue: "profil", recalageDe: "marche",
+        camera: { cible: [0, 90, 0], dist: 470, el: 4 }, ombre: [0, 0, 70, 120],
+        muscles: { p: ["quadriceps", "fessiers", "mollets"], s: ["ischios", "tibial"] },
+        tempo: [[0, "Attaque du talon"], [0.25, "Déroulé du pied"], [0.5, "Pas de l'autre jambe"]], cles }); }
+    // relevé tibial : orteils plus relevés pour que le mouvement se voie
+    EXERCICES["releve-tibial"].cles.forEach(k => { if (k.jambes.G.pied[0] < 0) for (const c of ["G", "D"]) k.jambes[c].pied[0] = -42; });
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
