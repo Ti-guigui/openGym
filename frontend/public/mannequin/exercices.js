@@ -5845,6 +5845,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("planche-penchee", { ...copie(b), nom: "Planche penchée (lean planche)", recalageDe: "planche-penchee", duree: 6, reps: 1, affiche: 0.5, erreur: undefined,
         tempo: [[0, "Position haute de pompe, avancer les épaules loin devant les mains, bras tendus · tenir"]], cles: [P(0), P(0.5), P(0.98)] });
       delete EXERCICES["planche-penchee"].clesFemme; }
+    // LOT 354 : Jefferson curl — debout jambes tendues, on enroule la colonne vertèbre par vertèbre jusqu'en bas, bras pendants, puis on se déroule
+    { const P = (t, pitch, lomb, thorax, cou) => ({ t, racine: { p: [0, 99 - pitch * 0.04, -pitch * 0.12], r: [pitch, 0, 0] }, colonne: col(lomb, thorax, cou),
+        bras: bras2({ fk: { flex: pitch + lomb + thorax, abd: 6 }, coude: 5 }), jambes: copie(DEBOUT) });
+      E("jefferson-curl", { nom: "Jefferson curl (enroulement de la colonne)", duree: 8, reps: 5, affiche: 0.45, vue: "profil", recalageDe: "jefferson-curl",
+        camera: { cible: [0, 90, 0], dist: 440, el: 4 }, ombre: [0, 0, 70, 80],
+        muscles: { p: ["lombaires", "ischios"], s: [] },
+        tempo: [[0, "Debout, menton rentré"], [0.45, "Enrouler la colonne vertèbre par vertèbre jusqu'en bas, bras pendants · 4 s"], [0.55, "Se dérouler lentement, la tête en dernier · 4 s"]],
+        cles: [P(0, 0, 0, 0, 0), P(0.2, 4, 10, 18, 30), P(0.45, 40, 30, 26, 30), P(0.55, 40, 30, 26, 30), P(0.8, 4, 10, 18, 30), P(0.98, 0, 0, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
