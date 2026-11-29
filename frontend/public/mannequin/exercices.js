@@ -5516,7 +5516,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 80, 60], dist: 560, el: 10 }, ombre: [0, 40, 80, 220], accessoires: [CORDE("G"), CORDE("D")],
         muscles: { p: ["deltoides", "abdominaux"], s: ["avant-bras", "quadriceps", "fessiers"] },
         tempo: [[0, "Demi-squat, buste penché, une corde dans chaque main"], [0.25, "Un bras monte pendant que l'autre descend"], [0.5, "Alterner vite, sans s'arrêter"]],
-        cles: [P(0, 112, 84), P(0.25, 98, 98), P(0.5, 84, 112), P(0.75, 98, 98), P(0.98, 112, 84)] }); }
+        cles: [P(0, 112, 84), P(0.25, 98, 98), P(0.5, 84, 112), P(0.75, 98, 98), P(0.98, 112, 84)] });
+      // LOT 292 : variantes — « slam » (les deux bras montent au-dessus de la tête puis frappent vers le sol) et balayage de gauche à droite
+      const Q = (t, y, ry, xg, xd, yh, zh) => ({ t, racine: { p: [0, y, -8], r: [ry, 0, 0] }, colonne: col(0, 0, -12),
+        bras: { G: { ik: [xg, yh, zh], pole: [1, -1, -0.4], ...PRISE }, D: { ik: [xd, yh, zh], pole: [-1, -1, -0.4], ...PRISE } },
+        jambes: jambes2({ ik: [17, 8, 8], pole: [0.3, 0, 1], pied: PIED_PLAT(6) }) });
+      const base2 = { duree: 1.6, reps: 20, vue: "3/4", camera: { cible: [0, 90, 60], dist: 580, el: 10 }, ombre: [0, 40, 80, 220], accessoires: [CORDE("G"), CORDE("D")],
+        muscles: { p: ["deltoides", "abdominaux"], s: ["dorsaux", "quadriceps", "fessiers"] } };
+      E("cordes-slam", { ...base2, nom: "Cordes ondulatoires, frappe au sol (slam)", affiche: 0.2, recalageDe: "cordes-slam",
+        tempo: [[0, "Monter les deux cordes au-dessus de la tête"], [0.45, "Frapper vers le sol en pliant les jambes"], [0.6, "Remonter aussitôt"]],
+        cles: [Q(0, 92, 8, 14, -14, 96, 38), Q(0.2, 98, 2, 12, -12, 178, 26), Q(0.45, 80, 26, 15, -15, 64, 46), Q(0.95, 92, 8, 14, -14, 96, 38)] });
+      E("cordes-cote", { ...base2, nom: "Cordes ondulatoires, de gauche à droite", affiche: 0.25, recalageDe: "cordes-cote", duree: 1.2,
+        tempo: [[0, "Demi-squat, cordes tenues devant"], [0.25, "Balayer les deux bras d'un côté"], [0.75, "Puis de l'autre côté"]],
+        cles: [Q(0, 84, 22, 17, -17, 96, 40), Q(0.25, 84, 22, 40, 6, 96, 38), Q(0.5, 84, 22, 17, -17, 96, 40), Q(0.75, 84, 22, -6, -40, 96, 38), Q(0.98, 84, 22, 17, -17, 96, 40)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
