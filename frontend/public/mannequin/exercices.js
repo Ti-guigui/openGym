@@ -5813,6 +5813,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abdominaux"], s: ["lombaires"] },
         tempo: [[0, "En boule, en équilibre sur les fesses, pieds décollés"], [0.45, "Rouler en arrière jusqu'aux omoplates"], [0.6, "Revenir en équilibre sans poser les pieds"]],
         cles: [P(0, 12, 0, -28), P(0.45, 8, -14, -95), P(0.55, 8, -14, -95), P(0.95, 12, 0, -28)] }); }
+    // LOT 347 : équilibre sur les mains contre le mur — corps vertical tête en bas, mains au sol, corps appuyé au mur
+    { const P = (t, y) => ({ t, racine: { p: [0, y, 4], r: [180, 0, 0] }, colonne: col(0, 0, -20),
+        bras: bras2({ ik: [17, 3, -6], pole: [0.2, 1, 0.4], main: MAIN_SOL }), jambes: { G: { fk: { flex: 0, abd: 3 }, genou: 0, cheville: -30 }, D: { fk: { flex: 0, abd: 3 }, genou: 0, cheville: -30 } } });
+      const MUR = { type: "machine", pieces: [{ b: [140, 230, 4], p: [0, 115, 19], m: "cadre" }] };
+      E("poirier-mur", { nom: "Équilibre sur les mains contre le mur", duree: 6, reps: 1, affiche: 0.5, vue: "profil", recalageDe: "poirier-mur",
+        camera: { cible: [0, 90, 0], dist: 470, el: 4 }, ombre: [0, 0, 70, 90], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, MUR],
+        muscles: { p: ["deltoides", "triceps"], s: ["trapezes", "abdominaux"] },
+        tempo: [[0, "Mains au sol, bras tendus, corps droit appuyé contre le mur · tenir"]], cles: [P(0, 100), P(0.5, 100.5), P(0.98, 100)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
