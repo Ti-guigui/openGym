@@ -5452,6 +5452,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "cable", de: [10, 232, 72], suit: ["chevilleG"], r: 1.3, couleur: 0xe8b13a }, { type: "cable", de: [-10, 232, 72], suit: ["chevilleD"], r: 1.3, couleur: 0xe8b13a }],
         cles: haut(b.cles), clesFemme: haut(b.clesFemme), erreur: b.erreur && { ...copie(b.erreur), cles: haut(b.erreur.cles), clesFemme: haut(b.erreur.clesFemme) } });
       for (const o of [EXERCICES["pont-fessier-sangles"], EXERCICES["pont-fessier-sangles"].erreur]) if (o && !o.clesFemme) delete o.clesFemme; }
+    // LOT 282 : poussée de traîneau — marche sur place penché à 40°, mains sur les montants du traîneau posé devant
+    { const b = EXERCICES["marche-fermier"], penche = cl => cl.map(k => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1] - 8, n.racine.p[2] - 6]; n.racine.r = [40, 0, 0];
+        n.colonne = col(2, 4, -14); n.bras = { G: { ik: [22, 98, 56], pole: [1, -1, -0.5], ...PRISE }, D: { ik: [-22, 98, 56], pole: [-1, -1, -0.5], ...PRISE } }; return n; });
+      const TRAINEAU = { type: "machine", pieces: [{ b: [64, 12, 90], p: [0, 6, 92], m: "fonte" }, { b: [5, 92, 5], p: [22, 52, 60], m: "acier" }, { b: [5, 92, 5], p: [-22, 52, 60], m: "acier" }, { c: [22, 6], r: [90, 0, 0], p: [0, 26, 100], m: "fonte" }] };
+      E("poussee-traineau", { ...copie(b), nom: "Poussée de traîneau", recalageDe: "poussee-traineau", erreur: undefined, vue: "profil",
+        camera: { cible: [0, 80, 30], dist: 520, el: 8 }, accessoires: [TRAINEAU], muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "pectoraux", "triceps"] },
+        tempo: [[0, "Penché, bras tendus sur les montants"], [0.25, "Pousser avec une jambe, puis l'autre"], [0.5, "Pas courts et puissants"]], cles: penche(b.cles) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
