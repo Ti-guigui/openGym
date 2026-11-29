@@ -5753,6 +5753,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["ischios"], s: ["mollets"] },
         tempo: [[0, "Assis, pied posé devant"], [0.45, "Glisser le talon vers l'arrière, le plus loin possible sous le siège"], [0.6, "Revenir devant"]],
         cles: [P(0, 40, 0), P(0.45, 6, 25), P(0.55, 6, 25), P(0.95, 40, 0)] }); }
+    // LOT 338 : rotation externe de l'épaule avec un haltère léger — même geste que la version à l'élastique, haltère à la place du câble
+    { const b = EXERCICES["rotation-externe-elastique"];
+      E("rotation-externe-haltere", { ...copie(b), nom: "Rotation externe de l'épaule avec haltère", recalageDe: b.recalageDe || "rotation-externe-elastique",
+        accessoires: [{ type: "haltere", main: "G" }] });
+      for (const k of EXERCICES["rotation-externe-haltere"].cles) k.bras.G.fk.rot = Math.max(k.bras.G.fk.rot, -40); }   // l'haltère traverserait le ventre à −60°
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
