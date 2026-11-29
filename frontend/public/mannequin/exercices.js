@@ -5952,6 +5952,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("rotation-inclinaison-nuque", { ...copie(b), nom: "Rotations et inclinaisons de la tête assis", recalageDe: "rotation-inclinaison-nuque", vue: "face", duree: 8, affiche: 0.12,
         tempo: [[0, "Assis, dos droit"], [0.12, "Tourner la tête d'un côté, puis de l'autre"], [0.6, "Incliner l'oreille vers chaque épaule"]],
         cles: [P(0, 0, 0), P(0.12, 60, 0), P(0.24, 0, 0), P(0.36, -60, 0), P(0.48, 0, 0), P(0.62, 0, 30), P(0.76, 0, 0), P(0.88, 0, -30), P(0.98, 0, 0)] }); }
+    // LOT 368 : inclinaison latérale du tronc assis — bras opposé au-dessus de la tête, le buste s'incline sur le côté (lomb/thorax : lat), puis de l'autre côté
+    { const b = EXERCICES["flexion-extension-nuque"], k0 = b.cles[0];
+      const P = (t, l) => { const k = copie(k0); k.t = t; k.colonne = { lomb: { flex: 0, lat: l * 0.55, rot: 0 }, thorax: { flex: 0, lat: l * 0.45, rot: 0 }, cou: { flex: 0, lat: l * 0.3 } };
+        k.bras = l < 0 ? { G: { fk: { flex: 10, abd: 165 }, coude: 15 }, D: { ik: [-22, 47, -6], pole: [-0.4, 0, -1] } }
+                       : l > 0 ? { G: { ik: [22, 47, -6], pole: [0.4, 0, -1] }, D: { fk: { flex: 10, abd: 165 }, coude: 15 } } : copie(k0.bras); return k; };   // le bras levé est du côté opposé à l'inclinaison
+      E("inclinaison-laterale-assis", { ...copie(b), nom: "Inclinaison latérale du tronc assis", recalageDe: "inclinaison-laterale-assis", vue: "face", duree: 6, affiche: 0.25, camera: { cible: [0, 95, 0], dist: 420, el: 4 },
+        muscles: { p: ["obliques"], s: ["dorsaux"] },
+        tempo: [[0, "Assis, dos droit"], [0.25, "Lever un bras et incliner le buste du côté opposé"], [0.75, "Puis de l'autre côté"]],
+        cles: [P(0, 0), P(0.25, -40), P(0.5, 0), P(0.75, 40), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
