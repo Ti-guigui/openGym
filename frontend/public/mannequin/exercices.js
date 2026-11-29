@@ -5214,6 +5214,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       accessoires: [{ type: "machine", pieces: [{ s: R, p: [0, R, -60], m: "cuir" }] }], cles: sans(b.cles), clesFemme: sans(b.clesFemme),
       erreur: b.erreur && { ...copie(b.erreur), cles: sans(b.erreur.cles), clesFemme: sans(b.erreur.clesFemme) } });
     for (const o of [EXERCICES["pont-hanches-ballon"], EXERCICES["pont-hanches-ballon"].erreur]) if (o && !o.clesFemme) delete o.clesFemme; }
+  // LOT 236 : extension du dos sur swiss ball — à plat ventre sur le ballon, pointes de pieds au sol derrière, le buste remonte dans l'alignement
+  { const R = 30, P = (t, pitch, lomb, thorax, cou) => ({ t, racine: { p: [0, 57, -4], r: [pitch, 0, 0] }, colonne: col(lomb, thorax, cou),
+      bras: bras2({ fk: { flex: 20, abd: 12 }, coude: 125, doigts: 30 }), jambes: jambes2({ ik: [14, 6, -88], pole: [0.1, -1, 0], pied: [0, 0, 0] }) });
+    const bas = P(0, 70, 22, 18, 10), haut = P(0.4, 70, -8, -6, -8);
+    E("extension-dos-ballon", { nom: "Extension du dos sur swiss ball", duree: 3.5, reps: 12, affiche: 0.4, vue: "profil", recalageDe: "extension-dos-ballon",
+      camera: { cible: [0, 50, -5], dist: 360, el: 8 }, ombre: [0, -20, 70, 200], accessoires: [{ type: "machine", pieces: [{ s: R, p: [0, R, 0], m: "cuir" }] }],
+      muscles: { p: ["lombaires"], s: ["fessiers", "ischios"] },
+      tempo: [[0, "Ventre sur le ballon, buste enroulé vers le sol"], [0.4, "Remonter jusqu'à l'alignement · 1 s"], [0.55, "Redescendre en 2 s"]],
+      cles: [bas, haut, { ...copie(haut), t: 0.55 }, { ...copie(bas), t: 0.95 }] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
