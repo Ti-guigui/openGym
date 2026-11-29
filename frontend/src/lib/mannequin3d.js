@@ -96,13 +96,13 @@ const BY_ANIM = {
   'ecarte-decline-poulie': ['0158'], 'developpe-militaire-poulie': ['0219'], 'developpe-militaire-alterne-poulie': ['0148'],
   'developpe-decline-poulie': ['1261'], 'souleve-de-terre-poulie': ['0157'], 'rowing-poulie-un-bras': ['0189', '11269'],
   'developpe-incline-poulie-un-bras': ['1265'], 'developpe-decline-poulie-un-bras': ['1260'], 'ecarte-decline-poulie-un-bras': ['1262'],
-  'triceps-poulie-un-bras': ['1227', '1723', '0231'], 'curl-inverse-poulie-un-bras': ['1413'],
-  'pull-through-poulie': ['3352', '0196', '1206', '2324'],
+  'triceps-poulie-un-bras': ['1609', '1227', '1723', '0231'], 'curl-inverse-poulie-un-bras': ['1413'],
+  'pull-through-poulie': ['2744', '3352', '0196', '1206', '2324'],
   'abduction-poulie': ['11266', '2755', '2756', '10860', '3048'], 'adduction-poulie': ['0168', '11267'], 'extension-hanche-poulie': ['0228', '0880', '11259', '5120', '1031', '11570', '4034'],
   'flexion-hanche-poulie': ['11265', '8191'],
   'kickback-poulie': ['0860', '1068'], 'kickback-poulie-debout': ['1728'],
   'mollets-poulie': ['1375'], 'mollets-une-jambe-poulie': ['1376'], 'rowing-assis-un-bras': ['5553', '10112', '10437', '0214', '1205'],
-  'extension-nuque-poulie': ['0194', '1722', '1724', '3040', '11436'], 'extension-nuque-poulie-un-bras': ['11279', '1727'],
+  'extension-nuque-poulie': ['4115', '0194', '1722', '1724', '3040', '11436'], 'extension-nuque-poulie-un-bras': ['3353', '11279', '1727'],
   'curl-poulie-haute': ['1636'], 'curl-poulie-haute-assis': ['1643', '6266'],
   'flexion-laterale-haltere': ['0407', '4335', '6054'], 'flexion-laterale-kettlebell': ['4396'], 'flexion-laterale-poulie': ['0222', '5657', '11278'],
   'flexion-laterale-mains-nuque': ['3256', '4322'],
@@ -159,7 +159,7 @@ const BY_ANIM = {
   // atelier lot 103 : soulevé une jambe
   'souleve-roumain-une-jambe': ['7648', '1757', '3928', '10915', '10862', '10916', '6042', '0886', '1155', '1693', '1756', '3338'],
   // atelier lot 104 : leg curl debout
-  'leg-curl-debout': ['0795'],
+  'leg-curl-debout': ['1547', '0795'],
   // atelier lot 106 : pistol squat
   'pistol-squat': ['1578', '7561', '7560', '1476', '1759', '1762', '2375'],
   // atelier lot 128 : saut groupé
@@ -336,7 +336,7 @@ const BY_ANIM = {
   // atelier lot 218
   'extension-nuque-kettlebell': ['5860'], 'squat-banc-goblet-kettlebell': ['4963'], 'pistol-squat-kettlebell': ['0544'],
   // atelier lot 219
-  'split-squat-halteres': ['2960'], 'floor-press-halteres': ['3668'], 'ecarte-sol-halteres': ['4149'], 'extension-triceps-sol-halteres': ['4151'], 'floor-press-barre': ['3724'], 'floor-press-inverse-barre': ['3917'], 'thruster-barre': ['3305', '1540'],
+  'split-squat-halteres': ['2960'], 'floor-press-halteres': ['3668'], 'ecarte-sol-halteres': ['4149'], 'extension-triceps-sol-halteres': ['4151'], 'floor-press-barre': ['3724'], 'floor-press-inverse-barre': ['3917'], 'thruster-barre': ['3305', '1540'], 'rowing-penche-poulie': ['3859', '4011', '4368', '4367'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
