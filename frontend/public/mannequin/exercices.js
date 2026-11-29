@@ -5701,12 +5701,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["tibial"], s: [] },
         tempo: [[0, "Dos au mur, pieds avancés, talons au sol"], [0.45, "Relever les orteils le plus haut possible"], [0.6, "Reposer lentement"]],
         cles: [P(0, 0), P(0.45, -30), P(0.55, -30), P(0.95, 0)] }); }
-    // LOT 331 : marche — foulée de marche (double appui, pas de phase de vol), bras le long du corps qui se balancent
-    { const PAS = [[20, 3, 0, 1], [10, 12, 2, 1], [0, 6, 2, 1], [-10, 6, 6, 1], [-16, 24, -12, 1], [-4, 52, -6, 0], [14, 58, 4, 0], [24, 18, 4, 0]];
-      const cles = foulee(PAS, { pitch: 2, balancier: 16 }).map((k, i) => { for (const c of ["G", "D"]) { k.bras[c].coude = 12; delete k.bras[c].doigts; }
-        // en double appui, le bassin se règle sur la jambe la plus basse (sinon il flotte au-dessus d'un pied)
-        const G = PAS[i], Dp = PAS[(i + 4) % 8], h = [G, Dp].filter(x => x[3]).map(x => hauteurAppui(x[0], x[1]));
-        k.racine.p[1] = Math.min(...h) - 0.5; return k; });
+    // LOT 331 (refait au lot 332) : marche — pieds pilotés en IK : l'appui glisse au sol de l'avant vers l'arrière (comme sur un tapis), la jambe libre revient en l'air ; bassin à hauteur fixe, pas de rebond
+    { const N = 12, PAS = 24, pied = ph => { ph = ((ph % 1) + 1) % 1;
+        if (ph < 0.6) { const u = ph / 0.6; return { z: PAS * (1 - 2 * u), y: 8 + (u > 0.8 ? 7 * (u - 0.8) / 0.2 : 0), a: u > 0.8 ? 22 * (u - 0.8) / 0.2 : 0 }; }   // talon qui se décolle en fin d'appui
+        const u = (ph - 0.6) / 0.4; return { z: PAS * (-1 + 2 * u), y: 8 + 7 * (1 - u) + 10 * Math.sin(Math.PI * u), a: 22 * (1 - u) }; };
+      const cles = [];
+      for (let i = 0; i <= N; i++) { const t = i / N, g = pied(t), d = pied(t + 0.5), bal = 18 * Math.sin(2 * Math.PI * t);
+        cles.push({ t: Math.min(t, 0.99), racine: { p: [0, 97.5 + 1 * Math.cos(4 * Math.PI * t), 0], r: [2, 4 * Math.sin(2 * Math.PI * t), 0] }, colonne: col(0, 0, -4, -5 * Math.sin(2 * Math.PI * t)),
+          bras: { G: { fk: { flex: -bal, abd: 8 }, coude: 14 }, D: { fk: { flex: bal, abd: 8 }, coude: 14 } },
+          jambes: { G: { ik: [10, g.y, g.z], pole: [0, 0, 1], pied: [g.a, 0, 0] }, D: { ik: [-10, d.y, d.z], pole: [0, 0, 1], pied: [d.a, 0, 0] } } }); }
       E("marche", { nom: "Marche", duree: 1.1, reps: 30, affiche: 0, vue: "profil", recalageDe: "marche",
         camera: { cible: [0, 90, 0], dist: 470, el: 4 }, ombre: [0, 0, 70, 120],
         muscles: { p: ["quadriceps", "fessiers", "mollets"], s: ["ischios", "tibial"] },
