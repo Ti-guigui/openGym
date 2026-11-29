@@ -5196,6 +5196,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["ischios"], s: ["fessiers", "mollets", "abdominaux"] },
       tempo: [[0, "Bassin levé, jambes tendues, talons sur le ballon"], [0.4, "Ramener le ballon vers les fesses · 1 s"], [0.55, "Dérouler les jambes en 2 s"]],
       cles: [P(0, 18, 78), P(0.4, 46, 48), P(0.55, 46, 48), P(0.95, 18, 78)] }); }
+  // LOT 234 : crunch sur swiss ball — bas du dos posé sur le ballon (fixe), pieds au sol, le buste s'enroule depuis l'extension
+  { const R = 30, Y = 52, Z = 4;
+    const P = (t, lomb, thorax, cou, flex) => ({ t, racine: { p: [0, Y, Z], r: [-80, 0, 0] }, colonne: col(lomb, thorax, cou),
+      bras: bras2({ fk: { flex, abd: 10 }, coude: 8 }), jambes: jambes2({ ik: [16, 8, 52], pole: [0.15, 1, 0], pied: PIED_PLAT(6) }) });
+    const bas = P(0, -14, -10, 0, 20), haut = P(0.4, 6, 30, 12, 45);
+    E("crunch-ballon", { nom: "Crunch sur swiss ball", duree: 3, reps: 15, affiche: 0.4, vue: "profil", recalageDe: "crunch-ballon",
+      camera: { cible: [0, 45, 0], dist: 330, el: 8 }, ombre: [0, 0, 70, 160],
+      accessoires: [{ type: "machine", pieces: [{ s: R, p: [0, R, Z - 14], m: "cuir" }] }],
+      muscles: { p: ["abdominaux"], s: ["obliques"] },
+      tempo: [[0, "Dos posé sur le ballon, buste en extension"], [0.4, "Enrouler le haut du dos · 1 s"], [0.5, "Redescendre en 2 s"]],
+      cles: [bas, haut, { ...copie(haut), t: 0.5 }, { ...copie(bas), t: 0.95 }] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image

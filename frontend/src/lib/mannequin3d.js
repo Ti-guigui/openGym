@@ -342,7 +342,7 @@ const BY_ANIM = {
   // atelier lot 231 : ballon lesté
   'russian-twist-medecine': ['0014'], 'wall-ball': ['2458', '5161'], 'fente-avant-medecine-tete': ['1692'], 'squat-bucheron-medecine': ['1697'], 'halo-medecine': ['4375'],
   // atelier lot 233 : swiss ball
-  'leg-curl-ballon': ['0569', '5036'],
+  'leg-curl-ballon': ['0569', '5036'], 'crunch-ballon': ['0271', '0272', '2297'],
   'planche-laterale-jambe': ['0703', '1774', '3264', '4863', '6207', '4907', '6208'],
   'low-jacks': ['0610', '0785', '7556'], 'pas-cote-alterne': ['4436'], 'extension-dos-sol': ['1352'],
   'marche-jambes-tendues': ['1181', '3496', '4826', '0619', '10913'], 'releve-jambes-alterne': ['1180', '0623'], 'planche-un-bras': ['3983'],
