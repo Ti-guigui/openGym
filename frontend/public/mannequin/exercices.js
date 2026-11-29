@@ -5872,6 +5872,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["flechisseurs", "ischios"], s: ["fessiers"] },
         tempo: [[0, "Une main sur l'appui, debout sur la jambe intérieure"], [0.25, "Balancer la jambe tendue vers l'avant"], [0.75, "Puis vers l'arrière, sans cambrer"]],
         cles: [P(0, 0), P(0.25, 62), P(0.5, 0), P(0.75, -28), P(0.98, 0)] }); }
+    // LOT 357 : balancier de jambe latéral — même appui que le balancier avant-arrière, la jambe s'écarte sur le côté puis croise devant
+    { const b = EXERCICES["balancier-jambe"];
+      const P = (t, abd) => { const k = copie(b.cles[0]); k.t = t; k.racine.r = [0, 0, 0]; k.jambes.D = { fk: { flex: abd < 0 ? 12 : 4, abd }, genou: 6, cheville: 10 }; return k; };
+      E("balancier-jambe-lateral", { ...copie(b), nom: "Balancier de jambe latéral", recalageDe: "balancier-jambe-lateral", vue: "face",
+        muscles: { p: ["abducteurs", "adducteurs"], s: ["fessiers"] },
+        tempo: [[0, "Une main sur l'appui, debout sur la jambe intérieure"], [0.25, "Écarter la jambe tendue sur le côté"], [0.75, "Puis la balancer devant l'autre jambe"]],
+        cles: [P(0, 0), P(0.25, 40), P(0.5, 0), P(0.75, -18), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
