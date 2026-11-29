@@ -5834,6 +5834,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         k.jambes = { G: { fk: { flex: -4, abd: 32 }, genou: 0, cheville: -35 }, D: { fk: { flex: -4, abd: 32 }, genou: 0, cheville: -35 } }; return k; };
       E("planche-ecartee", { ...copie(b), nom: "Planche jambes écartées (gymnastique)", recalageDe: "planche-ecartee",
         tempo: [[0, "Mains au sol, bras tendus, épaules en avant, corps horizontal, jambes tendues écartées · tenir"]], cles: [P(0), P(0.5), P(0.98)] }); }
+    // LOT 351 : planche complète — comme la planche écartée, jambes serrées
+    { const b = EXERCICES["planche-ecartee"];
+      E("planche-complete", { ...copie(b), nom: "Planche complète (gymnastique)", recalageDe: "planche-complete",
+        tempo: [[0, "Mains au sol, bras tendus, épaules en avant, corps horizontal, jambes serrées · tenir"]],
+        cles: copie(b.cles).map(k => { for (const c of ["G", "D"]) k.jambes[c].fk.abd = 3; return k; }) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
