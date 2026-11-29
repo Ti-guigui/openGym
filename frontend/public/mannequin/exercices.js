@@ -5894,6 +5894,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "À quatre pattes, dos plat"], [0.4, "Écarter le genou plié sur le côté, à hauteur de hanche"], [0.55, "Revenir sans poser le genou"]],
         cles: [P(0, 0), P(0.4, 55), P(0.55, 55), P(0.95, 0)] });
       delete EXERCICES["fire-hydrant"].erreur; delete EXERCICES["fire-hydrant"].clesFemme; }
+    // LOT 361 : talons-fesses allongé sur le ventre (Pilates « single leg kick ») — sur les avant-bras, une jambe puis l'autre ramène le talon vers la fesse
+    { const b = EXERCICES["superman"], k0 = b.cles[0];
+      const J = g => ({ fk: { flex: -6, abd: 3 }, genou: g, cheville: g > 60 ? -20 : 30 });
+      const P = (t, gG, gD) => { const k = copie(k0); k.t = t; k.jambes = { G: J(gG), D: J(gD) }; return k; };
+      E("talons-fesses-allonge", { ...copie(b), nom: "Talons-fesses allongé sur le ventre", recalageDe: "talons-fesses-allonge", erreur: undefined,
+        muscles: { p: ["ischios"], s: ["fessiers"] },
+        tempo: [[0, "Allongé sur le ventre, jambes tendues"], [0.25, "Ramener le talon gauche vers la fesse"], [0.75, "Puis le droit, en alternance"]],
+        cles: [P(0, 0, 0), P(0.25, 125, 0), P(0.5, 0, 0), P(0.75, 0, 125), P(0.98, 0, 0)] });
+      delete EXERCICES["talons-fesses-allonge"].erreur; delete EXERCICES["talons-fesses-allonge"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
