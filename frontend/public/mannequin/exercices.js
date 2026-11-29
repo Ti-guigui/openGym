@@ -5200,7 +5200,9 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       tempo: [[0, "Debout face à la poulie, corde près des oreilles"], [0.4, "Enrouler le buste vers le bas · 1 s"], [0.5, "Remonter en 2 s"]],
       cles: [haut, bas, { ...copie(bas), t: 0.5 }, { ...copie(haut), t: 0.95 }] }); }
   // LOT 261 : mêmes crunchs avec un élastique accroché en hauteur (porte) au lieu de la poulie
-  for (const [id, base, nom] of [["crunch-elastique-debout", "crunch-poulie-debout", "Crunch debout à l'élastique"], ["crunch-elastique-genoux", "crunch-poulie-genoux", "Crunch à genoux à l'élastique"]]) {
+  for (const [id, base, nom] of [["crunch-elastique-debout", "crunch-poulie-debout", "Crunch debout à l'élastique"], ["crunch-elastique-genoux", "crunch-poulie-genoux", "Crunch à genoux à l'élastique"],
+    // LOT 262 : extension nuque un bras et curl bras à l'horizontale — élastique à la place du câble
+    ["extension-nuque-elastique-un-bras", "extension-nuque-poulie-un-bras", "Extension des triceps à la nuque, un bras, à l'élastique"], ["curl-haut-elastique", "curl-poulie-haute", "Curl biceps bras à l'horizontale à l'élastique"]]]) {
     const b = EXERCICES[base];
     E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, accessoires: b.accessoires.filter(a => a.type !== "machine" || a.main).map(a => a.type === "cable" ? { ...copie(a), r: 0.9, couleur: 0xd04a3a } : copie(a)) }); }
   // LOT 228 : disque de fonte tenu à deux mains (cylindre plat, face vers l'avant) — élévation frontale, curl, rowing penché
