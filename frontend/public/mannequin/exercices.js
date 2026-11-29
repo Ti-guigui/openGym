@@ -5248,6 +5248,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     for (const [id, base, nom] of [["developpe-ballon", "developpe-couche-halteres", "Développé couché aux haltères sur swiss ball"], ["ecarte-ballon", "ecarte-halteres", "Écarté aux haltères sur swiss ball"],
       ["pullover-ballon", "pullover-haltere", "Pull-over à l'haltère sur swiss ball"]]) {
       const b = EXERCICES[base]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, accessoires: [...b.accessoires.filter(a => a.type !== "banc"), BALLE_DOS] }); } }
+  // LOT 241 : mêmes échanges banc → swiss ball — kickback et extension nuque assis, développé à un bras le dos sur le ballon
+  { const SUR = (id, base, nom, balle) => { const b = EXERCICES[base]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || base, accessoires: [...b.accessoires.filter(a => a.type !== "banc"), balle] }); };
+    SUR("kickback-ballon", "kickback-assis", "Kickback assis sur swiss ball", { type: "machine", pieces: [{ s: 24, p: [0, 24, -4], m: "cuir" }] });
+    SUR("extension-nuque-ballon", "extension-nuque-assis", "Extension des triceps à la nuque, assis sur swiss ball", { type: "machine", pieces: [{ s: 24, p: [0, 24, -4], m: "cuir" }] });
+    SUR("developpe-un-bras-ballon", "developpe-couche-un-bras", "Développé à un bras, dos sur swiss ball", { type: "machine", pieces: [{ s: 25, p: [0, 25, -38], m: "cuir" }] }); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
@@ -5265,7 +5270,7 @@ const ORIENTATION = {
   "pont-fessier-barre": BAS, "hip-thrust-une-jambe": BAS, "souleve-terre-kettlebell": ARRIERE, "rowing-kettlebell": [DEDANS, "G"], "goblet-squat-kettlebell": DEDANS,
   "developpe-couche-serre": AVANT, "developpe-incline-barre": AVANT, "good-morning": AVANT, "front-squat": [0, 1, 0.3],
   "rowing-debout": ARRIERE, "barre-front": AVANT, "pullover-haltere": DEDANS,
-  "tirage-vertical-serre": DEDANS, "developpe-epaules-assis": AVANT, "developpe-epaules-ballon": AVANT, "developpe-ballon": AVANT, "ecarte-ballon": [-0.7, 0.7, 0], "pullover-ballon": DEDANS,
+  "tirage-vertical-serre": DEDANS, "developpe-epaules-assis": AVANT, "developpe-epaules-ballon": AVANT, "developpe-ballon": AVANT, "ecarte-ballon": [-0.7, 0.7, 0], "pullover-ballon": DEDANS, "kickback-ballon": DEDANS, "extension-nuque-ballon": DEDANS, "developpe-un-bras-ballon": [AVANT, "G"],
   "fente-arriere-barre": AVANT, "fente-avant-barre": AVANT, "fente-avant-halteres": DEDANS, "rowing-debout-halteres": ARRIERE,
   "souleve-terre-halteres": DEDANS, "souleve-terre-sumo": ARRIERE, "squat-halteres": DEDANS, "rowing-debout-poulie": ARRIERE,
   "elevation-frontale-barre": BAS, "elevation-frontale-poulie": BAS, "squat-large-barre": AVANT,
