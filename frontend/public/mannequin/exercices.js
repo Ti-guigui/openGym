@@ -5633,6 +5633,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["dorsaux", "trapezes"], s: ["biceps", "deltoides"] },
         tempo: [[0, "Pieds près du poteau, corps penché en arrière, bras tendus"], [0.45, "Se tirer vers les mains, omoplates serrées"], [0.6, "Redescendre lentement"]],
         cles: [loin, pres, { ...copie(pres), t: 0.55 }, { ...copie(loin), t: 0.95 }] }); }
+    // LOT 324 : rouleau de massage sous le haut du dos — même géométrie que le pont fessier, épaules relevées de 14 cm sur le rouleau, le corps roule d'avant en arrière
+    { const pieds = jambes2({ ik: [15, 8, 50], pole: [0.15, 1, 0], pied: PIED_PLAT(0) });
+      const P = (t, ang, sz) => { const S = [27.5, -43 + sz], phi = -90 - ang;
+        const y = S[0] - 43 * Math.cos(phi * D), z = S[1] - 43 * Math.sin(phi * D);
+        return { t, racine: { p: [0, y, z], r: [phi, 0, 0] }, colonne: col(0, 0, 20), bras: bras2({ fk: { flex: 70, abd: 12 }, coude: 125, poignet: 0 }), jambes: copie(pieds) }; };
+      const ROULEAU = { type: "machine", pieces: [{ c: [7, 44], r: [0, 0, 90], p: [0, 7, -43], m: "cuir" }] };
+      E("rouleau-dos", { nom: "Rouleau de massage sous le haut du dos", duree: 3, reps: 10, affiche: 0.25, vue: "profil", recalageDe: "rouleau-dos",
+        camera: { cible: [0, 25, 5], dist: 320, el: 10 }, ombre: [0, 0, 70, 180], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, ROULEAU],
+        muscles: { p: ["lombaires", "trapezes"], s: ["dorsaux"] },
+        tempo: [[0, "Rouleau sous les omoplates, bras croisés sur la poitrine, fesses levées"], [0.5, "Rouler doucement vers le milieu du dos, puis revenir"]],
+        cles: [P(0, 18, 0), P(0.5, 26, 8), P(0.98, 18, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
