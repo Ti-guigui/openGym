@@ -5928,6 +5928,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["trapezes"], s: [] },
         tempo: [[0, "Assis, dos droit, regard devant"], [0.25, "Rentrer le menton vers la poitrine"], [0.65, "Puis regarder doucement vers le plafond"]],
         cles: [P(0, 0), P(0.25, 38), P(0.45, 0), P(0.65, -32), P(0.95, 0)] }); }
+    // LOT 365 : flexion de la nuque allongé sur le dos — tête qui se décolle, menton vers la poitrine, puis reposée
+    { const b = EXERCICES["cercles-jambe-allonge"], k0 = b.cles[0];
+      const P = (t, cou) => { const k = copie(k0); k.t = t; k.colonne = { ...copie(k0.colonne), cou: { flex: cou } };
+        k.jambes = { G: { fk: { flex: 0, abd: 4 }, genou: 2, cheville: 30 }, D: { fk: { flex: 0, abd: 4 }, genou: 2, cheville: 30 } }; return k; };
+      E("flexion-nuque-allonge", { ...copie(b), nom: "Flexion de la nuque allongé sur le dos", recalageDe: "flexion-nuque-allonge", affiche: 0.45,
+        muscles: { p: ["abdominaux"], s: [] },
+        tempo: [[0, "Allongé sur le dos, bras le long du corps"], [0.45, "Décoller la tête, menton rentré vers la poitrine · 2 s"], [0.6, "Reposer la tête lentement"]],
+        cles: [P(0, 0), P(0.45, 45), P(0.6, 45), P(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
