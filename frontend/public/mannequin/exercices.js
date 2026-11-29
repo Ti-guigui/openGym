@@ -5529,6 +5529,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("cordes-cote", { ...base2, nom: "Cordes ondulatoires, de gauche à droite", affiche: 0.25, recalageDe: "cordes-cote", duree: 1.2,
         tempo: [[0, "Demi-squat, cordes tenues devant"], [0.25, "Balayer les deux bras d'un côté"], [0.75, "Puis de l'autre côté"]],
         cles: [Q(0, 84, 22, 17, -17, 96, 40), Q(0.25, 84, 22, 40, 6, 96, 38), Q(0.5, 84, 22, 17, -17, 96, 40), Q(0.75, 84, 22, -6, -40, 96, 38), Q(0.98, 84, 22, 17, -17, 96, 40)] }); }
+    // LOT 293 : traction à la corde — mêmes positions que la traction à la barre, mains l'une au-dessus de l'autre sur une corde verticale
+    { const b = EXERCICES["traction"], CORDE_V = { type: "machine", pieces: [{ c: [2.2, 300], p: [0, 150, 16], m: "cuir" }] };
+      const corde = cl => cl.map(k => ({ ...copie(k), bras: { G: { ik: [3, 212, 14], pole: [1, -0.3, 0.6], ...PRISE }, D: { ik: [-3, 196, 14], pole: [-1, -0.3, 0.6], ...PRISE } } }));
+      E("traction-corde", { ...copie(b), nom: "Traction à la corde", recalageDe: "traction-corde", accessoires: [CORDE_V], cles: corde(b.cles),
+        ...(b.clesFemme ? { clesFemme: corde(b.clesFemme) } : {}), erreur: b.erreur && { ...copie(b.erreur), cles: corde(b.erreur.cles) } }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
