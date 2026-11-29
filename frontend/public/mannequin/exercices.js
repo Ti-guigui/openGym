@@ -5586,6 +5586,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 95, 20], dist: 520, el: 6 }, ombre: [0, 10, 70, 150], accessoires: [ELL], muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "ischios", "dorsaux"] },
         tempo: [[0, "Debout sur les pédales, mains sur les poignées"], [0.25, "Les jambes décrivent une ellipse"], [0.5, "Les bras poussent et tirent en opposition"]],
         cles: [P(0, 0), P(0.25, 90), P(0.5, 180), P(0.75, 270), P(0.98, 360)] }); }
+    // LOT 300 : course sur tapis roulant — la course sur place, montée de 8 cm sur la bande du tapis
+    { const b = EXERCICES["course"], H = 8, monte = cl => cl && cl.map(k => { const n = copie(k); n.racine.p[1] += H; for (const c of ["G", "D"]) if (n.jambes[c].ik) n.jambes[c].ik[1] += H; return n; });
+      const TAPIS = { type: "machine", pieces: [{ b: [64, 8, 170], p: [0, 4, 10], m: "fonte" }, { b: [4, 110, 4], p: [30, 60, 88], m: "cadre" }, { b: [4, 110, 4], p: [-30, 60, 88], m: "cadre" },
+        { b: [66, 18, 10], p: [0, 118, 90], m: "cadre" }] };
+      E("course-tapis", { ...copie(b), nom: "Course sur tapis roulant", recalageDe: b.recalageDe || "course", accessoires: [TAPIS], cles: monte(b.cles),
+        ...(b.clesFemme ? { clesFemme: monte(b.clesFemme) } : {}), erreur: b.erreur && { ...copie(b.erreur), cles: monte(b.erreur.cles) } }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
