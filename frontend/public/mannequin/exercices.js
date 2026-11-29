@@ -5821,6 +5821,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 90, 0], dist: 470, el: 4 }, ombre: [0, 0, 70, 90], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, MUR],
         muscles: { p: ["deltoides", "triceps"], s: ["trapezes", "abdominaux"] },
         tempo: [[0, "Mains au sol, bras tendus, corps droit appuyé contre le mur · tenir"]], cles: [P(0, 100), P(0.5, 100.5), P(0.98, 100)] }); }
+    // LOT 349 : planche groupée (gymnastique) — bras tendus, mains au sol, épaules en avant des mains, genoux ramenés, pieds décollés
+    { const P = (t, y) => ({ t, racine: { p: [0, y, -8], r: [78, 0, 0] }, colonne: col(16, 10, -14),
+        bras: bras2({ ik: [17, 3, 8], pole: [0.2, 1, 0.3], main: MAIN_SOL }), jambes: { G: { fk: { flex: 125, abd: 8 }, genou: 140, cheville: -30 }, D: { fk: { flex: 125, abd: 8 }, genou: 140, cheville: -30 } } });
+      E("planche-groupee", { nom: "Planche groupée (gymnastique)", duree: 6, reps: 1, affiche: 0.5, vue: "profil", recalageDe: "planche-groupee",
+        camera: { cible: [0, 45, 0], dist: 360, el: 6 }, ombre: [0, 0, 70, 110], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["deltoides", "abdominaux"], s: ["triceps", "pectoraux"] },
+        tempo: [[0, "Mains au sol, bras tendus, pencher les épaules en avant, genoux ramenés, pieds décollés · tenir"]], cles: [P(0, 50), P(0.5, 50.5), P(0.98, 50)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
