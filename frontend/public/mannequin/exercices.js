@@ -5903,6 +5903,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Allongé sur le ventre, jambes tendues"], [0.25, "Ramener le talon gauche vers la fesse"], [0.75, "Puis le droit, en alternance"]],
         cles: [P(0, 0, 0), P(0.25, 125, 0), P(0.5, 0, 0), P(0.75, 0, 125), P(0.98, 0, 0)] });
       delete EXERCICES["talons-fesses-allonge"].erreur; delete EXERCICES["talons-fesses-allonge"].clesFemme; }
+    // LOT 362 : cercles de jambe allongé (Pilates « single leg circle ») — sur le dos, une jambe tendue levée dessine un cercle, l'autre reste au sol
+    { const b = EXERCICES["releve-jambes"], k0 = b.cles[0];
+      const P = (t, fl, abd) => { const k = copie(k0); k.t = t; k.jambes = { G: { fk: { flex: fl, abd }, genou: 2, cheville: 20 }, D: { fk: { flex: 0, abd: 4 }, genou: 2, cheville: 30 } }; return k; };
+      E("cercles-jambe-allonge", { ...copie(b), nom: "Cercles de jambe allongé (Pilates)", recalageDe: "cercles-jambe-allonge", erreur: undefined, affiche: 0.25,
+        muscles: { p: ["flechisseurs", "abdominaux"], s: ["adducteurs", "abducteurs"] },
+        tempo: [[0, "Sur le dos, une jambe tendue vers le plafond"], [0.25, "Dessiner un cercle avec le pied, bassin immobile"], [0.75, "Dans un sens puis dans l'autre"]],
+        cles: [P(0, 85, 0), P(0.25, 65, 28), P(0.5, 45, 0), P(0.75, 65, -16), P(0.98, 85, 0)] });
+      delete EXERCICES["cercles-jambe-allonge"].erreur; delete EXERCICES["cercles-jambe-allonge"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
