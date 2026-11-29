@@ -5215,6 +5215,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     for (const [id, base, nom, f, acc] of [["fente-arriere-barre-tete", "fente-arriere-bras-haut", "Fente arrière, barre au-dessus de la tête", large, [{ type: "barre-olympique", main: "2" }]],
       ["fente-avant-halteres-tete", "fente-avant-bras-haut", "Fente avant, haltères au-dessus de la tête", tenu, [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]]]) {
       V(id, base, nom, f, acc); const c = EXERCICES[id].camera; EXERCICES[id].camera = { ...c, cible: [c.cible[0], c.cible[1] + 20, c.cible[2]], dist: c.dist + 90 }; } }
+  // LOT 259 : fente avant, une kettlebell tenue bras tendu au-dessus de la tête (boule derrière le poignet, comme au développé à un bras)
+  { const kbDos = EXERCICES["developpe-kettlebell-un-bras"].accessoires.filter(a => a.main).map(copie);
+    V("fente-avant-kettlebell-tete", "fente-avant-bras-haut", "Fente avant, kettlebell au-dessus de la tête (un bras)", n => { Object.assign(n.bras.G, PRISE); for (const c of ["G", "D"]) { const b = n.bras[c]; if (b.fk) b.fk.abd = (b.fk.abd || 0) + 22; else if (b.ik) b.ik[0] = Math.sign(b.ik[0]) * 34; } }, kbDos);   // bras écartés : la boule ne touche pas l'autre avant-bras
+    const c = EXERCICES["fente-avant-kettlebell-tete"].camera; EXERCICES["fente-avant-kettlebell-tete"].camera = { ...c, cible: [c.cible[0], c.cible[1] + 20, c.cible[2]], dist: c.dist + 90 }; }
   // LOT 233 : leg curl sur swiss ball — épaules au sol, talons sur le ballon (rayon 30) qui roule vers les fesses
   { const R = 30, BALLON = { type: "machine", pieces: [{ s: R, m: "cuir" }], suit: ["chevilleG", "chevilleD"], decal: [0, -(R + 6), -3] };
     const P = (t, ang, z) => { const S = [13.5, -43], phi = -90 - ang, y = S[0] - 38 * Math.cos(phi * D) - 5 * Math.cos(phi * D), zz = S[1] - 43 * Math.sin(phi * D);
