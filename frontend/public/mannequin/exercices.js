@@ -5911,6 +5911,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Sur le dos, une jambe tendue vers le plafond"], [0.25, "Dessiner un cercle avec le pied, bassin immobile"], [0.75, "Dans un sens puis dans l'autre"]],
         cles: [P(0, 85, 0), P(0.25, 65, 28), P(0.5, 45, 0), P(0.75, 65, -16), P(0.98, 85, 0)] });
       delete EXERCICES["cercles-jambe-allonge"].erreur; delete EXERCICES["cercles-jambe-allonge"].clesFemme; }
+    // LOT 363 : contraction isométrique des pectoraux — debout, paumes pressées l'une contre l'autre devant la poitrine, coudes écartés, on serre par pulsations
+    { const P = (t, z) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, -4),
+        bras: { G: { ik: [3, 132, z], pole: [1, -0.4, -0.4], poignet: -60 }, D: { ik: [-3, 132, z], pole: [-1, -0.4, -0.4], poignet: -60 } }, jambes: copie(DEBOUT) });
+      E("presse-paumes", { nom: "Contraction des pectoraux paumes pressées", duree: 4, reps: 6, affiche: 0.5, vue: "face", recalageDe: "presse-paumes",
+        camera: { cible: [0, 125, 0], dist: 400, el: 4 }, ombre: [0, 0, 70, 70],
+        muscles: { p: ["pectoraux"], s: ["deltoides", "biceps"] },
+        tempo: [[0, "Paumes l'une contre l'autre devant la poitrine, coudes écartés"], [0.5, "Presser fort les paumes · tenir"], [0.8, "Relâcher un peu, puis recommencer"]],
+        cles: [P(0, 26), P(0.5, 30), P(0.8, 26), P(0.98, 26)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
