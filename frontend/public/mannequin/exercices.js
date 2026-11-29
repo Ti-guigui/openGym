@@ -5232,6 +5232,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["abdominaux"], s: ["flechisseurs", "deltoides"] },
       tempo: [[0, "Planche bras tendus, tibias sur le ballon"], [0.45, "Ramener les genoux vers la poitrine · 1 s"], [0.55, "Repousser le ballon, corps gainé · 2 s"]],
       cles: [P(0, 59, 90, 0, -88), P(0.45, 82, 100, 30, -40), P(0.55, 82, 100, 30, -40), P(0.95, 59, 90, 0, -88)] }); }
+  // LOT 238 : pompes avec swiss ball — pieds sur le ballon (déclinée) et mains sur le ballon (inclinée, mains rapprochées sur le dessus)
+  { const balle = (R, p) => ({ type: "machine", pieces: [{ s: R, p, m: "cuir" }] });
+    const sans = (id, acc) => { const e = EXERCICES[id]; e.accessoires = [...e.accessoires.filter(a => a.type !== "marche"), acc]; };
+    V("pompe-declinee-ballon", "pompe-declinee", "Pompe déclinée, pieds sur le swiss ball", () => {}, []); sans("pompe-declinee-ballon", balle(30, [0, 30, -86]));
+    V("pompe-mains-ballon", "pompe-inclinee", "Pompe mains sur le swiss ball", n => { for (const c of ["G", "D"]) n.bras[c] = { ...n.bras[c], ik: [Math.sign(n.bras[c].ik[0]) * 14, 51, 40] }; }, []);
+    sans("pompe-mains-ballon", balle(26, [0, 26, 40])); }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
