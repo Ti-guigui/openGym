@@ -5716,6 +5716,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Attaque du talon"], [0.25, "Déroulé du pied"], [0.5, "Pas de l'autre jambe"]], cles }); }
     // relevé tibial : orteils plus relevés pour que le mouvement se voie
     EXERCICES["releve-tibial"].cles.forEach(k => { if (k.jambes.G.pied[0] < 0) for (const c of ["G", "D"]) k.jambes[c].pied[0] = -42; });
+    // LOT 333 : Y-T-W debout penché (poids du corps) — buste incliné à 40°, bras qui montent en Y, redescendent, s'ouvrent en T, puis coudes pliés en W
+    { const P = (t, m, ex = 0.2) => ({ t, racine: { p: [0, 92, -6], r: [40, 0, 0] }, colonne: col(0, 0, -20),
+        bras: { G: { ik: [m[0], m[1], m[2]], pole: [1, -ex, -0.3], ...PRISE }, D: { ik: [-m[0], m[1], m[2]], pole: [-1, -ex, -0.3], ...PRISE } },
+        jambes: jambes2({ ik: [12, 8, 2], pole: [0.1, 0, 1], pied: PIED_PLAT(6) }) });
+      const BAS = [16, 72, 34], Y = [40, 168, 66], T = [72, 126, 30], W = [40, 128, 16];
+      E("ytw-debout", { nom: "Y-T-W debout penché (poids du corps)", duree: 6, reps: 6, affiche: 0.5, vue: "face", recalageDe: "ytw-debout",
+        camera: { cible: [0, 110, 10], dist: 460, el: 8 }, ombre: [0, 0, 70, 90],
+        muscles: { p: ["trapezes", "deltoides"], s: ["dorsaux", "lombaires"] },
+        tempo: [[0, "Buste penché, dos plat, bras pendants"], [0.2, "Lever les bras en Y, pouces vers le haut"], [0.5, "Ouvrir en T"], [0.8, "Coudes pliés en W, serrer les omoplates"]],
+        cles: [P(0, BAS), P(0.2, Y), P(0.33, BAS), P(0.5, T), P(0.66, BAS), P(0.82, W, 1), P(0.97, BAS)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
