@@ -5277,7 +5277,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       camera: { cible: [0, 115, 20], dist: 520, el: 6 }, ombre: [0, 30, 70, 160], accessoires: [SANGLE("G", -30), SANGLE("D", -30)],
       muscles: { p: ["triceps"], s: ["abdominaux", "deltoides"] },
       tempo: [[0, "Penché en avant, bras tendus devant et en haut"], [0.45, "Plier les coudes, mains vers le front · 2 s"], [0.55, "Tendre les bras · 1 s"]],
-      cles: [tH, tB, { ...copie(tB), t: 0.55 }, { ...copie(tH), t: 0.95 }] }); }
+      cles: [tH, tB, { ...copie(tB), t: 0.55 }, { ...copie(tH), t: 0.95 }] });
+    // LOT 278 : rollout aux sangles — penché en avant, bras tendus qui passent de devant les hanches à au-dessus de la tête pendant que le corps s'allonge
+    const ROLL = (t, a, w) => { const g = corps(a, true), d = [0, -g.sn, g.c], up = [0, g.c, g.sn], dir = d.map((x, i) => x * Math.cos(w * D_) + up[i] * Math.sin(w * D_));
+      const m = s => [s * 14, g.ep[1] + dir[1] * 60, g.ep[2] + dir[2] * 60];
+      return base(t, g, { G: { ik: m(1), pole: [1, -0.5, 0], ...TENDU }, D: { ik: m(-1), pole: [-1, -0.5, 0], ...TENDU } }); };
+    const rD = ROLL(0, 18, -50), rF = ROLL(0.45, 42, 75);
+    E("rollout-sangles", { nom: "Rollout aux sangles de suspension", duree: 3.5, reps: 10, affiche: 0.45, vue: "profil", recalageDe: "rollout-sangles",
+      camera: { cible: [0, 110, 30], dist: 540, el: 6 }, ombre: [0, 30, 70, 180], accessoires: [SANGLE("G", -30), SANGLE("D", -30)],
+      muscles: { p: ["abdominaux"], s: ["dorsaux", "deltoides"] },
+      tempo: [[0, "Penché en avant, bras tendus devant les hanches"], [0.45, "Monter les bras au-dessus de la tête, le corps s'allonge · 2 s"], [0.55, "Revenir en serrant les abdos · 2 s"]],
+      cles: [rD, rF, { ...copie(rF), t: 0.55 }, { ...copie(rD), t: 0.95 }] }); }
   // LOT 261 : mêmes crunchs avec un élastique accroché en hauteur (porte) au lieu de la poulie
   for (const [id, base, nom] of [["crunch-elastique-debout", "crunch-poulie-debout", "Crunch debout à l'élastique"], ["crunch-elastique-genoux", "crunch-poulie-genoux", "Crunch à genoux à l'élastique"],
     // LOT 262 : extension nuque un bras et curl bras à l'horizontale — élastique à la place du câble
