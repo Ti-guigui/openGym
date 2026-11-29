@@ -5692,6 +5692,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["quadriceps"], s: [] },
         tempo: [[0, "Assis au bord du siège, mains sur les côtés"], [0.45, "Tendre la jambe devant soi, contracter la cuisse · 1 s"], [0.6, "Reposer le pied lentement"]],
         cles: [P(0, 92), P(0.45, 4), P(0.55, 4), P(0.95, 92)] }); }
+    // LOT 330 : relevés des pointes de pieds (tibial antérieur) — dos appuyé au mur, pieds avancés, on relève les orteils en gardant les talons au sol
+    { const P = (t, a) => ({ t, racine: { p: [0, 95, -6], r: [-6, 0, 0] }, colonne: col(0, 0, 0), bras: copie(BRAS_BAS),
+        jambes: jambes2({ ik: [11, 9, 22], pole: [0.1, 0, 1], pied: [a, 0, 0] }) });
+      const MUR = { type: "machine", pieces: [{ b: [140, 230, 4], p: [0, 115, -23], m: "cadre" }] };
+      E("releve-tibial", { nom: "Relevés des pointes de pieds au mur (tibial antérieur)", duree: 2, reps: 15, affiche: 0.45, vue: "profil", recalageDe: "releve-tibial",
+        camera: { cible: [0, 40, 10], dist: 380, el: 4 }, ombre: [0, 0, 70, 80], accessoires: [MUR],
+        muscles: { p: ["tibial"], s: [] },
+        tempo: [[0, "Dos au mur, pieds avancés, talons au sol"], [0.45, "Relever les orteils le plus haut possible"], [0.6, "Reposer lentement"]],
+        cles: [P(0, 0), P(0.45, -30), P(0.55, -30), P(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
