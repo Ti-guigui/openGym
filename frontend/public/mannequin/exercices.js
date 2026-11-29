@@ -5207,6 +5207,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       muscles: { p: ["abdominaux"], s: ["obliques"] },
       tempo: [[0, "Dos posé sur le ballon, buste en extension"], [0.4, "Enrouler le haut du dos · 1 s"], [0.5, "Redescendre en 2 s"]],
       cles: [bas, haut, { ...copie(haut), t: 0.5 }, { ...copie(bas), t: 0.95 }] }); }
+  // LOT 235 : pont des hanches, haut du dos sur le swiss ball (même mouvement que le hip thrust, sans barre, bras ouverts)
+  { const b = EXERCICES["hip-thrust"], R = 26, BRAS = bras2({ fk: { flex: 10, abd: 55 }, coude: 10 });
+    const sans = cl => cl && cl.map(k => ({ ...copie(k), bras: copie(BRAS) }));
+    E("pont-hanches-ballon", { ...copie(b), nom: "Pont des hanches, dos sur le swiss ball", recalageDe: "hip-thrust",
+      accessoires: [{ type: "machine", pieces: [{ s: R, p: [0, R, -60], m: "cuir" }] }], cles: sans(b.cles), clesFemme: sans(b.clesFemme),
+      erreur: b.erreur && { ...copie(b.erreur), cles: sans(b.erreur.cles), clesFemme: sans(b.erreur.clesFemme) } });
+    for (const o of [EXERCICES["pont-hanches-ballon"], EXERCICES["pont-hanches-ballon"].erreur]) if (o && !o.clesFemme) delete o.clesFemme; }
 }
 
 /* Orientation des mains : direction où la paume doit regarder (main gauche ; la droite est symétrique), tenue à chaque image
