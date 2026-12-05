@@ -6474,6 +6474,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-croisement-bras", { ...base, vue: "face", nom: "Croisement des bras devant, assis sur une chaise", recalageDe: "chaise-croisement-bras", duree: 2.5, reps: 12, affiche: 0.25,
         muscles: { p: ["pectoraux"], s: ["deltoides", "rhomboides"] }, tempo: [[0, "Bras tendus ouverts sur les côtés"], [0.1, "Croiser les bras devant la poitrine, un dessus un dessous"], [0.5, "Rouvrir et croiser dans l'autre sens"]],
         cles: [A(0, OUV), A(0.25, X(5)), A(0.5, OUV), A(0.75, X(-5)), A(0.97, OUV)] }); }
+    // LOT 431 : sur la chaise (base du lot 426) — cercles de bras sur les côtés, roulements de boxe, se pencher en arrière bras croisés
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const A = (t, bras, rot = 0, incl = 0) => { const k = copie(k0); k.t = t; k.bras = copie(bras); k.racine.r[0] -= incl;
+        k.colonne = { lomb: { flex: 0, rot: rot * 0.3 }, thorax: { flex: incl * 0.3, rot: rot * 0.7 }, cou: { flex: incl * 0.5, rot: rot * 0.2 } }; return k; };
+      const base = { vue: "face", camera: b.camera, ombre: b.ombre, accessoires: b.accessoires };
+      const N = 8, C = i => { const a = 2 * Math.PI * i / N; return bras2({ fk: { flex: 14 * Math.sin(a), abd: 84 + 14 * Math.cos(a), rot: 0 }, coude: 4 }); };
+      E("chaise-cercles-bras", { ...base, nom: "Cercles de bras, assis sur une chaise", recalageDe: "chaise-cercles-bras", duree: 2, reps: 15, affiche: 0.2,
+        muscles: { p: ["deltoides"], s: ["trapezes"] }, tempo: [[0, "Bras tendus sur les côtés à hauteur d'épaules"], [0.1, "Faire de petits cercles réguliers"]],
+        cles: Array.from({ length: N + 1 }, (_, i) => A(i / N * 0.97, C(i % N))) });
+      const R = i => { const a = 2 * Math.PI * i / N, P = (s, ph) => ({ ik: [s * 7, 100 + 7 * Math.sin(a + ph), 32 + 7 * Math.cos(a + ph)], pole: [s, -1, 0], doigts: 88, phal: 95, pouce: 80 });
+        return { G: P(1, 0), D: P(-1, Math.PI) }; };
+      E("chaise-roulements-boxe", { ...base, nom: "Roulements de boxe, assis sur une chaise", recalageDe: "chaise-roulements-boxe", duree: 1.6, reps: 15, affiche: 0.2,
+        muscles: { p: ["deltoides"], s: ["obliques", "biceps"] }, tempo: [[0, "Poings devant la poitrine"], [0.1, "Faire rouler les avant-bras l'un autour de l'autre, buste qui tourne"]],
+        cles: Array.from({ length: N + 1 }, (_, i) => A(i / N * 0.97, R(i % N), 15 * Math.sin(2 * Math.PI * i / N))) });
+      const CR = i => ({ G: { ik: [-15, 102 - 0.15 * i, 8 - 0.75 * i], pole: [0.6, -1, 0.4] }, D: { ik: [15, 99 - 0.15 * i, 12 - 0.75 * i], pole: [-0.6, -1, 0.4] } }), CROISE = CR(0);
+      E("chaise-penche-arriere", { ...base, vue: "profil", nom: "Se pencher en arrière, assis sur une chaise (bras croisés)", recalageDe: "chaise-penche-arriere", duree: 5, reps: 8, affiche: 0.45,
+        muscles: { p: ["abdominaux"], s: ["flechisseurs"] }, tempo: [[0, "Assis au bord, bras croisés sur la poitrine"], [0.15, "Pencher le buste en arrière vers le dossier, dos droit · tenir"], [0.65, "Revenir droit"]],
+        cles: [A(0, CROISE), A(0.35, CR(18), 0, 18), A(0.6, CR(18), 0, 18), A(0.95, CROISE)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
