@@ -6224,6 +6224,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "À quatre pattes, hanches au-dessus des genoux"], [0.25, "Avancer les mains, poitrine vers le sol, front au sol · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.12, 0.5), P(0.25, 1), P(0.85, 1), P(0.91, 0.5), P(0.97, 0)] });
       EXERCICES["posture-chiot"].clesFemme = EXERCICES["posture-chiot"].cles.map(k => { const c = copie(k); if (c.t < 0.05 || c.t > 0.95) c.racine.p[1] -= 2; return c; }); }
+    // LOT 407 : l'aiguille — à quatre pattes, le bras droit glisse sous le bras gauche, paume vers le haut, épaule droite et tempe vers le sol, le coude gauche se plie
+    { const b = EXERCICES["chat-vache"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 55 - 6 * u, 0], r: [90 + 12 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 0, lat: 0, rot: 15 * u }, thorax: { flex: 0, lat: 0, rot: 55 * u }, cou: { flex: 0, lat: 0, rot: 25 * u } };
+        k.bras.D = u ? { ik: [-17 + 55 * u, 5.5, 44 - 10 * u], pole: [0, 1, 0.3], main: [90, 0, 0] } : copie(k0.bras.D); return k; };
+      E("aiguille-quatre-pattes", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "L'aiguille (enfiler le bras sous l'autre)", recalageDe: "aiguille-quatre-pattes", vue: "face", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [0, 35, 20], dist: 400, el: 18 }, muscles: { p: ["trapezes", "rhomboides"], s: ["obliques", "deltoides"] },
+        tempo: [[0, "À quatre pattes"], [0.25, "Glisser le bras droit sous le gauche, épaule et tempe au sol · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.12, 0.5), P(0.25, 1), P(0.85, 1), P(0.91, 0.5), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

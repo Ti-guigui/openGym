@@ -1,6 +1,7 @@
 /* Fichier produit par mannequin/outils/verifier.js --recaler : ne pas modifier à la main. */
 export const RECALAGE = {
   "homme": {
+    "aiguille-quatre-pattes": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
     "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
     "clean-developpe-barre": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "clean-developpe-halteres": {"normal":[{},{},{},{},{},{},{},{},{}]},
