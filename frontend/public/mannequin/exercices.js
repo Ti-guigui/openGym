@@ -6668,6 +6668,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [0, 0, 0], ry: 90 }], muscles: { p: ["ischios", "adducteurs"], s: ["lombaires", "mollets"] },
         tempo: [[0, "Jambes très écartées, mains sur les hanches"], [0.12, "Plier depuis les hanches, dos long, mains au sol entre les pieds"], [0.3, "Tête vers le sol · respirer"], [0.8, "Remonter, mains sur les hanches"]],
         cles: [F(0, 0), F(0.08, 0.25), F(0.16, 0.5), F(0.23, 0.75), F(0.3, 1, true), F(0.72, 1, true), F(0.78, 0.75), F(0.85, 0.5), F(0.91, 0.25), F(0.97, 0)] }); }
+    // LOT 449 : l'arc (dhanurasana) à plat ventre — genoux pliés, mains aux chevilles, poitrine et cuisses qui décollent ; le poisson (matsyasana) sur le dos — poitrine soulevée, sommet du crâne au sol, avant-bras en appui
+    { const b = EXERCICES["superman"], k0 = b.cles[0];
+      const A = (t, u) => { const k = copie(k0); k.t = t; k.racine.p[1] = 9 - 1.5 * u;
+        k.colonne = { lomb: { flex: -26 * u, rot: 0 }, thorax: { flex: -18 * u, rot: 0 }, cou: { flex: -4 - 16 * u } };
+        k.bras = bras2({ fk: { flex: -10 - 40 * u, abd: 14 }, coude: 4 }); k.jambes = jambes2({ fk: { flex: -26 * u, abd: 12 }, genou: 20 + 95 * Math.min(1, u * 2), cheville: -20 }); return k; };
+      E("arc", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "L'arc (dhanurasana)", recalageDe: "arc", duree: 10, reps: 3, affiche: 0.5, camera: { cible: [0, 25, 0], dist: 400, el: 10 },
+        muscles: { p: ["lombaires", "fessiers"], s: ["ischios", "deltoides"] }, tempo: [[0, "À plat ventre, plier les genoux, attraper les chevilles"], [0.2, "Pousser les pieds dans les mains : poitrine et cuisses décollent · respirer"], [0.8, "Redescendre"]],
+        cles: [A(0, 0), A(0.12, 0.45), A(0.25, 1), A(0.75, 1), A(0.87, 0.45), A(0.97, 0)] });
+      const s0 = EXERCICES["savasana"].cles[0];
+      const Pz = (t, u) => { const k = copie(s0); k.t = t; k.racine.p[1] = 9.5 + 2 * u; k.racine.r = [-90 + 28 * u, 0, 0];
+        k.colonne = { lomb: { flex: -6 * u, rot: 0 }, thorax: { flex: -22 * u, rot: 0 }, cou: { flex: 4 - 44 * u } };
+        k.bras = bras2({ fk: { flex: -6 - 20 * u, abd: 10, rot: 0 }, coude: 4 + 30 * u }); k.jambes = jambes2({ fk: { flex: 2 + 28 * u, abd: 4 }, genou: 2, cheville: 25 }); return k; };
+      E("poisson", { ...copie(EXERCICES["savasana"]), erreur: undefined, clesFemme: undefined, nom: "Le poisson (matsyasana)", recalageDe: "poisson", vue: "profil", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["pectoraux"], s: ["lombaires", "cervicales"] }, tempo: [[0, "Sur le dos, mains sous les fesses"], [0.15, "Appuyer sur les avant-bras, soulever la poitrine, sommet du crâne au sol · respirer"], [0.8, "Redescendre"]],
+        cles: [Pz(0, 0), Pz(0.12, 0.45), Pz(0.25, 1), Pz(0.75, 1), Pz(0.87, 0.45), Pz(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

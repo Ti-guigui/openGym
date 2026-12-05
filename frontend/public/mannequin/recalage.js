@@ -2,6 +2,7 @@
 export const RECALAGE = {
   "homme": {
     "aiguille-quatre-pattes": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
+    "arc": {"normal":[{"dy":7.5},{"dy":6.8},{"dy":7},{"dy":7},{"dy":6.8},{"dy":7.5}]},
     "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},
     "battements-grenouille": {"normal":[{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3}]},
     "battements-grenouille-alternes": {"normal":[{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3}]},
@@ -54,6 +55,7 @@ export const RECALAGE = {
     "patrick-step": {"normal":[{},{},{"ik":{"jambes.D":0.2}},{"ik":{"jambes.D":0.2}},{},{}]},
     "planche-laterale-coquillage": {"normal":[{"ik":{"bras.G":2.1}},{"ik":{"bras.G":2.1}},{"ik":{"bras.G":2.1}},{"ik":{"bras.G":2.1}}]},
     "planche-saut-lateral": {"normal":[{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.8}},{"dy":2.3,"ik":{"bras.G":2.9,"bras.D":2.7,"jambes.G":3.2,"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.8}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9}},{"dy":0.3,"ik":{"bras.G":2.8,"bras.D":2.8,"jambes.G":3.2,"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}}]},
+    "poisson": {"normal":[{"dy":0.3},{},{"dy":2.3},{"dy":2.3},{},{"dy":0.3}]},
     "poliquin-step": {"normal":[{},{},{},{},{},{}]},
     "posture-arbre": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "posture-heros": {"normal":[{"dy":2},{"dy":8},{"dy":8},{"dy":2}]},
@@ -84,6 +86,7 @@ export const RECALAGE = {
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
+    "arc": {"normal":[{"dy":6.3},{"dy":2.8},{"dy":3.3},{"dy":3.3},{"dy":2.8},{"dy":6.3}]},
     "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},
     "battements-grenouille": {"normal":[{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5}]},
     "battements-grenouille-alternes": {"normal":[{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5}]},
@@ -136,6 +139,7 @@ export const RECALAGE = {
     "patrick-step": {"normal":[{},{},{},{},{},{}]},
     "planche-laterale-coquillage": {"normal":[{"ik":{"bras.G":1.4}},{"ik":{"bras.G":1.4}},{"ik":{"bras.G":1.4}},{"ik":{"bras.G":1.4}}]},
     "planche-saut-lateral": {"normal":[{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2}},{"dy":1.8,"ik":{"bras.G":2.1,"bras.D":1.9,"jambes.G":1.3,"jambes.D":1.3}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1}},{"dy":1.8,"ik":{"bras.G":2,"bras.D":2,"jambes.G":1.3,"jambes.D":1.3}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}}]},
+    "poisson": {"normal":[{"dy":2.3},{"dy":1.8},{"dy":5.3},{"dy":5.3},{"dy":1.8},{"dy":2.3}]},
     "poliquin-step": {"normal":[{},{},{},{},{},{}]},
     "posture-arbre": {"normal":[{},{},{},{},{},{},{},{},{}]},
     "posture-chiot": {"normal":[{},{},{},{},{},{}]},
