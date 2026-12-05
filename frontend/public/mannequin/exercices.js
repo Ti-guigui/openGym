@@ -6161,6 +6161,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 85, -55], dist: 540, el: 8 }, ombre: [0, -70, 80, 140], accessoires: copie(b.accessoires), muscles: { p: ["pectoraux", "dorsaux"], s: ["deltoides"] },
         tempo: [[0, "Debout derrière les barres, mains sur les barres"], [0.3, "Pencher le buste, bras tendus, poitrine vers le sol · respirer"], [0.85, "Remonter"]],
         cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 398 : posture du guerrier II — pieds très écartés, pied gauche tourné vers l'extérieur, genou gauche plié au-dessus de la cheville, buste droit, bras tendus à l'horizontale, regard vers la main gauche
+    { const P = (t, u) => ({ t, racine: { p: [8 + 4 * u, 89.5 - 13.5 * u, 0], r: [0, 0, 0] }, colonne: { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 0, lat: 0, rot: 55 * u } },
+        bras: bras2({ fk: { flex: 0, abd: 8 + 80 * u }, coude: 4 }),
+        jambes: { G: { ik: [58, 8, 4], pole: [1, 0, 0.5], pied: [0, 10 + 50 * u, 0] }, D: { ik: [-44, 8, 0], pole: [-0.3, 0, 1], pied: [0, -10, 0] } } });
+      E("guerrier-2", { nom: "Posture du guerrier II", recalageDe: "guerrier-2", vue: "face", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [8, 90, 0], dist: 520, el: 6 }, ombre: [8, 0, 120, 60], muscles: { p: ["quadriceps", "fessiers"], s: ["adducteurs", "deltoides"] },
+        tempo: [[0, "Pieds très écartés, pied avant tourné vers l'extérieur"], [0.25, "Plier le genou avant, bras à l'horizontale, regard vers la main avant · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
