@@ -6080,6 +6080,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Un bras plié au-dessus de la tête, l'autre derrière le dos"], [0.25, "Rapprocher les mains le long de la serviette · respirer"], [0.85, "Relâcher"]],
         cles: b.cles.map((k, i) => { const n = copie(k); if (i === 1 || i === 2) n.bras = copie(BAS); return n; }) });
       delete EXERCICES["serviette-dans-le-dos"].erreur; delete EXERCICES["serviette-dans-le-dos"].clesFemme; }
+    // LOT 385 : adducteurs à quatre pattes, jambe sur le côté — la jambe droite tendue sur le côté pied à plat, puis les hanches reculent vers le talon gauche
+    { const b = EXERCICES["chat-vache"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 55 - 5 * u, -12 * u], r: [90 - 22 * u, 0, 0] }; k.colonne = col(0, 0, 0);
+        k.jambes.D = { ik: [-78, 6, -45 - 4 * u], pole: [0, 1, 0.3], pied: PIED_PLAT(-30) }; return k; };
+      E("adducteurs-quatre-pattes", { ...copie(b), nom: "Étirement des adducteurs à quatre pattes, jambe sur le côté", recalageDe: "adducteurs-quatre-pattes", vue: "face",
+        camera: { cible: [-20, 40, -10], dist: 420, el: 14 }, muscles: { p: ["adducteurs"], s: ["ischios"] }, duree: 8, reps: 3, affiche: 0.5,
+        tempo: [[0, "À quatre pattes, jambe droite tendue sur le côté"], [0.25, "Reculer les hanches vers le talon · dos droit"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
