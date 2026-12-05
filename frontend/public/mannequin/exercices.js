@@ -6925,6 +6925,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("rouleau-nuque", { ...base, nom: "Rouleau sous la nuque (décompression)", recalageDe: "rouleau-nuque", duree: 8, reps: 2, affiche: 0.4,
         tempo: [[0, "Sur le dos, genoux fléchis, base du crâne sur le rouleau"], [0.1, "Laisser le poids de la tête s'enfoncer, rentrer légèrement le menton · respirer"]],
         cles: [P(0, 0, 8), P(0.45, 0, 14), P(0.98, 0, 8)] }); }
+    // LOT 487 : versions assis sur swiss ball d'étirements et mobilités debout — le bas du corps et le ballon viennent du curl assis sur swiss ball, le haut du corps (colonne, bras) de l'exercice debout ; cibles des mains décalées de la hauteur du bassin
+    { const kb = EXERCICES["curl-assis-ballon"].cles[0], BALLON = EXERCICES["curl-assis-ballon"].accessoires.filter(a => a.type === "machine");
+      for (const [id, src, nom] of [["ballon-etirement-triceps", "etirement-triceps", "Étirement des triceps assis sur swiss ball"],
+        ["ballon-flexion-laterale", "flexion-laterale-bras-leve", "Inclinaison latérale bras levé, assis sur swiss ball"],
+        ["ballon-rotation-buste", "rotation-buste-debout", "Rotation du buste assis sur swiss ball"],
+        ["ballon-bras-haut", "bras-tendus-haut", "Bras tendus vers le haut, assis sur swiss ball"]]) {
+        const s = EXERCICES[src], r0 = s.cles[0].racine.p, dy = kb.racine.p[1] - r0[1], dz = kb.racine.p[2] - r0[2];
+        const cles = s.cles.map(k => { const n = copie(k); n.racine = copie(kb.racine); n.jambes = copie(kb.jambes);
+          for (const c of ["G", "D"]) { const b = n.bras[c]; if (b && b.ik) { b.ik[1] += dy; b.ik[2] += dz; } } return n; });
+        E(id, { nom, recalageDe: id, vue: "3/4", camera: { cible: [0, 75, 0], dist: 420, el: 8 }, ombre: [0, 0, 80, 90], accessoires: copie(BALLON),
+          duree: s.duree, reps: s.reps, affiche: s.affiche, muscles: copie(s.muscles), tempo: [[0, "Assis droit sur le swiss ball, pieds à plat"], ...s.tempo.slice(1)], cles }); } }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
