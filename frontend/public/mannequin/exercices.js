@@ -6812,6 +6812,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["grand dorsal", "pectoraux"], s: ["abdominaux", "triceps"] },
         tempo: [[0, "Sur le dos, ballon tenu bras tendus au-dessus de la poitrine"], [0.1, "Descendre le ballon derrière la tête, bras presque tendus"], [0.5, "Ramener au-dessus de la poitrine en serrant les abdos"]],
         cles: [base(0, 76, 32), base(0.15, 66, 64), base(0.3, 38, 90), base(0.4, 16, 100), base(0.5, 16, 100), base(0.62, 38, 90), base(0.76, 66, 64), base(0.95, 76, 32)] }); }
+    // LOT 464 : planche, toucher alterné d'un médecine-ball posé devant les mains
+    { const b = EXERCICES["planche-tape-epaule"];
+      const cles = b.cles.map(k => { const c = copie(k); for (const s of ["G", "D"]) { const m = c.bras[s]; if (m.ik[1] > 10) { const sg = s === "G" ? 1 : -1; c.bras[s] = { ik: [-3 * sg, 27, 70], pole: [0.3 * sg, 1, 0.3], main: [90, 180, 0] }; } } return c; });
+      E("planche-touche-ballon", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Planche, toucher le médecine-ball", recalageDe: "planche-touche-ballon", camera: { cible: [0, 30, 20], dist: 420, el: 16 },
+        accessoires: [...b.accessoires, { type: "machine", pieces: [{ s: 12, p: [0, 12, 72], m: "cuir" }] }], muscles: { p: ["abdominaux", "obliques"], s: ["deltoides", "pectoraux"] },
+        tempo: [[0, "Planche bras tendus, ballon posé devant les mains"], [0.15, "Toucher le ballon d'une main sans tourner les hanches"], [0.5, "Changer de main"]], cles }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
