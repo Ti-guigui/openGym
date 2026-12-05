@@ -6759,6 +6759,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Planche, poser le pied gauche à côté de la main gauche"], [0.1, "Descendre le coude gauche vers le cou-de-pied"], [0.18, "Ouvrir : bras gauche vers le ciel, regarder la main"], [0.38, "Revenir en planche"], [0.5, "Même chose côté droit"]],
         cles: [W(0, 1, 0), W(0.035, 1, 4), W(0.07, 1, 1), W(0.13, 1, 2), W(0.19, 1, 1), W(0.26, 1, 3), W(0.36, 1, 3), W(0.41, 1, 1), W(0.44, 1, 4), W(0.47, 1, 0),
                W(0.505, -1, 4), W(0.54, -1, 1), W(0.6, -1, 2), W(0.66, -1, 1), W(0.73, -1, 3), W(0.83, -1, 3), W(0.88, -1, 1), W(0.915, -1, 4), W(0.95, -1, 0)] }); }
+    // LOT 456 : superman puis pompe — à plat ventre, superman, mains sous les épaules, pousser en planche, redescendre
+    { const X = n => EXERCICES[n].cles;
+      const dec = (k, t, dz) => { const c = copie(k); c.t = t; c.racine.p[2] += dz;
+        for (const m of [c.bras.G, c.bras.D, c.jambes.G, c.jambes.D]) if (m.ik) m.ik[2] += dz; return c; };
+      const SU = X("superman"), CO = X("cobra"), PL = X("chaturanga");
+      const ROULE = t => { const c = dec(PL[2], t, 2); c.racine.p[1] -= 3; for (const m of [c.jambes.G, c.jambes.D]) { m.ik[1] = 12; m.pied = [160, 0, 0]; } return c; };
+      const COTE = t => { const c = dec(SU[0], t, 0); c.racine.p[1] += 1; c.jambes = copie(CO[0].jambes); c.bras = bras2({ ik: [62, 5, 48], pole: [0, 1, 0], main: [90, 180, 0] }); return c; };
+      const HAUT_CO = (t, h) => { const c = dec(CO[0], t, 0); c.racine.p[1] += h; return c; };
+      E("superman-pompe", { nom: "Superman puis pompe", recalageDe: "superman-pompe", vue: "profil", duree: 8, reps: 8, affiche: 0.6, camera: { cible: [0, 30, -20], dist: 460, el: 8 },
+        accessoires: [{ type: "tapis", p0: [0, 0, -20] }], muscles: { p: ["lombaires", "pectoraux"], s: ["fessiers", "triceps", "deltoides"] },
+        tempo: [[0, "À plat ventre, bras devant"], [0.05, "Superman : décoller bras, poitrine et jambes"], [0.32, "Reposer, mains sous les épaules"], [0.45, "Pousser : planche bras tendus"], [0.75, "Redescendre au sol"]],
+        cles: [dec(SU[0], 0, 0), dec(SU[2], 0.12, 0), dec(SU[3], 0.24, 0), dec(SU[5], 0.3, 0), COTE(0.345), dec(CO[0], 0.385, 0), HAUT_CO(0.41, 4), HAUT_CO(0.43, 6), ROULE(0.45), dec(PL[2], 0.5, 2), dec(PL[0], 0.6, 2), dec(PL[0], 0.68, 2),
+               dec(PL[2], 0.78, 2), ROULE(0.83), HAUT_CO(0.85, 6), HAUT_CO(0.87, 4), dec(CO[0], 0.9, 0), COTE(0.935), dec(SU[5], 0.97, 0)] });
+      EXERCICES["superman-pompe"].clesFemme = EXERCICES["superman-pompe"].cles.map(k => { const c = copie(k); if (k.t === 0.12) c.racine.p[1] -= 0.8; return c; }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
