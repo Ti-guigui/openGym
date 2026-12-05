@@ -6599,6 +6599,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
                K(0.78, [0, 104, -2], 6, PD(13, 58, -6, 1), PD(-14, 8, 10, -1), 20),
                K(0.88, [0, 132, -20], 4, PD(13, 48, -22, 1), PD(-13, 60, -8, -1), 15),
                K(0.97, [0, 139, -26], 0, PD(13, 48, -22, 1), PD(-13, 48, -22, -1), 10)] }); }
+    // LOT 444 : sit-up bras tendus au-dessus de la tête, mollets posés sur un banc (hanches et genoux à 90°)
+    { const b = EXERCICES["sit-up"];
+      const JAMBES = jambes2({ ik: [13, 53, 42], pole: [0.1, 1, 0.3], pied: [0, 0, 0] }), BRAS = bras2({ fk: { flex: 172, abd: 8 }, coude: 4 });
+      const cles = b.cles.map(k0 => { const k = copie(k0); k.jambes = copie(JAMBES); k.bras = copie(BRAS); return k; });
+      E("sit-up-bras-tendus-banc", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Sit-up bras tendus, jambes sur un banc", recalageDe: "sit-up-bras-tendus-banc", camera: { cible: [0, 40, 15], dist: 400, el: 8 },
+        accessoires: [{ type: "tapis", p0: [0, 0, -10] }, { type: "machine", pieces: [{ b: [50, 44, 34], p: [0, 22, 34] }] }],
+        tempo: [[0, "Sur le dos, mollets sur le banc, bras tendus au-dessus de la tête"], [0.1, "Enrouler le buste jusqu'en haut, bras dans le prolongement"], [0.55, "Redescendre lentement"]], cles,
+        clesFemme: cles.flatMap((k, i) => { const f = copie(k); f.racine.p[1] -= 3.5; const n = cles[i + 1]; if (!n) return [f];
+          const m = copie(k), A = (x, y) => (x + y) / 2; m.t = A(k.t, n.t); m.racine.r[0] = A(k.racine.r[0], n.racine.r[0]); m.racine.p[1] -= 3;
+          for (const z of ["lomb", "thorax", "cou"]) m.colonne[z].flex = A(k.colonne[z].flex, n.colonne[z].flex); return [f, m]; }) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
