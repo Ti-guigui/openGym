@@ -6773,6 +6773,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: [dec(SU[0], 0, 0), dec(SU[2], 0.12, 0), dec(SU[3], 0.24, 0), dec(SU[5], 0.3, 0), COTE(0.345), dec(CO[0], 0.385, 0), HAUT_CO(0.41, 4), HAUT_CO(0.43, 6), ROULE(0.45), dec(PL[2], 0.5, 2), dec(PL[0], 0.6, 2), dec(PL[0], 0.68, 2),
                dec(PL[2], 0.78, 2), ROULE(0.83), HAUT_CO(0.85, 6), HAUT_CO(0.87, 4), dec(CO[0], 0.9, 0), COTE(0.935), dec(SU[5], 0.97, 0)] });
       EXERCICES["superman-pompe"].clesFemme = EXERCICES["superman-pompe"].cles.map(k => { const c = copie(k); if (k.t === 0.12) c.racine.p[1] -= 0.8; return c; }); }
+    // LOT 461 : passe poitrine au médecine-ball — ballon contre la poitrine, poussée explosive bras tendus en avançant le poids du corps, retour (le ballon reste dans les mains)
+    { const b = EXERCICES["slam-medecine"], k0 = b.cles[0];
+      const C = (t, u, pas) => { const k = copie(k0); k.t = t;
+        k.racine = { p: [0, 96 - 3 * (1 - u) * 0, 6 * u], r: [8 * u, 0, 0] };
+        k.jambes = { G: { ik: [12, 8, 4], pole: [0.2, 0, 1], pied: [0, 8, 0] }, D: { ik: [-12, 8, -4], pole: [-0.2, 0, 1], pied: [0, -8, 0] } };
+        const m = (x, y, z) => ({ ...copie(k0.bras.G), ik: [x, y, z], pole: [1, -0.3, -0.2] });
+        const G = m(13, 128 + 4 * u, 24 + 44 * u), D = { ...m(-13, 128 + 4 * u, 24 + 44 * u), pole: [-1, -0.3, -0.2], paume: k0.bras.D.paume };
+        k.bras = { G, D }; return k; };
+      E("passe-poitrine-medecine", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Passe poitrine au médecine-ball", recalageDe: "passe-poitrine-medecine", vue: "profil", duree: 2.4, reps: 10, affiche: 0.4,
+        camera: { cible: [0, 100, 20], dist: 480, el: 6 }, muscles: { p: ["pectoraux", "triceps"], s: ["deltoides", "abdominaux"] },
+        tempo: [[0, "Debout, ballon contre la poitrine, coudes ouverts"], [0.2, "Pousser fort, bras tendus, en avançant le poids du corps"], [0.55, "Ramener le ballon à la poitrine"]],
+        cles: [C(0, 0), C(0.2, 0.6), C(0.32, 1), C(0.45, 1), C(0.7, 0.3), C(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
