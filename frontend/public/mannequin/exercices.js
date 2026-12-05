@@ -6271,6 +6271,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 50, 0], dist: 380, el: 8 }, muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "adducteurs"] },
         tempo: [[0, "Rester accroupi, buste droit"], [0.15, "Petit pas en avant avec un pied"], [0.65, "Puis avec l'autre, sans remonter"]],
         cles: [P(0, 14, -10, 0, 0, 2), P(0.25, 14, 2, 0, 8, 4), P(0.5, -10, 14, 0, 0, -2), P(0.75, 2, 14, 8, 0, -4), P(0.97, 14, -10, 0, 0, 2)] }); }
+    // LOT 412 : figure 4 debout — sur la jambe gauche, cheville droite posée sur le genou gauche, s'asseoir en arrière (genou d'appui plié), buste penché, mains jointes devant la poitrine
+    { const b = EXERCICES["equilibre-une-jambe"], k0 = b.cles[1];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [4, 98 - 16 * u, -10 * u], r: [22 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 4 * u, rot: 0 }, thorax: { flex: 4 * u, rot: 0 }, cou: { flex: -10 * u } };
+        k.bras = u ? { G: { ik: [16, 60, 20], pole: [1, 0.2, -0.3] }, D: { ik: [-4, 62, 22], pole: [-1, 0.2, -0.3] } } : copie(k0.bras);
+        k.jambes.G = { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) };
+        k.jambes.D = u ? { ik: [9, 55, 15], pole: [-1, 0, 0.3], pied: [0, 0, 0] } : copie(k0.jambes.D); return k; };
+      E("figure-4-debout", { ...copie(b), nom: "Figure 4 debout (fessier, en équilibre)", recalageDe: "figure-4-debout", duree: 10, reps: 2, affiche: 0.5, vue: "3/4",
+        muscles: { p: ["fessiers"], s: ["quadriceps", "mollets"] },
+        tempo: [[0, "Sur une jambe, cheville posée sur le genou d'appui"], [0.25, "S'asseoir en arrière, buste penché, mains jointes · tenir"], [0.85, "Remonter"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
