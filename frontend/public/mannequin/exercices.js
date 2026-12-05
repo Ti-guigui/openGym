@@ -6008,6 +6008,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 50, 10], dist: 380, el: 14 }, muscles: { p: ["obliques"], s: ["dorsaux", "trapezes"] },
         tempo: [[0, "À quatre pattes, une main derrière la tête"], [0.25, "Descendre le coude vers le poignet opposé"], [0.6, "Ouvrir le coude vers le plafond, regard qui suit"]],
         cles: [P(0, 0), P(0.25, 25), P(0.6, -50), P(0.95, 0)] }); }
+    // LOT 375 : torsion assise, genou croisé — jambe gauche tendue, pied droit posé à l'extérieur du genou gauche, le buste tourne vers la droite, bras gauche qui serre le genou, main droite au sol derrière
+    { const P = u => ({ racine: { p: [0, 12, 0], r: [-8, 0, 0] },
+        colonne: { lomb: { flex: 2, lat: 0, rot: -14 * u }, thorax: { flex: 2, lat: 0, rot: -30 * u }, cou: { flex: 4, lat: 0, rot: -22 * u } },
+        bras: { G: u ? { ik: [-4, 40, 24], pole: [1, 0, -0.4] } : { ik: [6, 44, 26], pole: [1, -0.2, -0.4] }, D: { ik: [-14, 4, -24 - 4 * u], pole: [-0.3, 1, 0.2], main: MAIN_SOL } },
+        jambes: { G: { fk: { flex: 85, abd: 4 }, genou: 0, cheville: -5 }, D: { ik: [20, 7, 30], pole: [0.2, 1, 0.3], pied: PIED_PLAT(6) } } });
+      E("torsion-assise-genou-croise", { nom: "Torsion assise, genou croisé", vue: "face", recalageDe: "torsion-assise-genou-croise", camera: { cible: [0, 30, 15], dist: 380, el: 14 },
+        ombre: [0, 15, 70, 140], accessoires: [{ type: "tapis", p0: [0, 0, 20] }],
+        muscles: { p: ["obliques", "fessiers"], s: ["lombaires"] }, ...tenue(P(0), P(1)) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
