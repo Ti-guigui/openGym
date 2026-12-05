@@ -53,6 +53,7 @@ export const RECALAGE = {
     "moulin-double-kettlebell": {"normal":[{},{},{},{}]},
     "moulin-haltere": {"normal":[{},{},{},{}]},
     "moulin-kettlebell": {"normal":[{},{},{},{}]},
+    "posture-chiot": {"normal":[{},{},{},{},{},{}]},
     "posture-heros": {"normal":[{"dy":3.5},{"dy":8},{"dy":8},{"dy":3.5}]},
     "push-press-barre": {"normal":[{},{},{},{},{},{},{},{}]},
     "push-press-halteres": {"normal":[{},{},{},{},{},{},{},{}]},

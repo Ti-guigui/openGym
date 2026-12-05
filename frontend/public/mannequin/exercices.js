@@ -6214,6 +6214,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         vue: "face", camera: { cible: [0, 10, 20], dist: 380, el: 62 }, muscles: { p: ["trapezes", "rhomboides"], s: ["deltoides", "lombaires"] },
         tempo: [[0, "À plat ventre, bras en W, coudes décollés"], [0.2, "Ouvrir en T, pouces vers le haut"], [0.45, "Revenir en W"], [0.7, "Monter en Y"], [0.92, "Revenir en W"]],
         cles: [P(0, W), P(0.2, T), P(0.32, T), P(0.45, W), P(0.7, Y), P(0.82, Y), P(0.97, W)] }); }
+    // LOT 406 : posture du chiot — à quatre pattes, les mains avancent loin devant, les hanches restent au-dessus des genoux, la poitrine descend vers le sol, front au sol
+    { const b = EXERCICES["chat-vache"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 55 - 7.5 * u, 0], r: [32.4 + 62 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 34 - 20 * u, rot: 0 }, thorax: { flex: 30 - 28 * u, rot: 0 }, cou: { flex: 34 - 30 * u } };
+        for (const [c, x] of [['G', 17], ['D', -17]]) k.bras[c] = { ik: [x, 4 + 12 * u * (1 - u), 44 + 50 * u], pole: u ? [0, 1, 0.3] : [0, 0, -1], main: [90, 180, 0] }; return k; };
+      E("posture-chiot", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Posture du chiot", recalageDe: "posture-chiot", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["dorsaux", "deltoides"], s: ["lombaires"] },
+        tempo: [[0, "À quatre pattes, hanches au-dessus des genoux"], [0.25, "Avancer les mains, poitrine vers le sol, front au sol · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.12, 0.5), P(0.25, 1), P(0.85, 1), P(0.91, 0.5), P(0.97, 0)] });
+      EXERCICES["posture-chiot"].clesFemme = EXERCICES["posture-chiot"].cles.map(k => { const c = copie(k); if (c.t < 0.05 || c.t > 0.95) c.racine.p[1] -= 2; return c; }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
