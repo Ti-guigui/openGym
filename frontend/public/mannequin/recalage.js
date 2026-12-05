@@ -182,6 +182,7 @@ export const RECALAGE = {
     "quadriceps-allonge-cote": {"normal":[{},{},{},{}]},
     "releve-turc-partiel": {"normal":[{"ik":{"bras.D":1.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":1.4,"jambes.D":1.6}}]},
     "rouleau-cote": {"normal":[{"dy":0.3},{"dy":2.3},{"dy":0.3}]},
+    "rouleau-tibias": {"normal":[{},{},{}]},
     "russian-twist-haltere": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
     "russian-twist-kettlebell": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
     "salutation-soleil-a": {"normal":[{},{},{},{},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{"dy":1.5,"ik":{"bras.G":2.1,"bras.D":2,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4}},{"dy":3.8,"da":3,"axe":0,"ik":{"bras.G":2.4,"bras.D":2.4}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":2.3,"jambes.D":2.3}},{},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{},{},{},{}]},

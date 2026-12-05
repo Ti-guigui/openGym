@@ -6902,6 +6902,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("balle-cote", { ...copie(b), nom: "Balle de massage sous le côté du dos (grand dorsal)", recalageDe: "rouleau-cote",
         accessoires: [b.accessoires[0], { type: "machine", pieces: [{ s: 8, p: [32, 8, 0], m: "cuir" }] }],
         tempo: [[0, "Sur le côté, balle sous le grand dorsal, bras du dessous allongé"], [0.5, "Rouler doucement sur la balle, puis revenir"]] }); }
+    // LOT 485 : rouleau de massage sous les tibias (tibial antérieur) — à quatre pattes (pose du bird-dog), les tibias posés sur le rouleau, le corps avance et recule pour rouler des chevilles aux genoux
+    { const MS = [MAIN_SOL[0], MAIN_SOL[1], MAIN_SOL[2]], H = 13;
+      const P = (t, d) => ({ t, racine: { p: [0, 48 + H, d], r: [86, 0, 0] }, colonne: col(0, 0, -12),
+        bras: { G: { ik: [17, 3, 44], pole: [0, 0, -1], main: MS }, D: { ik: [-17, 3, 44], pole: [0, 0, -1], main: MS } },
+        jambes: { G: { ik: [9, 7 + H, -45 + d], pole: [0, -1, 0.2], pied: [170, 0, 0] }, D: { ik: [-9, 7 + H, -45 + d], pole: [0, -1, 0.2], pied: [170, 0, 0] } } });
+      E("rouleau-tibias", { nom: "Rouleau de massage sous les tibias", recalageDe: "rouleau-tibias", duree: 4, reps: 6, affiche: 0.3, vue: "profil",
+        camera: { cible: [0, 40, 0], dist: 380, el: 12 }, ombre: [0, 0, 70, 200],
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ c: [7, 44], r: [0, 0, 90], p: [0, 7, -24], m: "cuir" }] }],
+        muscles: { p: ["tibial"], s: [] }, tempo: [[0, "À quatre pattes, tibias posés sur le rouleau"], [0.5, "Avancer et reculer doucement pour rouler des chevilles aux genoux"]],
+        cles: [P(0, 0), P(0.5, 14), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
