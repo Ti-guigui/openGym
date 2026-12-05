@@ -6870,6 +6870,25 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("rouleau-poitrine", { ...base, nom: "Rouleau de massage sous la poitrine",
         accessoires: [{ type: "tapis", p0: [0, 0, -40] }, { type: "machine", pieces: [{ c: [7, 24], r: [0, 0, 90], p: [0, 7, Z - 2], m: "cuir" }] }],
         tempo: [[0, "À plat ventre sur les avant-bras, rouleau sous la poitrine"], [0.5, "Rouler doucement de la poitrine vers l'avant des épaules, puis revenir"]] }); }
+    // LOT 479 : saut sur box — face à une box de 40 cm, élan des bras, saut genoux groupés, réception amortie sur la box, se redresser, redescendre en arrière un pied après l'autre
+    { const k0 = EXERCICES["squat"].cles[0];
+      const BOX = [{ type: "machine", pieces: [{ b: [50, 40, 40], p: [0, 20, 48] }] }];
+      const PD = (x, y, z, s, a = 0) => ({ ik: [x, y, z], pole: [0.3 * s, 0, 1], pied: [a, 10 * s, 0] });
+      const K = (t, rp, rr, g, d, bras) => { const k = copie(k0); k.t = t; k.racine = { p: rp, r: [rr, 0, 0] }; k.colonne = { lomb: { flex: rr * 0.15, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: -6 } };
+        k.bras = bras2({ fk: { flex: bras, abd: 10 }, coude: 20 }); k.jambes = { G: g, D: d }; return k; };
+      const SOL = (z = 0) => [PD(13, 8, z, 1), PD(-13, 8, z, -1)], BOXP = (z = 46, y = 48) => [PD(13, y, z, 1), PD(-13, y, z, -1)];
+      E("saut-box", { nom: "Saut sur box", recalageDe: "saut-box", vue: "profil", camera: { cible: [0, 92, 26], dist: 580, el: 6 }, accessoires: BOX, duree: 4, reps: 6, affiche: 0.55,
+        muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "ischios"] }, tempo: [[0, "Debout face à la box"], [0.1, "Fléchir, bras en arrière"], [0.3, "Sauter en lançant les bras, genoux vers la poitrine"], [0.5, "Atterrir doucement sur la box, genoux fléchis"], [0.72, "Se redresser, puis redescendre en arrière un pied après l'autre"]],
+        cles: [K(0, [0, 99, 0], 0, ...SOL(), 0),
+               K(0.15, [0, 78, -4], 24, ...SOL(), -40),
+               K(0.28, [0, 104, 6], 4, PD(13, 18, 4, 1, 30), PD(-13, 18, 4, -1, 30), 150),
+               K(0.4, [0, 132, 20], 12, PD(13, 64, 16, 1), PD(-13, 64, 16, -1), 100),
+               K(0.52, [0, 118, 40], 24, ...BOXP(48), 60),
+               K(0.68, [0, 139, 46], 0, ...BOXP(46), 10),
+               K(0.76, [0, 132, 36], 4, PD(13, 48, 46, 1), PD(-13, 60, 20, -1), 15),
+               K(0.84, [0, 112, 18], 4, PD(13, 48, 40, 1), PD(-13, 8, 2, -1), 15),
+               K(0.91, [0, 104, 6], 2, PD(13, 58, 18, 1, -10), PD(-13, 8, 0, -1), 10),
+               K(0.98, [0, 99, 0], 0, ...SOL(), 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
