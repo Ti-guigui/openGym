@@ -6994,6 +6994,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [-20, 0, 0], ry: 90 }, { type: "machine", pieces: [{ c: [6, 30], r: [90, 0, 0], p: [-66, 6, 0], m: "cuir" }] }],
         muscles: { p: ["mollets"], s: ["obliques"] }, tempo: [[0, "Sur le côté, appui sur l'avant-bras, l'extérieur de la jambe sur le rouleau"], [0.5, "Glisser doucement de la cheville vers le genou, puis revenir"]],
         cles: [P(0, 0, 38), P(0.5, 12, 38), P(0.98, 0, 38)] }); }
+    // LOT 497 : rouleau de massage sous le triceps (sur le côté, rouleau sous le bras du dessous, même pose que « rouleau-cote ») et ouverture de la poitrine allongé sur le rouleau dans le sens de la colonne (genoux fléchis, bras ouverts qui descendent vers le sol)
+    { const b = EXERCICES["rouleau-cote"];
+      E("rouleau-triceps", { ...copie(b), nom: "Rouleau de massage sous le triceps (sur le côté)", recalageDe: "rouleau-triceps",
+        accessoires: [b.accessoires[0], { type: "machine", pieces: [{ c: [6, 30], r: [90, 0, 0], p: [58, 6, 2], m: "cuir" }] }],
+        muscles: { p: ["triceps"], s: [] }, tempo: [[0, "Sur le côté, le bras du dessous allongé, rouleau sous l'arrière du bras"], [0.5, "Glisser doucement du coude vers l'aisselle, puis revenir"]] });
+      const s0 = EXERCICES["savasana"].cles[0], H = 15;
+      const P = (t, ab) => { const k = copie(s0); k.t = t; k.racine.p[1] += H; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 6 } };
+        k.jambes = { G: { ik: [16, 8, 40], pole: [0.2, 1, 0], pied: [0, 0, 0] }, D: { ik: [-16, 8, 40], pole: [-0.2, 1, 0], pied: [0, 0, 0] } };
+        k.bras = bras2({ fk: { flex: 0, abd: ab, rot: 70 }, coude: 10, poignet: 0, doigts: 20 }); return k; };
+      E("rouleau-ouverture-poitrine", { nom: "Ouverture de la poitrine allongé sur le rouleau", recalageDe: "rouleau-ouverture-poitrine", duree: 8, reps: 3, affiche: 0.4, vue: "3/4",
+        camera: { cible: [0, 25, -10], dist: 380, el: 26 }, ombre: [0, 0, 70, 200],
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ c: [7.5, 90], r: [90, 0, 0], p: [0, 7.5, -38], m: "cuir" }] }],
+        muscles: { p: ["pectoraux"], s: ["deltoides"] }, tempo: [[0, "Allongé sur le rouleau dans la longueur du dos, genoux fléchis"], [0.2, "Ouvrir les bras, paumes vers le haut, les laisser descendre vers le sol · respirer"], [0.8, "Revenir doucement"]],
+        cles: [P(0, 30), P(0.25, 75), P(0.75, 75), P(0.98, 30)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
