@@ -6965,6 +6965,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers", "lombaires", "ischios"], s: ["biceps", "trapezes", "quadriceps"] },
         tempo: [[0, "Pieds de part et d'autre de la pierre, l'enlacer à deux bras"], [0.3, "Pousser des hanches : la pierre monte contre le corps"], [0.5, "Debout, pierre serrée contre la poitrine"], [0.75, "Redescendre en gardant le dos plat"]],
         cles }); }
+    // LOT 494 : retournement de pneu (strongman) — le pneu posé à plat devant (même pièce que « masse-pneu », rapproché) ; accroupi, doigts sous le bord, poussée des jambes et des hanches puis poussée des bras vers l'avant et le haut. Le pneu reste dessiné à plat : seule la trajectoire du corps est montrée
+    { const b = EXERCICES["souleve-de-terre"], J = i => copie(b.cles[i].jambes), col0 = copie(b.cles[0].colonne);
+      const K = (t, r, rx, i, y, z, pole) => ({ t, racine: { p: r, r: [rx, 0, 0] }, colonne: col0, jambes: J(i),
+        bras: { G: { ik: [22, y, z], pole, doigts: 60, phal: 60, pouce: 40 }, D: { ik: [-22, y, z], pole: [-pole[0], pole[1], pole[2]], doigts: 60, phal: 60, pouce: 40 } } });
+      const BAS = [0.2, 0, -1], HAUT = [0.3, -1, 0];
+      E("retournement-pneu", { nom: "Retournement de pneu (strongman)", recalageDe: "retournement-pneu", duree: 4, reps: 6, affiche: 0.6, vue: "profil",
+        camera: { cible: [0, 70, 30], dist: 520, el: 10 }, ombre: [0, 0, 80, 200], accessoires: [{ type: "machine", pieces: [{ c: [42, 24], p: [0, 12, 74], m: "cuir" }] }],
+        muscles: { p: ["fessiers", "quadriceps", "lombaires"], s: ["ischios", "deltoides", "triceps", "pectoraux"] },
+        tempo: [[0, "Accroupi, poitrine contre le pneu, doigts sous le bord"], [0.25, "Pousser fort des jambes et des hanches"], [0.5, "Passer les mains dessous et pousser vers l'avant"], [0.75, "Revenir se placer"]],
+        cles: [K(0, [0, 50, -26], 62, 0, 10, 30, BAS), K(0.25, [0, 82, -14], 34, 1, 48, 34, BAS), K(0.42, [0, 97, -2], 8, 3, 96, 36, HAUT),
+          K(0.58, [0, 98, 4], 10, 4, 124, 60, HAUT), K(0.78, [0, 99, 0], 0, 4, 84, 12, BAS), K(0.98, [0, 50, -26], 62, 0, 10, 30, BAS)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
