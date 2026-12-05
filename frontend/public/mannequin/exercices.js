@@ -6033,6 +6033,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["lombaires", "fessiers"], s: ["dorsaux"] }, ...tenue(P(0), P(1)) });
       E("assis-tailleur", { nom: "Assis en tailleur, dos long", recalageDe: "assis-tailleur", ...base,
         muscles: { p: ["lombaires"], s: ["adducteurs"] }, ...tenue(P(0), { ...P(0), colonne: col(-6, -4, 0) }) }); }
+    // LOT 378 : posture du héros — à genoux, genoux serrés, pieds écartés, les fesses descendent entre les talons, mains sur les cuisses, dos long
+    { const P = (c, y) => ({ racine: { p: [0, y, -10], r: [-2, 0, 0] }, colonne: c, bras: bras2({ ik: [11, y + 6, 16], pole: [1, -0.3, 0], ...PRISE }),
+        jambes: jambes2({ ik: [19, 6, -18], pole: [-0.2, 0.5, 1], pied: [165, 0, 0] }) });
+      E("posture-heros", { nom: "Posture du héros (assis entre les talons)", vue: "3/4", recalageDe: "posture-heros", camera: { cible: [0, 45, 0], dist: 380, el: 12 },
+        ombre: [0, 0, 70, 110], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["quadriceps"], s: ["flechisseurs"] },
+        ...tenue(P(col(2, 2, 2), 28), P(col(-4, -4, 0), 22)) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
