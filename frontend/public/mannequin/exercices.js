@@ -6839,6 +6839,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-pointes", { ...base, nom: "Relevés des pointes de pieds assis sur une chaise (tibial antérieur)", recalageDe: "chaise-pointes", duree: 2, reps: 15, affiche: 0.45,
         muscles: { p: ["tibial"], s: [] }, tempo: [[0, "Assis, talons au sol"], [0.1, "Relever les orteils vers les tibias"], [0.55, "Reposer lentement"]],
         cles: [A(0, 0), A(0.4, -28), A(0.55, -28), A(0.95, 0)] }); }
+    // LOT 476 : balle de massage — sous le haut du dos (géométrie du rouleau du lot 324, balle sous l'omoplate gauche) et sous la voûte du pied, debout
+    { const b = EXERCICES["rouleau-dos"];
+      E("balle-dos", { ...copie(b), nom: "Balle de massage sous l'omoplate", recalageDe: "rouleau-dos", accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ s: 14, p: [8, 14, -43], m: "cuir" }] }],
+        muscles: { p: ["trapezes", "rhomboides"], s: ["deltoides"] },
+        tempo: [[0, "Balle sous l'omoplate, bras croisés, fesses levées"], [0.5, "Rouler doucement sur la balle autour de l'omoplate, puis revenir"]] });
+      const k0 = EXERCICES["posture-montagne"].cles[0];
+      const P = (t, z) => { const k = copie(k0); k.t = t; k.racine.p = [-3, 96.5, 0]; k.bras = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
+        k.jambes = { G: { ik: [12, 14, z], pole: [0.1, 0, 1], pied: PIED_PLAT(2) }, D: { ik: [-10, 8, 3], pole: [0.1, 0, 1], pied: PIED_PLAT(2) } }; return k; };
+      E("balle-pied", { nom: "Balle de massage sous le pied (debout)", recalageDe: "balle-pied", vue: "3/4", duree: 4, reps: 6, affiche: 0.3,
+        camera: { cible: [0, 60, 10], dist: 420, el: 8 }, ombre: [0, 0, 70, 70], accessoires: [{ type: "machine", pieces: [{ s: 4, p: [12, 4, 6], m: "cuir" }] }],
+        muscles: { p: ["mollets"], s: [] }, tempo: [[0, "Debout, balle sous la voûte du pied"], [0.1, "Rouler le pied d'avant en arrière en appuyant doucement"], [0.5, "Revenir"]],
+        cles: [P(0, -6), P(0.5, 6), P(0.98, -6)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
