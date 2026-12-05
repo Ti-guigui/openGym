@@ -6039,6 +6039,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("posture-heros", { nom: "Posture du héros (assis entre les talons)", vue: "3/4", recalageDe: "posture-heros", camera: { cible: [0, 45, 0], dist: 380, el: 12 },
         ombre: [0, 0, 70, 110], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["quadriceps"], s: ["flechisseurs"] },
         ...tenue(P(col(2, 2, 2), 28), P(col(-4, -4, 0), 22)) }); }
+    // LOT 379 : étirement des abducteurs debout — la jambe droite croise derrière la gauche, les hanches glissent vers la droite, le buste penche un peu à gauche, mains sur les hanches
+    { const b = EXERCICES["flexion-laterale-bras-le-long"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [-7 * u, 99 - 1.5 * u, 0], r: [0, 0, 0] };
+        k.colonne = { lomb: { flex: 0, lat: 12 * u }, thorax: { flex: 0, lat: 8 * u }, cou: { flex: 0, lat: -4 * u } };
+        k.jambes = { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: { ik: [-12 + 30 * u, 8, 3 - 16 * u], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) } };
+        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }); for (const c of ['G', 'D']) k.bras[c].ik[0] -= 7 * u; return k; };   // mains sur les hanches
+      E("abducteurs-jambe-croisee", { ...copie(b), nom: "Étirement des abducteurs debout, jambe croisée derrière", recalageDe: "abducteurs-jambe-croisee", erreur: undefined,
+        accessoires: [], duree: 8, reps: 3, affiche: 0.5, vue: "face", camera: { cible: [0, 92, 0], dist: 500, el: 6 }, muscles: { p: ["abducteurs", "fessiers"], s: [] },
+        tempo: [[0, "Debout, croiser la jambe droite derrière la gauche"], [0.25, "Pousser les hanches vers la droite · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
+      delete EXERCICES["abducteurs-jambe-croisee"].erreur; delete EXERCICES["abducteurs-jambe-croisee"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
