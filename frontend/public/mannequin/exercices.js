@@ -5979,6 +5979,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Debout, mains derrière la tête"], [0.25, "Monter le genou sur le côté, le coude descend vers lui"], [0.75, "Puis de l'autre côté"]],
         cles: [P(0), P(0.25, "G"), P(0.5), P(0.75, "D"), P(0.98)] });
       delete EXERCICES["crunch-lateral-debout"].erreur; delete EXERCICES["crunch-lateral-debout"].clesFemme; }
+    // LOT 372 : étirements assis sur une chaise — penché en avant depuis les hanches, une jambe tendue talon au sol (ischios) ou les deux pieds à plat, bras entre les genoux (bas du dos)
+    { const b = EXERCICES["flexion-extension-nuque"], k0 = b.cles[0];
+      const P = (t, u, tendue) => { const k = copie(k0); k.t = t; k.racine.r = [-4 + 34 * u, 0, 0]; k.colonne = col(10 * u, 14 * u, 10 * u);
+        if (tendue) k.jambes.D = { ik: [-13, 7, 80], pole: [0, 1, 0.3], pied: PIED_PLAT(6) };
+        k.bras = u === 0 ? bras2({ ik: [13, 59, 18], pole: [0.4, 0, -1] }) : tendue ? bras2({ ik: [-6, 32 - 6 * u, 40 + 18 * u], pole: [0.4, -0.2, -1] }) : bras2({ ik: [8, 14 + 10 * (1 - u), 36], pole: [0.4, 0, -1] }); return k; };
+      for (const [id, nom, tendue, muscles, mot] of [["chaise-jambe-tendue", "Étirement assis, jambe tendue devant (chaise)", true, { p: ["ischios"], s: ["mollets", "lombaires"] }, "Pencher le buste vers la jambe tendue, dos long"],
+          ["chaise-penche-avant", "Étirement du dos assis, penché en avant (chaise)", false, { p: ["lombaires"], s: ["dorsaux"] }, "Se pencher en avant, bras et tête relâchés entre les genoux"]])
+        E(id, { ...copie(b), nom, recalageDe: id, vue: "profil", camera: { cible: [0, 62, 24], dist: 400, el: 8 }, duree: 8, reps: 3, affiche: 0.45, muscles,
+          tempo: [[0, "Assis au bord de la chaise"], [0.2, mot], [0.8, "Remonter doucement"]],
+          cles: [P(0, 0, tendue), P(0.2, 0.5, tendue), P(0.35, 1, tendue), P(0.8, 1, tendue), P(0.95, 0, tendue)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
