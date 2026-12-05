@@ -6530,6 +6530,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 40, 30], dist: 460, el: 6 }, muscles: { p: ["ischios"], s: ["fessiers", "lombaires"] },
         tempo: [[0, "À genoux, chevilles bloquées, corps droit des genoux à la tête"], [0.05, "Descendre lentement vers l'avant, hanches tendues, en freinant avec les ischios"], [0.6, "Se rattraper avec les mains, pousser pour remonter"]],
         cles: [P(0, 0, PRETS), P(0.2, 25, PRETS), P(0.4, 50, PRETS), P(0.5, 60, AIR), P(0.6, 70, SOL), P(0.72, 70, SOL), P(0.8, 58, AIR), P(0.88, 40, PRETS), P(0.93, 20, PRETS), P(0.97, 0, PRETS)] }); }
+    // LOT 437 : dragon flag en négatif (corps droit qui pivote sur les omoplates, mains agrippées derrière la tête) — complet, demi (genoux pliés), une jambe
+    { const b = EXERCICES["releve-jambes"], k0 = b.cles[0], R = 50;
+      const MAINS = bras2({ ik: [12, 7, -70], pole: [1, 0.4, 0], doigts: 80, phal: 90, pouce: 70 });
+      const TENDUE = { fk: { flex: 0, abd: 2 }, genou: 2, cheville: -30 }, PLIEE = { fk: { flex: 60, abd: 4 }, genou: 100, cheville: -20 };
+      const P = (t, deg, jg, jd) => { const k = copie(k0); k.t = t; const a = deg * Math.PI / 180;
+        k.racine = { p: [0, 10.5 + R * Math.sin(a), -R + R * Math.cos(a)], r: [-90 - deg, 0, 0] };
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 10 + deg * 0.6 } }; k.bras = copie(MAINS); k.jambes = { G: copie(jg), D: copie(jd) }; return k; };
+      const C = (jg, jd) => [P(0, 64, jg, jd), P(0.25, 44, jg, jd), P(0.5, 24, jg, jd), P(0.72, 8, jg, jd), P(0.82, 26, jg, jd), P(0.9, 46, jg, jd), P(0.97, 64, jg, jd)];
+      const base = { ...copie(b), erreur: undefined, clesFemme: undefined, duree: 5, reps: 5, affiche: 0.25, camera: { cible: [0, 40, -10], dist: 460, el: 8 },
+        accessoires: [{ type: "tapis", p0: [0, 0, -10] }], muscles: { p: ["abdominaux"], s: ["lombaires", "dorsaux", "flechisseurs"] },
+        tempo: [[0, "Sur le dos, mains agrippées derrière la tête, corps droit en l'air sur les omoplates"], [0.05, "Descendre très lentement le corps gainé, sans casser aux hanches"], [0.75, "Remonter les jambes en haut et recommencer"]] };
+      E("dragon-flag-negatif", { ...base, nom: "Dragon flag en négatif", recalageDe: "dragon-flag-negatif", cles: C(TENDUE, TENDUE) });
+      E("dragon-flag-demi", { ...base, nom: "Demi dragon flag en négatif (genoux pliés)", recalageDe: "dragon-flag-demi", cles: C(PLIEE, PLIEE) });
+      E("dragon-flag-une-jambe", { ...base, nom: "Dragon flag en négatif sur une jambe", recalageDe: "dragon-flag-une-jambe", cles: C(PLIEE, TENDUE) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
