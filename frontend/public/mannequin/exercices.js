@@ -6308,6 +6308,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Pied avant, pied arrière tourné vers l'extérieur, mains sur les hanches"], [0.25, "Main opposée au sol à l'extérieur du pied avant, tourner, l'autre bras vers le plafond · respirer"], [0.85, "Remonter"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       EXERCICES["triangle-torsion"].clesFemme = EXERCICES["triangle-torsion"].cles.map(k => { const c = copie(k); if (c.t === 0 || c.t === 0.97) c.racine.p[1] -= 2.2; return c; }); }
+    // LOT 416 : bébé heureux — sur le dos, genoux larges vers les aisselles, tibias verticaux, plantes de pieds vers le plafond, mains qui tiennent les pieds ; léger bercement
+    { const b = EXERCICES["savasana"], k0 = b.cles[0];
+      const P = (t, u, r = 0) => { const k = copie(k0); k.t = t; k.racine.r = [-90, 0, r];
+        if (u === 0.5) { k.racine.p[1] -= 0.4; k.jambes = jambes2({ fk: { flex: 110, abd: 12 }, genou: 110, cheville: 0 }); k.bras = bras2({ fk: { flex: 60, abd: 20 }, coude: 30 }); } else if (u) { k.jambes = jambes2({ ik: [28, 52, 20], pole: [1, -0.6, 0.6], pied: [90, 0, 0] }); k.bras = bras2({ ik: [26, 55, 22], pole: [0.6, -0.3, -0.6] }); } return k; };
+      E("bebe-heureux", { ...copie(b), clesFemme: undefined, nom: "Bébé heureux", recalageDe: "bebe-heureux", vue: "face", camera: { cible: [0, 30, 10], dist: 380, el: 14 }, duree: 8, reps: 2, affiche: 0.4,
+        muscles: { p: ["adducteurs", "fessiers"], s: ["lombaires"] },
+        tempo: [[0, "Sur le dos"], [0.2, "Genoux vers les aisselles, attraper les pieds, plantes vers le plafond"], [0.45, "Bercer doucement d'un côté à l'autre"], [0.85, "Relâcher"]],
+        cles: [P(0, 0), P(0.1, 0.5), { ...P(0.16, 1), racine: { p: [k0.racine.p[0], k0.racine.p[1] - 1.6, k0.racine.p[2]], r: [-90, 0, 0] } }, P(0.2, 1), P(0.4, 1, 4), P(0.6, 1, -4), P(0.8, 1), P(0.88, 0.5), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

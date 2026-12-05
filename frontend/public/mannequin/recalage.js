@@ -2,6 +2,7 @@
 export const RECALAGE = {
   "homme": {
     "aiguille-quatre-pattes": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
+    "bebe-heureux": {"normal":[{},{"dy":0.3},{"dy":4,"da":-0.5,"axe":0},{"dy":2.5},{"dy":2.5},{"dy":2.5},{"dy":2.5},{"dy":0.3},{}]},
     "chaturanga": {"normal":[{"dy":2,"da":-0.2,"axe":0,"ik":{"bras.G":2.6,"bras.D":2.5,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"bras.G":3.1,"bras.D":3,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"bras.G":3.1,"bras.D":3,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"bras.G":3.1,"bras.D":3,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"bras.G":3.1,"bras.D":3,"jambes.G":3.2,"jambes.D":3.2}},{"dy":2,"da":-0.2,"axe":0,"ik":{"bras.G":2.6,"bras.D":2.5,"jambes.G":3.2,"jambes.D":3.2}}]},
     "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
     "clean-developpe-barre": {"normal":[{},{},{},{},{},{},{},{},{}]},
@@ -41,6 +42,7 @@ export const RECALAGE = {
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
+    "bebe-heureux": {"normal":[{"dy":2.3},{},{"dy":1.5},{},{},{},{},{},{"dy":2.3}]},
     "chaturanga": {"normal":[{"dy":1.5,"ik":{"bras.G":2.1,"bras.D":2,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"bras.G":2.4,"bras.D":2.4,"jambes.G":1.3,"jambes.D":1.3}},{"dy":1.5,"ik":{"bras.G":2.1,"bras.D":2,"jambes.G":1.3,"jambes.D":1.3}}]},
     "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
     "clean-developpe-barre": {"normal":[{},{},{},{},{},{},{},{},{}]},
