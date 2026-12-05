@@ -6683,6 +6683,26 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("poisson", { ...copie(EXERCICES["savasana"]), erreur: undefined, clesFemme: undefined, nom: "Le poisson (matsyasana)", recalageDe: "poisson", vue: "profil", duree: 10, reps: 2, affiche: 0.5,
         muscles: { p: ["pectoraux"], s: ["lombaires", "cervicales"] }, tempo: [[0, "Sur le dos, mains sous les fesses"], [0.15, "Appuyer sur les avant-bras, soulever la poitrine, sommet du crâne au sol · respirer"], [0.8, "Redescendre"]],
         cles: [Pz(0, 0), Pz(0.12, 0.45), Pz(0.25, 1), Pz(0.75, 1), Pz(0.87, 0.45), Pz(0.97, 0)] }); }
+    // LOT 450 : demi-lune (ardha chandrasana) — en équilibre sur une jambe, buste horizontal sur le côté, main au sol, bras du dessus vers le plafond, jambe du dessus levée ; flexion avant assise jambes écartées (upavistha konasana)
+    { const k0 = EXERCICES["posture-montagne"].cles[0];
+      const APPUI = { ik: [14, 8, 3], pole: [0.3, 0, 1], pied: [0, 60, 0] }; // u=0 : debout sur deux pieds
+      const L = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [14 * Math.min(1, u * 3) + 2 * u, 98 - 10 * u, 0], r: [0, 0, -82 * u] };
+        k.colonne = { lomb: { flex: 0, lat: 0, rot: 0 }, thorax: { flex: 0, lat: 0, rot: -10 * u }, cou: { flex: 0, rot: -40 * u } };
+        k.bras = { G: u > 0.6 ? { ik: [62, 5, 10], pole: [1, 0, -0.3], main: [90, 180, 0] } : { fk: { flex: 0, abd: 6 + 84 * u }, coude: 4 }, D: { fk: { flex: 0, abd: 6 + 84 * u }, coude: 4 } };
+        k.jambes = { G: copie(APPUI), D: { fk: { flex: 0, abd: 4 + 76 * u }, genou: 2, cheville: -10 } }; return k; };
+      E("demi-lune", { nom: "Demi-lune (ardha chandrasana)", recalageDe: "demi-lune", vue: "face", duree: 10, reps: 2, affiche: 0.5, camera: { cible: [20, 80, 0], dist: 520, el: 6 },
+        accessoires: [{ type: "tapis", p0: [20, 0, 0], ry: 90 }], muscles: { p: ["moyen fessier", "obliques"], s: ["quadriceps", "abdominaux"] },
+        tempo: [[0, "Debout, poids sur une jambe"], [0.15, "Basculer le buste sur le côté, main au sol, lever la jambe arrière à l'horizontale"], [0.3, "Ouvrir la poitrine, bras du dessus vers le plafond · tenir"], [0.8, "Revenir"]],
+        cles: [L(0, 0), L(0.1, 0.3), L(0.2, 0.6), L(0.3, 1), L(0.75, 1), L(0.85, 0.6), L(0.92, 0.3), L(0.98, 0)] });
+      const s0 = EXERCICES["etirement-ischios-assis"].cles[0];
+      const V = (t, u) => { const k = copie(s0); k.t = t; k.racine.r = [-8 + 38 * u, 0, 0];
+        k.colonne = { lomb: { flex: 12 * u, rot: 0 }, thorax: { flex: 10 * u, rot: 0 }, cou: { flex: 6 + 8 * u } };
+        k.bras = bras2({ ik: [14, 6 + 10 * (1 - u), 24 + 30 * u], pole: [1, -1, 0], main: [90, 180, 0] });
+        k.jambes = { G: { ik: [56, 7, 68], pole: [0.3, 1, 0], pied: [0, 0, 0] }, D: { ik: [-56, 7, 68], pole: [-0.3, 1, 0], pied: [0, 0, 0] } }; return k; };
+      E("flexion-assise-jambes-ecartees", { nom: "Flexion avant assise jambes écartées (upavistha konasana)", recalageDe: "flexion-assise-jambes-ecartees", vue: "3/4", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [0, 25, 25], dist: 420, el: 14 }, accessoires: [{ type: "tapis", p0: [0, 0, 20], ry: 90 }], muscles: { p: ["adducteurs", "ischios"], s: ["lombaires"] },
+        tempo: [[0, "Assis, jambes tendues très écartées, dos droit"], [0.15, "Avancer les mains au sol et pencher le buste vers l'avant · respirer"], [0.8, "Revenir assis droit"]],
+        cles: [V(0, 0), V(0.12, 0.5), V(0.25, 1), V(0.75, 1), V(0.87, 0.5), V(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
