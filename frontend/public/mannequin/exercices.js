@@ -6818,6 +6818,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("planche-touche-ballon", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Planche, toucher le médecine-ball", recalageDe: "planche-touche-ballon", camera: { cible: [0, 30, 20], dist: 420, el: 16 },
         accessoires: [...b.accessoires, { type: "machine", pieces: [{ s: 12, p: [0, 12, 72], m: "cuir" }] }], muscles: { p: ["abdominaux", "obliques"], s: ["deltoides", "pectoraux"] },
         tempo: [[0, "Planche bras tendus, ballon posé devant les mains"], [0.15, "Toucher le ballon d'une main sans tourner les hanches"], [0.5, "Changer de main"]], cles }); }
+    // LOT 474 : assis sur une chaise (base du lot 426), cheville gauche posée sur le genou droit, la main droite tire les orteils (fléchisseurs / extenseurs des orteils)
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const CROISE = p => ({ ik: [-8, 58, 34], pole: [1, 0.4, 0.2], pied: [p, 0, 0] });
+      const A = (t, p, tire) => { const k = copie(k0); k.t = t; k.colonne = { lomb: { flex: 8, rot: 0 }, thorax: { flex: 10, rot: 0 }, cou: { flex: 18 } };
+        k.jambes.G = CROISE(p); k.bras = { G: { ik: [6, 66, 34], pole: [1, -0.3, 0] }, D: { ik: [-24 - tire, 64, 36], pole: [-1, -0.3, 0] } }; return k; };
+      E("etirement-orteils-assis", { vue: "3/4", camera: { cible: [0, 70, 10], dist: 360, el: 14 }, ombre: b.ombre, accessoires: b.accessoires,
+        nom: "Étirement des orteils, cheville posée sur le genou (assis)", recalageDe: "etirement-orteils-assis", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["mollets"], s: [] }, tempo: [[0, "Assis, cheville posée sur le genou opposé, main sur les orteils"], [0.15, "Tirer doucement les orteils · tenir"], [0.85, "Relâcher, puis changer de pied"]],
+        cles: [A(0, 0, 0), A(0.2, 25, 2), A(0.8, 25, 2), A(0.97, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
