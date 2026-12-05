@@ -5961,6 +5961,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques"], s: ["dorsaux"] },
         tempo: [[0, "Assis, dos droit"], [0.25, "Lever un bras et incliner le buste du côté opposé"], [0.75, "Puis de l'autre côté"]],
         cles: [P(0, 0), P(0.25, -40), P(0.5, 0), P(0.75, 40), P(0.98, 0)] }); }
+    // LOT 369 : inclinaison latérale debout — pieds un peu écartés, un bras tendu au-dessus de la tête, le buste s'incline du côté opposé, l'autre bras pend le long de la cuisse
+    { const b = EXERCICES["bras-tendus-haut"], k0 = b.cles[0];
+      const P = (t, l) => { const k = copie(k0); k.t = t; k.colonne = { lomb: { flex: 0, lat: l * 0.55, rot: 0 }, thorax: { flex: 0, lat: l * 0.45, rot: 0 }, cou: { flex: 0, lat: l * 0.3 } };
+        const haut = { fk: { flex: 10, abd: 165 }, coude: 10 }, bas = { fk: { flex: 4, abd: 6 }, coude: 6 };
+        if (l < 0) k.bras = { G: haut, D: bas }; else if (l > 0) k.bras = { G: bas, D: haut }; return k; };   // le bras levé est du côté opposé à l'inclinaison
+      E("inclinaison-laterale-debout", { ...copie(b), nom: "Inclinaison latérale du tronc debout", recalageDe: "inclinaison-laterale-debout", vue: "face", duree: 6, affiche: 0.25, camera: { cible: [0, 110, 0], dist: 460, el: 4 },
+        muscles: { p: ["obliques"], s: ["dorsaux"] },
+        tempo: [[0, "Debout, pieds un peu écartés"], [0.25, "Lever un bras et incliner le buste du côté opposé"], [0.75, "Puis de l'autre côté"]],
+        cles: [P(0, 0), P(0.25, -40), P(0.5, 0), P(0.75, 40), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
