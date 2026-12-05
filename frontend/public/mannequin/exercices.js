@@ -6152,6 +6152,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 15, 0], dist: 440, el: 45 }, muscles: { p: ["adducteurs"], s: [] },
         tempo: [[0, "Sur le dos, genou droit plié"], [0.3, "Laisser le genou tomber vers l'extérieur · respirer"], [0.85, "Le ramener"]],
         cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 395 : étirement aux barres parallèles — debout derrière les barres, mains sur le bout des barres, on recule et on penche le buste bras tendus pour descendre la poitrine (épaules)
+    { const b = EXERCICES["dips-barres"], kb = b.cles[0];
+      const P = (t, u) => ({ t, racine: { p: [0, 96 - 4 * u, -118 - 8 * u], r: [10 + 62 * u, 0, 0] }, colonne: col(0, -6 * u, -8 * u),
+        jambes: jambes2({ ik: [12, 8, -122], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }),
+        bras: { G: { ...copie(kb.bras.G), ik: [24, 113, -18], pole: [0.2, -1, 0] }, D: { ...copie(kb.bras.D), ik: [-24, 113, -18], pole: [-0.2, -1, 0] } } });
+      E("etirement-barres-paralleles", { nom: "Étirement des épaules aux barres parallèles", recalageDe: "etirement-barres-paralleles", vue: "profil", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 85, -55], dist: 540, el: 8 }, ombre: [0, -70, 80, 140], accessoires: copie(b.accessoires), muscles: { p: ["pectoraux", "dorsaux"], s: ["deltoides"] },
+        tempo: [[0, "Debout derrière les barres, mains sur les barres"], [0.3, "Pencher le buste, bras tendus, poitrine vers le sol · respirer"], [0.85, "Remonter"]],
+        cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
