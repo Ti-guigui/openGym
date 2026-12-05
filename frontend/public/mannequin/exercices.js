@@ -6406,6 +6406,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-rotation-buste", { ...base, nom: "Rotations du buste assis sur une chaise", recalageDe: "chaise-rotation-buste", vue: "face", duree: 3, reps: 10, affiche: 0.25,
         muscles: { p: ["obliques"], s: ["lombaires"] }, tempo: [[0, "Assis droit, mains devant la poitrine"], [0.1, "Tourner le buste d'un côté"], [0.6, "Puis de l'autre"]],
         cles: [A(0, MAINS), A(0.25, MAINS, 40), A(0.5, MAINS), A(0.75, MAINS, -40), A(0.97, MAINS)] }); }
+    // LOT 427 : sur la chaise (base du lot 426) — pec deck sans charge, extension des triceps derrière la nuque, bûcheron en diagonale
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const A = (t, bras, rot = 0) => { const k = copie(k0); k.t = t; k.bras = copie(bras); k.colonne = { lomb: { flex: 0, rot: rot * 0.3 }, thorax: { flex: 0, rot: rot * 0.7 }, cou: { flex: 0, rot: rot * 0.2 } }; return k; };
+      const base = { vue: b.vue, camera: b.camera, ombre: b.ombre, accessoires: b.accessoires };
+      const OUV = bras2({ ik: [44, 128, 4], pole: [1, -1, 0] }), FER = bras2({ ik: [8, 128, 32], pole: [0.2, -1, 0.6] });
+      E("chaise-pec-deck", { ...base, nom: "Pec deck assis sur une chaise (sans charge)", recalageDe: "chaise-pec-deck", duree: 3, reps: 12, affiche: 0.4,
+        muscles: { p: ["pectoraux"], s: ["deltoides"] }, tempo: [[0, "Bras ouverts, coudes à 90° à hauteur d'épaules"], [0.1, "Rapprocher les coudes devant, serrer la poitrine"], [0.5, "Rouvrir"]],
+        cles: [A(0, OUV), A(0.4, FER), A(0.5, FER), A(0.95, OUV)] });
+      const PLI = bras2({ fk: { flex: 165, abd: 12 }, coude: 140 }), TEN = bras2({ fk: { flex: 170, abd: 12 }, coude: 6 });
+      E("chaise-triceps-nuque", { ...base, nom: "Extension des triceps derrière la nuque, assis sur une chaise", recalageDe: "chaise-triceps-nuque", vue: "profil", duree: 3, reps: 12, affiche: 0.45,
+        muscles: { p: ["triceps"], s: [] }, tempo: [[0, "Bras levés, mains derrière la nuque"], [0.1, "Tendre les bras vers le plafond, coudes fixes"], [0.5, "Replier"]],
+        cles: [A(0, PLI), A(0.4, TEN), A(0.5, TEN), A(0.95, PLI)] });
+      const H = { G: { ik: [30, 138, 22], pole: [1, -0.3, -0.3] }, D: { ik: [26, 136, 24], pole: [-0.3, -1, 0] } }, L = { G: { ik: [-22, 62, 34], pole: [0.3, -1, 0] }, D: { ik: [-26, 60, 32], pole: [-1, -0.3, -0.3] } };
+      E("chaise-bucheron", { ...base, nom: "Bûcheron assis sur une chaise (sans charge)", recalageDe: "chaise-bucheron", vue: "face", duree: 2.5, reps: 10, affiche: 0.12,
+        muscles: { p: ["obliques"], s: ["deltoides", "abdominaux"] }, tempo: [[0, "Mains jointes en haut d'un côté"], [0.1, "Descendre en diagonale vers la hanche opposée en tournant le buste"], [0.55, "Remonter"]],
+        cles: [A(0, H, 30), A(0.45, L, -30), A(0.55, L, -30), A(0.95, H, 30)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
