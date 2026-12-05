@@ -6798,6 +6798,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Debout, ballon tenu bras tendus"], [0.12, "Descendre : ballon entre les jambes, fesses en arrière"], [0.32, "Exploser : jambes, hanches, puis bras vers le ciel et derrière la tête"], [0.6, "Revenir debout"]],
         cles: [mi(0), bas(0.15), bas(0.25), mi(0.34), haut(0.42), haut(0.5), mi(0.7), mi(0.95)] });
       EXERCICES["lancer-arriere-medecine"].clesFemme = EXERCICES["lancer-arriere-medecine"].cles.map(k => { const c = copie(k); if (k.t === 0.42 || k.t === 0.5) c.racine.p[1] -= 2; return c; }); }
+    // LOT 463 : au sol sur le dos avec médecine-ball — lancer poitrine (pousser le ballon vers le plafond) et pullover (ballon de derrière la tête au-dessus de la poitrine) ; genoux fléchis, pieds à plat
+    { const b = EXERCICES["slam-medecine"], s0 = EXERCICES["savasana"].cles[0], tenue = b.cles[0].bras;
+      const base = (t, hy, hz) => { const k = copie(s0); k.t = t;
+        k.jambes = { G: { ik: [14, 8, 44], pole: [0.2, 1, 0], pied: [0, 0, 0] }, D: { ik: [-14, 8, 44], pole: [-0.2, 1, 0], pied: [0, 0, 0] } };
+        k.bras = { G: { ...copie(tenue.G), ik: [13, hy, -hz], pole: [1, -0.5, 0] }, D: { ...copie(tenue.D), ik: [-13, hy, -hz], pole: [-1, -0.5, 0] } }; return k; };
+      const comm = { ...copie(b), erreur: undefined, clesFemme: undefined, vue: "profil", camera: { cible: [0, 30, 0], dist: 440, el: 14 }, accessoires: [...b.accessoires, { type: "tapis", p0: [0, 0, 0] }] };
+      E("lancer-poitrine-allonge-medecine", { ...comm, nom: "Lancer poitrine allongé au médecine-ball", recalageDe: "lancer-poitrine-allonge-medecine", duree: 2.4, reps: 10, affiche: 0.4,
+        muscles: { p: ["pectoraux", "triceps"], s: ["deltoides"] },
+        tempo: [[0, "Sur le dos, genoux fléchis, ballon sur la poitrine"], [0.2, "Pousser le ballon vers le plafond, bras tendus"], [0.55, "Le ramener à la poitrine en amortissant"]],
+        cles: [base(0, 30, 30), base(0.18, 58, 30), base(0.32, 78, 30), base(0.45, 78, 30), base(0.7, 50, 30), base(0.95, 30, 30)] });
+      E("pullover-allonge-medecine", { ...comm, nom: "Pullover allongé au médecine-ball", recalageDe: "pullover-allonge-medecine", duree: 3.2, reps: 10, affiche: 0.25,
+        muscles: { p: ["grand dorsal", "pectoraux"], s: ["abdominaux", "triceps"] },
+        tempo: [[0, "Sur le dos, ballon tenu bras tendus au-dessus de la poitrine"], [0.1, "Descendre le ballon derrière la tête, bras presque tendus"], [0.5, "Ramener au-dessus de la poitrine en serrant les abdos"]],
+        cles: [base(0, 76, 32), base(0.15, 66, 64), base(0.3, 38, 90), base(0.4, 16, 100), base(0.5, 16, 100), base(0.62, 38, 90), base(0.76, 66, 64), base(0.95, 76, 32)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
