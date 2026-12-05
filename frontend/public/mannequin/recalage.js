@@ -27,6 +27,7 @@ export const RECALAGE = {
     "push-press-kettlebells": {"normal":[{},{},{},{},{},{},{},{}]},
     "quadriceps-allonge-cote": {"normal":[{"dy":1.3},{"dy":1.3},{"dy":1.3},{"dy":1.3}]},
     "releve-turc-partiel": {"normal":[{"ik":{"bras.D":2,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":3,"jambes.D":2.2}},{"ik":{"bras.D":2,"jambes.D":2.2}}]},
+    "roue": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
     "russian-twist-haltere": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
     "russian-twist-kettlebell": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
     "snatch-barre": {"normal":[{},{},{},{},{},{},{}]},
