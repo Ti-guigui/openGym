@@ -5970,6 +5970,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques"], s: ["dorsaux"] },
         tempo: [[0, "Debout, pieds un peu écartés"], [0.25, "Lever un bras et incliner le buste du côté opposé"], [0.75, "Puis de l'autre côté"]],
         cles: [P(0, 0), P(0.25, -40), P(0.5, 0), P(0.75, 40), P(0.98, 0)] }); }
+    // LOT 370 : crunch latéral debout — mains derrière la tête, le genou monte sur le côté et le coude descend vers lui (lat vers le genou), un côté puis l'autre
+    { const b = EXERCICES["flexion-laterale-mains-nuque"], k0 = b.cles[0];
+      const P = (t, c) => { const k = copie(k0); k.t = t; const l = c === "G" ? 28 : c === "D" ? -28 : 0;   // lat positif : vers la gauche
+        k.colonne = { lomb: { flex: 0, lat: l * 0.55 }, thorax: { flex: 0, lat: l * 0.45 }, cou: { flex: 0, lat: -l * 0.2 } };
+        if (c) k.jambes[c] = { fk: { flex: 40, abd: 50 }, genou: 95, cheville: 10 }; return k; };
+      E("crunch-lateral-debout", { ...copie(b), nom: "Crunch latéral debout", recalageDe: "crunch-lateral-debout", duree: 4, reps: 10, affiche: 0.25, erreur: undefined,
+        tempo: [[0, "Debout, mains derrière la tête"], [0.25, "Monter le genou sur le côté, le coude descend vers lui"], [0.75, "Puis de l'autre côté"]],
+        cles: [P(0), P(0.25, "G"), P(0.5), P(0.75, "D"), P(0.98)] });
+      delete EXERCICES["crunch-lateral-debout"].erreur; delete EXERCICES["crunch-lateral-debout"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
