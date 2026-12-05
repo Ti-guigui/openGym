@@ -6337,6 +6337,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers", "quadriceps"], s: ["deltoides", "rhomboides"] },
         tempo: [[0, "Debout"], [0.25, "Plier, croiser la jambe par-dessus, enrouler les bras · tenir"], [0.85, "Dérouler"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 420 : posture du danseur — sur la jambe gauche, la main droite tient le pied droit derrière, la jambe droite monte vers l'arrière pendant que le buste bascule en avant, bras gauche tendu devant
+    { const b = EXERCICES["etirement-quadriceps"], H = b.cles[1];
+      const P = (t, u) => { const k = copie(H); k.t = t; k.racine = { p: [2 * u, 99 - 4 * u, 4 * u], r: [38 * u, 0, 0] };
+        k.colonne = { lomb: { flex: -4 * u, rot: 0 }, thorax: { flex: -6 * u, rot: 0 }, cou: { flex: -20 * u } };
+        k.bras.G = { fk: { flex: 75 + 75 * u, abd: 25 - 15 * u }, coude: 6 };
+        if (u) { k.jambes.D = { ik: [-12, 84 + 32 * u, -26 - 26 * u], pole: [-0.2, -1, -0.4], pied: [40, 0, 0] }; k.bras.D = { ...k.bras.D, ik: [-12, 88 + 32 * u, -24 - 26 * u], pole: [-0.5, 0, -1] }; } return k; };
+      E("danseur", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Posture du danseur", recalageDe: "danseur", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["quadriceps", "psoas"], s: ["fessiers", "deltoides"] },
+        tempo: [[0, "Sur une jambe, attraper le pied arrière"], [0.25, "Pousser le pied dans la main, basculer le buste, bras devant · tenir"], [0.85, "Revenir"]],
+        cles: [b.cles[0], { ...copie(b.cles[0]), t: 0.1, jambes: { ...copie(b.cles[0].jambes), D: { ik: [-12, 16, -6], pole: [-0.2, 0, 1], pied: [20, -6, 0] } } }, P(0.22, 0), P(0.4, 1), P(0.8, 1), P(0.9, 0), b.cles[3]] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
