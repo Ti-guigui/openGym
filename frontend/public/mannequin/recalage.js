@@ -61,6 +61,7 @@ export const RECALAGE = {
     "releve-turc-partiel": {"normal":[{"ik":{"bras.D":1.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":2.4,"jambes.D":1.6}},{"ik":{"bras.D":1.4,"jambes.D":1.6}}]},
     "russian-twist-haltere": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
     "russian-twist-kettlebell": {"normal":[{},{},{},{},{},{}],"erreur":[{},{},{},{}]},
+    "savasana": {"normal":[{"dy":2.3},{"dy":2.3},{"dy":2.3}]},
     "snatch-barre": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-halteres": {"normal":[{},{},{},{},{},{},{}]},
     "snatch-kettlebell-un-bras": {"normal":[{},{},{},{},{},{},{}]},
