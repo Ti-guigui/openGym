@@ -6169,6 +6169,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [8, 90, 0], dist: 520, el: 6 }, ombre: [8, 0, 120, 60], muscles: { p: ["quadriceps", "fessiers"], s: ["adducteurs", "deltoides"] },
         tempo: [[0, "Pieds très écartés, pied avant tourné vers l'extérieur"], [0.25, "Plier le genou avant, bras à l'horizontale, regard vers la main avant · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 399 : équilibre sur une jambe — debout sur la jambe gauche, mains sur les hanches ; tenue (pied droit levé, genou fléchi) ou étoile (le pied droit touche devant, sur le côté, derrière)
+    { const P = (t, d) => ({ t, racine: { p: [d ? 4 : 0, 98, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }),
+        jambes: { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: d || { ik: [-12, 8, 3], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) } } });
+      const LEVE = { fk: { flex: 28, abd: 2 }, genou: 70, cheville: 10 };
+      const TAP = (x, z) => ({ ik: [x, 9, z], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) });
+      const base = { vue: "face", camera: { cible: [0, 95, 0], dist: 440, el: 6 }, ombre: [0, 0, 80, 80], accessoires: [] };
+      E("equilibre-une-jambe", { nom: "Équilibre sur une jambe", recalageDe: "equilibre-une-jambe", ...base, vue: "3/4", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["fessiers"], s: ["mollets", "abdominaux"] },
+        tempo: [[0, "Debout, pieds joints"], [0.2, "Lever un pied, genou fléchi, regard fixe · tenir"], [0.85, "Reposer"]],
+        cles: [P(0, null), P(0.2, LEVE), P(0.85, LEVE), P(0.97, null)] });
+      E("equilibre-etoile", { nom: "Équilibre en étoile (touches devant, côté, derrière)", recalageDe: "equilibre-etoile", ...base, duree: 8, reps: 4, affiche: 0.38,
+        muscles: { p: ["fessiers"], s: ["mollets", "abducteurs"] },
+        tempo: [[0, "Debout sur une jambe, genou souple"], [0.12, "Toucher devant"], [0.38, "Sur le côté"], [0.64, "Derrière"]],
+        cles: [P(0, LEVE), P(0.12, TAP(-14, 40)), P(0.25, LEVE), P(0.38, TAP(-52, 4)), P(0.51, LEVE), P(0.64, TAP(-16, -38)), P(0.77, LEVE), P(0.97, LEVE)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
