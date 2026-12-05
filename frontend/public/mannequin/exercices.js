@@ -6741,6 +6741,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [0, 0, -40] }], muscles: { p: ["pectoraux", "triceps"], s: ["deltoides", "lombaires", "abdominaux"] },
         tempo: [[0, "Chien tête en bas, hanches hautes"], [0.2, "Avancer les épaules au-dessus des mains, planche"], [0.35, "Descendre les hanches et ouvrir la poitrine : cobra"], [0.6, "Repousser le sol, remonter les hanches en chien"]],
         cles: [dec(CH[1], 0, -44), dec(CH[0], 0.12, -44), MI(0.185), dec(PL[0], 0.25, -16), ROULE(0.335), HAUT_CO(0.358, 6), HAUT_CO(0.385), dec(CO[1], 0.42, -14), dec(CO[2], 0.55, -14), HAUT_CO(0.59), HAUT_CO(0.612, 6), ROULE(0.635), dec(PL[0], 0.72, -16), MI(0.79), dec(CH[0], 0.86, -44), dec(CH[1], 0.97, -44)] }); }
+    // LOT 454 : world's greatest stretch — de la planche, pied à côté de la main, coude vers le cou-de-pied, rotation bras vers le ciel ; un côté puis l'autre
+    { const b = EXERCICES["planche-spiderman"], P = b.cles[0];
+      const W = (t, sg, ph) => { const k = copie(P); k.t = t; if (!ph) return k;
+        const c = sg > 0 ? "G" : "D", o = sg > 0 ? "D" : "G";
+        if (ph === 4) { k.racine.p[0] = 3 * sg; k.racine.p[1] += 3; k.jambes[c] = { ik: [36 * sg, 32, -14], pole: [sg, 0.4, 0.2], pied: [80, 0, 40 * sg] }; return k; }
+        k.racine = { p: [4 * sg, 41, -6], r: [54, 0, 0] };
+        k.colonne = { lomb: { flex: ph === 2 ? 10 : 0, rot: 0 }, thorax: { flex: 0, rot: ph === 3 ? 38 * sg : 0 }, cou: { flex: -8, rot: ph === 3 ? 30 * sg : 0 } };
+        k.jambes[c] = { ik: [28 * sg, 8, 28], pole: [0.6 * sg, 1, 1], pied: [0, 10 * sg, 0] };
+        k.jambes[o] = { ik: [-10 * sg, 13, -86], pole: [0, -1, 0], pied: [110, 0, 0] };
+        k.bras[o] = { ik: [-14 * sg, 3, 40], pole: [-0.6 * sg, 0.15, -1], main: [90, 180, 0] };
+        k.bras[c] = ph === 1 ? { ik: [12 * sg, 3, 42], pole: [0.6 * sg, 0.15, -1], main: [90, 180, 0] }
+          : ph === 2 ? { ik: [14 * sg, 16, 30], pole: [0.3 * sg, 1, 0] }
+          : { ik: [26 * sg, 118, 8], pole: [sg, 0, 0] }; return k; };
+      E("world-greatest-stretch", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "World's greatest stretch", recalageDe: "world-greatest-stretch", vue: "3/4", duree: 16, reps: 3, affiche: 0.25,
+        camera: { cible: [0, 50, -10], dist: 460, el: 14 }, accessoires: [{ type: "tapis", p0: [0, 0, -30] }], muscles: { p: ["fléchisseurs de hanche", "obliques"], s: ["ischios", "fessiers", "pectoraux"] },
+        tempo: [[0, "Planche, poser le pied gauche à côté de la main gauche"], [0.1, "Descendre le coude gauche vers le cou-de-pied"], [0.18, "Ouvrir : bras gauche vers le ciel, regarder la main"], [0.38, "Revenir en planche"], [0.5, "Même chose côté droit"]],
+        cles: [W(0, 1, 0), W(0.035, 1, 4), W(0.07, 1, 1), W(0.13, 1, 2), W(0.19, 1, 1), W(0.26, 1, 3), W(0.36, 1, 3), W(0.41, 1, 1), W(0.44, 1, 4), W(0.47, 1, 0),
+               W(0.505, -1, 4), W(0.54, -1, 1), W(0.6, -1, 2), W(0.66, -1, 1), W(0.73, -1, 3), W(0.83, -1, 3), W(0.88, -1, 1), W(0.915, -1, 4), W(0.95, -1, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

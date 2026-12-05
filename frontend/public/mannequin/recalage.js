@@ -88,6 +88,7 @@ export const RECALAGE = {
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
     "triangle": {"normal":[{},{},{},{},{},{}]},
+    "world-greatest-stretch": {"normal":[{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"jambes.D":3.2}},{"ik":{"jambes.D":4.2}},{"ik":{"bras.G":1.1,"jambes.D":4.2}},{"ik":{"jambes.D":4.2}},{"dy":1,"ik":{"bras.D":1.6,"jambes.D":4.2}},{"dy":1,"ik":{"bras.D":1.6,"jambes.D":4.2}},{"ik":{"jambes.D":4.2}},{"ik":{"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"jambes.G":3.2}},{"ik":{"jambes.G":4.2}},{"ik":{"bras.D":1,"jambes.G":4.2}},{"ik":{"jambes.G":4.2}},{"dy":1,"ik":{"bras.G":1.7,"jambes.G":4.2}},{"dy":1,"ik":{"bras.G":1.7,"jambes.G":4.2}},{"ik":{"jambes.G":4.2}},{"ik":{"jambes.G":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}}]},
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
@@ -178,6 +179,7 @@ export const RECALAGE = {
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
     "triangle": {"normal":[{},{},{},{},{},{}]},
+    "world-greatest-stretch": {"normal":[{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"jambes.D":1}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"dy":0.5,"ik":{"bras.D":0.8,"jambes.D":2.3}},{"dy":0.5,"ik":{"bras.D":0.8,"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":1}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"jambes.G":1}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"dy":0.5,"ik":{"bras.G":0.9,"jambes.G":2.3}},{"dy":0.5,"ik":{"bras.G":0.9,"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":1}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}}]},
     "wty-plat-ventre": {"normal":[{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1}]}
   }
 };
