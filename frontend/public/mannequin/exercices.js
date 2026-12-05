@@ -6127,6 +6127,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 10, 0], dist: 480, el: 70 }, muscles: { p: ["obliques"], s: ["dorsaux"] },
         tempo: [[0, "Allongé sur le dos, bras au-dessus de la tête"], [0.25, "Glisser le buste et les jambes du même côté · respirer"], [0.75, "Puis de l'autre côté"]],
         cles: [P(0, 0), P(0.25, 30), P(0.45, 30), P(0.55, 0), P(0.75, -30), P(0.92, -30), P(0.99, 0)] }); }
+    // LOT 391 : ouverture des épaules assis — assis sur la chaise, mains posées derrière sur le siège, doigts vers l'arrière ; les épaules descendent et reculent, la poitrine s'ouvre
+    { const b = EXERCICES["flexion-extension-nuque"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.colonne = col(-4 * u, -12 * u, -6 * u);
+        k.bras = bras2({ ik: [17, 47, -24 - 2 * u], pole: [0.3, 0.2, -1], main: MAIN_SOL }); return k; };
+      E("ouverture-epaules-assis", { ...copie(b), nom: "Ouverture des épaules assis, mains derrière sur le siège", recalageDe: "ouverture-epaules-assis", vue: "3/4", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 85, -5], dist: 360, el: 8 }, muscles: { p: ["pectoraux", "deltoides"], s: ["biceps"] },
+        tempo: [[0, "Assis, mains derrière sur le siège"], [0.25, "Descendre et reculer les épaules, ouvrir la poitrine · respirer"], [0.85, "Relâcher"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
