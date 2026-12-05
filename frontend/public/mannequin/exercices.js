@@ -6050,6 +6050,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Debout, croiser la jambe droite derrière la gauche"], [0.25, "Pousser les hanches vers la droite · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["abducteurs-jambe-croisee"].erreur; delete EXERCICES["abducteurs-jambe-croisee"].clesFemme; }
+    // LOT 381 : étirement des abdominaux à genoux — à genoux, buste droit, mains sur les reins ; les hanches avancent et le buste se cambre en arrière
+    { const cb = EXERCICES["cambrure-debout"], kc = cb.cles.find(k => k.colonne.lomb.flex < -10) || cb.cles[2], kv = EXERCICES["chat-vache"].cles[0];
+      const P = (t, u) => ({ t, racine: { p: [0, 53.4, -2 + 6 * u], r: [0, 0, 0] }, colonne: col(-16 * u, -12 * u, -14 * u), bras: copie(kc.bras), jambes: copie(kv.jambes) });
+      E("abdos-cambre-genoux", { nom: "Étirement des abdominaux à genoux, mains sur les reins", recalageDe: "abdos-cambre-genoux", vue: "profil", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 55, -10], dist: 400, el: 6 }, ombre: [0, -10, 70, 110], accessoires: [{ type: "tapis", p0: [0, 0, -15] }],
+        muscles: { p: ["abdominaux", "flechisseurs"], s: [] },
+        tempo: [[0, "À genoux, mains sur les reins"], [0.25, "Avancer les hanches, cambrer doucement · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
