@@ -6985,6 +6985,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [...copie(ch.accessoires), { type: "machine", pieces: [{ b: [70, 3, 46], p: [0, 72.5, 46], m: "cadre" }, { b: [4, 71, 4], p: [-32, 35.5, 66], m: "cadre" }, { b: [4, 71, 4], p: [32, 35.5, 66], m: "cadre" }, { s: 3.5, p: [15, 77.5, 36], m: "cuir" }] }],
         muscles: { p: ["avant-bras"], s: [] }, tempo: [[0, "Avant-bras posé sur la balle, sur la table"], [0.1, "Appuyer avec l'autre main et faire rouler la balle du poignet vers le coude"]],
         cles: [P(0, 0), P(0.5, 10), P(0.98, 0)] }); }
+    // LOT 496 : rouleau de massage sous l'extérieur de la jambe (péroniers) — position de planche latérale sur l'avant-bras gauche (même repère que « planche-laterale »), hanche basse, l'extérieur du bas de la jambe posé sur le rouleau ; le corps glisse de la cheville au genou
+    { const P = (t, x, y) => ({ t, racine: { p: [x, y, 0], r: [0, 0, -76] }, colonne: { lomb: { lat: -6 }, thorax: {}, cou: { lat: -8 } },
+        bras: { G: { ik: [44, 4, 24], pole: [0, -1, -1], main: MAIN_SOL }, D: { ik: [20 + x, 4, 30], pole: [0, 1, 1], main: MAIN_SOL } },
+        jambes: { G: { fk: { abd: 0 }, genou: 0 }, D: { fk: { abd: 0, flex: 30 }, genou: 60 } } });
+      E("rouleau-peroniers", { nom: "Rouleau de massage sous l'extérieur de la jambe (péroniers)", recalageDe: "rouleau-peroniers", duree: 4, reps: 6, affiche: 0.3, vue: "3/4",
+        camera: { cible: [-20, 28, 0], dist: 408, el: 22 }, ombre: [-20, 0, 220, 70],
+        accessoires: [{ type: "tapis", p0: [-20, 0, 0], ry: 90 }, { type: "machine", pieces: [{ c: [6, 30], r: [90, 0, 0], p: [-66, 6, 0], m: "cuir" }] }],
+        muscles: { p: ["mollets"], s: ["obliques"] }, tempo: [[0, "Sur le côté, appui sur l'avant-bras, l'extérieur de la jambe sur le rouleau"], [0.5, "Glisser doucement de la cheville vers le genou, puis revenir"]],
+        cles: [P(0, 0, 38), P(0.5, 12, 38), P(0.98, 0, 38)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
