@@ -6291,6 +6291,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Pied avant, pied arrière tourné vers l'extérieur, mains sur les hanches"], [0.25, "Dos long, se pencher au-dessus de la jambe avant, mains au tibia · respirer"], [0.85, "Remonter"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       EXERCICES["pyramide"].clesFemme = EXERCICES["pyramide"].cles.map(k => { const c = copie(k); if (c.t === 0 || c.t === 0.97) c.racine.p[1] -= 2.2; return c; }); }
+    // LOT 414 : chaise en torsion — pieds joints, genoux pliés (chaise), buste tourné vers la droite, coude gauche à l'extérieur du genou droit, mains jointes devant la poitrine
+    { const P = (t, u) => ({ t, racine: { p: [0, 98 - 32 * u, -18 * u], r: [40 * u, 0, 0] }, colonne: { lomb: { flex: 0, rot: -12 * u }, thorax: { flex: 4 * u, rot: -48 * u }, cou: { flex: -8 * u, rot: -10 * u } },
+        bras: u ? { G: { ik: [-8, 78, 22], pole: [-0.3, -1, 0.3] }, D: { ik: [-11, 80, 22], pole: [0, 1, -0.5] } } : bras2({ fk: { flex: 0, abd: 6 }, coude: 6 }),
+        jambes: jambes2({ ik: [8, 8, 3], pole: [0.1, 0, 1], pied: PIED_PLAT(2) }) });
+      E("chaise-torsion", { nom: "Chaise en torsion", recalageDe: "chaise-torsion", vue: "3/4", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [0, 80, 0], dist: 440, el: 8 }, ombre: [0, 0, 70, 80], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["quadriceps", "obliques"], s: ["fessiers", "dorsaux"] },
+        tempo: [[0, "Debout, pieds joints"], [0.25, "S'asseoir en chaise, tourner le buste, coude à l'extérieur du genou · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
