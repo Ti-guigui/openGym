@@ -6521,6 +6521,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-balancier-bras", { vue: "face", camera: b.camera, ombre: b.ombre, accessoires: b.accessoires, nom: "Balancier des bras, assis sur une chaise", recalageDe: "chaise-balancier-bras", duree: 2.5, reps: 12, affiche: 0.1,
         muscles: { p: ["deltoides", "pectoraux"], s: ["rhomboides"] }, tempo: [[0, "Bras ouverts en haut, poitrine ouverte"], [0.1, "Balancer les bras vers le bas et les croiser devant les genoux"], [0.5, "Remonter en ouvrant"]],
         cles: [A(0, OUV), A(0.2, COTE, 0.3), A(0.4, SOUS(3), 1), A(0.6, COTE, 0.3), A(0.8, SOUS(-3), 1), A(0.97, OUV)] }); }
+    // LOT 436 : Nordic curl — à genoux, chevilles bloquées, le corps descend d'un bloc en pivotant autour des genoux, mains qui rattrapent au sol, retour
+    { const b = EXERCICES["genoux-debout"], k0 = b.cles[0];
+      const PRETS = bras2({ fk: { flex: 70, abd: 12 }, coude: 40 }), SOL = bras2({ ik: [18, 7, 82], pole: [0.3, 0, -1] }), AIR = bras2({ ik: [18, 22, 80], pole: [0.3, 0, -1] });
+      const P = (t, deg, bras) => { const k = copie(k0); k.t = t; const a = deg * Math.PI / 180; k.racine = { p: [0, 7 + 48 * Math.cos(a), 49 * Math.sin(a)], r: [deg, 0, 0] };
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: -10 * deg / 70 } }; k.bras = copie(bras); return k; };
+      E("nordic-curl", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Nordic curl (ischios, chevilles bloquées)", recalageDe: "nordic-curl", duree: 6, reps: 6, affiche: 0.45, accessoires: [{ type: "tapis", p0: [0, 0, 20] }],
+        camera: { cible: [0, 40, 30], dist: 460, el: 6 }, muscles: { p: ["ischios"], s: ["fessiers", "lombaires"] },
+        tempo: [[0, "À genoux, chevilles bloquées, corps droit des genoux à la tête"], [0.05, "Descendre lentement vers l'avant, hanches tendues, en freinant avec les ischios"], [0.6, "Se rattraper avec les mains, pousser pour remonter"]],
+        cles: [P(0, 0, PRETS), P(0.2, 25, PRETS), P(0.4, 50, PRETS), P(0.5, 60, AIR), P(0.6, 70, SOL), P(0.72, 70, SOL), P(0.8, 58, AIR), P(0.88, 40, PRETS), P(0.93, 20, PRETS), P(0.97, 0, PRETS)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
