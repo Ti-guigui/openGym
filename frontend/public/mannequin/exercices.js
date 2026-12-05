@@ -6282,6 +6282,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["quadriceps", "mollets"] },
         tempo: [[0, "Sur une jambe, cheville posée sur le genou d'appui"], [0.25, "S'asseoir en arrière, buste penché, mains jointes · tenir"], [0.85, "Remonter"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 413 : posture de la pyramide — pied gauche devant, pied droit derrière tourné vers l'extérieur, jambes tendues, dos long qui se plie au-dessus de la jambe avant, mains au tibia
+    { const P = (t, u) => ({ t, racine: { p: [0, 92 - 6 * u, -4 - 4 * u], r: [72 * u, 0, 0] }, colonne: { lomb: { flex: 8 * u, rot: 0 }, thorax: { flex: 6 * u, rot: 0 }, cou: { flex: -6 + 10 * u } },
+        bras: u ? { G: { ik: [14, 26, 36], pole: [0.3, 0, -1] }, D: { ik: [-2, 26, 36], pole: [-0.3, 0, -1] } } : bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-19, 110, 2], pole: [-1, -0.3, -1] }),
+        jambes: { G: { ik: [10, 8, 34], pole: [0.1, 0, 1], pied: PIED_PLAT(2) }, D: { ik: [-12, 8, -42], pole: [-0.1, 0, 1], pied: [0, -35, 0] } } });
+      E("pyramide", { nom: "Posture de la pyramide", recalageDe: "pyramide", vue: "profil", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [0, 70, -4], dist: 460, el: 6 }, ombre: [0, 0, 70, 120], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["ischios"], s: ["mollets", "lombaires"] },
+        tempo: [[0, "Pied avant, pied arrière tourné vers l'extérieur, mains sur les hanches"], [0.25, "Dos long, se pencher au-dessus de la jambe avant, mains au tibia · respirer"], [0.85, "Remonter"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
+      EXERCICES["pyramide"].clesFemme = EXERCICES["pyramide"].cles.map(k => { const c = copie(k); if (c.t === 0 || c.t === 0.97) c.racine.p[1] -= 2.2; return c; }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
