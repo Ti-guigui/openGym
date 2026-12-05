@@ -6936,6 +6936,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           for (const c of ["G", "D"]) { const b = n.bras[c]; if (b && b.ik) { b.ik[1] += dy; b.ik[2] += dz; } } return n; });
         E(id, { nom, recalageDe: id, vue: "3/4", camera: { cible: [0, 75, 0], dist: 420, el: 8 }, ombre: [0, 0, 80, 90], accessoires: copie(BALLON),
           duree: s.duree, reps: s.reps, affiche: s.affiche, muscles: copie(s.muscles), tempo: [[0, "Assis droit sur le swiss ball, pieds à plat"], ...s.tempo.slice(1)], cles }); } }
+    // LOT 488 : versions assis sur une chaise de mouvements debout du haut du corps (même méthode que le lot 487 : bas du corps, bassin et chaise de « chaise-developpe-epaules »)
+    { const ch = EXERCICES["chaise-developpe-epaules"], kb = ch.cles[0];
+      for (const [id, src, nom] of [["chaise-coudes-arriere", "coudes-arriere", "Serrer les omoplates, coudes vers l'arrière, assis sur une chaise"],
+        ["chaise-etirement-avant-bras", "etirement-poignet-flechisseurs", "Étirement des avant-bras assis sur une chaise"],
+        ["chaise-dos-rond", "dos-rond-bras-devant", "Dos rond bras devant (rhomboïdes), assis sur une chaise"]]) {
+        const s = EXERCICES[src], r0 = s.cles[0].racine.p, dy = kb.racine.p[1] - r0[1], dz = kb.racine.p[2] - r0[2];
+        const cles = s.cles.map(k => { const n = copie(k); n.racine = copie(kb.racine); n.jambes = copie(kb.jambes);
+          for (const c of ["G", "D"]) { const b = n.bras[c]; if (b && b.ik) { b.ik[1] += dy; b.ik[2] += dz; } } return n; });
+        E(id, { nom, recalageDe: id, vue: "3/4", camera: copie(ch.camera), ombre: copie(ch.ombre), accessoires: copie(ch.accessoires),
+          duree: s.duree, reps: s.reps, affiche: s.affiche, muscles: copie(s.muscles), tempo: [[0, "Assis droit sur la chaise, pieds à plat"], ...s.tempo.slice(1)], cles }); } }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
