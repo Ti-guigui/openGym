@@ -6072,6 +6072,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Main droite dans le bas du dos, la main gauche tient le poignet"], [0.25, "Remonter doucement la main vers les omoplates"], [0.85, "Relâcher"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["main-dans-le-dos"].erreur; delete EXERCICES["main-dans-le-dos"].clesFemme; }
+    // LOT 384 : étirement de l'épaule, serviette dans le dos — bras droit plié au-dessus de la tête (main entre les omoplates), la main gauche monte par le bas du dos à sa rencontre
+    { const b = EXERCICES["etirement-triceps"];
+      const BAS = { G: { ik: [3, 112, -16], pole: [1, -0.6, 0.1] }, D: copie(b.cles[1].bras.D) };
+      E("serviette-dans-le-dos", { ...copie(b), nom: "Étirement de l'épaule, serviette dans le dos", recalageDe: "serviette-dans-le-dos", vue: "dos", camera: { cible: [0, 120, 0], dist: 400, el: 6 },
+        muscles: { p: ["triceps", "deltoides"], s: ["pectoraux"] },
+        tempo: [[0, "Un bras plié au-dessus de la tête, l'autre derrière le dos"], [0.25, "Rapprocher les mains le long de la serviette · respirer"], [0.85, "Relâcher"]],
+        cles: b.cles.map((k, i) => { const n = copie(k); if (i === 1 || i === 2) n.bras = copie(BAS); return n; }) });
+      delete EXERCICES["serviette-dans-le-dos"].erreur; delete EXERCICES["serviette-dans-le-dos"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
