@@ -6861,6 +6861,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abdominaux"], s: ["obliques"] },
         tempo: [[0, "À plat ventre sur les avant-bras, balle sous le bas du ventre"], [0.5, "Respirer lentement en laissant le ventre s'enfoncer sur la balle, rouler un peu"]],
         cles: [P(0, -6, -16), P(0.5, -9, -15), P(0.98, -6, -16)] }); }
+    // LOT 478 : balle et rouleau de massage sous la poitrine — pose de la balle sous le ventre (lot 477, mêmes clés et recalage), l'objet avancé sous le haut de la poitrine
+    { const b = EXERCICES["balle-ventre"], Z = -27;
+      const base = { ...copie(b), recalageDe: "balle-ventre", muscles: { p: ["pectoraux"], s: ["deltoides"] } };
+      E("balle-poitrine", { ...base, nom: "Balle de massage sous la poitrine",
+        accessoires: [{ type: "tapis", p0: [0, 0, -40] }, { type: "machine", pieces: [{ s: 10, p: [4, 10, Z], m: "cuir" }] }],
+        tempo: [[0, "À plat ventre sur les avant-bras, balle sous le haut de la poitrine"], [0.5, "Laisser le poids appuyer, rouler doucement de haut en bas"]] });
+      E("rouleau-poitrine", { ...base, nom: "Rouleau de massage sous la poitrine",
+        accessoires: [{ type: "tapis", p0: [0, 0, -40] }, { type: "machine", pieces: [{ c: [7, 24], r: [0, 0, 90], p: [0, 7, Z - 2], m: "cuir" }] }],
+        tempo: [[0, "À plat ventre sur les avant-bras, rouleau sous la poitrine"], [0.5, "Rouler doucement de la poitrine vers l'avant des épaules, puis revenir"]] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
