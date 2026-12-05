@@ -6703,6 +6703,29 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 25, 25], dist: 420, el: 14 }, accessoires: [{ type: "tapis", p0: [0, 0, 20], ry: 90 }], muscles: { p: ["adducteurs", "ischios"], s: ["lombaires"] },
         tempo: [[0, "Assis, jambes tendues très écartées, dos droit"], [0.15, "Avancer les mains au sol et pencher le buste vers l'avant · respirer"], [0.8, "Revenir assis droit"]],
         cles: [V(0, 0), V(0.12, 0.5), V(0.25, 1), V(0.75, 1), V(0.87, 0.5), V(0.97, 0)] }); }
+    // LOT 452 : salutation au soleil A et demi-salutation — enchaînement de poses existantes ; les mains restent au même endroit, les poses au sol sont décalées vers l'arrière (pas en arrière)
+    { const X = n => EXERCICES[n].cles;
+      const dec = (k, t, dz) => { const c = copie(k); c.t = t; c.racine.p[2] += dz;
+        for (const m of [c.bras.G, c.bras.D, c.jambes.G, c.jambes.D]) if (m.ik) m.ik[2] += dz; return c; };
+      const F = X("flexion-avant-debout"), DEBOUT = F[0], PLIE = F[4], MI = F[3];
+      const HAUT = t => { const c = copie(DEBOUT); c.t = t; c.bras = bras2({ fk: { flex: 172, abd: 10 }, coude: 4 }); c.colonne = { lomb: { flex: -6, rot: 0 }, thorax: { flex: -6, rot: 0 }, cou: { flex: -10 } }; return c; };
+      const DOS_PLAT = t => { const c = copie(MI); c.t = t; c.racine.r[0] = 62; c.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: -4, rot: 0 }, cou: { flex: -14 } };
+        c.bras = bras2({ ik: [14, 42, 22], pole: [1, 0, -0.5] }); return c; };
+      const PLANCHE = X("chaturanga"), COBRA = X("cobra"), CHIEN = X("chien-tete-en-bas");
+      const DESCEND = (t0, t1, haut) => [1, 2, 3].map((i, n) => { const c = dec(F[i], t0 + (t1 - t0) * (n + 1) / 4, 0); if (haut && n === 0) c.bras = bras2({ fk: { flex: 120, abd: 10 }, coude: 4 }); return c; });
+      const MONTE = (t0, t1) => [6, 7, 8].map((i, n) => { const c = dec(F[i], t0 + (t1 - t0) * (n + 1) / 4, 0); if (n === 2) c.bras = bras2({ fk: { flex: 120, abd: 10 }, coude: 4 }); return c; });
+      const ROULE = t => { const c = dec(PLANCHE[2], t, -16); c.racine.p[1] -= 4; for (const m of [c.jambes.G, c.jambes.D]) { m.ik[1] = 9; m.pied = [160, 0, 0]; } return c; };
+      const BAS = c => { c.racine.p[1] -= 2.5; return c; };
+      const SAUT = t => { const c = dec(PLANCHE[0], t, -16); c.racine.p[2] += 20; c.racine.p[1] += 4; for (const m of [c.jambes.G, c.jambes.D]) { m.ik[1] = 24; m.ik[2] = -55; m.pied = [60, 0, 0]; } return c; };
+      const base = { vue: "profil", camera: { cible: [0, 60, -30], dist: 560, el: 8 }, accessoires: [{ type: "tapis", p0: [0, 0, -40] }], muscles: { p: ["ischios", "pectoraux"], s: ["deltoides", "lombaires", "abdominaux"] } };
+      E("salutation-soleil-a", { ...base, nom: "Salutation au soleil A", recalageDe: "salutation-soleil-a", duree: 26, reps: 2, affiche: 0.55,
+        tempo: [[0, "Debout, inspirer : bras vers le ciel"], [0.1, "Expirer : flexion avant, mains au sol"], [0.2, "Inspirer : dos plat"], [0.26, "Expirer : pas en arrière, planche, descendre en chaturanga"], [0.42, "Inspirer : cobra"], [0.5, "Expirer : chien tête en bas · 5 respirations"], [0.72, "Avancer les pieds vers les mains, flexion avant"], [0.84, "Inspirer : remonter bras au ciel, puis bras le long du corps"]],
+        cles: [dec(DEBOUT, 0, 0), HAUT(0.05), ...DESCEND(0.05, 0.12, true), dec(PLIE, 0.12, 0), DOS_PLAT(0.19), dec(PLIE, 0.24, 0), SAUT(0.27), dec(PLANCHE[0], 0.3, -16), dec(PLANCHE[2], 0.37, -16), ROULE(0.405), dec(COBRA[1], 0.44, -14),
+               dec(CHIEN[0], 0.5, -44), BAS(dec(CHIEN[1], 0.54, -44)), BAS(dec(CHIEN[2], 0.68, -44)), dec(PLIE, 0.76, 0), DOS_PLAT(0.8), dec(PLIE, 0.84, 0), ...MONTE(0.84, 0.91), HAUT(0.91), dec(DEBOUT, 0.97, 0)] });
+      E("demi-salutation-soleil", { ...base, nom: "Demi-salutation au soleil", recalageDe: "demi-salutation-soleil", duree: 14, reps: 3, affiche: 0.4, camera: { cible: [0, 80, 0], dist: 480, el: 6 }, accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        tempo: [[0, "Inspirer : bras vers le ciel"], [0.15, "Expirer : flexion avant"], [0.35, "Inspirer : dos plat, mains sur les tibias"], [0.5, "Expirer : flexion avant"], [0.7, "Inspirer : remonter bras au ciel, puis bras le long du corps"]],
+        cles: [dec(DEBOUT, 0, 0), HAUT(0.12), ...DESCEND(0.12, 0.28, true), dec(PLIE, 0.28, 0), DOS_PLAT(0.4), dec(PLIE, 0.55, 0), ...MONTE(0.55, 0.8), HAUT(0.8), dec(DEBOUT, 0.97, 0)] });
+      EXERCICES["demi-salutation-soleil"].clesFemme = EXERCICES["demi-salutation-soleil"].cles.map(k => { const c = copie(k); if (k.t > 0.39 && k.t < 0.41) c.racine.p[1] -= 1.8; return c; }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
