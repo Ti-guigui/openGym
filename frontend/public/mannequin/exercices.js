@@ -6024,6 +6024,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("torsion-assise-genoux-cote", { nom: "Torsion assise, genoux sur le côté", vue: "face", recalageDe: "torsion-assise-genoux-cote", camera: { cible: [0, 30, 15], dist: 380, el: 16 },
         ombre: [0, 15, 70, 120], accessoires: [{ type: "tapis", p0: [0, 0, 15] }],
         muscles: { p: ["fessiers", "obliques"], s: ["lombaires"] }, ...tenue(P(0), P(1)) }); }
+    // LOT 377 : assis en tailleur — chaque pied sous le genou opposé ; tenue dos long (lotus, tailleur) ou mains qui avancent au sol, buste penché depuis les hanches
+    { const JT = { G: { ik: [-13, 6, 20], pole: [1, 0.25, 0.2], pied: [0, 0, 60] }, D: { ik: [13, 6, 27], pole: [-1, 0.25, 0.2], pied: [0, 0, -60] } };
+      const P = u => ({ racine: { p: [0, 12, 0], r: [-4 + 34 * u, 0, 0] }, colonne: col(-2 + 12 * u, 12 * u, 8 * u), jambes: copie(JT),
+        bras: u ? bras2({ ik: [15, 4, 32 + 36 * u], pole: [1, 0.3, 0], main: MAIN_SOL }) : bras2({ ik: [17, 16, 28], pole: [1, -0.3, 0], ...PRISE }) });
+      const base = { vue: "face", camera: { cible: [0, 30, 20], dist: 380, el: 16 }, ombre: [0, 15, 90, 100], accessoires: [{ type: "tapis", p0: [0, 0, 20] }] };
+      E("tailleur-penche-avant", { nom: "Assis en tailleur, penché en avant", recalageDe: "tailleur-penche-avant", ...base, vue: "3/4",
+        muscles: { p: ["lombaires", "fessiers"], s: ["dorsaux"] }, ...tenue(P(0), P(1)) });
+      E("assis-tailleur", { nom: "Assis en tailleur, dos long", recalageDe: "assis-tailleur", ...base,
+        muscles: { p: ["lombaires"], s: ["adducteurs"] }, ...tenue(P(0), { ...P(0), colonne: col(-6, -4, 0) }) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
