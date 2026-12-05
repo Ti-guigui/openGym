@@ -6851,6 +6851,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 60, 10], dist: 420, el: 8 }, ombre: [0, 0, 70, 70], accessoires: [{ type: "machine", pieces: [{ s: 4, p: [12, 4, 6], m: "cuir" }] }],
         muscles: { p: ["mollets"], s: [] }, tempo: [[0, "Debout, balle sous la voûte du pied"], [0.1, "Rouler le pied d'avant en arrière en appuyant doucement"], [0.5, "Revenir"]],
         cles: [P(0, -6), P(0.5, 6), P(0.98, -6)] }); }
+    // LOT 477 : balle de massage sous le ventre — à plat ventre sur les avant-bras (géométrie du rouleau sous les quadriceps, lot 325), la balle sous le bas du ventre, le corps roule doucement
+    { const ZR = -40, mainsZ = appui(33, 23, 43, 28, ZR).zs + 23;
+      const P = (t, L, fl) => { const a = appui(33, 23, 43, L, ZR);
+        return { t, racine: { p: [0, a.y, a.z], r: [a.pitch, 0, 0] }, colonne: col(0, 0, -10),
+          bras: bras2({ ik: [15, 4, a.zs + 23], pole: [0.1, -1, -0.4], main: MAIN_SOL }), jambes: { G: { fk: { flex: fl, abd: 4 }, genou: 0, cheville: 35 }, D: { fk: { flex: fl, abd: 4 }, genou: 0, cheville: 35 } } }; };
+      E("balle-ventre", { nom: "Balle de massage sous le ventre", duree: 4, reps: 6, affiche: 0.5, vue: "profil", recalageDe: "balle-ventre",
+        camera: { cible: [0, 25, -50], dist: 400, el: 10 }, ombre: [0, 0, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, -40] }, { type: "machine", pieces: [{ s: 8, p: [0, 8, ZR], m: "cuir" }] }],
+        muscles: { p: ["abdominaux"], s: ["obliques"] },
+        tempo: [[0, "À plat ventre sur les avant-bras, balle sous le bas du ventre"], [0.5, "Respirer lentement en laissant le ventre s'enfoncer sur la balle, rouler un peu"]],
+        cles: [P(0, -6, -16), P(0.5, -9, -15), P(0.98, -6, -16)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
