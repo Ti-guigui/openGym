@@ -6355,6 +6355,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 70, 0], dist: 480, el: 8 }, ombre: [0, 0, 70, 130], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["quadriceps", "pectoraux"], s: ["deltoides", "fessiers"] },
         tempo: [[0, "Fente, mains jointes dans le dos"], [0.25, "Plonger le buste à l'intérieur du genou avant, bras vers le plafond · respirer"], [0.85, "Se redresser"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 422 : tête de vache — assis, genoux superposés devant, pieds de chaque côté des hanches ; bras droit levé et plié derrière la tête, bras gauche derrière le dos, les mains se rejoignent entre les omoplates
+    { const b = EXERCICES["assis-tailleur"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine.r = [-2, 0, 0];
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: -4 * u, rot: 0 }, cou: { flex: 6 * u } };
+        k.jambes = { G: { ik: [-22, 7, 2], pole: [-0.2, 0.6, 1], pied: [0, 0, 70] }, D: { ik: [22, 7, -2], pole: [0.2, 0.3, 1], pied: [0, 0, -70] } };
+        if (u) k.bras = { D: { fk: { flex: 170, abd: 10 }, coude: 160 }, G: { fk: { flex: -35, abd: 6, rot: -85 }, coude: 130 } }; return k; };
+      E("tete-de-vache", { ...copie(b), clesFemme: undefined, nom: "Tête de vache (épaules et hanches)", recalageDe: "tete-de-vache", duree: 10, reps: 2, affiche: 0.5, vue: "dos",
+        camera: { cible: [0, 45, 0], dist: 400, el: 12 }, muscles: { p: ["triceps", "fessiers"], s: ["deltoides", "rotateurs de hanche"] },
+        tempo: [[0, "Assis, genoux superposés"], [0.25, "Un bras au-dessus de l'épaule, l'autre dans le dos, rejoindre les mains · respirer"], [0.85, "Relâcher"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
