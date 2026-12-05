@@ -6457,6 +6457,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-mains-jointes", { ...base, vue: "face", nom: "Mains jointes pressées devant la poitrine, assis sur une chaise", recalageDe: "chaise-mains-jointes", duree: 4, reps: 8, affiche: 0.3,
         muscles: { p: ["pectoraux"], s: ["deltoides"] }, tempo: [[0, "Paumes jointes devant la poitrine, coudes écartés"], [0.15, "Presser fort les paumes l'une contre l'autre · 2 s"], [0.65, "Relâcher"]],
         cles: [A(0, CUISSES), A(0.15, PRI(0)), A(0.3, PRI(-1)), A(0.6, PRI(-1)), A(0.7, PRI(0)), A(0.97, CUISSES)] }); }
+    // LOT 430 : sur la chaise (base du lot 426) — enroulement vers l'avant, nageur (bras alternés), croisement des bras devant
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const A = (t, bras, f = 0) => { const k = copie(k0); k.t = t; k.bras = copie(bras); k.colonne = { lomb: { flex: 35 * f, rot: 0 }, thorax: { flex: 30 * f, rot: 0 }, cou: { flex: 25 * f } }; return k; };
+      const base = { vue: "3/4", camera: b.camera, ombre: b.ombre, accessoires: b.accessoires };
+      const CUISSES = bras2({ ik: [12, 80, 22], pole: [1, -0.3, 0] }), GENOUX = bras2({ ik: [12, 56, 36], pole: [1, -0.3, 0] }), TIBIAS = bras2({ ik: [13, 32, 40], pole: [1, -0.3, 0] });
+      E("chaise-enroulement", { ...base, vue: "profil", nom: "Enroulement vers l'avant, assis sur une chaise", recalageDe: "chaise-enroulement", duree: 6, reps: 6, affiche: 0.45,
+        muscles: { p: ["lombaires"], s: ["abdominaux", "ischios"] }, tempo: [[0, "Assis droit, mains sur les cuisses"], [0.1, "Enrouler le dos vers l'avant, vertèbre après vertèbre, mains vers les tibias"], [0.55, "Dérouler pour revenir droit"]],
+        cles: [A(0, CUISSES), A(0.2, GENOUX, 0.5), A(0.4, TIBIAS, 1), A(0.55, TIBIAS, 1), A(0.75, GENOUX, 0.5), A(0.95, CUISSES)] });
+      const HAUT = { fk: { flex: 168, abd: 10 }, coude: 6 }, AVANT = { fk: { flex: 80, abd: 10 }, coude: 6 };
+      E("chaise-nageur", { ...base, nom: "Nageur assis sur une chaise (bras alternés)", recalageDe: "chaise-nageur", duree: 2, reps: 15, affiche: 0.25,
+        muscles: { p: ["deltoides"], s: ["trapezes", "dorsaux"] }, tempo: [[0, "Assis droit, bras tendus devant"], [0.1, "Un bras monte pendant que l'autre descend, comme en nageant"], [0.5, "Inverser"]],
+        cles: [A(0, { G: AVANT, D: AVANT }), A(0.25, { G: HAUT, D: AVANT }), A(0.5, { G: AVANT, D: AVANT }), A(0.75, { G: AVANT, D: HAUT }), A(0.97, { G: AVANT, D: AVANT })] });
+      const OUV = { G: { ik: [56, 104, 12], pole: [0, -1, 0] }, D: { ik: [-56, 104, 12], pole: [0, -1, 0] } };
+      const X = h => ({ G: { ik: [-14, 104 + h, 40], pole: [0, -1, 0] }, D: { ik: [14, 104 - h, 40], pole: [0, -1, 0] } });
+      E("chaise-croisement-bras", { ...base, vue: "face", nom: "Croisement des bras devant, assis sur une chaise", recalageDe: "chaise-croisement-bras", duree: 2.5, reps: 12, affiche: 0.25,
+        muscles: { p: ["pectoraux"], s: ["deltoides", "rhomboides"] }, tempo: [[0, "Bras tendus ouverts sur les côtés"], [0.1, "Croiser les bras devant la poitrine, un dessus un dessous"], [0.5, "Rouvrir et croiser dans l'autre sens"]],
+        cles: [A(0, OUV), A(0.25, X(5)), A(0.5, OUV), A(0.75, X(-5)), A(0.97, OUV)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
