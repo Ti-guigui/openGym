@@ -7008,6 +7008,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ c: [7.5, 90], r: [90, 0, 0], p: [0, 7.5, -38], m: "cuir" }] }],
         muscles: { p: ["pectoraux"], s: ["deltoides"] }, tempo: [[0, "Allongé sur le rouleau dans la longueur du dos, genoux fléchis"], [0.2, "Ouvrir les bras, paumes vers le haut, les laisser descendre vers le sol · respirer"], [0.8, "Revenir doucement"]],
         cles: [P(0, 30), P(0.25, 75), P(0.75, 75), P(0.98, 30)] }); }
+    // LOT 498 : serrer un ballon entre les genoux, allongé sur le dos genoux fléchis (adducteurs, isométrique) — base savasana + jambes du lot 463, pieds rapprochés
+    { const s0 = EXERCICES["savasana"].cles[0];
+      const P = (t, x, p) => { const k = copie(s0); k.t = t; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 6 } };
+        k.jambes = { G: { ik: [x, 8, 44], pole: [p, 1, 0], pied: [0, 0, 0] }, D: { ik: [-x, 8, 44], pole: [-p, 1, 0], pied: [0, 0, 0] } };
+        k.bras = bras2({ fk: { flex: -4, abd: 14, rot: 0 }, coude: 6, poignet: 0 }); return k; };
+      E("ballon-genoux-allonge", { nom: "Serrer un ballon entre les genoux, allongé", recalageDe: "ballon-genoux-allonge", duree: 5, reps: 8, affiche: 0.4, vue: "3/4",
+        camera: { cible: [0, 20, 10], dist: 360, el: 26 }, ombre: [0, 0, 70, 200],
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ s: 9, p: [0, 40, 26], m: "cuir" }] }],
+        muscles: { p: ["adducteurs"], s: ["abdominaux"] }, tempo: [[0, "Sur le dos, genoux fléchis, ballon entre les genoux"], [0.2, "Serrer le ballon · tenir"], [0.8, "Relâcher"]],
+        cles: [P(0, 17, 0.35), P(0.2, 15, 0.25), P(0.8, 15, 0.25), P(0.98, 17, 0.35)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
