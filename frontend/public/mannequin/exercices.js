@@ -5989,6 +5989,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         E(id, { ...copie(b), nom, recalageDe: id, vue: "profil", camera: { cible: [0, 62, 24], dist: 400, el: 8 }, duree: 8, reps: 3, affiche: 0.45, muscles,
           tempo: [[0, "Assis au bord de la chaise"], [0.2, mot], [0.8, "Remonter doucement"]],
           cles: [P(0, 0, tendue), P(0.2, 0.5, tendue), P(0.35, 1, tendue), P(0.8, 1, tendue), P(0.95, 0, tendue)] }); }
+    // LOT 373 : étirement des ischios à genou — genou arrière au sol, bassin au-dessus du genou, jambe avant tendue talon au sol, on penche le buste dos plat vers la jambe
+    { const b = EXERCICES["etirement-flechisseurs"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 60, -46], r: [4 + 32 * u, 0, 0] }; k.colonne = col(2 + 6 * u, 4 * u, 6 * u);
+        k.jambes.G = { ik: [13, 7, 30], pole: [0.2, 1, 0.3], pied: PIED_PLAT(10) };
+        k.bras = u === 0 ? bras2({ ik: [19, 66, -44], pole: [1, 0, -0.6] }) : bras2({ ik: [12 - 4 * u, 42 - 12 * u, -12 + 26 * u], pole: [0.6, -0.2, -1] }); return k; };
+      E("ischios-genou-sol", { ...copie(b), nom: "Étirement des ischio-jambiers, un genou au sol", recalageDe: "ischios-genou-sol", affiche: 0.5, erreur: undefined,
+        camera: { cible: [0, 50, -10], dist: 420, el: 6 }, muscles: { p: ["ischios"], s: ["mollets", "lombaires"] },
+        tempo: [[0, "Un genou au sol, jambe avant tendue, talon au sol"], [0.3, "Pencher le buste en avant, dos plat · respirer"], [0.85, "Remonter doucement"]],
+        cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] });
+      delete EXERCICES["ischios-genou-sol"].erreur; delete EXERCICES["ischios-genou-sol"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
