@@ -6099,6 +6099,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Debout, jambe droite tendue posée sur le banc"], [0.25, "Glisser le poids vers le banc, buste droit"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["adducteurs-pied-banc"].erreur; delete EXERCICES["adducteurs-pied-banc"].clesFemme; }
+    // LOT 387 : étirement du tibia debout — le dessus du pied droit posé au sol derrière (orteils repliés), on plie un peu la jambe d'appui pour appuyer la cheville vers le sol
+    { const b = EXERCICES["flexion-laterale-bras-le-long"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 99 - 3 * u, 0], r: [0, 0, 0] }; k.colonne = col(0, 0, 0);
+        k.jambes = { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: u ? { ik: [-12, 6, -30], pole: [0, 0, 1], pied: [-60, 0, 0] } : copie(k0.jambes.D) };
+        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }); return k; };
+      E("tibia-debout", { ...copie(b), nom: "Étirement du tibia debout, dessus du pied au sol", recalageDe: "tibia-debout", erreur: undefined, accessoires: [],
+        duree: 8, reps: 3, affiche: 0.5, vue: "profil", camera: { cible: [0, 70, -10], dist: 460, el: 6 }, muscles: { p: ["tibial"], s: ["quadriceps"] },
+        tempo: [[0, "Debout, mains sur les hanches"], [0.25, "Poser le dessus du pied derrière, appuyer doucement · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
+      delete EXERCICES["tibia-debout"].erreur; delete EXERCICES["tibia-debout"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
