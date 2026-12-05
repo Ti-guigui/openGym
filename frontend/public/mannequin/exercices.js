@@ -6946,6 +6946,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           for (const c of ["G", "D"]) { const b = n.bras[c]; if (b && b.ik) { b.ik[1] += dy; b.ik[2] += dz; } } return n; });
         E(id, { nom, recalageDe: id, vue: "3/4", camera: copie(ch.camera), ombre: copie(ch.ombre), accessoires: copie(ch.accessoires),
           duree: s.duree, reps: s.reps, affiche: s.affiche, muscles: copie(s.muscles), tempo: [[0, "Assis droit sur la chaise, pieds à plat"], ...s.tempo.slice(1)], cles }); } }
+    // LOT 491 : curl biceps allongé avec une serviette autour des pieds — sur le dos (base savasana), jambes levées qui résistent ; les coudes restent au sol le long du corps, les mains montent vers les épaules et les genoux suivent vers la poitrine
+    { const s0 = EXERCICES["savasana"].cles[0];
+      const P = (t, c, h, g) => { const k = copie(s0); k.t = t; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 10 } };
+        k.bras = bras2({ fk: { flex: 8, abd: 10, rot: 0 }, coude: c, poignet: 0, doigts: 80, phal: 80, pouce: 60 });
+        k.jambes = jambes2({ fk: { flex: h, abd: 4, rot: 0 }, genou: g, cheville: 0 }); return k; };
+      E("curl-serviette-allonge", { nom: "Curl biceps allongé, serviette autour des pieds", recalageDe: "curl-serviette-allonge", duree: 3, reps: 10, affiche: 0.5, vue: "profil",
+        camera: { cible: [0, 25, 0], dist: 380, el: 14 }, ombre: [0, 0, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["biceps"], s: ["avant-bras", "abdominaux"] },
+        tempo: [[0, "Sur le dos, serviette autour des pieds, jambes levées qui résistent"], [0.1, "Plier les coudes : tirer la serviette vers la poitrine"], [0.55, "Redescendre lentement"]],
+        cles: [P(0, 20, 45, 50), P(0.45, 125, 75, 95), P(0.55, 125, 75, 95), P(0.98, 20, 45, 50)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

@@ -153,6 +153,7 @@ export const RECALAGE = {
     "clean-kettlebells": {"normal":[{},{},{},{},{},{},{}]},
     "clean-un-bras": {"normal":[{},{},{},{},{},{},{}]},
     "coude-genou-assis": {"normal":[{},{},{},{},{}]},
+    "curl-serviette-allonge": {"normal":[{"dy":1.8},{"dy":0.8},{"dy":0.8},{"dy":1.8}]},
     "demi-lune": {"normal":[{"dy":2.8},{},{},{},{},{},{},{"dy":2.8}]},
     "demi-salutation-soleil": {"normal":[{},{},{},{},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{},{},{},{}]},
     "descente-box": {"normal":[{},{},{},{},{},{},{},{},{}]},
