@@ -6135,6 +6135,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 85, -5], dist: 360, el: 8 }, muscles: { p: ["pectoraux", "deltoides"], s: ["biceps"] },
         tempo: [[0, "Assis, mains derrière sur le siège"], [0.25, "Descendre et reculer les épaules, ouvrir la poitrine · respirer"], [0.85, "Relâcher"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 392 : jambes au mur — allongé sur le dos, fesses près du mur, jambes tendues à la verticale contre le mur ; elles s'écartent lentement sur les côtés
+    { const b = EXERCICES["flexion-nuque-allonge"], k0 = b.cles[0];
+      const MUR = { type: "machine", pieces: [{ b: [160, 130, 4], p: [0, 65, 16], m: "cadre" }] };
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.bras = bras2({ fk: { flex: 0, abd: 75 }, coude: 4 });
+        k.jambes = { G: { fk: { flex: 88, abd: 4 + 36 * u }, genou: 2, cheville: 10 }, D: { fk: { flex: 88, abd: 4 + 36 * u }, genou: 2, cheville: 10 } }; return k; };
+      E("jambes-au-mur", { ...copie(b), nom: "Jambes au mur, écartées sur les côtés", recalageDe: "jambes-au-mur", vue: "profil", duree: 10, reps: 2, affiche: 0.5, accessoires: [{ type: "tapis", p0: [0, 0, -40] }, MUR],
+        camera: { cible: [0, 40, 0], dist: 440, el: 14 }, muscles: { p: ["adducteurs"], s: ["ischios"] },
+        tempo: [[0, "Allongé, jambes tendues contre le mur"], [0.3, "Laisser les jambes s'écarter doucement · respirer"], [0.85, "Les ramener"]],
+        cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
