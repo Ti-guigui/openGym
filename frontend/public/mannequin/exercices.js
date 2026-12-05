@@ -5999,6 +5999,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Un genou au sol, jambe avant tendue, talon au sol"], [0.3, "Pencher le buste en avant, dos plat · respirer"], [0.85, "Remonter doucement"]],
         cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["ischios-genou-sol"].erreur; delete EXERCICES["ischios-genou-sol"].clesFemme; }
+    // LOT 374 : rotation du dos à quatre pattes — main droite derrière la tête, le coude descend vers le poignet gauche puis s'ouvre vers le plafond (thorax : rot), regard qui suit
+    { const b = EXERCICES["chat-vache"], k0 = b.cles[0];
+      const P = (t, r) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 55 - Math.min(1, Math.abs(r) / 25) * 2.5, 0], r: [90, 0, 0] };
+        k.colonne = { lomb: { flex: 0, lat: 0, rot: r * 0.25 }, thorax: { flex: 0, lat: 0, rot: r * 0.75 }, cou: { flex: 0, lat: 0, rot: r * 0.4 } };
+        k.bras = { G: copie(k0.bras.G), D: { fk: { flex: -55, abd: 85, rot: 85 }, coude: 160, doigts: 30 } }; return k; };
+      E("rotation-dos-quatre-pattes", { ...copie(b), nom: "Rotation du dos à quatre pattes, main derrière la tête", recalageDe: "rotation-dos-quatre-pattes", vue: "3/4", duree: 5, reps: 8, affiche: 0.6,
+        camera: { cible: [0, 50, 10], dist: 380, el: 14 }, muscles: { p: ["obliques"], s: ["dorsaux", "trapezes"] },
+        tempo: [[0, "À quatre pattes, une main derrière la tête"], [0.25, "Descendre le coude vers le poignet opposé"], [0.6, "Ouvrir le coude vers le plafond, regard qui suit"]],
+        cles: [P(0, 0), P(0.25, 25), P(0.6, -50), P(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
