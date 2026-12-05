@@ -6118,6 +6118,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Accroupi, mains au sol devant"], [0.25, "Reculer un pied, talon vers le sol · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["mollet-accroupi"].erreur; delete EXERCICES["mollet-accroupi"].clesFemme; }
+    // LOT 390 : étirement en banane allongé — sur le dos, bras tendus au-dessus de la tête ; le haut du corps et les jambes glissent du même côté (le corps fait un arc), puis de l'autre
+    { const b = EXERCICES["flexion-nuque-allonge"], k0 = b.cles[0];
+      const P = (t, l) => { const k = copie(k0); k.t = t; k.colonne = { lomb: { flex: 0, lat: l * 0.55, rot: 0 }, thorax: { flex: 0, lat: l * 0.45, rot: 0 }, cou: { flex: 0, lat: l * 0.2 } };
+        k.bras = { G: { fk: { flex: 170, abd: 8 - l * 0.4 }, coude: 6 }, D: { fk: { flex: 170, abd: 8 + l * 0.4 }, coude: 6 } };
+        k.jambes = { G: { fk: { flex: 0, abd: 4 + l * 0.6 }, genou: 2, cheville: 30 }, D: { fk: { flex: 0, abd: 4 - l * 0.6 }, genou: 2, cheville: 30 } }; return k; };
+      E("banane-allonge", { ...copie(b), nom: "Étirement en banane, allongé sur le dos", recalageDe: "banane-allonge", vue: "face", duree: 10, reps: 2, affiche: 0.25,
+        camera: { cible: [0, 10, 0], dist: 480, el: 70 }, muscles: { p: ["obliques"], s: ["dorsaux"] },
+        tempo: [[0, "Allongé sur le dos, bras au-dessus de la tête"], [0.25, "Glisser le buste et les jambes du même côté · respirer"], [0.75, "Puis de l'autre côté"]],
+        cles: [P(0, 0), P(0.25, 30), P(0.45, 30), P(0.55, 0), P(0.75, -30), P(0.92, -30), P(0.99, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
