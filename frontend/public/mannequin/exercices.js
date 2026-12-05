@@ -3002,7 +3002,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
 { // La colonne s'incline sur le côté (vers la main gauche chargée) ; le bassin reste droit, la main gauche glisse le long de la cuisse
   const LAT = (a, cou = 0) => ({ lomb: { flex: 0, lat: a * 0.55 }, thorax: { flex: 0, lat: a * 0.45 }, cou: { flex: cou, lat: -a * 0.2 } });   // lat positif : vers la gauche (côté chargé)
   const G = bras2({ fk: { flex: 4, abd: 22 }, coude: 6, prono: -85, ...PRISE }).G;   // la charge reste à côté de la cuisse
-  const NUQUE = bras2({ fk: { flex: -55, abd: 85, rot: 85 }, coude: 160, doigts: 30 }), HANCHES = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] });
+  const NUQUE = bras2({ fk: { flex: -55, abd: 85, rot: 85 }, coude: 160, doigts: 30 }), HANCHES = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-20, 100, 2], pole: [-1, -0.3, -1] });
   const ex = (id, nom, acc, brasG, brasD, extra = {}) => { const P = (t, a) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: LAT(a), jambes: DEBOUT,
       bras: { G: copie(brasG), D: copie(brasD) } });
     E(id, { nom, duree: 3, reps: 12, affiche: 0.4, vue: "face", recalageDe: id,
@@ -6044,7 +6044,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [-7 * u, 99 - 1.5 * u, 0], r: [0, 0, 0] };
         k.colonne = { lomb: { flex: 0, lat: 12 * u }, thorax: { flex: 0, lat: 8 * u }, cou: { flex: 0, lat: -4 * u } };
         k.jambes = { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: { ik: [-12 + 30 * u, 8, 3 - 16 * u], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) } };
-        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }); for (const c of ['G', 'D']) k.bras[c].ik[0] -= 7 * u; return k; };   // mains sur les hanches
+        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-20, 100, 2], pole: [-1, -0.3, -1] }); for (const c of ['G', 'D']) k.bras[c].ik[0] -= 7 * u; return k; };   // mains sur les hanches
       E("abducteurs-jambe-croisee", { ...copie(b), nom: "Étirement des abducteurs debout, jambe croisée derrière", recalageDe: "abducteurs-jambe-croisee", erreur: undefined,
         accessoires: [], duree: 8, reps: 3, affiche: 0.5, vue: "face", camera: { cible: [0, 92, 0], dist: 500, el: 6 }, muscles: { p: ["abducteurs", "fessiers"], s: [] },
         tempo: [[0, "Debout, croiser la jambe droite derrière la gauche"], [0.25, "Pousser les hanches vers la droite · respirer"], [0.85, "Revenir"]],
@@ -6103,7 +6103,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const b = EXERCICES["flexion-laterale-bras-le-long"], k0 = b.cles[0];
       const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 99 - 3 * u, 0], r: [0, 0, 0] }; k.colonne = col(0, 0, 0);
         k.jambes = { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: u ? { ik: [-12, 6, -30], pole: [0, 0, 1], pied: [-60, 0, 0] } : copie(k0.jambes.D) };
-        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }); return k; };
+        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-20, 100, 2], pole: [-1, -0.3, -1] }); return k; };
       E("tibia-debout", { ...copie(b), nom: "Étirement du tibia debout, dessus du pied au sol", recalageDe: "tibia-debout", erreur: undefined, accessoires: [],
         duree: 8, reps: 3, affiche: 0.5, vue: "profil", camera: { cible: [0, 70, -10], dist: 460, el: 6 }, muscles: { p: ["tibial"], s: ["quadriceps"] },
         tempo: [[0, "Debout, mains sur les hanches"], [0.25, "Poser le dessus du pied derrière, appuyer doucement · respirer"], [0.85, "Revenir"]],
@@ -6170,7 +6170,8 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Pieds très écartés, pied avant tourné vers l'extérieur"], [0.25, "Plier le genou avant, bras à l'horizontale, regard vers la main avant · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 399 : équilibre sur une jambe — debout sur la jambe gauche, mains sur les hanches ; tenue (pied droit levé, genou fléchi) ou étoile (le pied droit touche devant, sur le côté, derrière)
-    { const P = (t, d) => ({ t, racine: { p: [d ? 4 : 0, 98, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }),
+    { const MH = x => { const m = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }); m.G.ik[0] = 22 + x; m.D.ik = [-20 + x, 100, 2]; m.D.pole = [-1, -0.3, -1]; return m; };   // mains sur les hanches, qui suivent le bassin
+      const P = (t, d) => ({ t, racine: { p: [d ? 4 : 0, 98, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: MH(d ? 4 : 0),
         jambes: { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: d || { ik: [-12, 8, 3], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) } } });
       const LEVE = { fk: { flex: 28, abd: 2 }, genou: 70, cheville: 10 };
       const TAP = (x, z) => ({ ik: [x, 9, z], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) });
