@@ -6206,6 +6206,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 95, 0], dist: 440, el: 6 }, ombre: [0, 0, 70, 70], muscles: { p: [], s: ["abdominaux", "fessiers"] },
         tempo: [[0, "Debout, pieds joints, bras le long du corps"], [0.1, "Inspirer en grandissant le dos"], [0.55, "Expirer, épaules basses"]],
         cles: [M(0, 0, 0), M(0.45, 1, 0), M(0.97, 0, 0)] }); }
+    // LOT 405 : W, T, Y à plat ventre — bras décollés du sol, omoplates serrées : W (coudes pliés), T (bras en croix), Y (bras en V au-dessus de la tête)
+    { const b = EXERCICES["superman"], k0 = b.cles[0];
+      const W = { fk: { flex: -12, abd: 45, rot: 85 }, coude: 105, poignet: 0 }, T = { fk: { flex: -14, abd: 88, rot: 60 }, coude: 4, poignet: 0 }, Y = { fk: { flex: -12, abd: 145, rot: 30 }, coude: 4, poignet: 0 };
+      const P = (t, a) => { const k = copie(k0); k.t = t; k.racine.p[1] += 2; k.colonne = { lomb: { flex: -4, rot: 0 }, thorax: { flex: -5, rot: 0 }, cou: { flex: -4 } }; k.bras = bras2(copie(a)); return k; };
+      E("wty-plat-ventre", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "W, T, Y à plat ventre", recalageDe: "wty-plat-ventre", duree: 9, reps: 4, affiche: 0.25,
+        vue: "face", camera: { cible: [0, 10, 20], dist: 380, el: 62 }, muscles: { p: ["trapezes", "rhomboides"], s: ["deltoides", "lombaires"] },
+        tempo: [[0, "À plat ventre, bras en W, coudes décollés"], [0.2, "Ouvrir en T, pouces vers le haut"], [0.45, "Revenir en W"], [0.7, "Monter en Y"], [0.92, "Revenir en W"]],
+        cles: [P(0, W), P(0.2, T), P(0.32, T), P(0.45, W), P(0.7, Y), P(0.82, Y), P(0.97, W)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

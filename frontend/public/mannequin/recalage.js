@@ -35,7 +35,8 @@ export const RECALAGE = {
     "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
     "tirage-arrache-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
-    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]}
+    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
+    "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
     "clean-barre": {"normal":[{},{},{},{},{},{},{}]},
@@ -73,6 +74,7 @@ export const RECALAGE = {
     "thruster-un-bras-kettlebell": {"normal":[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}]},
     "tirage-arrache-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
-    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]}
+    "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
+    "wty-plat-ventre": {"normal":[{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1}]}
   }
 };
