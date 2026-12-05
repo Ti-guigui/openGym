@@ -6544,6 +6544,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("dragon-flag-negatif", { ...base, nom: "Dragon flag en négatif", recalageDe: "dragon-flag-negatif", cles: C(TENDUE, TENDUE) });
       E("dragon-flag-demi", { ...base, nom: "Demi dragon flag en négatif (genoux pliés)", recalageDe: "dragon-flag-demi", cles: C(PLIEE, PLIEE) });
       E("dragon-flag-une-jambe", { ...base, nom: "Dragon flag en négatif sur une jambe", recalageDe: "dragon-flag-une-jambe", cles: C(PLIEE, TENDUE) }); }
+    // LOT 438 : descentes sur une jambe depuis une marche de 20 cm, genou d'appui qui avance au-dessus des orteils — Patrick step (talon libre tapé au sol devant), Poliquin step (jambe libre tendue devant)
+    { const b = EXERCICES["step-up-sans-poids"], k0 = b.cles[0];
+      const BOX = [{ type: "machine", pieces: [{ b: [44, 20, 40], p: [0, 10, 0] }] }];
+      const P = (t, u, libre) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 119 - 24 * u, 2 + 8 * u], r: [4 + 6 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: -4 } }; k.bras = bras2({ fk: { flex: 20 + 40 * u, abd: 10 }, coude: 25 });
+        k.jambes = { G: { ik: [11, 28, 4], pole: [0.2, 0, 1], pied: [0, 6, 0] }, D: libre(u) }; return k; };
+      const TAPE = u => ({ ik: [-12, 34 - 26 * u, 28 + 2 * u], pole: [-0.2, 0, 1], pied: [-20 * u, -6, 0] });
+      const TENDUE = u => ({ fk: { flex: 20 + 20 * u, abd: 4 }, genou: 4, cheville: -10 });
+      const base = { vue: "profil", camera: { cible: [0, 80, 10], dist: 480, el: 6 }, accessoires: BOX, ombre: b.ombre, duree: 3, reps: 12, affiche: 0.45,
+        muscles: { p: ["quadriceps"], s: ["fessiers", "mollets"] } };
+      E("patrick-step", { ...base, nom: "Patrick step (descente talon devant)", recalageDe: "patrick-step",
+        tempo: [[0, "Debout sur une marche sur une jambe"], [0.1, "Plier le genou vers l'avant jusqu'à toucher le sol du talon libre"], [0.5, "Remonter en poussant sur la jambe d'appui"]],
+        cles: [P(0, 0, TAPE), P(0.2, 0.5, TAPE), P(0.42, 1, TAPE), P(0.5, 1, TAPE), P(0.7, 0.5, TAPE), P(0.95, 0, TAPE)] });
+      E("poliquin-step", { ...base, nom: "Poliquin step (jambe libre tendue devant)", recalageDe: "poliquin-step",
+        tempo: [[0, "Debout sur une marche, jambe libre tendue devant"], [0.1, "Avancer le genou d'appui au-dessus des orteils, descendre"], [0.5, "Remonter sans toucher le sol"]],
+        cles: [P(0, 0, TENDUE), P(0.2, 0.5, TENDUE), P(0.42, 1, TENDUE), P(0.5, 1, TENDUE), P(0.7, 0.5, TENDUE), P(0.95, 0, TENDUE)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
