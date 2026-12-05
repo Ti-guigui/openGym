@@ -6347,6 +6347,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["quadriceps", "psoas"], s: ["fessiers", "deltoides"] },
         tempo: [[0, "Sur une jambe, attraper le pied arrière"], [0.25, "Pousser le pied dans la main, basculer le buste, bras devant · tenir"], [0.85, "Revenir"]],
         cles: [b.cles[0], { ...copie(b.cles[0]), t: 0.1, jambes: { ...copie(b.cles[0].jambes), D: { ik: [-12, 16, -6], pole: [-0.2, 0, 1], pied: [20, -6, 0] } } }, P(0.22, 0), P(0.4, 1), P(0.8, 1), P(0.9, 0), b.cles[3]] }); }
+    // LOT 421 : guerrier humble — fente large (genou avant plié, jambe arrière tendue, pied arrière tourné), mains jointes dans le dos ; le buste plonge à l'intérieur du genou avant, les bras montent derrière
+    { const P = (t, u) => ({ t, racine: { p: [-2 * u, 84 - 8 * u, 2], r: [8 + 64 * u, 0, 0] }, colonne: { lomb: { flex: 6 * u, rot: 0 }, thorax: { flex: 6 * u, rot: 0 }, cou: { flex: -4 + 10 * u } },
+        bras: bras2({ fk: { flex: -45 - 40 * u, abd: -20 }, coude: 6 }),
+        jambes: { G: { ik: [12, 8, 46], pole: [0.25, 0, 1], pied: PIED_PLAT(4) }, D: { ik: [-12, 8, -56], pole: [-0.1, 0, 1], pied: [0, -40, 0] } } });
+      E("guerrier-humble", { nom: "Guerrier humble", recalageDe: "guerrier-humble", vue: "3/4", duree: 10, reps: 2, affiche: 0.5,
+        camera: { cible: [0, 70, 0], dist: 480, el: 8 }, ombre: [0, 0, 70, 130], accessoires: [{ type: "tapis", p0: [0, 0, 0] }], muscles: { p: ["quadriceps", "pectoraux"], s: ["deltoides", "fessiers"] },
+        tempo: [[0, "Fente, mains jointes dans le dos"], [0.25, "Plonger le buste à l'intérieur du genou avant, bras vers le plafond · respirer"], [0.85, "Se redresser"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
