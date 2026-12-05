@@ -6263,6 +6263,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["triceps", "pectoraux"], s: ["abdominaux", "deltoides"] },
         tempo: [[0, "Planche bras tendus, mains sous les épaules"], [0.2, "Descendre coudes serrés, épaules à hauteur des coudes · tenir"], [0.8, "Remonter"]],
         cles: [P(0, H, 0), P(0.1, M, 3), P(0.2, B, 5), P(0.8, B, 5), P(0.89, M, 3), P(0.97, H, 0)] }); }
+    // LOT 411 : marche du canard — accroupi en squat profond, buste assez droit, bras devant ; petits pas alternés sans remonter (sur place)
+    { const b = EXERCICES["squat"], k0 = b.cles[7];
+      const PI = (x, z, h) => ({ ik: [x, 8 + h, z], pole: [Math.sign(x) * 0.35, 0, 1], pied: [0, Math.sign(x) * 14, 0] });
+      const P = (t, g, d, gh = 0, dh = 0, sx = 0) => { const k = copie(k0); k.t = t; k.racine.p = [sx, 50, -8]; k.jambes = { G: PI(13, g, gh), D: PI(-13, d, dh) }; return k; };
+      E("marche-canard", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Marche du canard (accroupi)", recalageDe: "marche-canard", duree: 2, reps: 10, affiche: 0.25, vue: "3/4",
+        camera: { cible: [0, 50, 0], dist: 380, el: 8 }, muscles: { p: ["quadriceps", "fessiers"], s: ["mollets", "adducteurs"] },
+        tempo: [[0, "Rester accroupi, buste droit"], [0.15, "Petit pas en avant avec un pied"], [0.65, "Puis avec l'autre, sans remonter"]],
+        cles: [P(0, 14, -10, 0, 0, 2), P(0.25, 14, 2, 0, 8, 4), P(0.5, -10, 14, 0, 0, -2), P(0.75, 2, 14, 8, 0, -4), P(0.97, 14, -10, 0, 0, 2)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
