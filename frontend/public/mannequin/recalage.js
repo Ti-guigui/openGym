@@ -3,6 +3,7 @@ export const RECALAGE = {
   "homme": {
     "aiguille-quatre-pattes": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
     "arc": {"normal":[{"dy":7.5},{"dy":6.8},{"dy":7},{"dy":7},{"dy":6.8},{"dy":7.5}]},
+    "back-lever": {"normal":[{},{},{}]},
     "balle-avant-bras-table": {"normal":[{"dy":3.8,"ik":{"bras.G":3.7}},{"dy":3.8,"ik":{"bras.G":2.5}},{"dy":3.8,"ik":{"bras.G":3.7}}]},
     "balle-ventre": {"normal":[{"dy":0.3,"ik":{"bras.G":2.1,"bras.D":2}},{"dy":5,"ik":{"bras.G":2.1,"bras.D":2}},{"dy":0.3,"ik":{"bras.G":2.1,"bras.D":2}}]},
     "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},
@@ -117,6 +118,7 @@ export const RECALAGE = {
   },
   "femme": {
     "arc": {"normal":[{"dy":6.3},{"dy":2.8},{"dy":3.3},{"dy":3.3},{"dy":2.8},{"dy":6.3}]},
+    "back-lever": {"normal":[{},{},{}]},
     "balle-avant-bras-table": {"normal":[{"dy":5.5,"ik":{"bras.G":3}},{"dy":5.5,"ik":{"bras.G":0.4}},{"dy":5.5,"ik":{"bras.G":3}}]},
     "balle-ventre": {"normal":[{"ik":{"bras.G":1.4,"bras.D":1.4}},{"dy":2.3,"ik":{"bras.G":1.4,"bras.D":1.4}},{"ik":{"bras.G":1.4,"bras.D":1.4}}]},
     "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},

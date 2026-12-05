@@ -7045,6 +7045,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abdominaux", "deltoides"], s: ["triceps", "avant-bras", "pectoraux"] },
         tempo: [[0, "Accroupi, mains à plat, genoux contre l'arrière des bras"], [0.3, "Basculer vers l'avant, décoller les pieds · tenir"], [0.8, "Reposer les pieds"]],
         cles: [P(0, 44, 40, 0, 20, 20), P(0.3, 52, 58, 6, 30, 40), P(0.8, 52, 58, 6, 30, 40), P(0.98, 44, 40, 0, 20, 20)] }); }
+    // LOT 504 : back lever (planche dorsale à la barre) — l'inverse du front lever : face vers le sol, le corps horizontal sous la barre, les bras tendus vers l'arrière jusqu'à la barre
+    { const f = EXERCICES["front-lever"];
+      const cles = f.cles.map(k => { const n = copie(k); n.racine.r[0] = 90; n.racine.p[2] = -25; n.colonne.cou.flex = 14;
+        for (const c of ["G", "D"]) { n.bras[c].pole = [c === "G" ? 1 : -1, 0, -0.35]; } return n; });
+      E("back-lever", { ...copie(f), erreur: undefined, clesFemme: undefined, nom: "Back lever (planche dorsale à la barre)", recalageDe: "back-lever",
+        muscles: { p: ["dorsaux", "lombaires", "pectoraux"], s: ["biceps", "abdominaux", "fessiers"] },
+        tempo: [[0, "Face au sol, corps horizontal sous la barre, bras tendus vers l'arrière · tenir"]], cles, clesFemme: cles.map(k => { const c = copie(k); c.racine.p[1] += 4; return c; }) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
