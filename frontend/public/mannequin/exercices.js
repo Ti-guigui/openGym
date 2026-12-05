@@ -6422,6 +6422,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-bucheron", { ...base, nom: "Bûcheron assis sur une chaise (sans charge)", recalageDe: "chaise-bucheron", vue: "face", duree: 2.5, reps: 10, affiche: 0.12,
         muscles: { p: ["obliques"], s: ["deltoides", "abdominaux"] }, tempo: [[0, "Mains jointes en haut d'un côté"], [0.1, "Descendre en diagonale vers la hanche opposée en tournant le buste"], [0.55, "Remonter"]],
         cles: [A(0, H, 30), A(0.45, L, -30), A(0.55, L, -30), A(0.95, H, 30)] }); }
+    // LOT 428 : sur la chaise (base du lot 426) — coups de poing croisés, étirement bras au-dessus de la tête, tapes sur l'épaule opposée
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const A = (t, bras, rot = 0, lat = 0) => { const k = copie(k0); k.t = t; k.bras = copie(bras); k.colonne = { lomb: { flex: 0, lat: lat * 0.5, rot: rot * 0.3 }, thorax: { flex: 0, lat: lat * 0.5, rot: rot * 0.7 }, cou: { flex: 0, rot: rot * 0.2 } }; return k; };
+      const base = { vue: "face", camera: b.camera, ombre: b.ombre, accessoires: b.accessoires };
+      const GARDE = { G: { ik: [14, 112, 22], pole: [0.5, -1, 0], doigts: 88, phal: 95, pouce: 80 }, D: { ik: [-14, 112, 22], pole: [-0.5, -1, 0], doigts: 88, phal: 95, pouce: 80 } };
+      const PG = { ...copie(GARDE), G: { ...GARDE.G, ik: [-12, 114, 58], pole: [1, -0.5, 0] } }, PD = { ...copie(GARDE), D: { ...GARDE.D, ik: [12, 114, 58], pole: [-1, -0.5, 0] } };
+      E("chaise-coups-poing", { ...base, nom: "Coups de poing croisés assis sur une chaise", recalageDe: "chaise-coups-poing", duree: 2, reps: 15, affiche: 0.25,
+        muscles: { p: ["deltoides", "obliques"], s: ["pectoraux", "triceps"] }, tempo: [[0, "En garde, poings devant le menton"], [0.1, "Frapper en croisant, le buste tourne"], [0.5, "Puis l'autre bras"]],
+        cles: [A(0, GARDE), A(0.25, PG, -25), A(0.5, GARDE), A(0.75, PD, 25), A(0.97, GARDE)] });
+      const BAS = bras2({ ik: [12, 80, 22], pole: [1, -0.3, 0] }), HAUT = bras2({ fk: { flex: 175, abd: 6 }, coude: 4 });
+      E("chaise-etirement-bras-haut", { ...base, nom: "Étirement bras au-dessus de la tête, assis sur une chaise", recalageDe: "chaise-etirement-bras-haut", duree: 8, reps: 3, affiche: 0.45,
+        muscles: { p: ["dorsaux"], s: ["deltoides", "obliques"] }, tempo: [[0, "Assis droit"], [0.15, "Monter les bras, grandir le dos"], [0.35, "Pencher d'un côté puis de l'autre · respirer"]],
+        cles: [A(0, BAS), A(0.2, HAUT), A(0.4, HAUT, 0, 14), A(0.6, HAUT, 0, -14), A(0.8, HAUT), A(0.97, BAS)] });
+      const MAINS = bras2({ ik: [12, 80, 22], pole: [1, -0.3, 0] });
+      const TG = { ...copie(MAINS), G: { ik: [-17, 104, 6], pole: [0.6, -1, 0.4] } }, TD = { ...copie(MAINS), D: { ik: [17, 104, 6], pole: [-0.6, -1, 0.4] } };
+      E("chaise-tape-epaules", { ...base, nom: "Tapes sur l'épaule opposée, assis sur une chaise", recalageDe: "chaise-tape-epaules", duree: 2, reps: 15, affiche: 0.25,
+        muscles: { p: ["deltoides"], s: ["pectoraux"] }, tempo: [[0, "Mains sur les cuisses"], [0.1, "Taper l'épaule opposée"], [0.5, "Puis l'autre main"]],
+        cles: [A(0, MAINS), A(0.25, TG), A(0.5, MAINS), A(0.75, TD), A(0.97, MAINS)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
