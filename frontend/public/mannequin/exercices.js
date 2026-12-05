@@ -6827,6 +6827,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         nom: "Étirement des orteils, cheville posée sur le genou (assis)", recalageDe: "etirement-orteils-assis", duree: 10, reps: 2, affiche: 0.5,
         muscles: { p: ["mollets"], s: [] }, tempo: [[0, "Assis, cheville posée sur le genou opposé, main sur les orteils"], [0.15, "Tirer doucement les orteils · tenir"], [0.85, "Relâcher, puis changer de pied"]],
         cles: [A(0, 0, 0), A(0.2, 25, 2), A(0.8, 25, 2), A(0.97, 0, 0)] }); }
+    // LOT 475 : assis sur une chaise (base du lot 426) — talons levés (mollets assis, sans charge) et pointes relevées (tibial antérieur), mains sur les cuisses
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0], D = Math.PI / 180;
+      const A = (t, a) => { const k = copie(k0); k.t = t; const r = Math.max(a, 0) * D, dy = 13 * Math.sin(r) - 8 * (1 - Math.cos(r));   // talon levé : la cheville tourne autour de l'avant du pied
+        k.jambes = jambes2({ ik: [13, 8 + dy, 36 + 13 * (1 - Math.cos(r))], pole: [0.15, 1, 0.2], pied: [a, 6, 0] });
+        k.bras = bras2({ ik: [12, 80 + dy, 22], pole: [1, -0.3, 0] }); return k; };
+      const base = { vue: "profil", camera: { cible: [0, 45, 10], dist: 380, el: 6 }, ombre: b.ombre, accessoires: b.accessoires };
+      E("chaise-talons", { ...base, nom: "Mollets assis sur une chaise (talons levés, sans charge)", recalageDe: "chaise-talons", duree: 3, reps: 15, affiche: 0.4,
+        muscles: { p: ["mollets"], s: [] }, tempo: [[0, "Assis, pieds à plat, mains sur les cuisses"], [0.1, "Monter les talons, l'avant du pied reste au sol"], [0.55, "Redescendre lentement"]],
+        cles: [A(0, 0), A(0.4, 32), A(0.55, 32), A(0.95, 0)] });
+      E("chaise-pointes", { ...base, nom: "Relevés des pointes de pieds assis sur une chaise (tibial antérieur)", recalageDe: "chaise-pointes", duree: 2, reps: 15, affiche: 0.45,
+        muscles: { p: ["tibial"], s: [] }, tempo: [[0, "Assis, talons au sol"], [0.1, "Relever les orteils vers les tibias"], [0.55, "Reposer lentement"]],
+        cles: [A(0, 0), A(0.4, -28), A(0.55, -28), A(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
