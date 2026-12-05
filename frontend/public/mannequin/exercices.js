@@ -6726,6 +6726,21 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Inspirer : bras vers le ciel"], [0.15, "Expirer : flexion avant"], [0.35, "Inspirer : dos plat, mains sur les tibias"], [0.5, "Expirer : flexion avant"], [0.7, "Inspirer : remonter bras au ciel, puis bras le long du corps"]],
         cles: [dec(DEBOUT, 0, 0), HAUT(0.12), ...DESCEND(0.12, 0.28, true), dec(PLIE, 0.28, 0), DOS_PLAT(0.4), dec(PLIE, 0.55, 0), ...MONTE(0.55, 0.8), HAUT(0.8), dec(DEBOUT, 0.97, 0)] });
       EXERCICES["demi-salutation-soleil"].clesFemme = EXERCICES["demi-salutation-soleil"].cles.map(k => { const c = copie(k); if (k.t > 0.39 && k.t < 0.41) c.racine.p[1] -= 1.8; return c; }); }
+    // LOT 453 : du chien au cobra (pike to cobra) — chien tête en bas, glisser par la planche jusqu'au cobra, puis remonter les hanches
+    { const X = n => EXERCICES[n].cles;
+      const dec = (k, t, dz) => { const c = copie(k); c.t = t; c.racine.p[2] += dz;
+        for (const m of [c.bras.G, c.bras.D, c.jambes.G, c.jambes.D]) if (m.ik) m.ik[2] += dz; return c; };
+      const PL = X("chaturanga"), CO = X("cobra"), CH0 = X("chien-tete-en-bas");
+      const CH = CH0.map(k => { const c = copie(k); c.racine.p[1] -= 2.5; return c; });
+      const ROULE = t => { const c = dec(PL[2], t, -16); c.racine.p[1] -= 3; for (const m of [c.jambes.G, c.jambes.D]) { m.ik[1] = 12; m.pied = [160, 0, 0]; } return c; };
+      const HAUT_CO = (t, h = 3) => { const c = dec(CO[1], t, -14); c.racine.p[1] += h; return c; };
+      const MI = t => { const a = dec(CH[0], t, -44), c = dec(PL[0], t, -16);
+        c.racine = { p: c.racine.p.map((v, i) => (v + a.racine.p[i]) / 2), r: c.racine.r.map((v, i) => (v + a.racine.r[i]) / 2) };
+        for (const s of ["G", "D"]) { const m = c.jambes[s]; m.ik = m.ik.map((v, i) => (v + a.jambes[s].ik[i]) / 2); m.ik[1] = 20; m.pied = [72, 0, 0]; } return c; };
+      E("chien-cobra", { nom: "Du chien au cobra", recalageDe: "chien-cobra", vue: "profil", duree: 6, reps: 8, affiche: 0.5, camera: { cible: [0, 40, -30], dist: 480, el: 8 },
+        accessoires: [{ type: "tapis", p0: [0, 0, -40] }], muscles: { p: ["pectoraux", "triceps"], s: ["deltoides", "lombaires", "abdominaux"] },
+        tempo: [[0, "Chien tête en bas, hanches hautes"], [0.2, "Avancer les épaules au-dessus des mains, planche"], [0.35, "Descendre les hanches et ouvrir la poitrine : cobra"], [0.6, "Repousser le sol, remonter les hanches en chien"]],
+        cles: [dec(CH[1], 0, -44), dec(CH[0], 0.12, -44), MI(0.185), dec(PL[0], 0.25, -16), ROULE(0.335), HAUT_CO(0.358, 6), HAUT_CO(0.385), dec(CO[1], 0.42, -14), dec(CO[2], 0.55, -14), HAUT_CO(0.59), HAUT_CO(0.612, 6), ROULE(0.635), dec(PL[0], 0.72, -16), MI(0.79), dec(CH[0], 0.86, -44), dec(CH[1], 0.97, -44)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
