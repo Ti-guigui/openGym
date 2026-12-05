@@ -2,9 +2,11 @@
 export const RECALAGE = {
   "homme": {
     "aiguille-quatre-pattes": {"normal":[{"ik":{"bras.G":1.1,"bras.D":1}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":0.5}},{"ik":{"bras.G":1.1,"bras.D":1}}]},
+    "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},
     "battements-grenouille": {"normal":[{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3}]},
     "battements-grenouille-alternes": {"normal":[{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3},{"dy":5.3}]},
     "bebe-heureux": {"normal":[{},{"dy":0.3},{"dy":4,"da":-0.5,"axe":0},{"dy":2.5},{"dy":2.5},{"dy":2.5},{"dy":2.5},{"dy":0.3},{}]},
+    "chaise-balancier-bras": {"normal":[{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8}]},
     "chaise-bucheron": {"normal":[{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8}]},
     "chaise-cercles-bras": {"normal":[{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8}]},
     "chaise-coups-poing": {"normal":[{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8},{"dy":3.8}]},
@@ -65,9 +67,11 @@ export const RECALAGE = {
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
+    "bascule-bassin-debout": {"normal":[{},{},{},{},{}]},
     "battements-grenouille": {"normal":[{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5}]},
     "battements-grenouille-alternes": {"normal":[{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5},{"dy":4.5}]},
     "bebe-heureux": {"normal":[{"dy":2.3},{},{"dy":1.5},{},{},{},{},{},{"dy":2.3}]},
+    "chaise-balancier-bras": {"normal":[{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5}]},
     "chaise-bucheron": {"normal":[{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5}]},
     "chaise-cercles-bras": {"normal":[{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5}]},
     "chaise-coups-poing": {"normal":[{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5},{"dy":5.5}]},

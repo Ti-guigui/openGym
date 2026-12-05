@@ -6505,6 +6505,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("planche-laterale-coquillage", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Coquillage en planche latérale sur les genoux", recalageDe: "planche-laterale-coquillage", duree: 2.5, reps: 12, affiche: 0.45,
         muscles: { p: ["moyen fessier"], s: ["obliques", "deltoides"] }, tempo: [[0, "Planche latérale sur les genoux, bassin haut"], [0.1, "Ouvrir le genou du dessus, pieds collés"], [0.5, "Refermer sans laisser tomber le bassin"]],
         cles: [P(0, 0), P(0.4, 1), P(0.55, 1), P(0.95, 0)] }); }
+    // LOT 434 : bascule du bassin debout (mains sur les hanches), balancier des bras sur la chaise (ouvrir en haut, croiser en bas)
+    { const b = EXERCICES["posture-montagne"], k0 = b.cles[0];
+      const MAINS = { G: { ik: [19, 110, 2], pole: [1, -0.3, -1] }, D: { ik: [-19, 110, 2], pole: [-1, -0.3, -1] } };
+      const P = (t, v) => { const k = copie(k0); k.t = t; k.racine.p[1] -= 2; k.racine.r[0] += 9 * v; k.bras = copie(MAINS);
+        k.colonne = { lomb: { flex: -9 * v, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 0 } }; return k; };
+      E("bascule-bassin-debout", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Bascule du bassin debout (mains sur les hanches)", recalageDe: "bascule-bassin-debout", vue: "profil", duree: 3, reps: 12, affiche: 0.25,
+        camera: { cible: [0, 88, 0], dist: 440, el: 6 }, muscles: { p: ["abdominaux", "lombaires"], s: ["fessiers"] },
+        tempo: [[0, "Debout, genoux souples, mains sur les hanches"], [0.1, "Basculer le bassin vers l'avant, puis vers l'arrière, le buste reste fixe"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.5, 0), P(0.75, -1), P(0.97, 0)] }); }
+    { const b = EXERCICES["chaise-developpe-epaules"], k0 = b.cles[0];
+      const A = (t, bras, f = 0) => { const k = copie(k0); k.t = t; k.bras = copie(bras); k.colonne = { lomb: { flex: 15 * f, rot: 0 }, thorax: { flex: 15 * f, rot: 0 }, cou: { flex: 10 * f } }; return k; };
+      const OUV = { G: { ik: [52, 118, 10], pole: [0, -1, 0] }, D: { ik: [-52, 118, 10], pole: [0, -1, 0] } }, COTE = { G: { ik: [40, 78, 24], pole: [0, -1, -0.3] }, D: { ik: [-40, 78, 24], pole: [0, -1, -0.3] } };
+      const SOUS = h => ({ G: { ik: [-10, 64 + h, 42], pole: [0.5, -1, 0] }, D: { ik: [10, 64 - h, 42], pole: [-0.5, -1, 0] } });
+      E("chaise-balancier-bras", { vue: "face", camera: b.camera, ombre: b.ombre, accessoires: b.accessoires, nom: "Balancier des bras, assis sur une chaise", recalageDe: "chaise-balancier-bras", duree: 2.5, reps: 12, affiche: 0.1,
+        muscles: { p: ["deltoides", "pectoraux"], s: ["rhomboides"] }, tempo: [[0, "Bras ouverts en haut, poitrine ouverte"], [0.1, "Balancer les bras vers le bas et les croiser devant les genoux"], [0.5, "Remonter en ouvrant"]],
+        cles: [A(0, OUV), A(0.2, COTE, 0.3), A(0.4, SOUS(3), 1), A(0.6, COTE, 0.3), A(0.8, SOUS(-3), 1), A(0.97, OUV)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
