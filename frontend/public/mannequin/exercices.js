@@ -6889,6 +6889,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
                K(0.84, [0, 112, 18], 4, PD(13, 48, 40, 1), PD(-13, 8, 2, -1), 15),
                K(0.91, [0, 104, 6], 2, PD(13, 58, 18, 1, -10), PD(-13, 8, 0, -1), 10),
                K(0.98, [0, 99, 0], 0, ...SOL(), 0)] }); }
+    // LOT 484 : rouleau de massage sous le côté du dos (grand dorsal) — allongé sur le côté gauche, avant-bras au sol, le flanc posé sur le rouleau, le corps glisse de l'aisselle vers la taille
+    { const P = (t, x, y) => ({ t, racine: { p: [x, y, 0], r: [0, 0, -80] }, colonne: { lomb: { lat: 0 }, thorax: {}, cou: { lat: -8 } },
+        bras: { G: { ik: [84 + x, 18, 2], pole: [0, 1, 0] }, D: { ik: [30 + x, 4, 34], pole: [0, 1, 1], main: MAIN_SOL } },
+        jambes: { G: { fk: { abd: 0 }, genou: 0 }, D: { fk: { abd: 0 }, genou: 0 } } });
+      E("rouleau-cote", { nom: "Rouleau de massage sous le côté du dos (grand dorsal)", recalageDe: "rouleau-cote", duree: 4, reps: 6, affiche: 0.3, vue: "3/4",
+        camera: { cible: [-20, 28, 0], dist: 408, el: 22 }, ombre: [-20, 0, 220, 70],
+        accessoires: [{ type: "tapis", p0: [-20, 0, 0], ry: 90 }, { type: "machine", pieces: [{ c: [7, 44], r: [90, 0, 0], p: [32, 7, 0], m: "cuir" }] }],
+        muscles: { p: ["dorsaux"], s: ["obliques"] }, tempo: [[0, "Sur le côté, rouleau sous l'aisselle, appui sur l'avant-bras"], [0.5, "Rouler doucement vers la taille, puis revenir"]],
+        cles: [P(0, 0, 30), P(0.5, 8, 28), P(0.98, 0, 30)] }); }
+    { const b = EXERCICES["rouleau-cote"];
+      E("balle-cote", { ...copie(b), nom: "Balle de massage sous le côté du dos (grand dorsal)", recalageDe: "rouleau-cote",
+        accessoires: [b.accessoires[0], { type: "machine", pieces: [{ s: 8, p: [32, 8, 0], m: "cuir" }] }],
+        tempo: [[0, "Sur le côté, balle sous le grand dorsal, bras du dessous allongé"], [0.5, "Rouler doucement sur la balle, puis revenir"]] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
