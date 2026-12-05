@@ -3002,9 +3002,9 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
 { // La colonne s'incline sur le côté (vers la main gauche chargée) ; le bassin reste droit, la main gauche glisse le long de la cuisse
   const LAT = (a, cou = 0) => ({ lomb: { flex: 0, lat: a * 0.55 }, thorax: { flex: 0, lat: a * 0.45 }, cou: { flex: cou, lat: -a * 0.2 } });   // lat positif : vers la gauche (côté chargé)
   const G = bras2({ fk: { flex: 4, abd: 22 }, coude: 6, prono: -85, ...PRISE }).G;   // la charge reste à côté de la cuisse
-  const NUQUE = bras2({ fk: { flex: -55, abd: 85, rot: 85 }, coude: 160, doigts: 30 }), HANCHES = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-20, 100, 2], pole: [-1, -0.3, -1] });
+  const NUQUE = bras2({ fk: { flex: -55, abd: 85, rot: 85 }, coude: 160, doigts: 30 }), HANCHES = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-18, 105, 0], pole: [-1, -0.3, -1] });
   const ex = (id, nom, acc, brasG, brasD, extra = {}) => { const P = (t, a) => ({ t, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: LAT(a), jambes: DEBOUT,
-      bras: { G: copie(brasG), D: copie(brasD) } });
+      bras: { G: copie(brasG), D: brasD === HANCHES.D ? { ...copie(brasD), ik: [-19 + 0.2 * a, 110 + 0.2 * a, 2] } : copie(brasD) } });   // main sur la hanche : la cible suit le buste penché, sinon hors de portée
     E(id, { nom, duree: 3, reps: 12, affiche: 0.4, vue: "face", recalageDe: id,
       camera: { cible: [0, 110, 0], dist: 440, el: 6 }, ombre: [0, 0, 80, 70], accessoires: acc,
       muscles: { p: ["obliques"], s: ["lombaires", "abdominaux"] },
@@ -6044,7 +6044,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [-7 * u, 99 - 1.5 * u, 0], r: [0, 0, 0] };
         k.colonne = { lomb: { flex: 0, lat: 12 * u }, thorax: { flex: 0, lat: 8 * u }, cou: { flex: 0, lat: -4 * u } };
         k.jambes = { G: { ik: [12, 8, 3], pole: [0.2, 0, 1], pied: PIED_PLAT(6) }, D: { ik: [-12 + 30 * u, 8, 3 - 16 * u], pole: [-0.2, 0, 1], pied: PIED_PLAT(-6) } };
-        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-20, 100, 2], pole: [-1, -0.3, -1] }); for (const c of ['G', 'D']) k.bras[c].ik[0] -= 7 * u; return k; };   // mains sur les hanches
+        k.bras = bras2({ ik: [22, 100, 0], pole: [1, -0.3, -1] }, { ik: [-19, 110, 2], pole: [-1, -0.3, -1] }); for (const c of ['G', 'D']) k.bras[c].ik[0] -= 7 * u; return k; };   // mains sur les hanches
       E("abducteurs-jambe-croisee", { ...copie(b), nom: "Étirement des abducteurs debout, jambe croisée derrière", recalageDe: "abducteurs-jambe-croisee", erreur: undefined,
         accessoires: [], duree: 8, reps: 3, affiche: 0.5, vue: "face", camera: { cible: [0, 92, 0], dist: 500, el: 6 }, muscles: { p: ["abducteurs", "fessiers"], s: [] },
         tempo: [[0, "Debout, croiser la jambe droite derrière la gauche"], [0.25, "Pousser les hanches vers la droite · respirer"], [0.85, "Revenir"]],
