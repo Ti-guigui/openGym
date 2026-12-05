@@ -6233,6 +6233,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 35, 20], dist: 400, el: 18 }, muscles: { p: ["trapezes", "rhomboides"], s: ["obliques", "deltoides"] },
         tempo: [[0, "À quatre pattes"], [0.25, "Glisser le bras droit sous le gauche, épaule et tempe au sol · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.12, 0.5), P(0.25, 1), P(0.85, 1), P(0.91, 0.5), P(0.97, 0)] }); }
+    // LOT 408 : étirement du canapé — genou arrière au sol contre le canapé (une caisse), tibia arrière vertical contre la caisse, buste droit, bassin qui avance
+    { const b = EXERCICES["fente-basse-bras-haut"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 50, -24 + 6 * u], r: [4 - 8 * u, 0, 0] };
+        k.bras = bras2({ fk: { flex: 10 + 150 * u, abd: 12 }, coude: 10 });
+        k.jambes.D = { fk: { flex: -38 - 6 * u, abd: 0 }, genou: 150, cheville: -40 }; return k; };
+      E("etirement-canape", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Étirement du canapé (psoas, pied arrière surélevé)", recalageDe: "etirement-canape", duree: 10, reps: 2, affiche: 0.5,
+        accessoires: [{ type: "tapis", p0: [0, 0, -25] }, { type: "marche", p0: [0, 0, -71], h: 45, p: 36, l: 64 }],
+        camera: { cible: [0, 55, -30], dist: 460, el: 6 }, muscles: { p: ["quadriceps", "psoas"], s: ["fessiers"] },
+        tempo: [[0, "Genou arrière au sol contre le canapé, tibia appuyé dessus"], [0.25, "Redresser le buste, serrer la fesse, bassin vers l'avant · respirer"], [0.85, "Relâcher"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
