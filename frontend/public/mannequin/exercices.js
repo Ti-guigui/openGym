@@ -7018,6 +7018,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "tapis", p0: [0, 0, 0] }, { type: "machine", pieces: [{ s: 9, p: [0, 40, 26], m: "cuir" }] }],
         muscles: { p: ["adducteurs"], s: ["abdominaux"] }, tempo: [[0, "Sur le dos, genoux fléchis, ballon entre les genoux"], [0.2, "Serrer le ballon · tenir"], [0.8, "Relâcher"]],
         cles: [P(0, 17, 0.35), P(0.2, 15, 0.25), P(0.8, 15, 0.25), P(0.98, 17, 0.35)] }); }
+    // LOT 500 : ouvrir et fermer les mains, avant-bras posés sur une table (doigts, pouce, préhension) — chaise et table du lot 495
+    { const t0 = EXERCICES["balle-avant-bras-table"], kb = EXERCICES["chaise-developpe-epaules"].cles[0];
+      const M = (d, p) => ({ doigts: d, phal: d, pouce: p });
+      const P = (t, d, p) => { const k = copie(kb); k.t = t; k.colonne = { lomb: { flex: 4, rot: 0 }, thorax: { flex: 8, rot: 0 }, cou: { flex: 16 } };
+        k.bras = { G: { ik: [18, 78, 52], pole: [1, -0.5, 0], paume: [0, 1, 0], ...M(d, p) }, D: { ik: [-18, 78, 52], pole: [-1, -0.5, 0], paume: [0, 1, 0], ...M(d, p) } }; return k; };
+      E("mains-table", { nom: "Ouvrir et fermer les mains, avant-bras sur la table", recalageDe: "mains-table", duree: 3, reps: 10, affiche: 0.5, vue: "3/4",
+        camera: { cible: [0, 76, 30], dist: 260, el: 24 }, ombre: copie(t0.ombre), accessoires: [t0.accessoires[0], { type: "machine", pieces: t0.accessoires[1].pieces.slice(0, 3) }],
+        muscles: { p: ["avant-bras"], s: [] }, tempo: [[0, "Avant-bras posés sur la table, mains détendues"], [0.15, "Serrer fort les doigts"], [0.5, "Ouvrir grand, écarter les doigts et le pouce"]],
+        cles: [P(0, 20, 20), P(0.2, 95, 70), P(0.35, 95, 70), P(0.55, 0, -10), P(0.75, 0, -10), P(0.98, 20, 20)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
