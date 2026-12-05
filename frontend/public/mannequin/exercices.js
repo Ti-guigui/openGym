@@ -7035,6 +7035,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 90, 0], dist: 380, el: 6 }, ombre: [0, 0, 80, 90], accessoires: copie(EXERCICES["chaise-developpe-epaules"].accessoires),
         muscles: { p: ["avant-bras"], s: ["trapezes"] }, tempo: [[0, "Assis droit, bras ouvert sur le côté, paume vers le haut, coude plié"], [0.15, "Tendre le coude, relever la main et pencher la tête de l'autre côté"], [0.55, "Revenir en relâchant"]],
         cles: [P(0, 70, 0, 0), P(0.4, 5, -55, -22), P(0.5, 5, -55, -22), P(0.98, 70, 0, 0)] }); }
+    // LOT 503 : posture du corbeau (équilibre sur les mains) — mains à plat au sol, genoux posés sur l'arrière des bras, le poids bascule vers l'avant et les pieds décollent
+    { const MS = [MAIN_SOL[0], MAIN_SOL[1], MAIN_SOL[2]];
+      const P = (t, y, rx, z, fl, pz) => ({ t, racine: { p: [0, y, z], r: [rx, 0, 0] }, colonne: col(fl, 0, -20),
+        bras: { G: { ik: [15, 3, 30], pole: [1, 0.2, -1], main: MS }, D: { ik: [-15, 3, 30], pole: [-1, 0.2, -1], main: MS } },
+        jambes: jambes2({ fk: { flex: 120, abd: 28 }, genou: 140, cheville: pz }) });
+      E("corbeau", { nom: "Posture du corbeau (bakasana)", recalageDe: "corbeau", duree: 6, reps: 3, affiche: 0.5, vue: "profil",
+        camera: { cible: [0, 40, 15], dist: 360, el: 10 }, ombre: [0, 0, 70, 120], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["abdominaux", "deltoides"], s: ["triceps", "avant-bras", "pectoraux"] },
+        tempo: [[0, "Accroupi, mains à plat, genoux contre l'arrière des bras"], [0.3, "Basculer vers l'avant, décoller les pieds · tenir"], [0.8, "Reposer les pieds"]],
+        cles: [P(0, 44, 40, 0, 20, 20), P(0.3, 52, 58, 6, 30, 40), P(0.8, 52, 58, 6, 30, 40), P(0.98, 44, 40, 0, 20, 20)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
