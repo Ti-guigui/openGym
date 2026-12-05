@@ -6058,6 +6058,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["abdominaux", "flechisseurs"], s: [] },
         tempo: [[0, "À genoux, mains sur les reins"], [0.25, "Avancer les hanches, cambrer doucement · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 382 : genou contre la poitrine assis — jambe gauche tendue au sol, les deux mains ramènent le genou droit vers la poitrine, dos droit
+    { const P = u => ({ racine: { p: [0, 12, 0], r: [-8, 0, 0] }, colonne: col(-2, -2, 4),
+        bras: bras2({ ik: [-4, 38 + 4 * u, 34 - 6 * u], pole: [1, -0.4, -0.3] }), jambes: { G: { fk: { flex: 85, abd: 4 }, genou: 0, cheville: -5 }, D: { fk: { flex: 134 + 16 * u, abd: 4 }, genou: 100 - 12 * u, cheville: 15 } } });
+      E("genou-poitrine-assis-une", { nom: "Genou contre la poitrine, assis (une jambe)", vue: "profil", recalageDe: "genou-poitrine-assis-une", camera: { cible: [0, 30, 20], dist: 380, el: 12 },
+        ombre: [0, 20, 70, 130], accessoires: [{ type: "tapis", p0: [0, 0, 20] }], muscles: { p: ["fessiers"], s: ["lombaires"] }, ...tenue(P(0), P(1)) }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
