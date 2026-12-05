@@ -6109,6 +6109,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Debout, mains sur les hanches"], [0.25, "Poser le dessus du pied derrière, appuyer doucement · respirer"], [0.85, "Revenir"]],
         cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
       delete EXERCICES["tibia-debout"].erreur; delete EXERCICES["tibia-debout"].clesFemme; }
+    // LOT 388 : étirement du mollet accroupi — accroupi, mains au sol devant, le pied droit recule et le talon descend vers le sol
+    { const b = EXERCICES["squat-profond-coudes"], k1 = b.cles[1];
+      const P = (t, u) => { const k = copie(k1); k.t = t; k.racine = { p: [0, 38 + 8 * u, -8 + 12 * u], r: [30 + 12 * u, 0, 0] };
+        k.bras = bras2({ ik: [15, 3, 42 + 4 * u], pole: [0.3, 1, -0.3], main: MAIN_SOL }); k.jambes.D.ik = [-16, 8, 4 - 70 * u]; k.jambes.D.pole = [-0.4, 0, 1]; k.jambes.D.pied = [0, -10, 0]; return k; };
+      E("mollet-accroupi", { ...copie(b), nom: "Étirement du mollet accroupi, pied en arrière", recalageDe: "mollet-accroupi", vue: "profil", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 35, 0], dist: 400, el: 8 }, muscles: { p: ["mollets"], s: ["ischios"] },
+        tempo: [[0, "Accroupi, mains au sol devant"], [0.25, "Reculer un pied, talon vers le sol · respirer"], [0.85, "Revenir"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] });
+      delete EXERCICES["mollet-accroupi"].erreur; delete EXERCICES["mollet-accroupi"].clesFemme; }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
