@@ -6609,6 +6609,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         clesFemme: cles.flatMap((k, i) => { const f = copie(k); f.racine.p[1] -= 3.5; const n = cles[i + 1]; if (!n) return [f];
           const m = copie(k), A = (x, y) => (x + y) / 2; m.t = A(k.t, n.t); m.racine.r[0] = A(k.racine.r[0], n.racine.r[0]); m.racine.p[1] -= 3;
           for (const z of ["lomb", "thorax", "cou"]) m.colonne[z].flex = A(k.colonne[z].flex, n.colonne[z].flex); return [f, m]; }) }); }
+    // LOT 445 : flexion avant debout jambes tendues (pike stand)
+    { const b = EXERCICES["posture-montagne"], k0 = b.cles[0];
+      const PIEDS = { G: { ik: [9, 8, 3], pole: [0.1, 0, 1], pied: [0, 2, 0] }, D: { ik: [-9, 8, 3], pole: [-0.1, 0, 1], pied: [0, -2, 0] } };
+      const F = (t, u, mains) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 98 - 11 * u - 9 * Math.sin(Math.PI * u), -12 * u], r: [100 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 18 * u, rot: 0 }, thorax: { flex: 14 * u, rot: 0 }, cou: { flex: 20 * u } }; k.jambes = copie(PIEDS);
+        k.bras = mains ? bras2({ ik: [14, 4, 20], pole: [1, 0, -0.5] }) : bras2({ fk: { flex: 20 * u, abd: 6 }, coude: 4 }); return k; };
+      E("flexion-avant-debout", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Flexion avant debout, jambes tendues (pike stand)", recalageDe: "flexion-avant-debout", vue: "profil", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 75, 0], dist: 460, el: 6 }, muscles: { p: ["ischios"], s: ["lombaires", "mollets"] },
+        tempo: [[0, "Debout, pieds serrés"], [0.1, "Plier depuis les hanches, jambes tendues, mains au sol"], [0.35, "Ventre vers les cuisses · respirer"], [0.75, "Remonter en déroulant le dos"]],
+        cles: [F(0, 0), F(0.08, 0.25), F(0.16, 0.5), F(0.23, 0.75), F(0.3, 1, true), F(0.7, 1, true), F(0.77, 0.75), F(0.84, 0.5), F(0.9, 0.25), F(0.97, 0)] });
+    }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
