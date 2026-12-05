@@ -6184,6 +6184,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["mollets", "abducteurs"] },
         tempo: [[0, "Debout sur une jambe, genou souple"], [0.12, "Toucher devant"], [0.38, "Sur le côté"], [0.64, "Derrière"]],
         cles: [P(0, LEVE), P(0.12, TAP(-14, 40)), P(0.25, LEVE), P(0.38, TAP(-52, 4)), P(0.51, LEVE), P(0.64, TAP(-16, -38)), P(0.77, LEVE), P(0.97, LEVE)] }); }
+    // LOT 401 : étirement du quadriceps allongé sur le côté — tête sur le bras du dessous, la main du dessus tire la cheville du dessus vers la fesse
+    { const b = EXERCICES["abduction-allonge"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.racine.p[1] += 1;
+        if (u) { k.jambes.D = { ik: [-6, 36, -20], pole: [-1, 0, 0.2], pied: [0, 0, 0] }; k.bras.D = { ik: [-4, 38, -24], pole: [0.2, 1, -0.6] }; } return k; };
+      E("quadriceps-allonge-cote", { ...copie(b), nom: "Étirement du quadriceps allongé sur le côté", recalageDe: "quadriceps-allonge-cote", duree: 10, reps: 2, affiche: 0.5,
+        muscles: { p: ["quadriceps"], s: ["psoas"] },
+        tempo: [[0, "Allongé sur le côté, tête sur le bras"], [0.25, "Attraper la cheville du dessus, talon vers la fesse, hanche poussée vers l'avant · tenir"], [0.85, "Relâcher"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
