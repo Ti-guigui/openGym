@@ -7052,6 +7052,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("back-lever", { ...copie(f), erreur: undefined, clesFemme: undefined, nom: "Back lever (planche dorsale à la barre)", recalageDe: "back-lever",
         muscles: { p: ["dorsaux", "lombaires", "pectoraux"], s: ["biceps", "abdominaux", "fessiers"] },
         tempo: [[0, "Face au sol, corps horizontal sous la barre, bras tendus vers l'arrière · tenir"]], cles, clesFemme: cles.map(k => { const c = copie(k); c.racine.p[1] += 4; return c; }) }); }
+    // LOT 506 : muscle-up à la barre — traction (clés de « traction »), bascule de la poitrine au-dessus de la barre, puis appui bras tendus au-dessus de la barre, et retour en suspension
+    { const t = EXERCICES["traction"], H = t.cles[0], T = t.cles[1];
+      const K = (t0, base, p, rx, pole, fl = 0) => { const k = copie(base); k.t = t0; k.racine = { p, r: [rx, 0, 0] }; k.colonne = { lomb: { flex: fl, rot: 0 }, thorax: { flex: fl, rot: 0 }, cou: { flex: -4 } };
+        k.bras.G.pole = pole; k.bras.D.pole = [-pole[0], pole[1], pole[2]]; return k; };
+      E("muscle-up", { ...copie(t), erreur: undefined, clesFemme: undefined, nom: "Muscle-up à la barre", recalageDe: "muscle-up", duree: 4.5, reps: 5, affiche: 0.6,
+        camera: { cible: [0, 160, 0], dist: 640, el: 4 }, muscles: { p: ["dorsaux", "triceps", "pectoraux"], s: ["biceps", "deltoides", "abdominaux"] },
+        tempo: [[0, "Suspendu, bras tendus"], [0.2, "Tirer fort, la poitrine vers la barre"], [0.4, "Basculer les épaules au-dessus de la barre"], [0.55, "Pousser jusqu'aux bras tendus · tenir"], [0.8, "Redescendre en suspension"]],
+        cles: [K(0, H, [0, 115, -6], 0, [1, 0, 0.35]), K(0.25, T, [0, 160, -14], -5, [1, 0, 0.35]), K(0.4, T, [0, 182, -6], 20, [1, -0.2, -1], 10),
+          K(0.55, T, [0, 213, -10], 4, [1, 0, -1]), K(0.75, T, [0, 213, -10], 4, [1, 0, -1]), K(0.98, H, [0, 115, -6], 0, [1, 0, 0.35])] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
