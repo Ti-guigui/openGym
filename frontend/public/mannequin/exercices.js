@@ -6144,6 +6144,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 40, 0], dist: 440, el: 14 }, muscles: { p: ["adducteurs"], s: ["ischios"] },
         tempo: [[0, "Allongé, jambes tendues contre le mur"], [0.3, "Laisser les jambes s'écarter doucement · respirer"], [0.85, "Les ramener"]],
         cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
+    // LOT 393 : genou qui tombe sur le côté, allongé — sur le dos, jambe gauche tendue ; le genou droit plié tombe lentement vers l'extérieur, plante du pied contre la jambe gauche
+    { const b = EXERCICES["flexion-nuque-allonge"], k0 = b.cles[0];
+      const P = (t, u) => { const k = copie(k0); k.t = t; k.bras = bras2({ fk: { flex: 0, abd: 20 }, coude: 4 });
+        k.jambes.D = { fk: { flex: 48 - 8 * u, abd: 6 + 46 * u, rot: 70 * u }, genou: 95, cheville: 20 }; return k; };
+      E("genou-cote-allonge", { ...copie(b), nom: "Genou qui tombe sur le côté, allongé sur le dos", recalageDe: "genou-cote-allonge", vue: "face", duree: 8, reps: 3, affiche: 0.5,
+        camera: { cible: [0, 15, 0], dist: 440, el: 45 }, muscles: { p: ["adducteurs"], s: [] },
+        tempo: [[0, "Sur le dos, genou droit plié"], [0.3, "Laisser le genou tomber vers l'extérieur · respirer"], [0.85, "Le ramener"]],
+        cles: [P(0, 0), P(0.3, 1), P(0.85, 1), P(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
