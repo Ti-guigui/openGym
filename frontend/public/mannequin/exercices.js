@@ -6560,6 +6560,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("poliquin-step", { ...base, nom: "Poliquin step (jambe libre tendue devant)", recalageDe: "poliquin-step",
         tempo: [[0, "Debout sur une marche, jambe libre tendue devant"], [0.1, "Avancer le genou d'appui au-dessus des orteils, descendre"], [0.5, "Remonter sans toucher le sol"]],
         cles: [P(0, 0, TENDUE), P(0.2, 0.5, TENDUE), P(0.42, 1, TENDUE), P(0.5, 1, TENDUE), P(0.7, 0.5, TENDUE), P(0.95, 0, TENDUE)] }); }
+    // LOT 440 : saut latéral en planche — en planche mains au sol, les deux pieds sautent ensemble d'un côté puis de l'autre
+    { const b = EXERCICES["plank-jack"], k0 = b.cles[0];
+      const P = (t, x, h) => { const k = copie(k0); k.t = t; k.racine.p[0] += x * 0.25; k.racine.r[1] = -x * 0.3;
+        k.jambes = { G: { ik: [10 + x, 14 + h, -80 + Math.abs(x) * 0.1], pole: [0, -1, 0], pied: [110, 0, 0] }, D: { ik: [-10 + x, 14 + h, -80 + Math.abs(x) * 0.1], pole: [0, -1, 0], pied: [110, 0, 0] } }; return k; };
+      E("planche-saut-lateral", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Saut latéral en planche", recalageDe: "planche-saut-lateral", duree: 1.6, reps: 12, affiche: 0.25,
+        muscles: { p: ["abdominaux", "obliques"], s: ["deltoides", "fessiers"] }, tempo: [[0, "En planche sur les mains, gainé"], [0.1, "Sauter les deux pieds ensemble sur le côté"], [0.5, "Puis de l'autre côté, épaules au-dessus des mains"]],
+        cles: [P(0, 0, 0), P(0.12, 12, 10), P(0.25, 26, 0), P(0.37, 12, 10), P(0.5, 0, 0), P(0.62, -12, 10), P(0.75, -26, 0), P(0.87, -12, 10), P(0.98, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
