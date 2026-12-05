@@ -6956,6 +6956,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["biceps"], s: ["avant-bras", "abdominaux"] },
         tempo: [[0, "Sur le dos, serviette autour des pieds, jambes levées qui résistent"], [0.1, "Plier les coudes : tirer la serviette vers la poitrine"], [0.55, "Redescendre lentement"]],
         cles: [P(0, 20, 45, 50), P(0.45, 125, 75, 95), P(0.55, 125, 75, 95), P(0.98, 20, 45, 50)] }); }
+    // LOT 493 : pierre d'Atlas (strongman) — trajectoire du soulevé de terre, mais les bras enlacent une grosse boule tenue entre les deux mains, coudes ouverts ; la pierre monte du sol jusqu'à la poitrine
+    { const b = EXERCICES["souleve-de-terre"], HZ = [[24, 32], [46, 33], [70, 34], [95, 34], [116, 34], [116, 34], [95, 34], [70, 34], [46, 33], [24, 32]];
+      const cles = b.cles.map((k, i) => { const n = copie(k), [y, z] = HZ[i];
+        n.bras = { G: { ik: [21, y, z], pole: [1, -0.3, -0.3], doigts: 30, phal: 30, pouce: 20 }, D: { ik: [-21, y, z], pole: [-1, -0.3, -0.3], doigts: 30, phal: 30, pouce: 20 } }; return n; });
+      E("pierre-atlas", { nom: "Pierre d'Atlas (strongman)", recalageDe: "pierre-atlas", duree: b.duree, reps: 5, affiche: 0.5, vue: "3/4", camera: copie(b.camera), ombre: copie(b.ombre),
+        accessoires: [{ type: "machine", pieces: [{ s: 20, m: "cadre" }], main: "2" }],
+        muscles: { p: ["fessiers", "lombaires", "ischios"], s: ["biceps", "trapezes", "quadriceps"] },
+        tempo: [[0, "Pieds de part et d'autre de la pierre, l'enlacer à deux bras"], [0.3, "Pousser des hanches : la pierre monte contre le corps"], [0.5, "Debout, pierre serrée contre la poitrine"], [0.75, "Redescendre en gardant le dos plat"]],
+        cles }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
