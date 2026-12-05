@@ -7061,6 +7061,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Suspendu, bras tendus"], [0.2, "Tirer fort, la poitrine vers la barre"], [0.4, "Basculer les épaules au-dessus de la barre"], [0.55, "Pousser jusqu'aux bras tendus · tenir"], [0.8, "Redescendre en suspension"]],
         cles: [K(0, H, [0, 115, -6], 0, [1, 0, 0.35]), K(0.25, T, [0, 160, -14], -5, [1, 0, 0.35]), K(0.4, T, [0, 182, -6], 20, [1, -0.2, -1], 10),
           K(0.55, T, [0, 213, -10], 4, [1, 0, -1]), K(0.75, T, [0, 213, -10], 4, [1, 0, -1]), K(0.98, H, [0, 115, -6], 0, [1, 0, 0.35])] }); }
+    // LOT 507 : drapeau humain (human flag) — mains sur un poteau vertical, la main du haut tire, la main du bas pousse, le corps tenu à l'horizontale sur le côté
+    { const P = (t, rz, x, y, ab) => ({ t, racine: { p: [x, y, 0], r: [0, 0, rz] }, colonne: { lomb: { lat: 0 }, thorax: {}, cou: { lat: 0 } },
+        bras: { G: { ik: [-3, 192, 0], pole: [0, 0, -1], main: [0, 0, 90], doigts: 85, phal: 95, pouce: 100 }, D: { ik: [-3, 82, 0], pole: [0, 0, -1], main: [0, 0, 90], doigts: 85, phal: 95, pouce: 100 } },
+        jambes: { G: { fk: { abd: ab }, genou: 0, cheville: -30 }, D: { fk: { abd: ab }, genou: 0, cheville: -30 } } });
+      E("drapeau-humain", { nom: "Drapeau humain (human flag)", recalageDe: "drapeau-humain", duree: 6, reps: 3, affiche: 0.5, vue: "face",
+        camera: { cible: [40, 120, 0], dist: 560, el: 4 }, ombre: [40, 0, 140, 60],
+        accessoires: [{ type: "machine", pieces: [{ c: [3, 250], p: [-8, 125, 0], m: "cadre" }] }],
+        muscles: { p: ["obliques", "dorsaux", "deltoides"], s: ["abdominaux", "triceps", "fessiers"] },
+        tempo: [[0, "Mains sur le poteau, bras tendus, l'une haut l'autre bas"], [0.25, "Tirer du haut, pousser du bas : monter le corps à l'horizontale · tenir"], [0.8, "Redescendre"]],
+        cles: [P(0, 25, 18, 100, 0), P(0.25, 88, 58, 128, 16), P(0.8, 88, 58, 128, 16), P(0.98, 25, 18, 100, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
