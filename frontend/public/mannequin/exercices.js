@@ -6650,6 +6650,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("charrue", { ...base, nom: "Charrue (halasana)", recalageDe: "charrue",
         tempo: [[0, "Sur le dos, monter les jambes"], [0.12, "Décoller le bassin sur les épaules"], [0.35, "Descendre les pieds au sol derrière la tête, jambes tendues · tenir"], [0.7, "Revenir doucement"]],
         cles: [...MONTE(0.06, 0.3), P(0.34, 72, 40, DOS), P(0.4, 68, DERRIERE, DOS), P(0.62, 68, DERRIERE, DOS), P(0.67, 72, 40, DOS), ...DESC(0.7, 0.92)] }); }
+    // LOT 448 : triangle (trikonasana) — jambes écartées, buste incliné sur le côté au-dessus de la jambe avant, bras en T (un vers le tibia, un vers le plafond) ; flexion avant jambes écartées (prasarita)
+    { const k0 = EXERCICES["posture-montagne"].cles[0];
+      const PG = { ik: [46, 8, 4], pole: [1, 0, 0.3], pied: [0, 80, 0] }, PD = { ik: [-46, 8, -2], pole: [-0.2, 0, 1], pied: [0, -10, 0] };
+      const T = (t, u) => { const k = copie(k0); k.t = t; k.racine = { p: [-10 * u, 90 - 8 * u, 0], r: [0, 0, -70 * u] };
+        k.colonne = { lomb: { flex: 0, lat: -8 * u, rot: 0 }, thorax: { flex: 0, lat: -8 * u, rot: -10 * u }, cou: { flex: 0, rot: -40 * u } };
+        k.bras = bras2({ fk: { flex: 0, abd: 6 + 84 * Math.min(1, u * 2) }, coude: 4 }); k.jambes = { G: copie(PG), D: copie(PD) }; return k; };
+      E("triangle", { nom: "Triangle (trikonasana)", recalageDe: "triangle", vue: "face", duree: 10, reps: 2, affiche: 0.5, camera: { cible: [0, 85, 0], dist: 500, el: 6 },
+        accessoires: [{ type: "tapis", p0: [0, 0, 0], ry: 90 }], muscles: { p: ["obliques", "adducteurs"], s: ["ischios", "fessiers"] },
+        tempo: [[0, "Jambes écartées, pied avant tourné vers l'extérieur, bras en T"], [0.15, "Allonger le buste au-dessus de la jambe avant, main vers le tibia, l'autre bras vers le plafond"], [0.8, "Remonter"]],
+        cles: [T(0, 0), T(0.12, 0.5), T(0.25, 1), T(0.8, 1), T(0.9, 0.5), T(0.97, 0)] });
+      const LG = { ik: [44, 8, 3], pole: [0.6, 0, 1], pied: [0, 4, 0] }, LD = { ik: [-44, 8, 3], pole: [-0.6, 0, 1], pied: [0, -4, 0] };
+      const F = (t, u, mains) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 88 - 12 * u - 8 * Math.sin(Math.PI * u), -10 * u], r: [100 * u, 0, 0] };
+        k.colonne = { lomb: { flex: 16 * u, rot: 0 }, thorax: { flex: 12 * u, rot: 0 }, cou: { flex: 20 * u } }; k.jambes = { G: copie(LG), D: copie(LD) };
+        k.bras = mains ? bras2({ ik: [16, 6, 22], pole: [1, 0, -0.5], main: [90, 180, 0] }) : bras2({ ik: [19, 110, 2], pole: [1, -0.3, -1] }); return k; };
+      E("flexion-jambes-ecartees", { nom: "Flexion avant jambes écartées (prasarita)", recalageDe: "flexion-jambes-ecartees", vue: "3/4", duree: 10, reps: 2, affiche: 0.5, camera: { cible: [0, 70, 0], dist: 480, el: 6 },
+        accessoires: [{ type: "tapis", p0: [0, 0, 0], ry: 90 }], muscles: { p: ["ischios", "adducteurs"], s: ["lombaires", "mollets"] },
+        tempo: [[0, "Jambes très écartées, mains sur les hanches"], [0.12, "Plier depuis les hanches, dos long, mains au sol entre les pieds"], [0.3, "Tête vers le sol · respirer"], [0.8, "Remonter, mains sur les hanches"]],
+        cles: [F(0, 0), F(0.08, 0.25), F(0.16, 0.5), F(0.23, 0.75), F(0.3, 1, true), F(0.72, 1, true), F(0.78, 0.75), F(0.85, 0.5), F(0.91, 0.25), F(0.97, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",

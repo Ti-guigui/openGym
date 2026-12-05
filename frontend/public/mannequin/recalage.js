@@ -43,6 +43,7 @@ export const RECALAGE = {
     "dragon-flag-negatif": {"normal":[{"ik":{"bras.G":0.9,"bras.D":0.9}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":1.2,"bras.D":1.2}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":1.2,"bras.D":1.2}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":0.9,"bras.D":0.9}}]},
     "dragon-flag-une-jambe": {"normal":[{"ik":{"bras.G":0.9,"bras.D":0.9}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":1.2,"bras.D":1.2}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":1.2,"bras.D":1.2}},{"ik":{"bras.G":1.1,"bras.D":1.1}},{"ik":{"bras.G":0.9,"bras.D":0.9}}]},
     "flexion-avant-debout": {"normal":[{},{},{},{},{"dy":8,"da":-4.5,"axe":0,"ik":{"bras.G":6,"bras.D":6}},{"dy":8,"da":-4.5,"axe":0,"ik":{"bras.G":6,"bras.D":6}},{},{},{},{}]},
+    "flexion-jambes-ecartees": {"normal":[{},{},{},{},{},{},{},{},{},{}]},
     "halo-kettlebell": {"normal":[{},{},{},{},{}]},
     "moulin-bas-haltere": {"normal":[{},{},{},{}]},
     "moulin-double-kettlebell": {"normal":[{},{},{},{}]},
@@ -79,6 +80,7 @@ export const RECALAGE = {
     "tirage-arrache-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
+    "triangle": {"normal":[{},{},{},{},{},{}]},
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]}
   },
   "femme": {
@@ -123,6 +125,7 @@ export const RECALAGE = {
     "dragon-flag-negatif": {"normal":[{"dy":0.5},{},{},{},{},{},{"dy":0.5}]},
     "dragon-flag-une-jambe": {"normal":[{"dy":0.5},{},{},{},{},{},{"dy":0.5}]},
     "flexion-avant-debout": {"normal":[{},{},{},{},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{"dy":7.3,"ik":{"bras.G":6,"bras.D":6}},{},{},{},{}]},
+    "flexion-jambes-ecartees": {"normal":[{},{},{},{},{},{},{},{},{},{}]},
     "halo-kettlebell": {"normal":[{},{},{},{},{}]},
     "moulin-bas-haltere": {"normal":[{},{},{},{}]},
     "moulin-double-kettlebell": {"normal":[{},{},{},{}]},
@@ -160,6 +163,7 @@ export const RECALAGE = {
     "tirage-arrache-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-epaule-barre": {"normal":[{},{},{},{},{},{}]},
     "tirage-haut-barre": {"normal":[{},{},{},{},{},{}]},
+    "triangle": {"normal":[{},{},{},{},{},{}]},
     "wty-plat-ventre": {"normal":[{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1}]}
   }
 };
