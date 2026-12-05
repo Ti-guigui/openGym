@@ -7027,6 +7027,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 76, 30], dist: 260, el: 24 }, ombre: copie(t0.ombre), accessoires: [t0.accessoires[0], { type: "machine", pieces: t0.accessoires[1].pieces.slice(0, 3) }],
         muscles: { p: ["avant-bras"], s: [] }, tempo: [[0, "Avant-bras posés sur la table, mains détendues"], [0.15, "Serrer fort les doigts"], [0.5, "Ouvrir grand, écarter les doigts et le pouce"]],
         cles: [P(0, 20, 20), P(0.2, 95, 70), P(0.35, 95, 70), P(0.55, 0, -10), P(0.75, 0, -10), P(0.98, 20, 20)] }); }
+    // LOT 501 : mobilisation des nerfs du bras, assis sur une chaise — bras gauche tendu sur le côté paume vers le haut, le coude se tend pendant que le poignet se relève et que la tête s'incline de l'autre côté, puis tout se relâche
+    { const kb = EXERCICES["chaise-developpe-epaules"].cles[0];
+      const P = (t, c, w, l) => { const k = copie(kb); k.t = t; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 0, lat: l } };
+        k.bras = { G: { fk: { flex: 0, abd: 80, rot: -60 }, coude: c, poignet: w, doigts: 0, phal: 0, pouce: 0 }, D: { fk: { flex: 2, abd: 10 }, coude: 70, doigts: 30 } }; return k; };
+      E("chaise-nerfs-bras", { nom: "Mobilisation des nerfs du bras, assis", recalageDe: "chaise-nerfs-bras", duree: 4, reps: 8, affiche: 0.5, vue: "face",
+        camera: { cible: [0, 90, 0], dist: 380, el: 6 }, ombre: [0, 0, 80, 90], accessoires: copie(EXERCICES["chaise-developpe-epaules"].accessoires),
+        muscles: { p: ["avant-bras"], s: ["trapezes"] }, tempo: [[0, "Assis droit, bras ouvert sur le côté, paume vers le haut, coude plié"], [0.15, "Tendre le coude, relever la main et pencher la tête de l'autre côté"], [0.55, "Revenir en relâchant"]],
+        cles: [P(0, 70, 0, 0), P(0.4, 5, -55, -22), P(0.5, 5, -55, -22), P(0.98, 70, 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
