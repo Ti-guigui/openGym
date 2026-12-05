@@ -6632,6 +6632,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 100, 0], dist: 480, el: 6 }, muscles: { p: ["moyen fessier"], s: ["mollets", "abdominaux"] },
         tempo: [[0, "Debout, poids sur une jambe"], [0.1, "Poser la plante du pied contre l'intérieur de la cuisse, genou ouvert"], [0.25, "Mains jointes devant le cœur, puis bras levés · respirer"], [0.8, "Redescendre"]],
         cles: [P(0, SOL, BAS, -3), P(0.08, SOL, BAS), P(0.18, POSE, COEUR), P(0.3, POSE, COEUR), P(0.4, POSE, HAUT), P(0.75, POSE, HAUT), P(0.85, POSE, COEUR), P(0.93, SOL, BAS), P(0.98, SOL, BAS, -3)] }); }
+    // LOT 447 : chandelle (sarvangasana) et charrue (halasana) — pivot sur les épaules comme le dragon flag, mains dans le bas du dos, menton rentré
+    { const b = EXERCICES["releve-jambes"], k0 = b.cles[0], R = 50;
+      const SOL = bras2({ fk: { flex: 0, abd: 14 }, coude: 0 }), DOS = bras2({ ik: [13, 38, -40], pole: [0.6, -1, 0], doigts: 10 });
+      const J = f => jambes2({ fk: { flex: f, abd: 2 }, genou: 2, cheville: -30 }), DERRIERE = jambes2({ ik: [12, 8, -112], pole: [0, 1, 0], pied: [0, 0, 0] });
+      const P = (t, deg, jambes, bras) => { const k = copie(k0); k.t = t; const a = deg * Math.PI / 180;
+        k.racine = { p: [0, 10.5 + R * Math.sin(a) - (deg < 70 ? 8.5 * Math.sin(Math.PI * deg / 70) : 0), -R + R * Math.cos(a)], r: [-90 - deg, 0, 0] };
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 0, rot: 0 }, cou: { flex: 10 + deg * 0.6 } }; k.bras = copie(bras); k.jambes = typeof jambes === "number" ? J(jambes) : copie(jambes); return k; };
+      const ROUL = [[0, 90, SOL], [12, 78, SOL], [24, 62, SOL], [36, 46, DOS], [48, 32, DOS], [60, 18, DOS], [70, 6, DOS], [76, 0, DOS]];
+      const MONTE = (t0, t1) => [P(0, 0, 0, SOL), ...ROUL.map(([d, f, b], i) => P(t0 + (t1 - t0) * i / (ROUL.length - 1), d, f, b))];
+      const DESC = (t0, t1) => [...ROUL.slice().reverse().map(([d, f, b], i) => P(t0 + (t1 - t0) * i / (ROUL.length - 1), d, f, b)), P(0.97, 0, 0, SOL)];
+      const base = { ...copie(b), erreur: undefined, clesFemme: undefined, duree: 12, reps: 2, affiche: 0.5, camera: { cible: [0, 70, -30], dist: 600, el: 8 },
+        accessoires: [{ type: "tapis", p0: [0, 0, -40] }], muscles: { p: ["abdominaux"], s: ["lombaires", "trapezes"] } };
+      E("chandelle", { ...base, nom: "Chandelle (sarvangasana)", recalageDe: "chandelle",
+        tempo: [[0, "Sur le dos, monter les jambes à la verticale"], [0.12, "Décoller le bassin, mains dans le bas du dos, corps droit sur les épaules"], [0.35, "Tenir · respirer, menton rentré"], [0.7, "Redescendre vertèbre par vertèbre"]],
+        cles: [...MONTE(0.06, 0.32), P(0.66, 76, 0, DOS), ...DESC(0.68, 0.92)] });
+      E("charrue", { ...base, nom: "Charrue (halasana)", recalageDe: "charrue",
+        tempo: [[0, "Sur le dos, monter les jambes"], [0.12, "Décoller le bassin sur les épaules"], [0.35, "Descendre les pieds au sol derrière la tête, jambes tendues · tenir"], [0.7, "Revenir doucement"]],
+        cles: [...MONTE(0.06, 0.3), P(0.34, 72, 40, DOS), P(0.4, 68, DERRIERE, DOS), P(0.62, 68, DERRIERE, DOS), P(0.67, 72, 40, DOS), ...DESC(0.7, 0.92)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
