@@ -6492,6 +6492,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-penche-arriere", { ...base, vue: "profil", nom: "Se pencher en arrière, assis sur une chaise (bras croisés)", recalageDe: "chaise-penche-arriere", duree: 5, reps: 8, affiche: 0.45,
         muscles: { p: ["abdominaux"], s: ["flechisseurs"] }, tempo: [[0, "Assis au bord, bras croisés sur la poitrine"], [0.15, "Pencher le buste en arrière vers le dossier, dos droit · tenir"], [0.65, "Revenir droit"]],
         cles: [A(0, CROISE), A(0.35, CR(18), 0, 18), A(0.6, CR(18), 0, 18), A(0.95, CROISE)] }); }
+    // LOT 433 : coude-genou alterné assis au sol (base rotation russe), coquillage en planche latérale sur les genoux
+    { const b = EXERCICES["russian-twist"], k0 = b.cles[0];
+      const NUQUE = bras2({ fk: { flex: 30, abd: 80, rot: 85 }, coude: 145 }), PLIE = { ik: [12, 26, 26], pole: [0.2, 1, 0.2], pied: [0, 0, 0] };
+      const P = (t, cote = 0) => { const k = copie(k0); k.t = t; k.bras = copie(NUQUE); k.colonne.lomb.rot = 15 * cote; k.colonne.thorax.rot = 30 * cote;
+        if (cote > 0) k.jambes.D = copie(PLIE); if (cote < 0) k.jambes.G = { ...copie(PLIE), ik: [-12, 26, 26], pole: [-0.2, 1, 0.2] }; return k; };
+      E("coude-genou-assis", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Coude-genou alterné assis au sol", recalageDe: "coude-genou-assis", duree: 2.5, reps: 12, affiche: 0.25,
+        muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] }, tempo: [[0, "Assis, buste penché en arrière, mains derrière la tête"], [0.1, "Ramener un genou vers le coude opposé en tournant le buste"], [0.5, "Puis l'autre côté"]],
+        cles: [P(0), P(0.25, 1), P(0.5), P(0.75, -1), P(0.97)] }); }
+    { const b = EXERCICES["planche-laterale-genoux"], k0 = b.cles[0];
+      const P = (t, o) => { const k = copie(k0); k.t = t; k.jambes.D = { fk: { abd: 38 * o, flex: 10, rot: 40 * o }, genou: 95 }; return k; };
+      E("planche-laterale-coquillage", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Coquillage en planche latérale sur les genoux", recalageDe: "planche-laterale-coquillage", duree: 2.5, reps: 12, affiche: 0.45,
+        muscles: { p: ["moyen fessier"], s: ["obliques", "deltoides"] }, tempo: [[0, "Planche latérale sur les genoux, bassin haut"], [0.1, "Ouvrir le genou du dessus, pieds collés"], [0.5, "Refermer sans laisser tomber le bassin"]],
+        cles: [P(0, 0), P(0.4, 1), P(0.55, 1), P(0.95, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
