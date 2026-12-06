@@ -7240,6 +7240,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["dorsaux", "abdominaux"], s: ["triceps", "deltoides"] },
         tempo: [[0, "À genoux, buste droit, bras tendus au-dessus de la tête"], [0.1, "Descendre les bras en arc vers l'avant"], [0.5, "Remonter au-dessus de la tête"]],
         cles: [P(0, 198, 2), P(0.2, 168, 44), P(0.4, 120, 50), P(0.5, 120, 50), P(0.7, 168, 44), P(0.95, 198, 2)] }); }
+    // LOT 533 (qualité) : oiseau de paradis (svarga dvijasana) — debout sur la jambe gauche ; le bras droit passe sous la cuisse droite, le bras gauche derrière le dos, les mains se rejoignent derrière la hanche ; la jambe droite se tend sur le côté
+    { const STAND = { ik: [10, 8, 2], pole: [0.2, 0, 1], pied: [0, 6, 0] };
+      const lie = { G: { ik: [-6, 80, -16], pole: [1, 0, -1], doigts: 70, phal: 70, pouce: 50 }, D: { ik: [-12, 78, -12], pole: [-0.3, -0.2, 1], doigts: 70, phal: 70, pouce: 50 } };
+      const P = (t, flex, abd, g, fl, y = 99) => ({ t, racine: { p: [0, y, 0], r: [fl * 0.3, 0, 0] }, colonne: { lomb: { flex: fl * 0.4, rot: 0 }, thorax: { flex: fl * 0.6, rot: 8 }, cou: { flex: 0, rot: 10 } },
+        bras: copie(lie), jambes: { G: copie(STAND), D: { fk: { flex, abd, rot: 30 }, genou: g, cheville: -20 } } });
+      E("oiseau-paradis", { nom: "Oiseau de paradis (svarga dvijasana)", recalageDe: "oiseau-paradis", duree: 8, reps: 2, affiche: 0.5, vue: "face",
+        camera: { cible: [0, 100, 0], dist: 460, el: 6 }, ombre: [0, 0, 70, 70], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["ischios", "adducteurs"], s: ["fessiers", "pectoraux", "deltoides"] },
+        tempo: [[0, "Genou droit levé, bras droit sous la cuisse, mains liées derrière le dos"], [0.25, "Tendre lentement la jambe sur le côté, debout sur la jambe gauche · tenir"], [0.75, "Replier la jambe"]],
+        cles: [P(0, 95, 20, 100, 30, 96), P(0.25, 85, 55, 10, 10), P(0.75, 85, 55, 10, 10), P(0.98, 95, 20, 100, 30, 96)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
