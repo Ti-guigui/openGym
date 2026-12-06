@@ -7521,6 +7521,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik = [n.bras[c].ik[0], n.bras[c].ik[1] + dy, n.bras[c].ik[2]]; return n; });
       E("halo-haltere-genoux", { ...copie(h), nom: "Halo à l'haltère à genoux", recalageDe: "halo-haltere-genoux", cles, clesFemme: undefined, erreur: undefined,
         accessoires: [{ type: "tapis", p0: [0, 0, 0] }, ...copie(h.accessoires)] }); }
+    // LOT 580 : rowing alterné à l'élastique avec rotation (élastique accroché bas devant) — une main tire pendant que l'autre reste tendue, le buste tourne du côté qui tire
+    { const b = EXERCICES["rowing-debout-devant-elastique"], k0 = b.cles[0], MAIN = { doigts: 88, phal: 95, pouce: 80, paume: [-1, 0, 0] };
+      const tendu = c => ({ ik: [c * 14, 88, 46], pole: [c, -0.2, -1], ...MAIN }), tire = c => ({ ik: [c * 18, 107, 4], pole: [c, -0.2, -1], ...MAIN });
+      const K = (t, cote) => { const n = copie(k0), r = cote * 14; n.t = t;
+        n.colonne = { lomb: { flex: 0, rot: r * 0.4 }, thorax: { flex: 0, rot: r }, cou: { flex: 0, rot: -r * 0.6 } };
+        n.bras = { G: cote === 1 ? tire(1) : tendu(1), D: cote === -1 ? tire(-1) : tendu(-1) }; return n; };
+      E("rowing-alterne-rotation-elastique", { ...copie(b), nom: "Rowing alterné à l'élastique avec rotation (ancrage bas)", recalageDe: "rowing-alterne-rotation-elastique", clesFemme: undefined, erreur: undefined,
+        cles: [K(0, 0), K(0.2, 1), K(0.3, 1), K(0.5, 0), K(0.7, -1), K(0.8, -1), K(0.98, 0)],
+        tempo: [[0, "Bras tendus vers l'ancrage bas"], [0.2, "Tirer d'un bras en tournant le buste"], [0.5, "Revenir"], [0.7, "Tirer de l'autre bras"]],
+        accessoires: [{ type: "machine", pieces: [{ b: [7, 24, 7], p: [0, 12, 104] }, { b: [30, 2, 30], p: [0, 1, 104] }] },
+          ...["G", "D"].map(c => ({ type: "cable", de: [c === "G" ? 3 : -3, 20, 100], main: c, r: 0.9, couleur: 13650490, poignee: 10 }))] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
