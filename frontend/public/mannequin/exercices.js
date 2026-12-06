@@ -7252,6 +7252,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["pectoraux", "obliques"], s: ["triceps", "abdominaux", "deltoides"] },
         tempo: [[0, "Descendre en pompe"], [0.17, "Remonter, lever une main et passer la jambe opposée sous le corps"], [0.5, "Pompe"], [0.67, "De l'autre côté"]],
         cles: b.cles.map(K) }); }
+    // LOT 543 : rowing pulsé sans charge (pulse row) — penché comme le rowing aux haltères, coudes tirés en arrière, petites impulsions en haut
+    { const b = EXERCICES["rowing-halteres"];
+      const pulse = cl => { if (!cl) return cl; const bas = cl[0], haut = cl[1];
+        const K = (t, src, dy = 0) => { const k = copie(src); k.t = t; for (const c of ["G", "D"]) if (dy) k.bras[c].ik[1] -= dy; return k; };
+        return [K(0, bas), K(0.25, haut), K(0.33, haut, 6), K(0.41, haut), K(0.49, haut, 6), K(0.57, haut), K(0.65, haut, 6), K(0.73, haut), K(0.97, bas)]; };
+      E("rowing-pulse", { ...copie(b), erreur: undefined, nom: "Rowing pulsé sans charge (pulse row)", recalageDe: "rowing-pulse", duree: 4.5, accessoires: [],
+        muscles: { p: ["dorsaux", "rhomboides"], s: ["deltoides", "biceps"] },
+        tempo: [[0, "Penché dos plat, bras pendants"], [0.1, "Tirer les coudes en arrière"], [0.3, "Petites impulsions en haut, omoplates serrées"], [0.78, "Redescendre les bras"]],
+        cles: pulse(b.cles), clesFemme: pulse(b.clesFemme) });
+      if (!EXERCICES["rowing-pulse"].clesFemme) delete EXERCICES["rowing-pulse"].clesFemme; }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
@@ -7332,7 +7342,7 @@ const ORIENTATION = {
   "hip-thrust": BAS, "hip-thrust-machine": BAS, "triceps-poulie": [0, -0.7, -0.7], "kickback-machine": BAS, "chest-press": DEDANS,
   "fentes-halteres": DEDANS, "souleve-roumain-halteres": ARRIERE, "rowing-haltere": [DEDANS, "G"], "rowing-assis": DEDANS,
   "face-pull": DEDANS, "oiseau-machine": DEDANS, "elevations-laterales": [-0.6, -0.8, 0],
-  "developpe-couche-halteres": AVANT, "traction-supination": ARRIERE, "rowing-halteres": DEDANS, "souleve-roumain-barre": ARRIERE,
+  "developpe-couche-halteres": AVANT, "traction-supination": ARRIERE, "rowing-halteres": DEDANS, "rowing-pulse": DEDANS, "souleve-roumain-barre": ARRIERE,
   "developpe-militaire-barre": AVANT, "ecarte-halteres": [-0.7, 0.7, 0], "dips-barres": DEDANS, "goblet-squat": DEDANS,
   "pont-fessier-barre": BAS, "hip-thrust-une-jambe": BAS, "souleve-terre-kettlebell": ARRIERE, "rowing-kettlebell": [DEDANS, "G"], "goblet-squat-kettlebell": DEDANS,
   "developpe-couche-serre": AVANT, "developpe-incline-barre": AVANT, "good-morning": AVANT, "front-squat": [0, 1, 0.3],
