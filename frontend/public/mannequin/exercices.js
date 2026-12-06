@@ -7326,6 +7326,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques", "dorsaux"], s: ["rhomboides", "deltoides", "biceps", "abdominaux"] },
         tempo: [[0, "Planche latérale sur l'avant-bras, main du dessus sur l'élastique"], [0.1, "Tirer la main vers les côtes, serrer l'omoplate"], [0.55, "Revenir lentement, hanches hautes"]],
         cles: [K(0, false), K(0.35, true), K(0.5, true), K(0.95, false)] }); }
+    // LOT 551 : rotation du buste à genoux — le haut du corps de la rotation sur chaise (mains jointes devant la poitrine), le bas du hip thrust à genoux en position haute
+    { const ch = EXERCICES["chaise-rotation-buste"], h = EXERCICES["hip-thrust-genoux"].cles[1];
+      const K = k => ({ ...copie(k), racine: copie(h.racine), jambes: copie(h.jambes) });
+      E("rotation-buste-genoux", { ...copie(ch), erreur: undefined, clesFemme: undefined, nom: "Rotation du buste à genoux", recalageDe: "rotation-buste-genoux",
+        accessoires: copie(EXERCICES["hip-thrust-genoux"].accessoires),
+        tempo: [[0, "À genoux, buste droit, mains jointes devant la poitrine"], [0.1, "Tourner le buste d'un côté, hanches face à l'avant"], [0.5, "Puis de l'autre côté"]],
+        cles: ch.cles.map(K) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
