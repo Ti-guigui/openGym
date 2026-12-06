@@ -7550,6 +7550,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versSmith("squat-sumo-barre", "squat-sumo-smith", "Squat sumo à la machine Smith", -6);
       versSmith("mollets-assis-barre", "mollets-assis-smith", "Montée de mollets assis à la machine Smith (barre sur les genoux)", 38);
       versSmith("souleve-terre-sumo", "souleve-terre-sumo-smith", "Soulevé de terre sumo à la machine Smith", 14); }
+    // LOT 585 : chaise contre le mur avec un swiss ball dans le bas du dos — tout le corps avancé de la largeur du ballon
+    { const cm = EXERCICES["chaise-mur"], R = 30, zb = -17 + R, dz = zb + R + 8 - cm.cles[0].racine.p[2];
+      const cles = cm.cles.map(k => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1], n.racine.p[2] + dz];
+        for (const c of ["G", "D"]) if (n.jambes[c].ik) n.jambes[c].ik = [n.jambes[c].ik[0], n.jambes[c].ik[1], n.jambes[c].ik[2] + dz]; return n; });
+      E("chaise-mur-ballon", { ...copie(cm), nom: "Chaise contre le mur, swiss ball dans le bas du dos", recalageDe: "chaise-mur-ballon", cles, clesFemme: undefined,
+        erreur: cm.erreur && { ...copie(cm.erreur), cles: cm.erreur.cles.map(k => { const n = copie(k); n.racine.p[2] += dz; for (const c of ["G", "D"]) if (n.jambes[c].ik) n.jambes[c].ik[2] += dz; return n; }), clesFemme: undefined },
+        accessoires: [...copie(cm.accessoires), { type: "machine", pieces: [{ s: R, p: [0, 62, zb], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
