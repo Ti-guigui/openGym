@@ -7417,7 +7417,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versKettlebell("floor-press-halteres", "floor-press-kettlebell", "Floor press à la kettlebell (développé allongé au sol)", true);
       versKettlebell("souleve-roumain-halteres", "souleve-roumain-kettlebell", "Soulevé de terre roumain à la kettlebell", true);
       versKettlebell("pullover-haltere", "pullover-kettlebell", "Pullover à la kettlebell");
-      versKettlebell("curl-poignets", "curl-poignets-kettlebell", "Curl des poignets à la kettlebell", true); }   // LOT 567
+      versKettlebell("curl-poignets", "curl-poignets-kettlebell", "Curl des poignets à la kettlebell", true);   // LOT 567
+      for (const [id, sz] of [["ecarte-kettlebell", 1]]) { const b = EXERCICES["ecarte-halteres"];   // LOT 573 : boule ronde sous la main (cylindre ou montants traversaient l'avant-bras)
+        E(id, { ...copie(b), nom: "Écarté couché aux kettlebells", recalageDe: b.recalageDe || "ecarte-halteres", accessoires: copie(b.accessoires).map(a => a.type !== "haltere" ? a : { type: "machine", main: a.main,
+          pieces: [{ s: 8, p: [0, 0, 14 * sz], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 2.4, 6], p: [6, 0, 4 * sz], m: "fonte" }, { b: [2.4, 2.4, 6], p: [-6, 0, 4 * sz], m: "fonte" }] }) }); } }
+    // LOT 573 : swing à l'haltère — haltère tenu vertical à deux mains sous la tête du haut (à plat, il traversait les cuisses)
+    { const sw = EXERCICES["swing-kettlebell"];
+      E("swing-haltere", { ...copie(sw), nom: "Swing à l'haltère (tenu à deux mains par une tête)", recalageDe: sw.recalageDe || "swing-kettlebell",
+        accessoires: [{ type: "machine", main: "2", pieces: [{ c: [7, 5], p: [0, 3, 0], m: "fonte" }, { c: [1.6, 12], p: [0, -6, 0], m: "acier" }, { c: [7, 5], p: [0, -14, 0], m: "fonte" }] }] }); }
     // LOT 561 : inclinaison latérale à l'élastique (debout sur l'élastique, poignée en main)
     { const f = EXERCICES["flexion-laterale-poulie"], main = f.accessoires.find(a => a.type === "cable").main;
       E("flexion-laterale-elastique", { ...copie(f), nom: "Inclinaison latérale à l'élastique (debout sur l'élastique)", recalageDe: f.recalageDe,
