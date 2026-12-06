@@ -7128,6 +7128,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "machine", pieces: [{ c: [1.4, 150], r: [0, 0, 90], m: "cadre" }], main: "2" }],
         muscles: { p: ["dorsaux", "triceps"], s: ["avant-bras", "deltoides"] }, tempo: [[0, "Bâton devant les épaules, doigts sous le bâton"], [0.2, "Monter les coudes vers l'avant, poitrine haute · respirer"], [0.8, "Redescendre les coudes"]],
         cles: [P(0, 80), P(0.25, 104), P(0.8, 104), P(0.98, 80)] }); }
+    // LOT 522 : tirage au sol sur serviettes — à plat ventre, mains sur des serviettes bras tendus devant, on les fait glisser en arc au sol jusqu'aux hanches puis on revient
+    { const s0 = EXERCICES["superman"].cles[0];
+      const P = (t, ab) => { const k = copie(s0); k.t = t; k.colonne.cou.flex = -10; k.bras = bras2({ fk: { flex: 0, abd: ab, rot: ab > 90 ? 90 : 0 }, coude: 4, poignet: 0, doigts: 10 }); return k; };
+      E("tirage-sol-serviettes", { nom: "Tirage au sol sur serviettes", recalageDe: "tirage-sol-serviettes", duree: 3, reps: 10, affiche: 0.5, vue: "dessus",
+        camera: { cible: [0, 10, 0], dist: 400, el: 55 }, ombre: [0, 0, 120, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["dorsaux"], s: ["triceps", "deltoides", "abdominaux"] }, tempo: [[0, "À plat ventre, mains sur les serviettes, bras tendus devant"], [0.1, "Appuyer et faire glisser les bras en arc jusqu'aux hanches"], [0.55, "Revenir bras devant"]],
+        cles: [P(0, 165), P(0.5, 15), P(0.98, 165)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
