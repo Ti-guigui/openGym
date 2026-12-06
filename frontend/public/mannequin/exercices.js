@@ -7269,7 +7269,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: [P(0, 198, 2), P(0.2, 168, 44), P(0.4, 120, 50), P(0.5, 120, 50), P(0.7, 168, 44), P(0.95, 198, 2)] }); }
     // LOT 533 (qualité) : oiseau de paradis (svarga dvijasana) — debout sur la jambe gauche ; le bras droit passe sous la cuisse droite, le bras gauche derrière le dos, les mains se rejoignent derrière la hanche ; la jambe droite se tend sur le côté
     { const STAND = { ik: [10, 8, 2], pole: [0.2, 0, 1], pied: [0, 6, 0] };
-      const lie = { G: { ik: [-6, 80, -16], pole: [1, 0, -1], doigts: 70, phal: 70, pouce: 50 }, D: { ik: [-12, 78, -12], pole: [-0.3, -0.2, 1], doigts: 70, phal: 70, pouce: 50 } };
+      const lie = { G: { ik: [-6, 80, -16], pole: [1, 0, -1], doigts: 70, phal: 70, pouce: 50 }, D: { ik: [-16, 80, -12], pole: [-1, -0.6, 1.4], doigts: 70, phal: 70, pouce: 50 } };   // coude devant et dehors : l'avant-bras passe sous la cuisse
       const P = (t, flex, abd, g, fl, y = 99) => ({ t, racine: { p: [0, y, 0], r: [fl * 0.3, 0, 0] }, colonne: { lomb: { flex: fl * 0.4, rot: 0 }, thorax: { flex: fl * 0.6, rot: 8 }, cou: { flex: 0, rot: 10 } },
         bras: copie(lie), jambes: { G: copie(STAND), D: { fk: { flex, abd, rot: 30 }, genou: g, cheville: -20 } } });
       E("oiseau-paradis", { nom: "Oiseau de paradis (svarga dvijasana)", recalageDe: "oiseau-paradis", duree: 8, reps: 2, affiche: 0.5, vue: "face",
