@@ -7187,7 +7187,24 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: [P(0, 12, pr), P(0.45, 108, pr), P(0.55, 108, pr), P(0.95, 12, pr)] });
       cu("curl-pupitre-barre", "Curl au pupitre, barre", [{ type: "barre-olympique", main: "2", ez: true }], 0);
       cu("curl-pupitre-inverse", "Curl inversé au pupitre (prise en pronation)", [{ type: "barre-olympique", main: "2" }], 180, { p: ["avant-bras", "biceps"], s: [] });
-      cu("curl-pupitre-halteres", "Curl au pupitre, haltères", copie(HALTERES), 0); }
+      cu("curl-pupitre-halteres", "Curl au pupitre, haltères", copie(HALTERES), 0);
+      // LOT 534 (qualité) : curl au pupitre à genoux (poulie basse ou élastique devant) et à genoux, bras posés sur un swiss ball (haltères) — mêmes bras, buste droit à genoux
+      const kb = EXERCICES["sissy-squat-genoux"].cles[0];
+      const K = (t, c) => { const k = P(t, c); k.racine = { p: [0, 54, 0], r: [8, 0, 0] }; k.jambes = copie(kb.jambes); return k; };
+      const coussin = st.accessoires[1], genoux = (id, nom, acc, tempo0) => E(id, { ...copie(st), nom, recalageDe: id, duree: 3.5, reps: 10, affiche: 0.45,
+        camera: { cible: [0, 80, 15], dist: 420, el: 8 }, ombre: [0, 0, 80, 120], accessoires: [{ type: "tapis", p0: [0, 0, -15] }, ...acc],
+        muscles: { p: ["biceps"], s: ["avant-bras"] }, tempo: [[0, tempo0], [0.05, "Monter en pliant les coudes · 1,5 s"], [0.45, "Serrer en haut"], [0.55, "Redescendre en 2 s"]],
+        cles: [K(0, 12), K(0.45, 108), K(0.55, 108), K(0.95, 12)] });
+      genoux("curl-pupitre-genoux-poulie", "Curl au pupitre à genoux, poulie basse", [copie(coussin), { type: "cable", de: [0, 8, 110], main: "2", poignee: 30 }],
+        "À genoux, le haut des bras sur le pupitre, poignée de la poulie basse en main");
+      genoux("curl-ballon-genoux", "Curl aux haltères à genoux, bras posés sur un swiss ball", [{ type: "machine", pieces: [{ s: 32, m: "cuir" }], suit: ["epauleG", "epauleD", "coudeG", "coudeD"], perp: ["epauleG", "coudeG", -36] }, ...copie(HALTERES)],
+        "À genoux, le haut des bras posé sur le ballon, haltères en main"); }
+    // LOT 535 (qualité) : lancer du tonneau (keg toss) — lancer arrière au médecine-ball, le tonneau tenu par ses deux bords (mains écartées de 50 cm)
+    { const la = EXERCICES["lancer-arriere-medecine"], ecarte = cl => cl.map(k => { const n = copie(k); n.bras.G.ik[0] = 25; n.bras.D.ik[0] = -25;
+        if (n.bras.G.ik[1] < 60) for (const c of ["G", "D"]) { n.bras[c].ik[1] = 50; n.bras[c].ik[2] = 44; } return n; });   // en bas : devant les genoux, pas entre les cuisses
+      E("lancer-tonneau", { ...copie(la), nom: "Lancer du tonneau par-dessus la tête (keg toss)", recalageDe: "lancer-tonneau",
+        accessoires: [{ type: "machine", pieces: [{ c: [13, 40], r: [0, 0, 90], m: "cadre" }, { c: [14, 4], r: [0, 0, 90], p: [12, 0, 0], m: "cuir" }, { c: [14, 4], r: [0, 0, 90], p: [-12, 0, 0], m: "cuir" }], main: "2" }],
+        muscles: { p: ["fessiers", "lombaires", "ischios"], s: ["deltoides", "trapezes", "quadriceps"] }, cles: ecarte(la.cles), clesFemme: ecarte(la.clesFemme) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
