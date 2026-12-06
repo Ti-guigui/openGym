@@ -7358,6 +7358,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques"], s: ["dorsaux", "lombaires"] },
         tempo: [[0, "Sur le dos, jambes jointes, bras tendus au-dessus de la tête"], [0.1, "Glisser pieds et mains du même côté : le corps fait un arc"], [0.45, "Respirer, se relâcher dans la courbe"], [0.55, "Puis de l'autre côté"]],
         cles: [K(0, 0), K(0.12, 1), K(0.45, 1), K(0.55, 0), K(0.62, -1), K(0.92, -1), K(0.99, 0)] }); }
+    // LOT 555 : cercles de jambe assis — assis au sol, penché en arrière sur les mains ; une jambe tendue un peu levée dessine des cercles avec le pied
+    { const b = EXERCICES["etirement-ischios-assis"], k0 = b.cles[0], R = -22;
+      const MAIN = sx => ({ ik: [sx * 20, 3, -26], pole: [sx * 0.3, 0, -1], main: [90, 0, 0] });
+      const K = (t, deg) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 12, 0], r: [R, 0, 0] };
+        k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: 4, rot: 0 }, cou: { flex: 10 } }; k.bras = { G: MAIN(1), D: MAIN(-1) };
+        const a = deg * Math.PI / 180, leve = deg === null ? 0 : 1;
+        k.jambes = { G: { fk: { flex: 93 + R, abd: 4 }, genou: 0, cheville: -5 },
+          D: { fk: { flex: 93 + R + leve * Math.round(22 + 10 * Math.sin(a || 0)), abd: Math.round(4 + leve * 12 * Math.cos(a || 0)) }, genou: 0, cheville: -5 } }; return k; };
+      const cl = [K(0, null), K(0.08, 0)]; for (let i = 1; i <= 8; i++) cl.push(K(+(0.08 + i * 0.1).toFixed(2), i * 90)); cl.push(K(0.97, null));
+      E("cercles-jambe-assis", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Cercles de jambe assis", recalageDe: "cercles-jambe-assis", duree: 8, reps: 1, affiche: 0.3,
+        muscles: { p: ["psoas", "abdominaux"], s: ["quadriceps", "adducteurs"] },
+        tempo: [[0, "Assis, penché en arrière sur les mains"], [0.08, "Lever une jambe tendue, dessiner des cercles avec le pied"], [0.88, "Reposer la jambe"]],
+        cles: cl }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
