@@ -7609,6 +7609,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("split-squat-bosu", { ...copie(b), nom: "Split squat aux haltères, pied avant sur un bosu", recalageDe: "split-squat-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
         erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
         accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [13, 2, 10], m: "fonte" }, { c: [27, 10], p: [13, 9, 10], m: "cuir" }, { c: [18, 6], p: [13, 16, 10], m: "cuir" }] }] }); }
+    // LOT 593 : relevé en V assis sur un bosu — toute la pose montée de 17 cm (fesses sur le dôme), le buste ne redescend qu'à -78°
+    { const b = EXERCICES["releve-v"], H = 17;
+      const sur = k => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1] + H, n.racine.p[2]]; if (n.racine.r[0] < -78) n.racine.r = [-78, n.racine.r[1], n.racine.r[2]];
+        for (const m of ["jambes", "bras"]) for (const c of ["G", "D"]) { const x = n[m]?.[c]; if (x?.ik) x.ik = [x.ik[0], x.ik[1] + H, x.ik[2]]; } return n; };
+      const f = l => l && l.map(sur);
+      E("releve-v-bosu", { ...copie(b), nom: "Relevé en V assis sur un bosu", recalageDe: "releve-v-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
+        erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, -2], m: "fonte" }, { c: [27, 10], p: [0, 9, -2], m: "cuir" }, { c: [18, 6], p: [0, 16, -2], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
