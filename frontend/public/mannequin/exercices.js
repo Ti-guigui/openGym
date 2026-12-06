@@ -7214,6 +7214,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 55, 10], dist: 440, el: 8 }, ombre: [0, -5, 80, 190], accessoires: [banc, { type: "barre-olympique", main: "2" }],
         muscles: { p: ["biceps"], s: ["avant-bras"] }, tempo: [[0, "À plat ventre, épaules au bout du banc, bras pendants, barre en supination"], [0.05, "Curler la barre vers le visage"], [0.45, "Serrer"], [0.55, "Redescendre lentement bras tendus"]],
         cles: [P(0, 6), P(0.45, 104), P(0.55, 104), P(0.95, 6)] }); }
+    // LOT 539 : planche vers pompe (up-downs) — planche sur les avant-bras, une main puis l'autre se pose pour monter bras tendus, puis on redescend sur les avant-bras
+    { const pl = EXERCICES["planche"].cles[0], po = EXERCICES["pompe"].cles[0];
+      const F = c => copie(pl.bras[c]), H = c => { const b = copie(po.bras[c]); b.ik = [c === "G" ? 20 : -20, 3, 46]; return b; };
+      const mi = { p: [0, 32, 5], r: [78, 0, 0] };
+      const P = (t, r, g, d, roll = 0) => ({ t, racine: { p: [...r.p], r: [r.r[0], 0, roll] }, colonne: copie((r === po.racine ? po : pl).colonne), bras: { G: g, D: d }, jambes: copie((r === po.racine ? po : pl).jambes) });
+      E("planche-pompe", { nom: "Planche vers pompe (up-downs)", recalageDe: "planche-pompe", duree: 4, reps: 8, affiche: 0.3, vue: "3/4",
+        camera: { cible: [0, 30, 0], dist: 390, el: 18 }, ombre: [0, 0, 70, 180], accessoires: [{ type: "tapis", p0: [0, 0, 5] }],
+        muscles: { p: ["triceps", "abdominaux"], s: ["pectoraux", "deltoides"] },
+        tempo: [[0, "Planche sur les avant-bras, corps gainé"], [0.1, "Poser une main puis l'autre : monter bras tendus"], [0.5, "Redescendre un avant-bras puis l'autre"]],
+        cles: [P(0, pl.racine, F("G"), F("D")), P(0.15, mi, H("G"), F("D"), -6), P(0.3, po.racine, H("G"), H("D")), P(0.42, po.racine, H("G"), H("D")),
+          P(0.57, mi, F("G"), H("D"), 6), P(0.72, pl.racine, F("G"), F("D")), P(0.98, pl.racine, F("G"), F("D"))] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
