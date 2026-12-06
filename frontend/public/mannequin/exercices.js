@@ -7456,6 +7456,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const cp = EXERCICES["curl-poignets-barre"], k0 = cp.cles[0], bande = m => ({ type: "cable", de: [k0.jambes[m].ik[0], 1, k0.jambes[m].ik[2] + 2], main: m, r: 0.9, couleur: 13650490, poignee: 10 });
       E("curl-poignets-elastique", { ...copie(cp), nom: "Curl des poignets à l'élastique (sous les pieds)", recalageDe: cp.recalageDe,
         accessoires: [...copie(cp.accessoires).filter(a => a.type !== "barre-olympique"), bande("G"), bande("D")] }); }
+    // LOT 565 : élastique posé sur les hanches (hip thrust sans la barre : mains sur les hanches ; pont fessier au poids du corps) — deux brins, du sol à côté du bassin jusqu'au-dessus des hanches (suit le bassin)
+    { const surHanches = (src, id, nom) => { const b = EXERCICES[src], z = b.cles[1].racine.p[2];
+        const brin = sx => ({ type: "cable", de: [sx * 24, 1, z], suit: ["bassin"], decal: [sx * 17, 10, 0], r: 0.9, couleur: 13650490 });
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires).filter(a => a.type !== "haltere" && a.type !== "barre-olympique"), brin(1), brin(-1)] }); };
+      surHanches("hip-thrust", "hip-thrust-elastique", "Hip thrust à l'élastique (élastique sur les hanches)");
+      surHanches("pont-fessier", "pont-fessier-elastique", "Pont fessier à l'élastique (élastique sur les hanches)"); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
