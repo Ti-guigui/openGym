@@ -7120,6 +7120,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 25, 0], dist: 380, el: 30 }, ombre: [0, 0, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
         muscles: { p: ["deltoides"], s: ["pectoraux", "dorsaux", "abdominaux"] }, tempo: [[0, "Allongé, genoux pliés, bras tendus vers le plafond"], [0.1, "Bras au-dessus de la tête, ouvrir sur les côtés, descendre vers les hanches, remonter"]],
         cles: [P(0, 90, 0), P(0.25, 150, 8), P(0.5, 90, 70), P(0.75, 20, 25), P(0.98, 90, 0)] }); }
+    // LOT 520 : étirement « front rack » au bâton — debout, bâton posé devant les épaules comme au front squat, on monte les coudes vers l'avant et on tient
+    { const k0 = EXERCICES["front-squat"].cles[0];
+      const P = (t, fl) => { const k = copie(k0); k.t = t; for (const c of ["G", "D"]) k.bras[c].fk.flex = fl; return k; };
+      E("front-rack-etirement", { nom: "Étirement « front rack » au bâton", recalageDe: "front-rack-etirement", duree: 6, reps: 3, affiche: 0.5, vue: "3/4",
+        camera: { cible: [0, 120, 0], dist: 380, el: 6 }, ombre: [0, 0, 70, 70],
+        accessoires: [{ type: "machine", pieces: [{ c: [1.4, 150], r: [0, 0, 90], m: "cadre" }], main: "2" }],
+        muscles: { p: ["dorsaux", "triceps"], s: ["avant-bras", "deltoides"] }, tempo: [[0, "Bâton devant les épaules, doigts sous le bâton"], [0.2, "Monter les coudes vers l'avant, poitrine haute · respirer"], [0.8, "Redescendre les coudes"]],
+        cles: [P(0, 80), P(0.25, 104), P(0.8, 104), P(0.98, 80)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
