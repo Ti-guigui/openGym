@@ -7225,6 +7225,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Planche sur les avant-bras, corps gainé"], [0.1, "Poser une main puis l'autre : monter bras tendus"], [0.5, "Redescendre un avant-bras puis l'autre"]],
         cles: [P(0, pl.racine, F("G"), F("D")), P(0.15, mi, H("G"), F("D"), -6), P(0.3, po.racine, H("G"), H("D")), P(0.42, po.racine, H("G"), H("D")),
           P(0.57, mi, F("G"), H("D"), 6), P(0.72, pl.racine, F("G"), F("D")), P(0.98, pl.racine, F("G"), F("D"))] }); }
+    // LOT 540 : pompe avec coup de jambe sur le côté — en remontant, une jambe tendue se lève et part sur le côté ; on alterne
+    { const po = EXERCICES["pompe"], haut = po.cles[0], bas = po.cles[1];
+      const K = (t, b, cote) => { const k = copie(b); k.t = t;
+        if (cote) { const j = k.jambes[cote], sx = cote === "G" ? 1 : -1; j.ik = [sx * 52, 30, -70]; j.pole = [sx * 0.3, -1, 0]; } return k; };
+      E("pompe-coup-jambe", { ...copie(po), erreur: undefined, clesFemme: undefined, nom: "Pompe avec coup de jambe sur le côté", recalageDe: "pompe-coup-jambe", duree: 5, reps: 6,
+        muscles: { p: ["pectoraux", "fessiers"], s: ["triceps", "abdominaux", "deltoides"] },
+        tempo: [[0, "En haut de la pompe, pieds joints"], [0.05, "Descendre"], [0.3, "Remonter en lançant la jambe droite sur le côté"], [0.55, "Descendre"], [0.8, "Remonter, jambe gauche"]],
+        cles: [K(0, haut), K(0.2, bas), K(0.25, bas), K(0.4, haut, "D"), K(0.5, haut), K(0.7, bas), K(0.75, bas), K(0.9, haut, "G")] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
