@@ -7515,6 +7515,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "machine", pieces: [{ b: [8, 220, 8], p: [-14, 110, 112] }, { b: [8, 220, 8], p: [14, 110, 112] }, { b: [36, 6, 14], p: [0, 217, 112] }, { b: [22, 70, 12], p: [0, 38, 112], m: "fonte" }] },
           { type: "cable", de: [0, 100, 106], main: "2" }] }); }   // sans barre de poignée : la tête passe entre les bras
     // LOT 576 : calage propre (vide) pour les variantes dont l'appui diffère de la source — le recalage de la source les enfonçait (ballon au lieu du banc, etc.)
+    // LOT 579 : halo à l'haltère à genoux (le catalogue le fait à genoux) — corps de la rotation du buste à genoux, bras du halo debout abaissés de la différence de bassin
+    { const h = EXERCICES["halo-haltere"], g = EXERCICES["rotation-buste-genoux"].cles[0], dy = g.racine.p[1] - h.cles[0].racine.p[1];
+      const cles = h.cles.map(k => { const n = copie(k); n.racine = { p: [0, g.racine.p[1], 0], r: [0, 0, 0] }; n.jambes = copie(g.jambes);
+        for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik = [n.bras[c].ik[0], n.bras[c].ik[1] + dy, n.bras[c].ik[2]]; return n; });
+      E("halo-haltere-genoux", { ...copie(h), nom: "Halo à l'haltère à genoux", recalageDe: "halo-haltere-genoux", cles, clesFemme: undefined, erreur: undefined,
+        accessoires: [{ type: "tapis", p0: [0, 0, 0] }, ...copie(h.accessoires)] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
