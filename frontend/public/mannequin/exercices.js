@@ -7536,6 +7536,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     for (const [src, id, nom] of [["developpe-militaire-barre", "developpe-militaire-ez", "Développé militaire debout à la barre EZ"], ["extension-nuque-barre", "extension-nuque-ez", "Extension des triceps derrière la nuque à la barre EZ (french press)"],
       ["elevation-frontale-barre", "elevation-frontale-ez", "Élévation frontale à la barre EZ"], ["developpe-assis-barre", "developpe-assis-ez", "Développé assis à la barre EZ, prise serrée"]]) { const b = EXERCICES[src];
       E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.type === "barre-olympique" ? { ...a, ez: true } : a) }); }
+    // LOT 582 : versions machine Smith — cadre (deux montants et une traverse) placé à la position moyenne de la barre (bassin moyen + décalage : barre sur le dos ou devant)
+    { const versSmith = (src, id, nom, dz) => { const b = EXERCICES[src], zs = b.cles.map(k => k.racine.p[2]), z = zs.reduce((a, v) => a + v, 0) / zs.length + dz;
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires),
+          { type: "machine", pieces: [{ b: [8, 230, 8], p: [92, 115, z] }, { b: [8, 230, 8], p: [-92, 115, z] }, { b: [200, 8, 8], p: [0, 230, z] }] }] }); };
+      versSmith("split-squat-barre", "split-squat-smith", "Split squat à la machine Smith", -6);
+      versSmith("fente-arriere-barre", "fente-arriere-smith", "Fente arrière à la machine Smith", -6);
+      versSmith("step-up-barre", "step-up-smith", "Montée sur banc à la machine Smith", -6);
+      versSmith("mollets-barre", "mollets-smith", "Montée sur la pointe des pieds à la machine Smith", -6);
+      versSmith("front-squat", "front-squat-smith", "Front squat à la machine Smith", 9); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
