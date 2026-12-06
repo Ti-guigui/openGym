@@ -7532,6 +7532,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Bras tendus vers l'ancrage bas"], [0.2, "Tirer d'un bras en tournant le buste"], [0.5, "Revenir"], [0.7, "Tirer de l'autre bras"]],
         accessoires: [{ type: "machine", pieces: [{ b: [7, 24, 7], p: [0, 12, 104] }, { b: [30, 2, 30], p: [0, 1, 104] }] },
           ...["G", "D"].map(c => ({ type: "cable", de: [c === "G" ? 3 : -3, 20, 100], main: c, r: 0.9, couleur: 13650490, poignee: 10 }))] }); }
+    // LOT 581 : versions barre EZ (même mouvement, barre coudée)
+    for (const [src, id, nom] of [["developpe-militaire-barre", "developpe-militaire-ez", "Développé militaire debout à la barre EZ"], ["extension-nuque-barre", "extension-nuque-ez", "Extension des triceps derrière la nuque à la barre EZ (french press)"],
+      ["elevation-frontale-barre", "elevation-frontale-ez", "Élévation frontale à la barre EZ"], ["developpe-assis-barre", "developpe-assis-ez", "Développé assis à la barre EZ, prise serrée"]]) { const b = EXERCICES[src];
+      E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.type === "barre-olympique" ? { ...a, ez: true } : a) }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
