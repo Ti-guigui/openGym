@@ -7340,6 +7340,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["quadriceps"], s: ["psoas", "abdominaux"] },
         tempo: [[0, "Debout sur une jambe, l'autre genou un peu levé et plié"], [0.1, "Tendre le genou"], [0.55, "Replier lentement"]],
         cles: [K(0, false), K(0.35, true), K(0.5, true), K(0.9, false)] }); }
+    // LOT 553 : rotation interne de hanche allongé — sur le dos, genoux pliés, pieds au sol ; le pied part vers l'extérieur et le genou rentre (droite puis gauche)
+    { const b = EXERCICES["pont-fessier"], k0 = b.cles[0];
+      const K = (t, cote) => { const k = copie(k0); k.t = t;
+        if (cote) { const sx = cote === "G" ? 1 : -1; k.jambes[cote] = { ik: [sx * 36, 8, 46], pole: [-sx * 0.8, 1, 0], pied: [0, 0, 0] }; } return k; };
+      E("rotation-interne-hanche-allonge", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Rotation interne de hanche allongé", recalageDe: "rotation-interne-hanche-allonge", duree: 4, reps: 10,
+        muscles: { p: ["fessiers"], s: ["adducteurs", "abdominaux"] },
+        tempo: [[0, "Sur le dos, genoux pliés, pieds au sol"], [0.1, "Pied droit vers l'extérieur, le genou rentre"], [0.5, "Puis le pied gauche"]],
+        cles: [K(0), K(0.2, "D"), K(0.3, "D"), K(0.48), K(0.7, "G"), K(0.8, "G"), K(0.98)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
