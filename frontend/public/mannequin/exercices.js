@@ -7544,7 +7544,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versSmith("fente-arriere-barre", "fente-arriere-smith", "Fente arrière à la machine Smith", -6);
       versSmith("step-up-barre", "step-up-smith", "Montée sur banc à la machine Smith", -6);
       versSmith("mollets-barre", "mollets-smith", "Montée sur la pointe des pieds à la machine Smith", -6);
-      versSmith("front-squat", "front-squat-smith", "Front squat à la machine Smith", 9); }
+      versSmith("front-squat", "front-squat-smith", "Front squat à la machine Smith", 9);
+      // LOT 583
+      versSmith("hip-thrust", "hip-thrust-smith", "Hip thrust à la machine Smith", 8);
+      versSmith("squat-sumo-barre", "squat-sumo-smith", "Squat sumo à la machine Smith", -6);
+      versSmith("mollets-assis-barre", "mollets-assis-smith", "Montée de mollets assis à la machine Smith (barre sur les genoux)", 38);
+      versSmith("souleve-terre-sumo", "souleve-terre-sumo-smith", "Soulevé de terre sumo à la machine Smith", 14); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
