@@ -7224,6 +7224,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["mollets", "deltoides"], s: ["quadriceps", "abdominaux"] },
         tempo: [[0, "Sur l'avant des pieds, genoux souples, regard vers le ballon"], [0.2, "Taper le ballon vers le haut d'une main"], [0.7, "Puis de l'autre, en sautillant"]],
         cles: [P(0, 0, prete, [-16, 150, 26]), P(0.25, 1, tapeG, [-16, 150, 26]), P(0.5, 2, prete, [-16, 150, 26]), P(0.75, 3, prete.map((v, j) => j ? v : 16), tapeD), P(0.98, 4, prete, [-16, 150, 26])] }); }
+    // LOT 532 (qualité) : Pilates à la machine, à genoux avec les sangles — « chest expansion » (bras tendus ramenés de l'avant jusque derrière le corps, la tête tourne d'un côté puis de l'autre)
+    // et « overhead » (bras tendus au-dessus de la tête qui descendent en arc vers l'avant). Sangles : câbles accrochés à des montants
+    { const kb = EXERCICES["sissy-squat-genoux"].cles[0];
+      const P = (t, y, z, rot = 0, fl = 0) => { const k = copie(kb); k.t = t; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: fl, rot: 0 }, cou: { flex: 0, rot } };
+        k.bras = { G: { ik: [19, y, z], pole: [1, 0, -0.3], doigts: 85, phal: 90, pouce: 70 }, D: { ik: [-19, y, z], pole: [-1, 0, -0.3], doigts: 85, phal: 90, pouce: 70 } }; return k; };
+      const sangles = (y, z) => [{ type: "machine", pieces: [{ b: [4, y, 4], p: [24, y / 2, z] }, { b: [4, y, 4], p: [-24, y / 2, z] }, { b: [70, 1, 150], p: [0, 0.5, z / 2 - 20] }] },
+        { type: "cable", de: [22, y, z], main: "G", poignee: 12 }, { type: "cable", de: [-22, y, z], main: "D", poignee: 12 }];
+      const base = { duree: 5, reps: 8, affiche: 0.45, vue: "3/4", camera: { cible: [0, 100, 20], dist: 520, el: 8 }, ombre: [0, 0, 80, 150] };
+      E("pilates-ouverture-poitrine", { ...base, nom: "Pilates à la machine : ouverture de la poitrine (chest expansion)", recalageDe: "pilates-ouverture-poitrine", accessoires: sangles(110, 120),
+        muscles: { p: ["dorsaux", "triceps"], s: ["deltoides", "trapezes"] },
+        tempo: [[0, "À genoux, buste droit, sangles en main bras tendus devant"], [0.15, "Ramener les bras tendus derrière le corps"], [0.35, "Tourner la tête d'un côté puis de l'autre"], [0.75, "Revenir lentement"]],
+        cles: [P(0, 100, 36), P(0.25, 92, -22), P(0.4, 92, -22, 35), P(0.55, 92, -22, -35), P(0.65, 92, -22), P(0.95, 100, 36)] });
+      E("pilates-bras-haut", { ...base, nom: "Pilates à la machine : bras au-dessus de la tête vers l'avant (overhead)", recalageDe: "pilates-bras-haut", accessoires: sangles(220, -110),
+        muscles: { p: ["dorsaux", "abdominaux"], s: ["triceps", "deltoides"] },
+        tempo: [[0, "À genoux, buste droit, bras tendus au-dessus de la tête"], [0.1, "Descendre les bras en arc vers l'avant"], [0.5, "Remonter au-dessus de la tête"]],
+        cles: [P(0, 198, 2), P(0.2, 168, 44), P(0.4, 120, 50), P(0.5, 120, 50), P(0.7, 168, 44), P(0.95, 198, 2)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
