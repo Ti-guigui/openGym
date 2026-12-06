@@ -143,7 +143,7 @@ const E = (id, def) => { EXERCICES[id] = def; return def; };
   const pieds = (y = 8, z = 3, pole = 0.35, talon = 0) => jambes2({ ik: [13, y, z], pole: [pole, 0, 1], pied: [-talon, 14, 0] });
   const haut = { t: 0, racine: { p: [0, 99, 0], r: [0, 0, 0] }, colonne: col(0, 0, 0), bras: bras2({ fk: { flex: 85, abd: 8 }, coude: 5 }), jambes: pieds() };
   const fin = { ...copie(haut), t: 0.94 };
-  const ebas = { t: 0.45, racine: { p: [0, 58, -10], r: [18, 0, 0] }, colonne: col(30, 20, -10), bras: bras2({ fk: { flex: 110, abd: 8 }, coude: 5 }), jambes: pieds(12, 6, -0.9, 18) };
+  const ebas = { t: 0.45, racine: { p: [0, 58, -10], r: [18, 0, 0] }, colonne: col(30, 20, -10), bras: bras2({ fk: { flex: 110, abd: 8 }, coude: 5 }), jambes: pieds(8.4, 6, -0.9, 18) };   // talons levés mais orteils au sol (à 12, les pieds flottaient de 3,9 cm)
   // Capture de mouvement réelle : base CMU (mocap.cs.cmu.edu), sujet 13, essai 29, répétition des images 3828 à 4096,
   // convertie par mannequin/outils/capture-cmu.py squat : [t, hauteur et recul du bassin, bascule du bassin, lombaires, thorax, nuque]
   const CMU_13_29 = [
