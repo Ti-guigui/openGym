@@ -7497,6 +7497,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       d.cles.forEach((k, i) => { if (i === 0 || i === d.cles.length - 1) k.bras.D = copie(epaule);
         for (const z of ["lomb", "thorax", "cou"]) k.colonne[z].lat = -k.colonne[z].lat; });   // penche du côté opposé au bras qui pousse
       E("inclinaison-laterale-developpe-elastique", { ...d, nom: "Inclinaison latérale avec développé à l'élastique", recalageDe: bl.recalageDe || "flexion-laterale-bras-leve", accessoires: [bande("D")] }); }
+    // LOT 571 : abduction de hanche assise, élastique en boucle autour des genoux (câble d'un genou à l'autre) ; seul le siège de la machine est gardé
+    { const ab = EXERCICES["abduction-assis"];
+      E("abduction-assis-elastique", { ...copie(ab), nom: "Abduction de hanche assise à l'élastique (autour des genoux)", recalageDe: ab.recalageDe,
+        accessoires: [{ type: "machine", pieces: [copie(ab.accessoires[0].pieces[0]), { b: [30, 42, 30], p: [0, 21, -8], m: "cadre" }] },
+          { type: "cable", de: ["genouG"], deDecal: [0, 4, -3], suit: ["genouD"], decal: [0, 4, -3], r: 1.6, couleur: 13650490 }] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },

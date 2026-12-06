@@ -585,7 +585,7 @@ export function accessoire(type, o = {}) {
     const bras = o.bras || 0;         // potence horizontale vers +Z (tirage vertical) : la roue est au bout
     if (bras) boite(6, 6, bras, 0, h, bras / 2);
     const r = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 3, 20), mat); r.rotation.z = Math.PI / 2; r.position.set(0, (o.y ?? h) - (bras ? 6 : 0), bras || 6); g.add(r);
-  } else if (type === "cable") {     // câble de poulie ou levier (o.r) : de o.de (monde) jusqu'à la main, recalculé à chaque image par le lecteur
+  } else if (type === "cable") {     // câble de poulie ou levier (o.r) : de o.de (monde, ou noms d'os : boucle d'élastique entre deux genoux) jusqu'à la main, recalculé à chaque image par le lecteur
     const c = new THREE.Mesh(new THREE.CylinderGeometry(o.r || 0.5, o.r || 0.5, 1, 8), o.couleur ? new THREE.MeshStandardMaterial({ color: o.couleur, roughness: 0.6 })   // élastique coloré
       : o.r ? mat : new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.5 }));
     c.name = "fil"; g.add(c);
@@ -602,7 +602,7 @@ export function accessoire(type, o = {}) {
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
-  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, decal: o.decal, perp: o.perp };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp };   // pièce mobile : le lecteur la replace à chaque image
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
   if (o.ry) g.rotation.y = o.ry * D;
@@ -661,7 +661,7 @@ export function suivreAccessoires(corps, groupe) {
     const u = g.userData; if (!u.main && !u.suit) continue;
     const p = point(corps, u);
     if (u.de) {                      // câble ou levier : du point fixe à la pièce mobile
-      const a = new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
+      const a = typeof u.de[0] === "string" ? point(corps, { suit: u.de, decal: u.deDecal }) : new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
       f.position.copy(a).add(p).multiplyScalar(0.5); f.scale.set(1, a.distanceTo(p), 1);
       f.quaternion.setFromUnitVectors(AXE_Y, p.clone().sub(a).normalize());
       if (poi) {
