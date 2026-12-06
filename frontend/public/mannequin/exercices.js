@@ -7097,6 +7097,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 25, 0], dist: 380, el: 12 }, ombre: [0, 0, 70, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
         muscles: { p: ["abdominaux"], s: ["deltoides", "flechisseurs"] }, tempo: [[0, "Tête et épaules enroulées, jambes levées, bras tendus"], [0.1, "Battre des bras, petits mouvements rapides · inspirer 5 temps, expirer 5 temps"]],
         cles: [P(0, 0), P(0.25, 10), P(0.5, 0), P(0.75, 10), P(0.98, 0)] }); }
+    // LOT 513 : kettlebell autour de la taille (« slingshot ») — base du halo kettlebell (même kettlebell tenue entre les mains), mais le tour se fait autour des hanches : devant, côté droit, derrière le dos, côté gauche
+    { const h = EXERCICES["halo-kettlebell"], k0 = h.cles[0];
+      const P = (t, g, d) => { const k = copie(k0); k.t = t; k.bras.G.ik = g; k.bras.D.ik = d; k.bras.G.pole = [1, 0, -0.5]; k.bras.D.pole = [-1, 0, -0.5]; return k; };
+      E("kettlebell-autour-taille", { ...copie(h), erreur: undefined, clesFemme: undefined, nom: "Kettlebell autour de la taille (slingshot)", recalageDe: "kettlebell-autour-taille", duree: 3, reps: 10,
+        camera: { cible: [0, 95, 0], dist: 420, el: 10 }, muscles: { p: ["obliques", "avant-bras"], s: ["abdominaux", "deltoides"] },
+        tempo: [[0, "Debout, kettlebell tenue devant les hanches"], [0.1, "La faire passer autour de la taille, d'une main à l'autre derrière le dos"]],
+        cles: [P(0, [5, 88, 30], [-5, 88, 30]), P(0.25, [-22, 104, 32], [-46, 104, -2]), P(0.5, [5, 100, -26], [-5, 100, -26]), P(0.75, [46, 104, -2], [22, 104, 32]), P(0.98, [5, 88, 30], [-5, 88, 30])] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
