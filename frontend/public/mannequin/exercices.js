@@ -4877,7 +4877,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     const NG = [168, 14, 4], ND = [150, 14, 4];
     mk("nage-sol", "Nage à plat ventre (swimming)", [K(0, 1, NG, ND, JB(-6, -18), 0), K(0.25, 1, ND, NG, JB(-18, -6), 0), K(0.5, 1, NG, ND, JB(-6, -18), 0), K(0.75, 1, ND, NG, JB(-18, -6), 0), K(0.98, 1, NG, ND, JB(-6, -18), 0)],
       [[0, "Bras, poitrine et jambes décollés"], [0.25, "Battre bras et jambe opposés, petits mouvements rapides"]], { duree: 1.4, reps: 20, affiche: 0.25 });
-    const S = [172, 10, 4], SH = [154, 10, 4];
+    const S = [172, 10, 4], SH = [188, 10, 4];   // à plat (up = 0), lever le bras = flex > 180 ; à 154 la main entrait de 24 cm dans le sol
     mk("superman-alterne", "Superman alterné (bras et jambe opposés)", [K(0, 0, S, S, JB()), K(0.2, 0, SH, S, JB(0, -16), 0), K(0.35, 0, SH, S, JB(0, -16), 0), K(0.5, 0, S, S, JB()), K(0.7, 0, S, SH, JB(-16, 0), 0), K(0.85, 0, S, SH, JB(-16, 0), 0), K(0.98, 0, S, S, JB())],
       [[0, "À plat ventre, bras tendus devant"], [0.2, "Lever un bras et la jambe opposée"], [0.7, "Puis l'autre côté"]], { duree: 3, affiche: 0.25 });
   }
