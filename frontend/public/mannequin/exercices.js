@@ -7241,6 +7241,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["ischio-jambiers", "lombaires", "abdominaux"] },
         tempo: [[0, "À genoux, barre sur le haut du dos"], [0.05, "Pousser les hanches en avant, serrer les fessiers"], [0.55, "Ramener les fesses vers les talons, dos droit"]],
         cles: b.cles.map(K) }); }
+    // LOT 542 : pompe avec passage de jambe (kick-through) — la pompe tournée (pompe-rotation), mais une fois tourné la jambe opposée à la main levée passe sous le corps, tendue vers l'avant
+    { const b = EXERCICES["pompe-rotation"];
+      const K = k => { const c = copie(k), t = c.racine.tour || 0;
+        if (Math.abs(t) > 60) { const s = Math.sign(t), J = s < 0 ? "G" : "D", A = s < 0 ? "D" : "G";
+          c.jambes[J] = { ik: [-s * 28, 34, -40], pole: [0, 0, 1], pied: [60, 0, -s * 60] };
+          c.jambes[A] = { ik: [s * 6, 30, -70], pole: [0, 1, 0.3], pied: [110, 0, -s * 40] }; }
+        return c; };
+      E("pompe-kick-through", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Pompe avec passage de jambe (kick-through)", recalageDe: "pompe-kick-through",
+        muscles: { p: ["pectoraux", "obliques"], s: ["triceps", "abdominaux", "deltoides"] },
+        tempo: [[0, "Descendre en pompe"], [0.17, "Remonter, lever une main et passer la jambe opposée sous le corps"], [0.5, "Pompe"], [0.67, "De l'autre côté"]],
+        cles: b.cles.map(K) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
