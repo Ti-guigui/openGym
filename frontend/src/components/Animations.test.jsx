@@ -121,6 +121,8 @@ describe('the setting', () => {
 
 describe('what the animation shows', () => {
   const ex = EXIDX['0001']   // drawn on both figures: the female drawing is 2476
+  // 0001 also has a 3D mannequin (lib/mannequin3d.js), shown first by default: these tests are about the 2D drawing
+  beforeEach(() => { localStorage.setItem('mq:2d', '1') })
   it('the chosen pack first; one that will not load hands over to the next, then the built-in file, then the still', async () => {
     mocks.ready.add('anim-720-female'); mocks.ready.add('anim-360-female')
     packs.writePrefs({ choice: 720 })

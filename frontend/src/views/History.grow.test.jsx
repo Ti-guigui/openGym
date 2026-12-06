@@ -46,7 +46,7 @@ describe('History grows as it is scrolled', () => {
     window.IntersectionObserver = FakeIO
     ;({ DEF, useStore } = await import('../store/useStore.js'))
     ;({ default: History, HISTORY_PAGE: PAGE } = await import('./History.jsx'))
-  })
+  }, 30000)   // a fresh import of History.jsx per test: ~9.5 s on a slow PC, over the 10 s default in a full run
   afterEach(() => {
     for (const r of roots.splice(0)) act(() => r.unmount())
     document.body.innerHTML = ''
