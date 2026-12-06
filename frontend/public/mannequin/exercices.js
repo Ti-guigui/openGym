@@ -7617,6 +7617,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("releve-v-bosu", { ...copie(b), nom: "Relevé en V assis sur un bosu", recalageDe: "releve-v-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
         erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
         accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, -2], m: "fonte" }, { c: [27, 10], p: [0, 9, -2], m: "cuir" }, { c: [18, 6], p: [0, 16, -2], m: "cuir" }] }] }); }
+    // LOT 595 : fente arrière + genou haut, pied avant sur un bosu — pieds au-dessus du bosu montés de 19 cm, le pied qui recule reste au sol ; bassin +19 debout, +10 en fente
+    { const b = EXERCICES["fente-arriere-genou"], sur = k => { const n = copie(k); let deux = true;
+        for (const c of ["G", "D"]) { const j = n.jambes[c]; if (!j.ik) continue; if (j.ik[2] > -20) j.ik = [j.ik[0], j.ik[1] + 19, j.ik[2]]; else { deux = false; if (j.ik[2] > -45) j.ik = [j.ik[0], j.ik[1] + 12, j.ik[2]]; } }   // pied qui recule : levé au-dessus du bord du bosu
+        n.racine.p = [n.racine.p[0], n.racine.p[1] + (deux ? 19 : 10), n.racine.p[2]]; return n; }, f = l => l && l.map(sur);
+      E("fente-genou-bosu", { ...copie(b), nom: "Fente arrière + genou haut, pied avant sur un bosu", camera: b.camera && { ...copie(b.camera), cible: [b.camera.cible[0], b.camera.cible[1] + 15, b.camera.cible[2]] }, recalageDe: "fente-genou-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
+        erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+        accessoires: [...copie(b.accessoires || []), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, 8], m: "fonte" }, { c: [27, 10], p: [0, 9, 8], m: "cuir" }, { c: [18, 6], p: [0, 16, 8], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
