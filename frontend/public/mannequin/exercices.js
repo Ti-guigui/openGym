@@ -7390,6 +7390,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["deltoides", "trapezes"], s: ["biceps"] },
         tempo: [[0, "Sur le dos, pieds vers la poulie, bras tendus vers les cuisses"], [0.1, "Tirer la poignée vers le menton, coudes en tête"], [0.55, "Redescendre lentement, bras tendus"]],
         cles: [K(0, false), K(0.4, true), K(0.5, true), K(0.95, false)] }); }
+    // LOT 558 : ouverture des genoux allongé, pieds joints — sur le dos, genoux ramenés vers la poitrine ; les genoux s'écartent, les pieds restent ensemble
+    { const b = EXERCICES["cercles-jambe-allonge"], k0 = b.cles[0];
+      const J = (sx, ouvert) => ({ ik: [sx * 5, 46, 34], pole: ouvert ? [sx * 1, 0.5, -0.2] : [sx * 0.1, 1, -0.3], pied: [0, 0, 0] });   // pieds joints fixes, le genou part vers l'extérieur
+      const K = (t, o) => { const k = copie(k0); k.t = t; k.jambes = { G: J(1, o), D: J(-1, o) }; return k; };
+      E("ouverture-genoux-allonge", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Ouverture des genoux allongé, pieds joints", recalageDe: "ouverture-genoux-allonge", duree: 3.5, reps: 12,
+        muscles: { p: ["fessiers"], s: ["adducteurs", "abdominaux"] },
+        tempo: [[0, "Sur le dos, genoux ramenés vers la poitrine, pieds joints"], [0.1, "Écarter les genoux, pieds ensemble"], [0.55, "Revenir lentement"]],
+        cles: [K(0, false), K(0.4, true), K(0.5, true), K(0.95, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
