@@ -7233,6 +7233,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["pectoraux", "fessiers"], s: ["triceps", "abdominaux", "deltoides"] },
         tempo: [[0, "En haut de la pompe, pieds joints"], [0.05, "Descendre"], [0.3, "Remonter en lançant la jambe droite sur le côté"], [0.55, "Descendre"], [0.8, "Remonter, jambe gauche"]],
         cles: [K(0, haut), K(0.2, bas), K(0.25, bas), K(0.4, haut, "D"), K(0.5, haut), K(0.7, bas), K(0.75, bas), K(0.9, haut, "G")] }); }
+    // LOT 541 : squat à genoux, barre sur le dos — le mouvement du hip thrust à genoux (fesses aux talons puis hanches en avant), bras et barre du squat
+    { const b = EXERCICES["hip-thrust-genoux"], bar = EXERCICES["squat-barre"].cles[0].bras;
+      const K = k => ({ ...copie(k), bras: copie(bar) });
+      E("squat-genoux-barre", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Squat à genoux, barre sur le dos", recalageDe: "squat-genoux-barre",
+        accessoires: [...copie(b.accessoires), { type: "barre-olympique", main: "2" }],
+        muscles: { p: ["fessiers"], s: ["ischio-jambiers", "lombaires", "abdominaux"] },
+        tempo: [[0, "À genoux, barre sur le haut du dos"], [0.05, "Pousser les hanches en avant, serrer les fessiers"], [0.55, "Ramener les fesses vers les talons, dos droit"]],
+        cles: b.cles.map(K) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
@@ -7330,7 +7338,7 @@ const ORIENTATION = {
   "mollets-halteres": DEDANS, "developpe-epaules-assis-alterne": AVANT, "developpe-couche-smith": AVANT, "developpe-couche-serre-smith": AVANT,
   "extension-triceps-halteres": DEDANS, "squat-saute-halteres": DEDANS, "traction-assistee-supination": ARRIERE, "traction-mixte": [ARRIERE, "G"],
   "kickback-haltere": [DEDANS, "G"], "kickback-halteres-debout": DEDANS,
-  "mollets-barre": AVANT, "squat-bulgare-barre": AVANT, "rowing-barre-supination": AVANT,
+  "mollets-barre": AVANT, "squat-bulgare-barre": AVANT, "squat-genoux-barre": AVANT, "rowing-barre-supination": AVANT,
   "developpe-militaire-neutre": DEDANS, "developpe-epaules-assis-neutre": DEDANS, "developpe-militaire-alterne": AVANT,
   "developpe-militaire-un-bras": [AVANT, "G"], "rowing-debout-un-bras": [ARRIERE, "G"],
   "developpe-neutre-un-bras": [DEDANS, "G"], "developpe-kettlebell-un-bras": [AVANT, "G"], "developpe-kettlebell-alterne": AVANT,
@@ -7356,7 +7364,7 @@ for (const [id, v] of Object.entries(ORIENTATION)) {
 const POIGNET = { "good-morning": -40, "front-squat": -40, "pont-fessier-barre": -30, "hip-thrust-une-jambe": -30, "squat-barre": -40, "smith-squat": -40, "pec-deck": -40, "tirage-vertical": -20, "hip-thrust": -30, "hip-thrust-machine": -30,
   "kickback-machine": -30, "chest-press": -40, "face-pull": -30, "face-pull-elastique": -30, "oiseau-machine": -40, "fente-arriere-barre": -40, "fente-avant-barre": -40, "squat-large-barre": -40,
   "step-up-barre": -40, "squat-serre-barre": -40, "squat-banc-barre": -40, "squat-saute-barre": -40, "squat-vitesse-barre": -40, "good-morning-assis": -40,
-  "mollets-barre": -40, "squat-bulgare-barre": -40, "split-squat-barre": -40, "fente-laterale-barre": -40,
+  "mollets-barre": -40, "squat-bulgare-barre": -40, "squat-genoux-barre": -40, "split-squat-barre": -40, "fente-laterale-barre": -40,
   "hip-thrust-haltere": -30, "hip-thrust-une-jambe-haltere": -30, "pont-fessier-haltere": -30,
   "squat-sumo-barre": -40, "fente-avant-front": -40, "fente-arriere-front": -40, "split-squat-front": -40 };
 for (const [id, w] of Object.entries(POIGNET)) for (const o of [EXERCICES[id], EXERCICES[id].erreur]) for (const k of (o && o.cles) || [])
