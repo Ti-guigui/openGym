@@ -7348,6 +7348,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["adducteurs", "abdominaux"] },
         tempo: [[0, "Sur le dos, genoux pliés, pieds au sol"], [0.1, "Pied droit vers l'extérieur, le genou rentre"], [0.5, "Puis le pied gauche"]],
         cles: [K(0), K(0.2, "D"), K(0.3, "D"), K(0.48), K(0.7, "G"), K(0.8, "G"), K(0.98)] }); }
+    // LOT 554 : inclinaison latérale allongé (étirement « banane ») — sur le dos, bras au-dessus de la tête ; pieds et mains glissent du même côté, le corps forme un arc
+    { const b = EXERCICES["cercles-jambe-allonge"], k0 = b.cles[0];
+      const K = (t, arc) => { const k = copie(k0); k.t = t;
+        k.colonne = { lomb: { flex: 0, lat: arc * 16, rot: 0 }, thorax: { flex: 0, lat: arc * 14, rot: 0 }, cou: { flex: 10, lat: arc * 8 } };
+        k.jambes = { G: { fk: { flex: 0, abd: 4 + arc * 14 }, genou: 2, cheville: 30 }, D: { fk: { flex: 0, abd: 4 - arc * 14 }, genou: 2, cheville: 30 } };
+        k.bras = { G: { fk: { flex: 170, abd: 10 - arc * 12 }, coude: 4 }, D: { fk: { flex: 170, abd: 10 + arc * 12 }, coude: 4 } }; return k; };
+      E("inclinaison-laterale-allonge", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Inclinaison latérale allongé (étirement banane)", recalageDe: "inclinaison-laterale-allonge", duree: 12, reps: 1, affiche: 0.3,
+        muscles: { p: ["obliques"], s: ["dorsaux", "lombaires"] },
+        tempo: [[0, "Sur le dos, jambes jointes, bras tendus au-dessus de la tête"], [0.1, "Glisser pieds et mains du même côté : le corps fait un arc"], [0.45, "Respirer, se relâcher dans la courbe"], [0.55, "Puis de l'autre côté"]],
+        cles: [K(0, 0), K(0.12, 1), K(0.45, 1), K(0.55, 0), K(0.62, -1), K(0.92, -1), K(0.99, 0)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
