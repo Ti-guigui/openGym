@@ -7514,6 +7514,8 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("etirement-dos-poulie", { ...copie(eb), nom: "Étirement du dos suspendu à la poulie", recalageDe: eb.recalageDe || "etirement-barre-arriere",
         accessoires: [{ type: "machine", pieces: [{ b: [8, 220, 8], p: [-14, 110, 112] }, { b: [8, 220, 8], p: [14, 110, 112] }, { b: [36, 6, 14], p: [0, 217, 112] }, { b: [22, 70, 12], p: [0, 38, 112], m: "fonte" }] },
           { type: "cable", de: [0, 100, 106], main: "2" }] }); }   // sans barre de poignée : la tête passe entre les bras
+    // LOT 576 : calage propre (vide) pour les variantes dont l'appui diffère de la source — le recalage de la source les enfonçait (ballon au lieu du banc, etc.)
+    for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
