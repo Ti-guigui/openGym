@@ -7462,6 +7462,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires).filter(a => a.type !== "haltere" && a.type !== "barre-olympique"), brin(1), brin(-1)] }); };
       surHanches("hip-thrust", "hip-thrust-elastique", "Hip thrust à l'élastique (élastique sur les hanches)");
       surHanches("pont-fessier", "pont-fessier-elastique", "Pont fessier à l'élastique (élastique sur les hanches)"); }
+    // LOT 566 : split squat poignée à la poitrine face à une poulie ; renegade row à l'élastique (accroché au sol sous chaque main)
+    { const g = EXERCICES["split-squat-goblet"];
+      E("split-squat-poulie", { ...copie(g), nom: "Fente à la poulie (poignée tenue à la poitrine)", recalageDe: g.recalageDe,
+        accessoires: [{ type: "machine", pieces: [{ b: [8, 220, 8], p: [-14, 110, 95] }, { b: [8, 220, 8], p: [14, 110, 95] }, { b: [36, 6, 14], p: [0, 217, 95] }, { b: [22, 70, 12], p: [0, 38, 95], m: "fonte" }] },
+          { type: "cable", de: [0, 112, 89], main: "2", poignee: 14 }] });
+      const r = EXERCICES["renegade-row-halteres"];
+      E("renegade-row-elastique", { ...copie(r), nom: "Renegade row à l'élastique (élastique sous les mains)", recalageDe: r.recalageDe,
+        accessoires: copie(r.accessoires).map(a => a.type === "haltere" ? { type: "cable", de: [a.main === "G" ? 24 : -24, 1, 46], main: a.main, r: 0.9, couleur: 13650490, poignee: 0 } : a) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
