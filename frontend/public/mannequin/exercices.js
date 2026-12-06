@@ -7658,6 +7658,23 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const b = EXERCICES["developpe-decline-barre"], Z = -25;
       E("developpe-decline-smith", { ...copie(b), nom: "Développé décliné à la machine Smith", recalageDe: b.recalageDe || "developpe-decline-barre",
         accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ b: [8, 135, 8], p: [92, 67, Z] }, { b: [8, 135, 8], p: [-92, 67, Z] }, { b: [200, 8, 8], p: [0, 135, Z] }] }] }); }
+    // LOT 602 : versions sur banc décliné d'exercices couchés à plat — corps (bassin, colonne, jambes crochetées) et banc du développé décliné ;
+    // cibles des mains tournées autour du bassin de la différence d'inclinaison (rotation x), directions (coude, paume) tournées d'autant
+    { const D0 = EXERCICES["developpe-decline-barre"], K0 = D0.cles[0];
+      const rx = (v, a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]; };
+      const versDecline = (src, id, nom, haut = 0) => { const b = EXERCICES[src], R = b.cles[0].racine, a = K0.racine.r[0] - R.r[0];
+        const cle = k => { const n = copie(k); n.racine = copie(K0.racine); n.colonne = copie(K0.colonne); n.jambes = copie(K0.jambes);
+          for (const c of ["G", "D"]) { const m = n.bras[c]; if (!m?.ik) continue;
+            const r = rx([m.ik[0] - R.p[0], m.ik[1] - R.p[1], m.ik[2] - R.p[2]], a); m.ik = [r[0] + K0.racine.p[0], r[1] + K0.racine.p[1] + haut, r[2] + K0.racine.p[2]];   // haut : mains remontées (haltères loin de la tête, plus basse sur le banc décliné)
+            if (m.pole) m.pole = rx(m.pole, a); if (m.paume) m.paume = rx(m.paume, a); }
+          return n; }, f = l => l && l.map(cle);
+        E(id, { ...copie(b), nom, recalageDe: id, cles: f(b.cles), clesFemme: undefined, erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: undefined },
+          camera: copie(D0.camera), accessoires: [...copie(D0.accessoires).filter(x => x.type === "banc"), ...copie(b.accessoires).filter(x => x.type !== "banc")] }); };
+      versDecline("barre-front", "barre-front-decline", "Barre au front sur banc décliné");
+      versDecline("pullover-barre", "pullover-barre-decline", "Pull-over à la barre sur banc décliné");
+      versDecline("extension-triceps-halteres", "extension-triceps-halteres-decline", "Extension des triceps aux haltères sur banc décliné", 8);
+      { const b = EXERCICES["barre-front-decline"];   // barre-front-ez est définie plus loin : version EZ tirée de la barre droite
+        E("barre-front-ez-decline", { ...copie(b), nom: "Barre au front à la barre EZ sur banc décliné", recalageDe: "barre-front-ez-decline", accessoires: copie(b.accessoires).map(x => x.type === "barre-olympique" ? { ...x, ez: true } : x) }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
