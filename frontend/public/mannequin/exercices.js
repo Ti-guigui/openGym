@@ -1343,7 +1343,7 @@ const TIBIAS = ["chevilleG", "chevilleG", "chevilleG", "chevilleG", "genouG", "c
   });
 }
 { // Swing kettlebell : charnière de hanche, la kettlebell passe entre les cuisses puis monte à hauteur d'épaules
-  const KB = machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main: "2" });
+  const KB = machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main: "2" });
   const J = jambes2({ ik: [17, 8, 4], pole: [0.35, 0, 1], pied: PIED_PLAT(10) });
   const P = (t, y, z, pitch, hy, hz, lomb = 0) => ({ t, racine: { p: [0, y, z], r: [pitch, 0, 0] }, colonne: col(lomb, 0, -pitch * 0.25),
     bras: bras2({ ik: [5, hy, hz], pole: [0.3, -0.2, -1], ...PRISE }), jambes: J });
@@ -1361,7 +1361,7 @@ const TIBIAS = ["chevilleG", "chevilleG", "chevilleG", "chevilleG", "genouG", "c
 
 /* ---------- LOT 4 pour l'appli ---------- */
 {
-  const KETTLE = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   const bras = (cles, f) => cles && cles.map(k => { const n = copie(k); for (const c of ["G", "D"]) if (n.bras?.[c]) n.bras[c] = f(n.bras[c], c === "G" ? 1 : -1, n); return n; });
   const jambes = (cles, f) => cles && cles.map(k => { const n = copie(k); n.jambes = f(n.jambes, n); return n; });
@@ -2296,10 +2296,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
 /* ---------- LOT 21 pour l'appli : développés et rowing à la kettlebell, développé prise neutre à un bras ---------- */
 {
   const appl = (cles, f) => cles && cles.map((k, i) => { const n = copie(k); f(n, i); return n; });
-  const KETTLE = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   // développés : la kettlebell repose derrière le poignet, sur le dos de l'avant-bras (elle ne pend pas sous la main)
-  const KETTLE_DOS = main => machine([{ c: [8.5, 15], p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE_DOS = main => machine([{ s: 8, p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 2.4, 9], p: [6, -2, -5], m: "fonte" }, { b: [2.4, 2.4, 9], p: [-6, -2, -5], m: "fonte" }], { main });
   const LIBRE = bras2({ fk: { flex: 6, abd: 8 }, coude: 10 }).D;
   // copie de l'exercice ; f modifie chaque image clé ; kettle : chaque haltère devient une kettlebell tenue par la même main
@@ -2391,7 +2391,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
 }
 {
   const appl = (cles, f) => cles && cles.map((k, i) => { const n = copie(k); f(n, i); return n; });
-  const KETTLE_DOS = main => machine([{ c: [8.5, 15], p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE_DOS = main => machine([{ s: 8, p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 2.4, 9], p: [6, -2, -5], m: "fonte" }, { b: [2.4, 2.4, 9], p: [-6, -2, -5], m: "fonte" }], { main });
   const b = EXERCICES["developpe-militaire"];
   E("developpe-kettlebell", { ...copie(b), recalageDe: "developpe-militaire", nom: "Développé militaire debout aux kettlebells", accessoires: [KETTLE_DOS("G"), KETTLE_DOS("D")],
@@ -2648,7 +2648,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   V("hip-thrust-une-jambe-haltere", "hip-thrust-une-jambe", "Hip thrust sur une jambe à l'haltère", haltere, { accessoires: avec("hip-thrust-une-jambe") });
   V("pont-fessier-haltere", "pont-fessier-barre", "Pont fessier à l'haltère", haltere, { accessoires: avec("pont-fessier-barre") });
   // Fente avant aux kettlebells : bras pendants, une kettlebell dans chaque main
-  const KETTLE = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   V("fente-avant-kettlebells", "fente-avant-halteres", "Fente avant aux kettlebells", n => { for (const c of ["G", "D"]) n.bras[c].fk.abd = 17; },
     { accessoires: [KETTLE("G"), KETTLE("D")] });
@@ -2663,7 +2663,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       erreur: e && { ...copie(e), cles: appl(e.cles, f), clesFemme: appl(e.clesFemme, f) } });
     for (const o of [EXERCICES[id], EXERCICES[id].erreur]) if (o && !o.clesFemme) delete o.clesFemme;
   };
-  const KETTLE = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   // Squat sumo : la charge pend entre les jambes, bras tendus, mains rapprochées
   const PEND = n => { const a = (n.racine.r[0] || 0) + (n.colonne.lomb?.flex || 0) + (n.colonne.thorax?.flex || 0);
@@ -2717,7 +2717,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { accessoires: [EXERCICES["squat-banc-halteres"].accessoires[0], HALTERE] });
   V("chaise-mur-goblet", "chaise-mur", "Chaise au mur avec un haltère contre la poitrine", goblet, { accessoires: [EXERCICES["chaise-mur"].accessoires[0], HALTERE] });
   // Soulevé de terre sumo : la charge entre les jambes, mains rapprochées
-  const KETTLE = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   const serre = x => n => { for (const c of ["G", "D"]) n.bras[c].ik[0] = Math.sign(n.bras[c].ik[0]) * x; };
   V("souleve-terre-sumo-kettlebell", "souleve-terre-sumo", "Soulevé de terre sumo à la kettlebell", n => { serre(6)(n); for (const c of ["G", "D"]) n.bras[c].ik[2] += 5; }, { accessoires: [KETTLE("2")] });   // la kettlebell passe devant les cuisses
@@ -2761,7 +2761,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   const genoux = n => { n.racine.p = [0, 52, 0]; n.racine.r = [0, 0, 0]; n.colonne = col(0, 2, 0);
     n.jambes = jambes2({ fk: { flex: 0, abd: 4 }, genou: 104, cheville: 40 });
     for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c].ik[1] -= 47; };
-  const KETTLE_DOS = main => machine([{ c: [8.5, 15], p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KETTLE_DOS = main => machine([{ s: 8, p: [0, -4, -14], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 2.4, 9], p: [6, -2, -5], m: "fonte" }, { b: [2.4, 2.4, 9], p: [-6, -2, -5], m: "fonte" }], { main });
   const V = (id, base, nom, acc) => { const b = EXERCICES[base];
     E(id, { ...copie(b), recalageDe: id, nom, camera: { cible: [0, 80, 0], dist: 420, el: 6 }, accessoires: acc, cles: appl(b.cles, genoux) });
@@ -4932,7 +4932,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 206 : marches chargées sur place (farmer's walk) — poids le long du corps, valise (un côté), au-dessus de la tête (deux bras / un bras), goblet
   { const MAIN = { doigts: 88, phal: 95, pouce: 80 };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const pied = (x, up) => ({ ik: [x, up ? 30 : 8, up ? 20 : 3], pole: [Math.sign(x) * 0.2, 0, 1], pied: [up ? -10 : 0, Math.sign(x) * 6, 0] });
     const COTE = c => ({ ik: [c * 30, 78, 2], pole: [c * 0.2, 0, -1], hausse: 0, ...MAIN }), HAUT = c => ({ ik: [c * 18, 200, 2], pole: [c, 0, 0], ...MAIN });
     const LIBRE = c => ({ fk: { flex: 4, abd: 12 }, coude: 8 }), GOB = c => ({ ik: [c * 6, 128, 32], pole: [c, -1, 0.2], ...MAIN, paume: [-c, 0, 0] });
@@ -4963,7 +4963,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 208 : thruster — squat avant charges aux épaules, puis on remonte en poussant les charges au-dessus de la tête (haltères, kettlebells, un bras)
   { const sq = EXERCICES["squat"], MAIN = { doigts: 88, phal: 95, pouce: 80 };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const rack = (k, c) => ({ ik: [c * 22, k.racine.p[1] + 44, k.racine.p[2] + 23], pole: [c, -1, 0.3], ...MAIN });
     const haut = (k, c) => ({ ik: [c * 18, k.racine.p[1] + 101, k.racine.p[2] + 2], pole: [c, 0, 0], ...MAIN });
     const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
@@ -4979,7 +4979,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 209 : épaulé (clean) — suspension mi-cuisse, extension explosive, réception en quart de squat, charge aux épaules ; variante épaulé + développé ; deux bras / un bras ; haltères / kettlebell
   { const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
     const POS = { cote: (c, y, z) => ({ ik: [c * 29, 78, 3], pole: [c * 0.2, 0, -1] }), hang: (c, y, z) => ({ ik: [c * 23, y - 30, z + 27], pole: [c * 0.3, 0, -1] }),
       tire: (c, y, z) => ({ ik: [c * 25, y + 4, z + 19], pole: [c, 1, -0.3] }), rack: (c, y, z) => ({ ik: [c * 22, y + 44, z + 23], pole: [c, -1, 0.3] }),
@@ -5017,7 +5017,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 211 : moulin chargé — haltère / kettlebell tenu bras tendu au-dessus de la tête ; double (une charge en haut, une en bas) ; moulin bas (charge dans la main basse)
   { const mo = EXERCICES["moulin"], MAIN = { doigts: 88, phal: 95, pouce: 80 };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const tient = (cl, G, D) => cl && cl.map(k => { const n = copie(k); if (G) n.bras.G = { ...n.bras.G, ...MAIN }; if (D) n.bras.D = { ...n.bras.D, ...MAIN }; return n; });
     for (const [id, nom, G, D, acc] of [["moulin-haltere", "Moulin (windmill) haltère au-dessus de la tête", 1, 0, [{ type: "haltere", main: "G" }]],
       ["moulin-kettlebell", "Moulin (windmill) au kettlebell", 1, 0, [KB("G")]], ["moulin-double-kettlebell", "Moulin double (un kettlebell en haut, un en bas)", 1, 1, [KB("G"), KB("D")]],
@@ -5027,7 +5027,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 212 : relevé turc partiel (half turkish get-up) — allongé, kettlebell bras tendu vers le plafond, on roule sur le coude opposé puis sur la main jusqu'à l'assis
   { const MAIN = { doigts: 88, phal: 95, pouce: 80 };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const JB = { G: { ik: [14, 8, 40], pole: [0.15, 1, 0], pied: [0, 0, 0] }, D: { ik: [-16, 6, 86], pole: [-0.1, 1, 0], pied: [-20, 0, 0] } };
     const K = (t, pitch, flexD, D, rot) => ({ t, racine: { p: [0, 13.5, 0], r: [pitch, 0, 0] }, colonne: col(flexD, flexD, 4, rot),
       bras: { G: { fk: { flex: 180 + pitch - flexD * 2, abd: 6 }, coude: 3, ...MAIN }, D }, jambes: copie(JB) });
@@ -5040,7 +5040,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   }
   // LOT 213 : push press — charge aux épaules, petite flexion des jambes, impulsion, on pousse au-dessus de la tête ; barre, haltères, kettlebells, kettlebell un bras
   { const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
-    const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+    const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const LIBRE = { fk: { flex: 6, abd: 14 }, coude: 10 };
     const PH = { rack: (c, y, z, l) => ({ ik: [c * l, y + 45, z + 21], pole: [c, -1, 0.3] }), mi: (c, y, z, l) => ({ ik: [c * l, y + 74, z + 21], pole: [c, -0.3, 0] }), haut: (c, y, z, l) => ({ ik: [c * (l - 4), y + 101, z + 2], pole: [c, 0, 0] }) };
     const R = { debout: [0, 99, 0], dip: [0, 91, -3], drive: [0, 100, 1] };
@@ -5085,7 +5085,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     pull("tirage-arrache-barre", "Tirage d'arraché à la barre (snatch pull)", "snatch-barre", 36);
   }
   // LOT 216 : rotations chargées — russian twist (haltère / kettlebell tenu à deux mains), squat bûcheron (haltère / kettlebell), halo kettlebell (la charge tourne autour de la tête)
-  { const KB = main => ({ type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+  { const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const H2 = { type: "haltere", main: "2" };
     for (const [id, nom, src, acc] of [["russian-twist-haltere", "Rotation russe avec haltère", "russian-twist", H2], ["russian-twist-kettlebell", "Rotation russe avec kettlebell", "russian-twist", KB("2")],
       ["squat-bucheron-haltere", "Squat bûcheron avec haltère", "squat-bucheron", H2], ["squat-bucheron-kettlebell", "Squat bûcheron avec kettlebell", "squat-bucheron", KB("2")]]) {
@@ -5105,7 +5105,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
 /* ---------- LOT 217 pour l'appli : kettlebell contre la poitrine sur fentes / split squat / step-up, rowing aux deux kettlebells ---------- */
 {
   const appl = (cles, f) => cles && cles.map((k, i) => { const n = copie(k); f(n, i); return n; });
-  const KB = main => machine([{ c: [8.5, 15], p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
+  const KB = main => machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" },
     { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main });
   const POIDS = a => a.type === "haltere" || a.type === "barre-olympique" || (a.type === "machine" && a.main);   // la box du step-up reste
   const V = (id, base, nom, f, acc) => {
@@ -7411,7 +7411,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versPoulie("rotation-interne-elastique", "rotation-interne-poulie", "Rotation interne de l'épaule à la poulie"); }
     // LOT 560 : versions kettlebell d'exercices aux haltères — chaque haltère devient une kettlebell (boule + anse) tenue dans la même main
     { const KB = (main, pend) => { const sy = pend && main !== "2" ? -1 : 1;   // pend : la boule du côté des doigts (pend sous la main bras le long du corps, au-dessus du poing bras levé) ; sinon côté avant-bras
-        return { type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12 * sy, sy < 0 ? 4 : 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4 * sy, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4 * sy, 0], m: "fonte" }], main }; };
+        return { type: "machine", pieces: [{ s: 8, p: [0, -12 * sy, sy < 0 ? 4 : 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4 * sy, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4 * sy, 0], m: "fonte" }], main }; };
       const versKettlebell = (src, id, nom, pend) => { const b = EXERCICES[src];
         E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.type === "haltere" ? KB(a.main, pend) : a) }); };
       versKettlebell("floor-press-halteres", "floor-press-kettlebell", "Floor press à la kettlebell (développé allongé au sol)", true);
