@@ -5087,8 +5087,9 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
   // LOT 216 : rotations chargées — russian twist (haltère / kettlebell tenu à deux mains), squat bûcheron (haltère / kettlebell), halo kettlebell (la charge tourne autour de la tête)
   { const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
     const H2 = { type: "haltere", main: "2" };
+    const HV = { type: "machine", pieces: [{ c: [4.5, 4], p: [0, 0, 0], m: "fonte" }, { c: [1.6, 14], p: [0, -10, 0], m: "acier" }, { c: [5.5, 5], p: [0, -19, 0], m: "fonte" }], main: "2" };   // haltère verticale tenue à deux mains par la tête du haut (bûcheron)
     for (const [id, nom, src, acc] of [["russian-twist-haltere", "Rotation russe avec haltère", "russian-twist", H2], ["russian-twist-kettlebell", "Rotation russe avec kettlebell", "russian-twist", KB("2")],
-      ["squat-bucheron-haltere", "Squat bûcheron avec haltère", "squat-bucheron", H2], ["squat-bucheron-kettlebell", "Squat bûcheron avec kettlebell", "squat-bucheron", KB("2")]]) {
+      ["squat-bucheron-haltere", "Squat bûcheron avec haltère", "squat-bucheron", HV], ["squat-bucheron-kettlebell", "Squat bûcheron avec kettlebell", "squat-bucheron", KB("2")]]) {
       const b = EXERCICES[src], loin = cl => cl && cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) if (n.bras[c].ik) n.bras[c] = { ...n.bras[c], ik: [n.bras[c].ik[0], n.bras[c].ik[1], n.bras[c].ik[2] + 9] }; return n; });
       E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...(b.accessoires || []).filter(a => a.type === "tapis"), acc], cles: loin(b.cles), ...(b.clesFemme ? { clesFemme: loin(b.clesFemme) } : {}) }); }
     const MAIN = { doigts: 88, phal: 95, pouce: 80 }, PIEDS = { G: { ik: [13, 8, 3], pole: [0.3, 0, 1], pied: [0, 10, 0] }, D: { ik: [-13, 8, 3], pole: [-0.3, 0, 1], pied: [0, -10, 0] } };
