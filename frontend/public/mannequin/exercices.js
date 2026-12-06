@@ -7566,6 +7566,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           accessoires: [...copie(b.accessoires || []), DISQ] }); };
       versDisque("banc-lombaires", "banc-lombaires-disque", "Extension lombaire au banc, disque contre la poitrine");
       versDisque("crunch", "crunch-disque", "Crunch lesté, disque contre la poitrine"); }
+    // LOT 587 : pompe lestée, disque posé à plat sur le haut du dos (perp négatif = vers le dos)
+    { const b = EXERCICES["pompe"];
+      E("pompe-disque", { ...copie(b), nom: "Pompe lestée, disque sur le dos", recalageDe: b.recalageDe || "pompe",
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [17, 3], r: [90, 0, 0], m: "fonte" }, { c: [3, 4], r: [90, 0, 0], m: "cadre" }],
+          suit: ["epauleG", "epauleD", "thorax", "thorax"], perp: ["thorax", "bassin", -11], axe: ["bassin", "thorax"] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
