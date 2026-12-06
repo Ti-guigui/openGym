@@ -7583,6 +7583,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versBosu("equilibre-une-jambe", "equilibre-une-jambe-bosu", "Équilibre sur une jambe sur un bosu");
       versBosu("pistol-squat", "pistol-squat-bosu", "Squat sur une jambe sur un bosu");
       versBosu("abduction-hanche-debout", "abduction-hanche-bosu", "Abduction de hanche debout sur un bosu"); }
+    // LOT 590 : pompe mains sur un bosu retourné (plateau en haut) — même construction que la pompe inclinée, mains 20 cm plus haut que le sol
+    { const MAINS = bras2({ ik: [24, 25.5, 40], pole: [0.6, 0.15, -1], main: MAIN_SOL });
+      const P = (t, hs, affaisse = 0) => { const a = appui(hs, 14, 43, 91, -82);
+        return { t, racine: { p: [0, a.y - affaisse, a.z], r: [a.pitch - affaisse * 0.25, 0, 0] }, colonne: col(-affaisse * 1.2, 0, -10), bras: MAINS,
+          jambes: jambes2({ ik: [10, 14, -82], pole: [0, -1, 0], pied: PIED_ORTEILS }) }; };
+      E("pompe-bosu", { ...copie(EXERCICES["pompe-inclinee"]), nom: "Pompe sur un bosu retourné (mains sur le plateau)", recalageDe: "pompe-bosu",
+        camera: { cible: [0, 40, 0], dist: 400, el: 14 }, accessoires: [{ type: "tapis", p0: [0, 0, -20] },
+          { type: "machine", pieces: [{ c: [18, 6], p: [0, 3, 40], m: "cuir" }, { c: [27, 10], p: [0, 11, 40], m: "cuir" }, { c: [30, 4], p: [0, 18, 40], m: "fonte" }] }],
+        tempo: [[0, "Descente · 2 s, plateau bien à plat"], [0.5, "Poitrine près du plateau"], [0.6, "Pousser · 1 s"]],
+        muscles: { p: ["pectoraux", "triceps"], s: ["deltoides", "abdominaux", "avant-bras"] },
+        cles: [P(0, 76.5), P(0.5, 44), P(0.6, 44)],
+        erreur: { texte: "le bassin tombe et le plateau bascule : le gainage lâche et les poignets prennent la charge.", zone: ["lombaires"],
+          cles: [P(0, 76.5, 8), P(0.5, 46, 12), P(0.6, 46, 12)] } }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
