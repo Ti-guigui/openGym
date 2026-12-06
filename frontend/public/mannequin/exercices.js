@@ -7071,6 +7071,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques", "dorsaux", "deltoides"], s: ["abdominaux", "triceps", "fessiers"] },
         tempo: [[0, "Mains sur le poteau, bras tendus, l'une haut l'autre bas"], [0.25, "Tirer du haut, pousser du bas : monter le corps à l'horizontale · tenir"], [0.8, "Redescendre"]],
         cles: [P(0, 25, 18, 100, 0), P(0.25, 88, 58, 128, 16), P(0.8, 88, 58, 128, 16), P(0.98, 25, 18, 100, 0)] }); }
+    // LOT 508 : maltese aux anneaux (jambes écartées) — la planche écartée montée à hauteur des anneaux, bras tendus écartés sur les côtés au niveau des hanches
+    { const b = EXERCICES["planche-ecartee"], Y = 96, X = 52;
+      const cles = b.cles.map(k => { const n = copie(k); n.racine.p[1] = Y + 44; n.racine.p[2] = -10;
+        n.bras = { G: { ik: [X, Y, 20], pole: [0, 1, 0.4], main: [90, 180, 0], doigts: 85, phal: 95, pouce: 100 }, D: { ik: [-X, Y, 20], pole: [0, 1, 0.4], main: [90, 180, 0], doigts: 85, phal: 95, pouce: 100 } }; return n; });
+      const ANNEAU = x => [{ c: [1, 130], p: [x, Y + 72, 20], m: "cadre" }, { c: [7, 3], r: [0, 0, 90], p: [x, Y + 2, 20], m: "cuir" }];
+      E("maltese-anneaux", { nom: "Maltese aux anneaux (jambes écartées)", recalageDe: "maltese-anneaux", duree: 5, reps: 3, affiche: 0.5, vue: "3/4",
+        camera: { cible: [0, 110, 0], dist: 520, el: 8 }, ombre: [0, 0, 140, 140], accessoires: [{ type: "machine", pieces: [...ANNEAU(X), ...ANNEAU(-X)] }],
+        muscles: { p: ["pectoraux", "deltoides", "dorsaux"], s: ["biceps", "abdominaux", "lombaires"] },
+        tempo: [[0, "Aux anneaux, corps horizontal face au sol, bras tendus écartés · tenir"]], cles }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
