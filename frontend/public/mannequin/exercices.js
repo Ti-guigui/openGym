@@ -7624,6 +7624,26 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("fente-genou-bosu", { ...copie(b), nom: "Fente arrière + genou haut, pied avant sur un bosu", camera: b.camera && { ...copie(b.camera), cible: [b.camera.cible[0], b.camera.cible[1] + 15, b.camera.cible[2]] }, recalageDe: "fente-genou-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
         erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
         accessoires: [...copie(b.accessoires || []), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, 8], m: "fonte" }, { c: [27, 10], p: [0, 9, 8], m: "cuir" }, { c: [18, 6], p: [0, 16, 8], m: "cuir" }] }] }); }
+    // LOT 596 : versions à genoux d'exercices debout — jambes de la rotation du buste à genoux, haut du corps de l'exercice debout abaissé de la différence de bassin ;
+    // mains et ancrages de câble à mi-hauteur (40 à 200 cm) abaissés d'autant, poulies basses inchangées
+    { const G = EXERCICES["rotation-buste-genoux"].cles[0];
+      const versGenoux = (src, id, nom) => { const b = EXERCICES[src], dy = G.racine.p[1] - b.cles[0].racine.p[1];
+        const cle = k => { const n = copie(k), z = n.racine.p[2]; n.racine.p = [n.racine.p[0], G.racine.p[1], z]; n.jambes = copie(G.jambes);
+          for (const c of ["G", "D"]) { n.jambes[c].ik = [n.jambes[c].ik[0], n.jambes[c].ik[1], n.jambes[c].ik[2] + z]; const a = n.bras[c]; if (a?.ik) a.ik = [a.ik[0], a.ik[1] + dy, a.ik[2]]; }
+          return n; }, f = l => l && l.map(cle);
+        const acc = copie(b.accessoires || []).map(a => a.type === "cable" && Array.isArray(a.de) && typeof a.de[0] === "number" && a.de[1] > 40 && a.de[1] < 200 ? { ...a, de: [a.de[0], a.de[1] + dy, a.de[2]] } : a);
+        E(id, { ...copie(b), nom, recalageDe: id, cles: f(b.cles), clesFemme: f(b.clesFemme), erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+          camera: b.camera && { ...copie(b.camera), cible: [b.camera.cible[0], b.camera.cible[1] + dy * 0.6, b.camera.cible[2]] },
+          accessoires: [{ type: "tapis", p0: [0, 0, -20] }, ...acc.filter(a => a.type !== "tapis")] }); };
+      versGenoux("pallof-poulie", "pallof-poulie-genoux", "Pallof press à la poulie, à genoux");
+      versGenoux("face-pull", "face-pull-genoux", "Face pull à la poulie, à genoux");
+      versGenoux("developpe-militaire-un-bras", "developpe-militaire-un-bras-genoux", "Développé militaire à un bras à l'haltère, à genoux");
+      versGenoux("developpe-militaire-poulie", "developpe-militaire-poulie-genoux", "Développé militaire à la poulie, à genoux");
+      versGenoux("rotation-externe-poulie", "rotation-externe-poulie-genoux", "Rotation externe de l'épaule à la poulie, à genoux");
+      versGenoux("rotation-interne-poulie", "rotation-interne-poulie-genoux", "Rotation interne de l'épaule à la poulie, à genoux");
+      versGenoux("cordes-ondulatoires", "cordes-ondulatoires-genoux", "Cordes ondulatoires à genoux");
+      versGenoux("developpe-landmine-un-bras", "developpe-landmine-un-bras-genoux", "Développé landmine à un bras, à genoux");
+      versGenoux("extension-nuque-poulie", "extension-nuque-poulie-genoux", "Extension des triceps à la poulie, à genoux"); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
