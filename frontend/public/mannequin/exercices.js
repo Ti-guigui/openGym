@@ -7381,6 +7381,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           tempo: [[0, tempo0], [0.1, "Pousser les mains devant soi"], [0.55, "Revenir lentement"]], cles: d.cles.map(K) }); };
       bas("developpe-assis-elastique", "Développé assis à l'élastique (sur une chaise)", EXERCICES["chaise-rotation-buste"], -41, -10, 0, "Assis droit, mains aux épaules, élastique dans le dos");
       bas("developpe-genoux-incline-elastique", "Développé incliné à genoux à l'élastique", { cles: [EXERCICES["hip-thrust-genoux"].cles[1]], accessoires: EXERCICES["hip-thrust-genoux"].accessoires }, -44, -6, 16, "À genoux, buste droit, mains aux épaules"); }
+    // LOT 557 : rowing vertical allongé à la poulie — sur le dos, pieds vers la poulie basse ; la poignée monte des cuisses jusqu'au menton, coudes en tête
+    { const b = EXERCICES["cercles-jambe-allonge"], k0 = b.cles[0];
+      const M = (sx, haut) => ({ ik: haut ? [sx * 10, 24, -38] : [sx * 10, 20, 14], pole: [sx * 1, 0.6, 0.3], doigts: 88, phal: 95, pouce: 80, paume: [0, -1, 0] });
+      const K = (t, haut) => { const k = copie(k0); k.t = t; k.jambes = { G: copie(k0.jambes.D), D: copie(k0.jambes.D) }; k.bras = { G: M(1, haut), D: M(-1, haut) }; return k; };
+      E("rowing-vertical-allonge-poulie", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Rowing vertical allongé à la poulie basse", recalageDe: "rowing-vertical-allonge-poulie", duree: 3.5, reps: 12,
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ b: [30, 40, 12], p: [0, 20, 125], m: "fonte" }] }, { type: "cable", de: [0, 12, 118], main: "2", poignee: 30 }],
+        muscles: { p: ["deltoides", "trapezes"], s: ["biceps"] },
+        tempo: [[0, "Sur le dos, pieds vers la poulie, bras tendus vers les cuisses"], [0.1, "Tirer la poignée vers le menton, coudes en tête"], [0.55, "Redescendre lentement, bras tendus"]],
+        cles: [K(0, false), K(0.4, true), K(0.5, true), K(0.95, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
