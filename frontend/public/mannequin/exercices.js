@@ -7422,6 +7422,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("flexion-laterale-elastique", { ...copie(f), nom: "Inclinaison latérale à l'élastique (debout sur l'élastique)", recalageDe: f.recalageDe,
         accessoires: [{ type: "cable", de: [main === "G" ? 13 : -13, 1, 4], main, r: 0.9, couleur: 13650490, poignee: 10 }] });
  }
+    // LOT 562 : versions « debout sur l'élastique » — chaque haltère / barre devient un élastique qui part de sous le pied du même côté
+    { const versElastiqueSol = (src, id, nom) => { const b = EXERCICES[src], k = b.cles[0], acc = [];
+        const pied = c => { const ik = k.jambes[c].ik; return [ik[0], 1, ik[2] + 2]; };
+        const bande = c => ({ type: "cable", de: pied(c), main: c, r: 0.9, couleur: 13650490, poignee: 10 });
+        for (const a of copie(b.accessoires)) {
+          if (a.type === "haltere" || a.type === "barre-olympique") { if (a.main === "2") acc.push(bande("G"), bande("D")); else acc.push(bande(a.main)); }
+          else acc.push(a); }
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: acc }); };
+      versElastiqueSol("souleve-terre-halteres", "souleve-terre-elastique", "Soulevé de terre à l'élastique (debout sur l'élastique)"); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
