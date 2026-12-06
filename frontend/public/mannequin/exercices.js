@@ -7262,6 +7262,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Penché dos plat, bras pendants"], [0.1, "Tirer les coudes en arrière"], [0.3, "Petites impulsions en haut, omoplates serrées"], [0.78, "Redescendre les bras"]],
         cles: pulse(b.cles), clesFemme: pulse(b.clesFemme) });
       if (!EXERCICES["rowing-pulse"].clesFemme) delete EXERCICES["rowing-pulse"].clesFemme; }
+    // LOT 544 : coup de genou de kickboxing — en garde (poings au menton, pied gauche devant), le genou arrière monte vers l'avant
+    { const b = EXERCICES["coup-pied-avant"].cles[0];
+      const GARDE = s => ({ fk: { flex: 55, abd: 18, rot: 0 }, coude: 138, doigts: 88, phal: 95, pouce: 80 });
+      const P = (t, frappe) => { const k = copie(b); k.t = t;
+        k.racine = { p: [0, 96, 0], r: [0, 0, 0] }; k.colonne = { lomb: { flex: frappe ? -6 : 0, rot: frappe ? -10 : -15 }, thorax: { flex: 4, rot: 0 }, cou: { flex: 4 } };
+        k.bras = { G: GARDE(1), D: GARDE(-1) };
+        k.jambes.G = { ik: [12, 8, 16], pole: [0.3, 0, 1], pied: frappe ? [-30, 14, 0] : [0, 14, 0] };
+        k.jambes.D = frappe ? { fk: { flex: 105, abd: 4 }, genou: 115, cheville: 25 } : { ik: [-12, 8, -18], pole: [-0.3, 0, 1], pied: [0, -20, 0] };
+        return k; };
+      E("coup-genou", { ...copie(EXERCICES["coup-pied-avant"]), erreur: undefined, clesFemme: undefined, nom: "Coup de genou (kickboxing)", recalageDe: "coup-genou", duree: 2, reps: 10, affiche: 0.45,
+        muscles: { p: ["psoas", "abdominaux"], s: ["quadriceps", "mollets", "fessiers"] },
+        tempo: [[0, "En garde, poings au menton, pied gauche devant"], [0.3, "Monter le genou arrière vers l'avant, buste droit"], [0.6, "Reposer le pied derrière, garder la garde"]],
+        cles: [P(0, false), P(0.3, false), P(0.45, true), P(0.55, true), P(0.75, false), P(0.98, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
