@@ -7679,6 +7679,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const I0 = EXERCICES["developpe-incline-barre"];
       versDecline("barre-front", "barre-front-incline", "Barre au front sur banc incliné", 0, I0);
       versDecline("extension-triceps-halteres", "extension-triceps-halteres-incline", "Extension des triceps aux haltères sur banc incliné", 0, I0); }
+    // LOT 604 : élévations allongé sur le ventre sur banc incliné — corps de l'oiseau sur banc incliné, bras qui partent pendus (flex 55) et montent devant (frontale) ou en Y
+    { const o = EXERCICES["oiseau-incline"];
+      const versAppui = (id, nom, flexHaut, abd, muscles) => { const cle = (k, haut) => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1] + 7 * Math.cos(50 * Math.PI / 180), n.racine.p[2] + 7 * Math.sin(50 * Math.PI / 180)];   // corps glissé de 7 cm vers le haut du banc : épaules au-delà du dossier, les bras passent
+          for (const c of ["G", "D"]) n.bras[c] = { ...n.bras[c], fk: { flex: haut ? flexHaut : 55, abd }, coude: 8, paume: [0, 0, 1] }; return n; };
+        const C = o.cles, cles = [cle(C[0], false), cle(C[1], true), cle(C[2], true), cle(C[3], false)];
+        E(id, { ...copie(o), nom, recalageDe: id, cles, clesFemme: undefined, erreur: undefined, muscles }); };
+      versAppui("elevation-frontale-appui", "Élévation frontale buste appuyé sur banc incliné", 150, 8, { p: ["deltoides"], s: ["trapezes", "dentele"] });
+      versAppui("y-incline", "Élévation en Y buste appuyé sur banc incliné", 165, 38, { p: ["trapezes", "deltoides"], s: ["rhomboides", "dentele"] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);

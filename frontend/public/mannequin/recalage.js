@@ -162,6 +162,7 @@ export const RECALAGE = {
     "ecarte-decline-poulie-un-bras": {"normal":[{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0}],"erreur":[{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0},{"dy":4,"da":2.8,"axe":0}]},
     "ecarte-sangles": {"normal":[{"ik":{"jambes.G":1.2,"jambes.D":1.2}},{"ik":{"jambes.G":1.2,"jambes.D":1.2}},{"ik":{"jambes.G":1.2,"jambes.D":1.2}},{"ik":{"jambes.G":1.2,"jambes.D":1.2}}]},
     "ecarte-sol-halteres": {"normal":[{},{},{},{}],"erreur":[{},{"dy":0.8},{"dy":0.8},{}]},
+    "elevation-frontale-appui": {"normal":[{"dy":2,"da":-5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":2,"da":-5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}}]},
     "elevation-frontale-assis": {"normal":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}],"erreur":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}]},
     "elevation-frontale-assis-alterne": {"normal":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}],"erreur":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}]},
     "elevations-laterales-assis": {"normal":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}],"erreur":[{"dy":4.8},{"dy":4.8},{"dy":4.8},{"dy":4.8}]},
@@ -534,6 +535,7 @@ export const RECALAGE = {
     "velo-elliptique": {"normal":[{"dy":-3.2,"ik":{"bras.D":2.2}},{"dy":-6,"ik":{"bras.G":4,"bras.D":4}},{"dy":-3.2,"ik":{"bras.G":2.2}},{"dy":-6,"ik":{"bras.G":4,"bras.D":4}},{"dy":-3.2,"ik":{"bras.D":2.2}}]},
     "world-greatest-stretch": {"normal":[{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"jambes.D":3.2}},{"ik":{"jambes.D":4.2}},{"ik":{"bras.G":1.1,"jambes.D":4.2}},{"ik":{"jambes.D":4.2}},{"dy":1,"ik":{"bras.D":1.6,"jambes.D":4.2}},{"dy":1,"ik":{"bras.D":1.6,"jambes.D":4.2}},{"ik":{"jambes.D":4.2}},{"ik":{"jambes.D":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}},{"ik":{"jambes.G":3.2}},{"ik":{"jambes.G":4.2}},{"ik":{"bras.D":1,"jambes.G":4.2}},{"ik":{"jambes.G":4.2}},{"dy":1,"ik":{"bras.G":1.7,"jambes.G":4.2}},{"dy":1,"ik":{"bras.G":1.7,"jambes.G":4.2}},{"ik":{"jambes.G":4.2}},{"ik":{"jambes.G":3.2}},{"dy":0.3,"ik":{"bras.G":3,"bras.D":2.9,"jambes.G":3.2,"jambes.D":3.2}}]},
     "wty-plat-ventre": {"normal":[{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4},{"dy":4}]},
+    "y-incline": {"normal":[{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}},{"dy":3.5,"da":2.5,"axe":0,"ik":{"jambes.G":6,"jambes.D":6}}]},
     "y-sol": {"normal":[{"dy":7.5},{"dy":7.5},{"dy":6},{"dy":6},{"dy":7.5},{"dy":7.5}]}
   },
   "femme": {
@@ -698,6 +700,7 @@ export const RECALAGE = {
     "ecarte-decline-poulie-un-bras": {"normal":[{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0}],"erreur":[{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0},{"dy":7.8,"da":2,"axe":0}]},
     "ecarte-sangles": {"normal":[{},{},{},{}]},
     "ecarte-sol-halteres": {"normal":[{},{},{},{}],"erreur":[{},{},{},{}]},
+    "elevation-frontale-appui": {"normal":[{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}}]},
     "elevation-frontale-assis": {"normal":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}],"erreur":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}]},
     "elevation-frontale-assis-alterne": {"normal":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}],"erreur":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}]},
     "elevations-laterales-assis": {"normal":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}],"erreur":[{"dy":6.5},{"dy":6.5},{"dy":6.5},{"dy":6.5}]},
@@ -1072,6 +1075,7 @@ export const RECALAGE = {
     "velo-elliptique": {"normal":[{"dy":1,"ik":{"bras.D":1.8}},{"dy":-6.2,"ik":{"bras.G":3.9,"bras.D":3.9}},{"dy":2.5,"ik":{"bras.G":1.9}},{"dy":-6.2,"ik":{"bras.G":3.9,"bras.D":3.9}},{"dy":1,"ik":{"bras.D":1.8}}]},
     "world-greatest-stretch": {"normal":[{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"jambes.D":1}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"dy":0.5,"ik":{"bras.D":0.8,"jambes.D":2.3}},{"dy":0.5,"ik":{"bras.D":0.8,"jambes.D":2.3}},{"ik":{"jambes.D":2.3}},{"ik":{"jambes.D":1}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}},{"ik":{"jambes.G":1}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"dy":0.5,"ik":{"bras.G":0.9,"jambes.G":2.3}},{"dy":0.5,"ik":{"bras.G":0.9,"jambes.G":2.3}},{"ik":{"jambes.G":2.3}},{"ik":{"jambes.G":1}},{"dy":1.8,"ik":{"bras.G":2.2,"bras.D":2.1,"jambes.G":1.3,"jambes.D":1.3}}]},
     "wty-plat-ventre": {"normal":[{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1},{"dy":1}]},
+    "y-incline": {"normal":[{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}},{"dy":1.5,"da":-0.1,"axe":0,"ik":{"jambes.G":4.3,"jambes.D":4.3}}]},
     "y-sol": {"normal":[{"dy":6.3},{"dy":3.8},{"dy":2},{"dy":2},{"dy":3.8},{"dy":6.3}]}
   }
 };
