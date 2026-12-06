@@ -7333,6 +7333,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: copie(EXERCICES["hip-thrust-genoux"].accessoires),
         tempo: [[0, "À genoux, buste droit, mains jointes devant la poitrine"], [0.1, "Tourner le buste d'un côté, hanches face à l'avant"], [0.5, "Puis de l'autre côté"]],
         cles: ch.cles.map(K) }); }
+    // LOT 552 : extension du genou debout — sur une jambe, genou de l'autre un peu levé, on tend puis replie le genou
+    { const b = EXERCICES["genou-poitrine-debout"], k0 = b.cles[0];
+      const K = (t, tendu) => { const k = copie(k0); k.t = t; k.jambes.D = { fk: { flex: 40, abd: 4 }, genou: tendu ? 6 : 80, cheville: 10 }; return k; };
+      E("extension-genou-debout", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Extension du genou debout", recalageDe: "extension-genou-debout", duree: 2.5, reps: 12,
+        muscles: { p: ["quadriceps"], s: ["psoas", "abdominaux"] },
+        tempo: [[0, "Debout sur une jambe, l'autre genou un peu levé et plié"], [0.1, "Tendre le genou"], [0.55, "Replier lentement"]],
+        cles: [K(0, false), K(0.35, true), K(0.5, true), K(0.9, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
