@@ -7156,6 +7156,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         tempo: [[0, "Suspendu, bras tendus"], [0.15, "Groupé, monter les genoux et basculer à l'envers"], [0.35, "Passer les jambes entre les bras jusqu'à la suspension allemande · tenir"], [0.65, "Revenir à l'envers puis en suspension"]],
         cles: [P(0, 0, 6, 15), P(0.15, 70, 120, 130), P(0.3, 180, 130, 140, 14), P(0.45, 320, 100, 110, -10, 8), P(0.6, 320, 100, 110, -10, 8),
           P(0.75, 180, 130, 140, 14), P(0.88, 70, 120, 130), P(0.98, 0, 6, 15)] }); }
+    // LOT 526 (qualité) : pull-over inversé à la barre basse — allongé sous la barre, pieds au sol, on tire la poitrine vers la barre puis on enroule les hanches au-dessus
+    { const b = EXERCICES["rowing-table"].cles[0], L = 48;
+      const P = (t, th, S, hf, g, fl = 0) => { const k = copie(b), a = th * Math.PI / 180; k.t = t;
+        k.racine = { p: [0, S[1] - L * Math.cos(a), S[2] + L * Math.sin(a)], r: [-th, 0, 0] };
+        k.colonne = { lomb: { flex: fl, rot: 0 }, thorax: { flex: fl / 2, rot: 0 }, cou: { flex: fl ? 16 : -4 } };
+        k.jambes = jambes2({ fk: { flex: hf, abd: 4 }, genou: g, cheville: -10 }); return k; };
+      E("pullover-inverse-barre", { nom: "Pull-over inversé à la barre basse (pieds au sol)", recalageDe: "pullover-inverse-barre", duree: 4.5, reps: 6, affiche: 0.5, vue: "profil",
+        camera: { cible: [0, 50, 30], dist: 440, el: 6 }, ombre: [0, 0, 90, 140], accessoires: [{ type: "barre", h: 75, l: 120 }],
+        muscles: { p: ["dorsaux", "abdominaux"], s: ["triceps", "deltoides", "trapezes"] },
+        tempo: [[0, "Allongé sous la barre, bras tendus, pieds au sol"], [0.25, "Tirer la poitrine vers la barre"], [0.45, "Enrouler les hanches au-dessus de la barre · tenir"], [0.7, "Redescendre lentement"]],
+        cles: [P(0, 83.5, [0, 22, -22], 0, 0), P(0.12, 79, [0, 33, -18], 0, 0), P(0.25, 75, [0, 42, -14], 0, 0), P(0.45, 150, [0, 52, -10], 110, 100, 20), P(0.6, 150, [0, 52, -10], 110, 100, 20),
+          P(0.8, 75, [0, 42, -14], 0, 0), P(0.89, 79, [0, 33, -18], 0, 0), P(0.98, 83.5, [0, 22, -22], 0, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
