@@ -7135,6 +7135,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 10, 0], dist: 400, el: 55 }, ombre: [0, 0, 120, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
         muscles: { p: ["dorsaux"], s: ["triceps", "deltoides", "abdominaux"] }, tempo: [[0, "À plat ventre, mains sur les serviettes, bras tendus devant"], [0.1, "Appuyer et faire glisser les bras en arc jusqu'aux hanches"], [0.55, "Revenir bras devant"]],
         cles: [P(0, 165), P(0.5, 15), P(0.98, 165)] }); }
+    // LOT 523 : marche sur les fesses — assis jambes tendues, bras tendus devant, on bascule sur une fesse et on avance l'autre hanche, puis on alterne
+    { const P = (t, s) => ({ t, racine: { p: [0, 12, 0], r: [-8, 12 * s, 6 * s] }, colonne: { lomb: { flex: 4, rot: -6 * s, lat: -4 * s }, thorax: { flex: 0, rot: -6 * s }, cou: { flex: 4, rot: 0 } },
+        bras: { G: { fk: { flex: 88, abd: 10 }, coude: 4 }, D: { fk: { flex: 88, abd: 10 }, coude: 4 } },
+        jambes: { G: { fk: { flex: 88 - 6 * s, abd: 4 }, genou: 0, cheville: -5 }, D: { fk: { flex: 88 + 6 * s, abd: 4 }, genou: 0, cheville: -5 } } });
+      E("marche-fesses", { nom: "Marche sur les fesses", recalageDe: "marche-fesses", duree: 2, reps: 10, affiche: 0.25, vue: "3/4",
+        camera: { cible: [0, 30, 20], dist: 360, el: 16 }, ombre: [0, 0, 90, 140], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["obliques", "abdominaux"], s: ["fessiers", "flechisseurs"] }, tempo: [[0, "Assis jambes tendues, bras devant"], [0.1, "Basculer sur une fesse, avancer l'autre hanche · alterner"]],
+        cles: [P(0, 0), P(0.25, 1), P(0.5, 0), P(0.75, -1), P(0.98, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
