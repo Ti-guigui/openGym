@@ -7431,6 +7431,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           else acc.push(a); }
         E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: acc }); };
       versElastiqueSol("souleve-terre-halteres", "souleve-terre-elastique", "Soulevé de terre à l'élastique (debout sur l'élastique)"); }
+    // LOT 563 : versions à la poulie quand l'élastique est accroché à un cadre — une colonne de poulie à chaque point d'accroche
+    { const versPoulies = (src, id, nom) => { const b = EXERCICES[src], acc = [], vus = new Set();
+        for (const a of copie(b.accessoires)) {
+          if (a.type === "machine") continue;
+          if (a.type === "cable") { const [x, , z] = a.de, cle = x + "/" + z;
+            if (!vus.has(cle)) { vus.add(cle); const tx = x + Math.sign(x) * 4;
+              acc.push({ type: "machine", pieces: [{ b: [8, 220, 8], p: [tx, 110, z - 9] }, { b: [8, 220, 8], p: [tx, 110, z + 9] }, { b: [14, 6, 26], p: [tx, 217, z] }, { b: [12, 70, 16], p: [tx, 38, z], m: "fonte" }] }); }
+            delete a.r; delete a.couleur; if (a.poignee === undefined) a.poignee = 14; }   // poignée 0 gardée : mains jointes sur le câble
+          acc.push(a); }
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: acc }); };
+      versPoulies("pallof-verticale-elastique", "pallof-verticale-poulie", "Pallof press vertical à la poulie");
+      versPoulies("ecarte-debout-elastique", "ecarte-debout-poulie", "Écarté debout aux poulies");
+      versPoulies("developpe-debout-elastique", "developpe-debout-poulie", "Développé debout aux poulies"); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
