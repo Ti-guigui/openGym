@@ -7295,6 +7295,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["quadriceps", "psoas"], s: ["pectoraux", "deltoides"] },
         tempo: [[0, "À plat ventre, sur les avant-bras"], [0.15, "Plier un genou, attraper le pied avec la main du même côté"], [0.3, "Presser doucement le pied vers la fesse, hanches au sol"], [0.85, "Relâcher, puis changer de jambe"]],
         cles: [K(0, false), K(0.07, "leve"), K(0.2, true), K(0.8, true), K(0.91, "leve"), K(0.98, false)] }); }
+    // LOT 547 : swing 360 — bras tendus devant ; les mains tracent un grand cercle (haut, côté, bas, autre côté) et le buste tourne avec
+    { const b = EXERCICES["rotation-buste-debout"], k0 = b.cles[0];
+      const K = (t, deg) => { const k = copie(k0); k.t = t; const a = deg * Math.PI / 180, rot = Math.round(35 * Math.sin(a)), fl = Math.round(95 + 40 * Math.cos(a));
+        k.colonne = { lomb: { flex: 0, rot: Math.round(rot * 0.5) }, thorax: { flex: 0, rot: rot - Math.round(rot * 0.5) }, cou: { flex: 0 } };
+        k.bras = { G: { fk: { flex: fl, abd: -6, rot: 0 }, coude: 5, doigts: 4 }, D: { fk: { flex: fl, abd: -6, rot: 0 }, coude: 5, doigts: 4 } }; return k; };
+      const cl = [K(0, 180)]; for (let i = 0; i <= 16; i++) cl.push(K(+(0.06 + i * 0.055).toFixed(3), 180 + i * 45));
+      E("swing-360", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Swing 360 (cercles des bras et du buste)", recalageDe: "swing-360", duree: 6, reps: 6, affiche: 0.2,
+        muscles: { p: ["obliques", "deltoides"], s: ["abdominaux", "lombaires"] },
+        tempo: [[0, "Debout, bras tendus devant à l'horizontale"], [0.06, "Tracer un grand cercle avec les mains, le buste tourne avec"], [0.5, "Continuer le cercle, en respirant"]],
+        cles: cl }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
