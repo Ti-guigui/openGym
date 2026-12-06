@@ -602,7 +602,7 @@ export function accessoire(type, o = {}) {
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
-  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe };   // pièce mobile : le lecteur la replace à chaque image
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
   if (o.ry) g.rotation.y = o.ry * D;
@@ -674,6 +674,7 @@ export function suivreAccessoires(corps, groupe) {
       continue;
     }
     g.position.copy(p);
+    if (u.axe) { g.quaternion.setFromUnitVectors(AXE_Y, pos(corps, u.axe[1]).sub(pos(corps, u.axe[0])).normalize()); continue; }   // axe : [os A, os B] : l'axe y de la pièce suit A→B (disque plaqué sur la poitrine qui s'incline avec le buste)
     if (!u.main) continue;           // boudin, plateau : orientation fixe
     const axe = u.main === "2" ? poing(corps, "G").sub(poing(corps, "D"))
       : (prise(corps, u.main)?.axe || new THREE.Vector3(1, 0, 0).applyQuaternion(corps.os["poignet" + u.main].getWorldQuaternion(new THREE.Quaternion())));  // ligne des doigts

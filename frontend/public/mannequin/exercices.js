@@ -7557,6 +7557,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chaise-mur-ballon", { ...copie(cm), nom: "Chaise contre le mur, swiss ball dans le bas du dos", recalageDe: "chaise-mur-ballon", cles, clesFemme: undefined,
         erreur: cm.erreur && { ...copie(cm.erreur), cles: cm.erreur.cles.map(k => { const n = copie(k); n.racine.p[2] += dz; for (const c of ["G", "D"]) if (n.jambes[c].ik) n.jambes[c].ik[2] += dz; return n; }), clesFemme: undefined },
         accessoires: [...copie(cm.accessoires), { type: "machine", pieces: [{ s: R, p: [0, 62, zb], m: "cuir" }] }] }); }
+    // LOT 586 : disque tenu contre la poitrine, bras croisés dessus (hyperextension et crunch lestés)
+    { const DISQ = { type: "machine", pieces: [{ c: [12, 2.5], r: [90, 0, 0], m: "fonte" }, { c: [2.5, 3.5], r: [90, 0, 0], m: "cadre" }], suit: ["epauleG", "epauleD", "thorax", "thorax"], perp: ["thorax", "bassin", 18], axe: ["bassin", "thorax"] };
+      const croise = { G: { fk: { flex: 35, abd: 0, rot: -70 }, coude: 135 }, D: { fk: { flex: 35, abd: 0, rot: -70 }, coude: 135 } };
+      const versDisque = (src, id, nom) => { const b = EXERCICES[src], bras = k => { const n = copie(k); n.bras = copie(croise); return n; };
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, cles: b.cles.map(bras), clesFemme: b.clesFemme && b.clesFemme.map(bras),
+          erreur: b.erreur && { ...copie(b.erreur), cles: b.erreur.cles.map(bras), clesFemme: b.erreur.clesFemme && b.erreur.clesFemme.map(bras) },
+          accessoires: [...copie(b.accessoires || []), DISQ] }); };
+      versDisque("banc-lombaires", "banc-lombaires-disque", "Extension lombaire au banc, disque contre la poitrine");
+      versDisque("crunch", "crunch-disque", "Crunch lesté, disque contre la poitrine"); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
