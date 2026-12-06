@@ -7080,6 +7080,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 110, 0], dist: 520, el: 8 }, ombre: [0, 0, 140, 140], accessoires: [{ type: "machine", pieces: [...ANNEAU(X), ...ANNEAU(-X)] }],
         muscles: { p: ["pectoraux", "deltoides", "dorsaux"], s: ["biceps", "abdominaux", "lombaires"] },
         tempo: [[0, "Aux anneaux, corps horizontal face au sol, bras tendus écartés · tenir"]], cles }); }
+    // LOT 509 : étirement du dos en se suspendant vers l'arrière — mains sur une barre fixe à hauteur de taille, bras tendus, les hanches reculent et la poitrine descend entre les bras
+    { const P = (t, y, z, rx, fl, ge) => ({ t, racine: { p: [0, y, z], r: [rx, 0, 0] }, colonne: col(0, 0, -10),
+        bras: { G: { ik: [22, 100, 52], pole: [0.3, -1, 0], main: [0, 0, 180], doigts: 85, phal: 95, pouce: 100 }, D: { ik: [-22, 100, 52], pole: [-0.3, -1, 0], main: [0, 0, 180], doigts: 85, phal: 95, pouce: 100 } },
+        jambes: jambes2({ fk: { flex: fl, abd: 4 }, genou: ge, cheville: 0 }) });
+      E("etirement-barre-arriere", { nom: "Étirement du dos suspendu vers l'arrière à une barre", recalageDe: "etirement-barre-arriere", duree: 8, reps: 3, affiche: 0.4, vue: "profil",
+        camera: { cible: [0, 80, 15], dist: 440, el: 8 }, ombre: [0, 0, 80, 160],
+        accessoires: [{ type: "machine", pieces: [{ c: [1.8, 120], r: [0, 0, 90], p: [0, 100, 54], m: "cadre" }, { c: [2.5, 100], p: [55, 50, 54], m: "cadre" }, { c: [2.5, 100], p: [-55, 50, 54], m: "cadre" }] }],
+        muscles: { p: ["dorsaux"], s: ["ischios", "lombaires", "deltoides"] }, tempo: [[0, "Mains sur la barre, bras tendus"], [0.2, "Reculer les hanches, laisser la poitrine descendre entre les bras · respirer"], [0.8, "Revenir debout"]],
+        cles: [P(0, 99, -5, 30, 30, 8), P(0.25, 98, -22, 80, 80, 14), P(0.8, 98, -22, 80, 80, 14), P(0.98, 99, -5, 30, 30, 8)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
