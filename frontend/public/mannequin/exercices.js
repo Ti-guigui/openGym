@@ -7650,6 +7650,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       EXERCICES["bucheron-elastique-genoux"].accessoires.push({ type: "cable", de: [60, 170, 90], main: "2", r: 0.9, couleur: 13650490 });   // élastique accroché haut, du côté où partent les mains
       versGenoux("squat-bucheron-haltere", "bucheron-haltere-genoux", "Bûcheron à l'haltère, à genoux", true);
       versGenoux("thruster-landmine", "developpe-landmine-genoux", "Développé landmine à deux mains, à genoux", true); }
+    // LOT 599 : crunch avec ballon lesté tenu sur la poitrine, bras croisés dessus (même pose que crunch-disque)
+    { const c = EXERCICES["crunch-disque"];
+      E("crunch-medecine", { ...copie(c), nom: "Crunch avec ballon lesté sur la poitrine", recalageDe: "crunch-medecine",
+        accessoires: copie(c.accessoires).map(a => a.axe ? { type: "machine", pieces: [{ s: 12, m: "cuir" }], suit: a.suit, perp: ["thorax", "bassin", 24] } : a) }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
