@@ -7198,6 +7198,20 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["obliques", "deltoides"], s: ["abdominaux", "fessiers", "trapezes"] },
         tempo: [[0, "Un genou au sol, haltère à deux mains contre la hanche arrière"], [0.05, "Monter en diagonale au-dessus de l'épaule opposée, buste droit"], [0.55, "Redescendre lentement"]],
         cles: [bas, mi(0.22), haut, { ...copie(haut), t: 0.55 }, mi(0.75), { ...copie(bas), t: 0.95 }] }); }
+    // LOT 530 (qualité) : strongman — sac de sable chargé sur l'épaule (trajectoire du soulevé de terre jusqu'aux cuisses, puis le sac monte sur l'épaule droite),
+    // et lancer par-dessus l'épaule (sac ; sert aussi au tonneau) = lancer arrière au médecine-ball avec l'objet changé
+    { const dl = EXERCICES["souleve-de-terre"].cles, SAC = (r, l) => ({ type: "machine", pieces: [{ c: [r, l], r: [0, 0, 90], m: "cuir" }], main: "2" });
+      const P = (t, i, G, D, rot = 0) => { const k = copie(dl[i]); k.t = t; k.colonne = { ...k.colonne, thorax: { flex: 0, rot }, cou: { ...k.colonne.cou, rot: -rot } };
+        k.bras = { G: { ik: G, pole: [1, -0.3, -0.3], doigts: 70, phal: 80, pouce: 60 }, D: { ik: D, pole: [-1, -0.3, -0.3], doigts: 70, phal: 80, pouce: 60 } }; return k; };
+      const sol = t => P(t, 0, [18, 30, 26], [-18, 30, 26]), poitrine = t => P(t, 4, [14, 128, 38], [-18, 130, 36], -6), epaule = t => P(t, 4, [-16, 154, 18], [-32, 158, -14], -12);
+      E("sac-epaule", { nom: "Sac de sable chargé sur l'épaule", recalageDe: "sac-epaule", duree: 4.5, reps: 5, affiche: 0.45, vue: "3/4",
+        camera: { cible: [0, 90, 0], dist: 460, el: 6 }, ombre: [0, 0, 90, 110], accessoires: [SAC(11, 28)],
+        muscles: { p: ["fessiers", "lombaires", "trapezes"], s: ["biceps", "quadriceps", "deltoides"] },
+        tempo: [[0, "Accroupi au-dessus du sac, l'agripper à deux mains"], [0.1, "Le monter sur les cuisses en poussant des hanches"], [0.25, "Hisser le sac sur l'épaule en se redressant · tenir"], [0.65, "Le redescendre au sol, dos plat"]],
+        cles: [sol(0), P(0.16, 2, [18, 66, 28], [-18, 66, 28]), poitrine(0.26), epaule(0.36), epaule(0.58), poitrine(0.68), P(0.78, 3, [18, 80, 28], [-18, 80, 28]), P(0.87, 1, [18, 52, 28], [-18, 52, 28]), sol(0.97)] });
+      const la = EXERCICES["lancer-arriere-medecine"];
+      for (const [id, nom, acc] of [["lancer-sac-arriere", "Lancer du sac de sable par-dessus l'épaule", SAC(11, 22)]])   // tonneau essayé (rayon 16) : il traverse avant-bras et cuisses de 7-10 cm
+        E(id, { ...copie(la), nom, recalageDe: id, accessoires: [acc], muscles: { p: ["fessiers", "lombaires", "ischios"], s: ["deltoides", "trapezes", "quadriceps"] } }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
