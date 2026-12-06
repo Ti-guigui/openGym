@@ -7284,6 +7284,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers", "psoas"], s: ["abdominaux", "obliques", "quadriceps"] },
         tempo: [[0, "Sur le côté, jambe du dessous pliée"], [0.1, "Ramener le genou du dessus vers la poitrine"], [0.35, "Tendre la jambe sur le côté"], [0.65, "Ramener le genou, sans bouger le buste"]],
         cles: [K(0, "repos"), K(0.2, "genou"), K(0.4, "tendu"), K(0.55, "tendu"), K(0.75, "genou"), K(0.97, "repos")] }); }
+    // LOT 546 : demi-grenouille (ardha bhekasana) — à plat ventre sur les avant-bras ; une jambe pliée, la main du même côté presse le pied vers la fesse
+    { const co = EXERCICES["cobra"], c1 = co.cles[1], pl = EXERCICES["planche"].cles[0];
+      const AVB = copie(pl.bras.G); AVB.ik = [16, 4, 30];
+      const K = (t, tient) => { const k = copie(c1); k.t = t; k.colonne = { lomb: { flex: -12, rot: 0 }, thorax: { flex: -14, rot: 0 }, cou: { flex: -6 } };
+        const q = EXERCICES["quadriceps-allonge-cote"].cles[1];
+        k.bras = { G: copie(AVB), D: tient === true ? copie(q.bras.D) : (() => { const a = copie(AVB); a.ik[0] = -16; if (tient) a.ik[1] += 12; return a; })() };
+        k.jambes.D = tient === true ? copie(q.jambes.D) : copie(c1.jambes.D); return k; };
+      E("demi-grenouille", { ...copie(co), erreur: undefined, clesFemme: undefined, nom: "Demi-grenouille (ardha bhekasana)", recalageDe: "demi-grenouille", duree: 10, reps: 1, affiche: 0.5,
+        muscles: { p: ["quadriceps", "psoas"], s: ["pectoraux", "deltoides"] },
+        tempo: [[0, "À plat ventre, sur les avant-bras"], [0.15, "Plier un genou, attraper le pied avec la main du même côté"], [0.3, "Presser doucement le pied vers la fesse, hanches au sol"], [0.85, "Relâcher, puis changer de jambe"]],
+        cles: [K(0, false), K(0.07, "leve"), K(0.2, true), K(0.8, true), K(0.91, "leve"), K(0.98, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
