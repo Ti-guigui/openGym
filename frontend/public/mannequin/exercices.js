@@ -7317,6 +7317,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["dorsaux", "lombaires"], s: ["biceps", "avant-bras", "abdominaux"] },
         tempo: [[0, "Assis, pieds contre la planche, mains sur le bâton"], [0.15, "Tirer le bâton vers soi, dos droit, gainé"], [0.6, "Résister, puis revenir sous contrôle"]],
         cles: [K(0, false), K(0.3, true), K(0.55, true), K(0.95, false)] }); }
+    // LOT 549 : planche latérale avec rowing à l'élastique — appui sur la main (le catalogue dit l'avant-bras), la main du dessus tire l'élastique (tenu devant par le partenaire, non montré) vers les côtes
+    { const b = EXERCICES["planche-laterale"], k0 = b.cles[0];
+      const K = (t, tire) => { const k = copie(k0); k.t = t;
+        k.bras.D = { ik: tire ? [28, 68, 16] : [40, 60, 46], pole: [-1, 0.5, -0.3], doigts: 88, phal: 95, pouce: 80, paume: [1, 0, 0] }; return k; };
+      E("planche-laterale-rowing", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Planche latérale avec rowing à l'élastique", recalageDe: "planche-laterale-rowing", duree: 3, reps: 10, affiche: 0.4,
+        accessoires: [...copie(b.accessoires), { type: "cable", de: [40, 50, 130], main: "D", r: 0.9, couleur: 13650490, poignee: 10 }],
+        muscles: { p: ["obliques", "dorsaux"], s: ["rhomboides", "deltoides", "biceps", "abdominaux"] },
+        tempo: [[0, "Planche latérale sur l'avant-bras, main du dessus sur l'élastique"], [0.1, "Tirer la main vers les côtes, serrer l'omoplate"], [0.55, "Revenir lentement, hanches hautes"]],
+        cles: [K(0, false), K(0.35, true), K(0.5, true), K(0.95, false)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
