@@ -7409,6 +7409,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versPoulie("pallof-elastique", "pallof-poulie", "Pallof press à la poulie");
       versPoulie("rotation-externe-elastique", "rotation-externe-poulie", "Rotation externe de l'épaule à la poulie");
       versPoulie("rotation-interne-elastique", "rotation-interne-poulie", "Rotation interne de l'épaule à la poulie"); }
+    // LOT 560 : versions kettlebell d'exercices aux haltères — chaque haltère devient une kettlebell (boule + anse) tenue dans la même main
+    { const KB = (main, pend) => { const sy = pend && main !== "2" ? -1 : 1;   // pend : la boule du côté des doigts (pend sous la main bras le long du corps, au-dessus du poing bras levé) ; sinon côté avant-bras
+        return { type: "machine", pieces: [{ c: [8.5, 15], p: [0, -12 * sy, sy < 0 ? 4 : 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4 * sy, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4 * sy, 0], m: "fonte" }], main }; };
+      const versKettlebell = (src, id, nom, pend) => { const b = EXERCICES[src];
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.type === "haltere" ? KB(a.main, pend) : a) }); };
+      versKettlebell("floor-press-halteres", "floor-press-kettlebell", "Floor press à la kettlebell (développé allongé au sol)", true);
+      versKettlebell("souleve-roumain-halteres", "souleve-roumain-kettlebell", "Soulevé de terre roumain à la kettlebell", true);
+      versKettlebell("pullover-haltere", "pullover-kettlebell", "Pullover à la kettlebell"); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
