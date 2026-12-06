@@ -7417,6 +7417,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versKettlebell("floor-press-halteres", "floor-press-kettlebell", "Floor press à la kettlebell (développé allongé au sol)", true);
       versKettlebell("souleve-roumain-halteres", "souleve-roumain-kettlebell", "Soulevé de terre roumain à la kettlebell", true);
       versKettlebell("pullover-haltere", "pullover-kettlebell", "Pullover à la kettlebell"); }
+    // LOT 561 : inclinaison latérale à l'élastique (debout sur l'élastique, poignée en main)
+    { const f = EXERCICES["flexion-laterale-poulie"], main = f.accessoires.find(a => a.type === "cable").main;
+      E("flexion-laterale-elastique", { ...copie(f), nom: "Inclinaison latérale à l'élastique (debout sur l'élastique)", recalageDe: f.recalageDe,
+        accessoires: [{ type: "cable", de: [main === "G" ? 13 : -13, 1, 4], main, r: 0.9, couleur: 13650490, poignee: 10 }] });
+ }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
