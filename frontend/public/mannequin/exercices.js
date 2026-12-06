@@ -7275,6 +7275,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["psoas", "abdominaux"], s: ["quadriceps", "mollets", "fessiers"] },
         tempo: [[0, "En garde, poings au menton, pied gauche devant"], [0.3, "Monter le genou arrière vers l'avant, buste droit"], [0.6, "Reposer le pied derrière, garder la garde"]],
         cles: [P(0, false), P(0.3, false), P(0.45, true), P(0.55, true), P(0.75, false), P(0.98, false)] }); }
+    // LOT 545 : coup de genou allongé sur le côté — jambe du dessous pliée ; celle du dessus ramène le genou vers la poitrine puis se tend sur le côté
+    { const b = EXERCICES["abduction-allonge"], base = b.cles[0];
+      const DESSOUS = { fk: { flex: 40, abd: 0 }, genou: 75, cheville: 10 };
+      const HAUT = { repos: { fk: { flex: 35, abd: 6 }, genou: 70, cheville: 10 }, genou: { fk: { flex: 95, abd: 12 }, genou: 120, cheville: 10 }, tendu: { fk: { flex: 15, abd: 32 }, genou: 3, cheville: 10 } };
+      const K = (t, h) => { const k = copie(base); k.t = t; k.jambes = { G: copie(DESSOUS), D: copie(HAUT[h]) }; return k; };
+      E("coup-genou-allonge", { ...copie(b), erreur: undefined, clesFemme: undefined, nom: "Coup de genou allongé sur le côté", recalageDe: "coup-genou-allonge", duree: 3, reps: 12,
+        muscles: { p: ["fessiers", "psoas"], s: ["abdominaux", "obliques", "quadriceps"] },
+        tempo: [[0, "Sur le côté, jambe du dessous pliée"], [0.1, "Ramener le genou du dessus vers la poitrine"], [0.35, "Tendre la jambe sur le côté"], [0.65, "Ramener le genou, sans bouger le buste"]],
+        cles: [K(0, "repos"), K(0.2, "genou"), K(0.4, "tendu"), K(0.55, "tendu"), K(0.75, "genou"), K(0.97, "repos")] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
