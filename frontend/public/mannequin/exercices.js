@@ -7170,8 +7170,8 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           P(0.8, 75, [0, 42, -14], 0, 0), P(0.89, 79, [0, 33, -18], 0, 0), P(0.98, 83.5, [0, 22, -22], 0, 0)] }); }
     // LOT 527 (qualité) : étirement des bras au pupitre, barre EZ — assis, le haut des bras posé sur le coussin incliné, la barre descend jusqu'aux bras tendus · tenir
     { const FL = 72;   // coussin accroché au milieu du haut des bras, 6 cm dessous (incliné comme le bras)
-      const P = (t, c) => ({ t, racine: { p: [0, ASSIS, -4], r: [8, 0, 0] }, colonne: col(4, 0, 6),
-        bras: bras2({ fk: { flex: FL, abd: 9 }, coude: c, prono: 0, doigts: 88, phal: 95, pouce: 80 }),
+      const P = (t, c, pr = 0) => ({ t, racine: { p: [0, ASSIS, -4], r: [8, 0, 0] }, colonne: col(4, 0, 6),
+        bras: bras2({ fk: { flex: FL, abd: 9 }, coude: c, prono: pr, doigts: 88, phal: 95, pouce: 80 }),
         jambes: jambes2({ ik: [17, 8, 40], pole: [0.2, 0, 1], pied: PIED_PLAT(8) }) });
       E("etirement-pupitre-ez", { nom: "Étirement des bras au pupitre, barre EZ", recalageDe: "etirement-pupitre-ez", duree: 6, reps: 3, affiche: 0.5, vue: "profil",
         camera: { cible: [0, 85, 10], dist: 400, el: 8 }, ombre: [0, 0, 80, 110],
@@ -7179,7 +7179,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           { type: "barre-olympique", main: "2", ez: true }],
         muscles: { p: ["biceps"], s: ["avant-bras", "deltoides"] },
         tempo: [[0, "Assis, le haut des bras posé sur le pupitre, barre EZ en main"], [0.2, "Laisser descendre la barre jusqu'aux bras tendus · tenir sans rebondir"], [0.8, "Remonter doucement"]],
-        cles: [P(0, 80), P(0.25, 6), P(0.8, 6), P(0.98, 80)] }); }
+        cles: [P(0, 80), P(0.25, 6), P(0.8, 6), P(0.98, 80)] });
+      // LOT 528 (qualité) : curl au pupitre (barre, barre en pronation, haltères) — même pupitre, le haut des bras reste posé, seul le coude plie
+      const st = EXERCICES["etirement-pupitre-ez"], cu = (id, nom, tenu, pr, mus) => E(id, { ...copie(st), nom, recalageDe: id, duree: 3.5, reps: 10, affiche: 0.45,
+        accessoires: [...copie(st.accessoires.slice(0, 2)), ...tenu], muscles: mus || { p: ["biceps"], s: ["avant-bras"] },
+        tempo: [[0, "Bras presque tendus sur le pupitre"], [0.05, "Monter en pliant les coudes · 1,5 s"], [0.45, "Serrer en haut"], [0.55, "Redescendre en 2 s sans tendre à fond"]],
+        cles: [P(0, 12, pr), P(0.45, 108, pr), P(0.55, 108, pr), P(0.95, 12, pr)] });
+      cu("curl-pupitre-barre", "Curl au pupitre, barre", [{ type: "barre-olympique", main: "2", ez: true }], 0);
+      cu("curl-pupitre-inverse", "Curl inversé au pupitre (prise en pronation)", [{ type: "barre-olympique", main: "2" }], 180, { p: ["avant-bras", "biceps"], s: [] });
+      cu("curl-pupitre-halteres", "Curl au pupitre, haltères", copie(HALTERES), 0); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
