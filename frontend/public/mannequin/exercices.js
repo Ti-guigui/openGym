@@ -7444,6 +7444,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versPoulies("pallof-verticale-elastique", "pallof-verticale-poulie", "Pallof press vertical à la poulie");
       versPoulies("ecarte-debout-elastique", "ecarte-debout-poulie", "Écarté debout aux poulies");
       versPoulies("developpe-debout-elastique", "developpe-debout-poulie", "Développé debout aux poulies"); }
+    // LOT 564 : changements d'accessoire simples — extension de hanche à l'élastique (petit poteau, l'élastique suit la cheville),
+    // mollets assis et halo à l'haltère (tenu à deux mains), curl des poignets à l'élastique (sous les pieds)
+    { const ext = EXERCICES["extension-hanche-poulie"], c = ext.accessoires.find(a => a.type === "cable"), [cx, , cz] = c.de;
+      E("extension-hanche-elastique", { ...copie(ext), nom: "Extension de hanche debout à l'élastique", recalageDe: ext.recalageDe,
+        accessoires: [{ type: "machine", pieces: [{ b: [7, 30, 7], p: [cx, 15, cz + 6] }, { b: [30, 2, 30], p: [cx, 1, cz + 6] }] }, { ...copie(c), r: 0.9, couleur: 13650490 }] });
+      const versHaltere2 = (src, id, nom) => { const b = EXERCICES[src];
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.main === "2" ? { type: "haltere", main: "2" } : a) }); };
+      versHaltere2("mollets-assis-barre", "mollets-assis-haltere", "Montée de mollets assis, haltère sur les genoux");
+      versHaltere2("halo-kettlebell", "halo-haltere", "Halo à l'haltère (autour de la tête)");
+      const cp = EXERCICES["curl-poignets-barre"], k0 = cp.cles[0], bande = m => ({ type: "cable", de: [k0.jambes[m].ik[0], 1, k0.jambes[m].ik[2] + 2], main: m, r: 0.9, couleur: 13650490, poignee: 10 });
+      E("curl-poignets-elastique", { ...copie(cp), nom: "Curl des poignets à l'élastique (sous les pieds)", recalageDe: cp.recalageDe,
+        accessoires: [...copie(cp.accessoires).filter(a => a.type !== "barre-olympique"), bande("G"), bande("D")] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
