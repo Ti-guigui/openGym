@@ -7596,6 +7596,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: [P(0, 76.5), P(0.5, 44), P(0.6, 44)],
         erreur: { texte: "le bassin tombe et le plateau bascule : le gainage lâche et les poignets prennent la charge.", zone: ["lombaires"],
           cles: [P(0, 76.5, 8), P(0.5, 46, 12), P(0.6, 46, 12)] } }); }
+    // LOT 591 : crunch sur bosu — bas du dos sur le dôme (bassin monté de 15 cm, pieds au sol), départ buste étiré en arrière par-dessus le dôme
+    { const b = EXERCICES["crunch"], H = 15, sur = k => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1] + H, n.racine.p[2]];
+        if (!n.colonne.thorax.flex) { n.colonne.lomb.flex = -6; n.colonne.thorax.flex = -8; n.colonne.cou.flex = 0; } return n; };
+      E("crunch-bosu", { ...copie(b), nom: "Crunch sur un bosu (bas du dos sur le dôme)", recalageDe: "crunch-bosu", cles: b.cles.map(sur), clesFemme: b.clesFemme && b.clesFemme.map(sur),
+        erreur: b.erreur && { ...copie(b.erreur), cles: b.erreur.cles.map(sur), clesFemme: b.erreur.clesFemme && b.erreur.clesFemme.map(sur) },
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, -4], m: "fonte" }, { c: [27, 10], p: [0, 9, -4], m: "cuir" }, { c: [18, 6], p: [0, 16, -4], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
