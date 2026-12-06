@@ -7205,6 +7205,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("lancer-tonneau", { ...copie(la), nom: "Lancer du tonneau par-dessus la tête (keg toss)", recalageDe: "lancer-tonneau",
         accessoires: [{ type: "machine", pieces: [{ c: [13, 40], r: [0, 0, 90], m: "cadre" }, { c: [14, 4], r: [0, 0, 90], p: [12, 0, 0], m: "cuir" }, { c: [14, 4], r: [0, 0, 90], p: [-12, 0, 0], m: "cuir" }], main: "2" }],
         muscles: { p: ["fessiers", "lombaires", "ischios"], s: ["deltoides", "trapezes", "quadriceps"] }, cles: ecarte(la.cles), clesFemme: ecarte(la.clesFemme) }); }
+    // LOT 536 (qualité) : curl allongé sur le ventre (lying preacher curl) — à plat ventre sur un banc plat, épaules au bout, bras pendants qui restent fixes, on curle la barre vers le visage
+    { const lc = EXERCICES["leg-curl-allonge"], k0 = lc.cles[0], banc = { type: "machine", pieces: lc.accessoires[0].pieces.slice(0, 5) };
+      const P = (t, c) => { const k = copie(k0); k.t = t; k.racine = { p: [0, 75, -16], r: [90, 0, 0] };
+        k.bras = bras2({ fk: { flex: 88, abd: 10 }, coude: c, prono: 0, doigts: 88, phal: 95, pouce: 80 });
+        k.jambes = jambes2({ fk: { flex: 0, abd: 4 }, genou: 4, cheville: 10 }); return k; };
+      E("curl-allonge-banc", { nom: "Curl à la barre allongé sur le ventre (bras pendants au bout du banc)", recalageDe: "curl-allonge-banc", duree: 3.5, reps: 10, affiche: 0.45, vue: "profil",
+        camera: { cible: [0, 55, 10], dist: 440, el: 8 }, ombre: [0, -5, 80, 190], accessoires: [banc, { type: "barre-olympique", main: "2" }],
+        muscles: { p: ["biceps"], s: ["avant-bras"] }, tempo: [[0, "À plat ventre, épaules au bout du banc, bras pendants, barre en supination"], [0.05, "Curler la barre vers le visage"], [0.45, "Serrer"], [0.55, "Redescendre lentement bras tendus"]],
+        cles: [P(0, 6), P(0.45, 104), P(0.55, 104), P(0.95, 6)] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
