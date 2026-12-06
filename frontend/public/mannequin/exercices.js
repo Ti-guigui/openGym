@@ -7416,7 +7416,8 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: copie(b.accessoires).map(a => a.type === "haltere" ? KB(a.main, pend) : a) }); };
       versKettlebell("floor-press-halteres", "floor-press-kettlebell", "Floor press à la kettlebell (développé allongé au sol)", true);
       versKettlebell("souleve-roumain-halteres", "souleve-roumain-kettlebell", "Soulevé de terre roumain à la kettlebell", true);
-      versKettlebell("pullover-haltere", "pullover-kettlebell", "Pullover à la kettlebell"); }
+      versKettlebell("pullover-haltere", "pullover-kettlebell", "Pullover à la kettlebell");
+      versKettlebell("curl-poignets", "curl-poignets-kettlebell", "Curl des poignets à la kettlebell", true); }   // LOT 567
     // LOT 561 : inclinaison latérale à l'élastique (debout sur l'élastique, poignée en main)
     { const f = EXERCICES["flexion-laterale-poulie"], main = f.accessoires.find(a => a.type === "cable").main;
       E("flexion-laterale-elastique", { ...copie(f), nom: "Inclinaison latérale à l'élastique (debout sur l'élastique)", recalageDe: f.recalageDe,
@@ -7470,6 +7471,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const r = EXERCICES["renegade-row-halteres"];
       E("renegade-row-elastique", { ...copie(r), nom: "Renegade row à l'élastique (élastique sous les mains)", recalageDe: r.recalageDe,
         accessoires: copie(r.accessoires).map(a => a.type === "haltere" ? { type: "cable", de: [a.main === "G" ? 24 : -24, 1, 46], main: a.main, r: 0.9, couleur: 13650490, poignee: 0 } : a) }); }
+    // LOT 567 : curl au pupitre à genoux à l'élastique (petit poteau devant) ; floor press à l'élastique (passé dans le dos, sorti au sol à côté des épaules)
+    { const pp = EXERCICES["curl-pupitre-genoux-poulie"];
+      E("curl-pupitre-genoux-elastique", { ...copie(pp), nom: "Curl au pupitre à genoux à l'élastique", recalageDe: pp.recalageDe,
+        accessoires: [...copie(pp.accessoires).map(a => a.type === "cable" ? { ...a, r: 0.9, couleur: 13650490, poignee: 10 } : a),
+          { type: "machine", pieces: [{ b: [7, 14, 7], p: [0, 7, 114] }, { b: [30, 2, 30], p: [0, 1, 114] }] }] });
+      const fp = EXERCICES["floor-press-halteres"];
+      E("floor-press-elastique", { ...copie(fp), nom: "Floor press à l'élastique (élastique passé dans le dos)", recalageDe: fp.recalageDe,
+        accessoires: copie(fp.accessoires).map(a => a.type === "haltere" ? { type: "cable", de: [a.main === "G" ? 30 : -30, 1, -40], main: a.main, r: 0.9, couleur: 13650490, poignee: 10 } : a) }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
