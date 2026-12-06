@@ -7188,6 +7188,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       cu("curl-pupitre-barre", "Curl au pupitre, barre", [{ type: "barre-olympique", main: "2", ez: true }], 0);
       cu("curl-pupitre-inverse", "Curl inversé au pupitre (prise en pronation)", [{ type: "barre-olympique", main: "2" }], 180, { p: ["avant-bras", "biceps"], s: [] });
       cu("curl-pupitre-halteres", "Curl au pupitre, haltères", copie(HALTERES), 0); }
+    // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
+    { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
+      const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
+        bras: { G: { ik: [m[0] + 5, m[1], m[2]], pole: [1, -0.3, -0.5], main: [0, 0, 0] }, D: { ik: [m[0] - 5, m[1], m[2]], pole: [-1, -0.3, -0.5], main: [0, 0, 0] } }, jambes: copie(jambes) });
+      const bas = P(0, [-35, 56, -25], -30), mi = t => P(t, [2, 104, 14], 0), haut = P(0.45, [38, 146, -8], 30);
+      E("thor-lift-genou", { nom: "Thor lift, un genou au sol (haltère)", recalageDe: "thor-lift-genou", duree: 3.5, reps: 8, affiche: 0.45, vue: "3/4",
+        camera: { cible: [0, 90, -20], dist: 460, el: 8 }, ombre: [0, -25, 90, 160], accessoires: [{ type: "tapis", p0: [0, 0, -25] }, { type: "haltere", main: "2" }],
+        muscles: { p: ["obliques", "deltoides"], s: ["abdominaux", "fessiers", "trapezes"] },
+        tempo: [[0, "Un genou au sol, haltère à deux mains contre la hanche arrière"], [0.05, "Monter en diagonale au-dessus de l'épaule opposée, buste droit"], [0.55, "Redescendre lentement"]],
+        cles: [bas, mi(0.22), haut, { ...copie(haut), t: 0.55 }, mi(0.75), { ...copie(bas), t: 0.95 }] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
