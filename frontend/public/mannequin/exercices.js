@@ -7398,6 +7398,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["fessiers"], s: ["adducteurs", "abdominaux"] },
         tempo: [[0, "Sur le dos, genoux ramenés vers la poitrine, pieds joints"], [0.1, "Écarter les genoux, pieds ensemble"], [0.55, "Revenir lentement"]],
         cles: [K(0, false), K(0.4, true), K(0.5, true), K(0.95, false)] }); }
+    // LOT 559 : versions à la poulie des exercices à l'élastique accroché à un poteau — même mouvement, le poteau devient une colonne de poulie et l'élastique un câble
+    { const versPoulie = (src, id, nom) => { const b = EXERCICES[src], acc = [];
+        for (const a of copie(b.accessoires)) {
+          if (a.type === "machine") { const post = a.pieces[0].p, x = post[0], z = post[2];
+            acc.push({ type: "machine", pieces: [{ b: [8, 220, 8], p: [x, 110, z - 9] }, { b: [8, 220, 8], p: [x, 110, z + 9] }, { b: [14, 6, 26], p: [x, 217, z] }, { b: [12, 70, 16], p: [x, 38, z], m: "fonte" }] }); }
+          else if (a.type === "cable") { delete a.r; delete a.couleur; a.poignee = a.poignee || 14; acc.push(a); }
+          else acc.push(a); }
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: acc }); };
+      versPoulie("pallof-elastique", "pallof-poulie", "Pallof press à la poulie");
+      versPoulie("rotation-externe-elastique", "rotation-externe-poulie", "Rotation externe de l'épaule à la poulie");
+      versPoulie("rotation-interne-elastique", "rotation-interne-poulie", "Rotation interne de l'épaule à la poulie"); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
