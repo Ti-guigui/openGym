@@ -7252,10 +7252,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         cles: [P(0, 0, prete, [-16, 150, 26]), P(0.25, 1, tapeG, [-16, 150, 26]), P(0.5, 2, prete, [-16, 150, 26]), P(0.75, 3, prete.map((v, j) => j ? v : 16), tapeD), P(0.98, 4, prete, [-16, 150, 26])] }); }
     // LOT 532 (qualité) : Pilates à la machine, à genoux avec les sangles — « chest expansion » (bras tendus ramenés de l'avant jusque derrière le corps, la tête tourne d'un côté puis de l'autre)
     // et « overhead » (bras tendus au-dessus de la tête qui descendent en arc vers l'avant). Sangles : câbles accrochés à des montants
-    { const kb = EXERCICES["sissy-squat-genoux"].cles[0];
+    { const kb = EXERCICES["sissy-squat-genoux"].cles[0], CH = 14;
       const P = (t, y, z, rot = 0, fl = 0) => { const k = copie(kb); k.t = t; k.colonne = { lomb: { flex: 0, rot: 0 }, thorax: { flex: fl, rot: 0 }, cou: { flex: 0, rot } };
+        k.racine.p[1] += CH; for (const c of ["G", "D"]) k.jambes[c].ik[1] += CH; y += CH;   // à genoux sur le chariot (CH cm)
         k.bras = { G: { ik: [19, y, z], pole: [1, 0, -0.3], doigts: 85, phal: 90, pouce: 70 }, D: { ik: [-19, y, z], pole: [-1, 0, -0.3], doigts: 85, phal: 90, pouce: 70 } }; return k; };
-      const sangles = (y, z) => [{ type: "machine", pieces: [{ b: [4, y, 4], p: [24, y / 2, z] }, { b: [4, y, 4], p: [-24, y / 2, z] }, { b: [70, 1, 150], p: [0, 0.5, z / 2 - 20] }] },
+      const sangles = (y, z) => [{ type: "machine", pieces: [{ b: [4, y, 4], p: [24, y / 2, z] }, { b: [4, y, 4], p: [-24, y / 2, z] }, { b: [74, 6, 230], p: [0, 3, -15], m: "cadre" }, { b: [56, CH - 6, 90], p: [0, 6 + (CH - 6) / 2, -18], m: "cuir" }] },   // cadre et chariot du reformer
         { type: "cable", de: [22, y, z], main: "G", poignee: 12 }, { type: "cable", de: [-22, y, z], main: "D", poignee: 12 }];
       const base = { duree: 5, reps: 8, affiche: 0.45, vue: "3/4", camera: { cible: [0, 100, 20], dist: 520, el: 8 }, ombre: [0, 0, 80, 150] };
       E("pilates-ouverture-poitrine", { ...base, nom: "Pilates à la machine : ouverture de la poitrine (chest expansion)", recalageDe: "pilates-ouverture-poitrine", accessoires: sangles(110, 120),
