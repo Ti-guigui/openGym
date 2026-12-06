@@ -7602,6 +7602,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("crunch-bosu", { ...copie(b), nom: "Crunch sur un bosu (bas du dos sur le dôme)", recalageDe: "crunch-bosu", cles: b.cles.map(sur), clesFemme: b.clesFemme && b.clesFemme.map(sur),
         erreur: b.erreur && { ...copie(b.erreur), cles: b.erreur.cles.map(sur), clesFemme: b.erreur.clesFemme && b.erreur.clesFemme.map(sur) },
         accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [0, 2, -4], m: "fonte" }, { c: [27, 10], p: [0, 9, -4], m: "cuir" }, { c: [18, 6], p: [0, 16, -4], m: "cuir" }] }] }); }
+    // LOT 592 : split squat pied avant sur un bosu — pied avant monté de 19 cm, bassin de 9 cm, pied arrière au sol
+    { const b = EXERCICES["split-squat-halteres"], sur = k => { const n = copie(k); n.racine.p = [n.racine.p[0], n.racine.p[1] + 9, n.racine.p[2]];
+        const g = n.jambes.G; if (g.ik) g.ik = [g.ik[0], g.ik[1] + 19, g.ik[2]];
+        for (const c of ["G", "D"]) if (n.bras[c].fk) n.bras[c].fk.abd = (n.bras[c].fk.abd || 0) + 7; return n; }, f = l => l && l.map(sur);   // bras écartés de 7° : la cuisse avant, plus haute, passe sous l'haltère
+      E("split-squat-bosu", { ...copie(b), nom: "Split squat aux haltères, pied avant sur un bosu", recalageDe: "split-squat-bosu", cles: f(b.cles), clesFemme: f(b.clesFemme),
+        erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ c: [30, 4], p: [13, 2, 10], m: "fonte" }, { c: [27, 10], p: [13, 9, 10], m: "cuir" }, { c: [18, 6], p: [13, 16, 10], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
