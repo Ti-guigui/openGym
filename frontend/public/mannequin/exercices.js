@@ -7486,6 +7486,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const st = EXERCICES["squat-barre-tete"];
       E("squat-halteres-tete", { ...copie(st), nom: "Squat bras au-dessus de la tête avec haltères", recalageDe: st.recalageDe,
         accessoires: [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }] }); }
+    // LOT 569 : squat bras au-dessus de la tête à la poulie basse (colonne devant, câble jusqu'aux mains)
+    { const st = EXERCICES["squat-barre-tete"];
+      E("squat-poulie-tete", { ...copie(st), nom: "Squat bras au-dessus de la tête à la poulie basse", recalageDe: st.recalageDe,
+        accessoires: [{ type: "machine", pieces: [{ b: [8, 220, 8], p: [-14, 110, 100] }, { b: [8, 220, 8], p: [14, 110, 100] }, { b: [36, 6, 14], p: [0, 217, 100] }, { b: [22, 70, 12], p: [0, 38, 100], m: "fonte" }] },
+          { type: "cable", de: [0, 18, 94], main: "2", poignee: 30 }] }); }
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
       const P = (t, m, rot) => ({ t, racine: { p: [0, 58, -26], r: [2, 0, 0] }, colonne: { lomb: { flex: 0, rot: rot * 0.35 }, thorax: { flex: 0, rot: rot * 0.65 }, cou: { flex: rot < 0 ? 10 : -10, rot: rot * 0.3 } },
