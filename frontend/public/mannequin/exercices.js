@@ -7104,6 +7104,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 95, 0], dist: 420, el: 10 }, muscles: { p: ["obliques", "avant-bras"], s: ["abdominaux", "deltoides"] },
         tempo: [[0, "Debout, kettlebell tenue devant les hanches"], [0.1, "La faire passer autour de la taille, d'une main à l'autre derrière le dos"]],
         cles: [P(0, [5, 88, 30], [-5, 88, 30]), P(0.25, [-22, 104, 32], [-46, 104, -2]), P(0.5, [5, 100, -26], [-5, 100, -26]), P(0.75, [46, 104, -2], [22, 104, 32]), P(0.98, [5, 88, 30], [-5, 88, 30])] }); }
+    // LOT 515 : ange des neiges allongé sur le dos — bras tendus qui glissent au sol du côté des hanches jusqu'au-dessus de la tête, jambes qui s'écartent en même temps
+    { const s0 = EXERCICES["savasana"].cles[0];
+      const P = (t, ab, jab) => { const k = copie(s0); k.t = t; k.bras = bras2({ fk: { flex: 0, abd: ab, rot: ab > 90 ? 90 : 0 }, coude: 0, poignet: 0, doigts: 10 });
+        { const j = a => ({ fk: { flex: 0, abd: a }, genou: 0, cheville: -30 }); k.jambes = { G: j(jab), D: j(jab) }; } return k; };
+      E("ange-neige-allonge", { nom: "Ange des neiges allongé sur le dos", recalageDe: "ange-neige-allonge", duree: 4, reps: 10, affiche: 0.5, vue: "dessus",
+        camera: { cible: [0, 10, 0], dist: 420, el: 70 }, ombre: [0, 0, 120, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["deltoides", "trapezes"], s: ["adducteurs", "fessiers"] }, tempo: [[0, "Allongé sur le dos, bras le long du corps"], [0.1, "Glisser bras et jambes vers l'extérieur, bras au-dessus de la tête"], [0.55, "Revenir"]],
+        cles: [P(0, 8, 2), P(0.5, 160, 28), P(0.98, 8, 2)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
