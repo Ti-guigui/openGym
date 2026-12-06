@@ -7112,6 +7112,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 10, 0], dist: 420, el: 70 }, ombre: [0, 0, 120, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
         muscles: { p: ["deltoides", "trapezes"], s: ["adducteurs", "fessiers"] }, tempo: [[0, "Allongé sur le dos, bras le long du corps"], [0.1, "Glisser bras et jambes vers l'extérieur, bras au-dessus de la tête"], [0.55, "Revenir"]],
         cles: [P(0, 8, 2), P(0.5, 160, 28), P(0.98, 8, 2)] }); }
+    // LOT 517 : cercles des bras allongé sur le dos (Pilates « arm circles ») — bras tendus vers le plafond, ils passent au-dessus de la tête, s'ouvrent sur les côtés, redescendent le long des hanches et remontent
+    { const s0 = EXERCICES["savasana"].cles[0];
+      const P = (t, fl, ab) => { const k = copie(s0); k.t = t; k.bras = bras2({ fk: { flex: fl, abd: ab, rot: 0 }, coude: 4, poignet: 0, doigts: 10 });
+        const j = () => ({ fk: { flex: 50, abd: 4 }, genou: 90, cheville: 0 }); k.jambes = { G: j(), D: j() }; return k; };
+      E("cercles-bras-allonge", { nom: "Cercles des bras allongé sur le dos", recalageDe: "cercles-bras-allonge", duree: 4, reps: 8, affiche: 0.25, vue: "3/4",
+        camera: { cible: [0, 25, 0], dist: 380, el: 30 }, ombre: [0, 0, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
+        muscles: { p: ["deltoides"], s: ["pectoraux", "dorsaux", "abdominaux"] }, tempo: [[0, "Allongé, genoux pliés, bras tendus vers le plafond"], [0.1, "Bras au-dessus de la tête, ouvrir sur les côtés, descendre vers les hanches, remonter"]],
+        cles: [P(0, 90, 0), P(0.25, 150, 8), P(0.5, 90, 70), P(0.75, 20, 25), P(0.98, 90, 0)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
