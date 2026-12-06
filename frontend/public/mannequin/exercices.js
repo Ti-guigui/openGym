@@ -7654,6 +7654,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const c = EXERCICES["crunch-disque"];
       E("crunch-medecine", { ...copie(c), nom: "Crunch avec ballon lesté sur la poitrine", recalageDe: "crunch-medecine",
         accessoires: copie(c.accessoires).map(a => a.axe ? { type: "machine", pieces: [{ s: 12, m: "cuir" }], suit: a.suit, perp: ["thorax", "bassin", 24] } : a) }); }
+    // LOT 601 : développé décliné à la machine Smith — développé décliné à la barre + cadre Smith (montants au-dessus de la poitrine)
+    { const b = EXERCICES["developpe-decline-barre"], Z = -25;
+      E("developpe-decline-smith", { ...copie(b), nom: "Développé décliné à la machine Smith", recalageDe: b.recalageDe || "developpe-decline-barre",
+        accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ b: [8, 135, 8], p: [92, 67, Z] }, { b: [8, 135, 8], p: [-92, 67, Z] }, { b: [200, 8, 8], p: [0, 135, Z] }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
