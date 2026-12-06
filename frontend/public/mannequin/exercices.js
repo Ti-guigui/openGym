@@ -7143,6 +7143,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         camera: { cible: [0, 30, 20], dist: 360, el: 16 }, ombre: [0, 0, 90, 140], accessoires: [{ type: "tapis", p0: [0, 0, 0] }],
         muscles: { p: ["obliques", "abdominaux"], s: ["fessiers", "flechisseurs"] }, tempo: [[0, "Assis jambes tendues, bras devant"], [0.1, "Basculer sur une fesse, avancer l'autre hanche · alterner"]],
         cles: [P(0, 0), P(0.25, 1), P(0.5, 0), P(0.75, -1), P(0.98, 0)] }); }
+    // LOT 525 (qualité) : skin the cat — suspendu, genoux groupés, on bascule à l'envers en passant les jambes entre les bras jusqu'à la suspension allemande (bras derrière le dos), puis retour
+    { const b = EXERCICES["traction"].cles[0], S = [0, 162, -4], L = 48;
+      // th : rotation du corps autour des épaules (0 suspendu, 180 à l'envers, ~290 suspension allemande) ; dz/dy décalent le bassin de la barre
+      const P = (t, th, hf, g, dz = 0, dy = 0) => { const k = copie(b), a = th * Math.PI / 180; k.t = t;
+        k.racine = { p: [0, S[1] - L * Math.cos(a) + dy, S[2] + L * Math.sin(a) + dz], r: [-th, 0, 0] };
+        k.colonne = { lomb: { flex: hf > 60 ? 18 : 0, rot: 0 }, thorax: { flex: hf > 60 ? 10 : -6, rot: 0 }, cou: { flex: hf > 60 ? 20 : -8 } };
+        k.jambes = jambes2({ fk: { flex: hf, abd: 4 }, genou: g, cheville: -20 }); return k; };
+      E("skin-the-cat", { nom: "Skin the cat (passage à l'envers à la barre)", recalageDe: "skin-the-cat", duree: 6, reps: 3, affiche: 0.5, vue: "profil",
+        camera: { cible: [0, 160, 0], dist: 600, el: 4 }, ombre: [0, 0, 90, 120], accessoires: copie(EXERCICES["traction"].accessoires),
+        muscles: { p: ["dorsaux", "abdominaux", "deltoides"], s: ["biceps", "pectoraux", "avant-bras"] },
+        tempo: [[0, "Suspendu, bras tendus"], [0.15, "Groupé, monter les genoux et basculer à l'envers"], [0.35, "Passer les jambes entre les bras jusqu'à la suspension allemande · tenir"], [0.65, "Revenir à l'envers puis en suspension"]],
+        cles: [P(0, 0, 6, 15), P(0.15, 70, 120, 130), P(0.3, 180, 130, 140, 14), P(0.45, 320, 100, 110, -10, 8), P(0.6, 320, 100, 110, -10, 8),
+          P(0.75, 180, 130, 140, 14), P(0.88, 70, 120, 130), P(0.98, 0, 6, 15)] }); }
     // LOT 274 : genoux à la poitrine, pieds dans les sangles (jackknife) — mêmes poses que sur le swiss ball, chevilles à 44 cm
     { const b = EXERCICES["pull-in-ballon"], bas = cl => cl.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.jambes[c].ik[1] = 44; return n; });
       E("jackknife-sangles", { ...copie(b), nom: "Genoux à la poitrine, pieds dans les sangles (jackknife)", recalageDe: "jackknife-sangles",
