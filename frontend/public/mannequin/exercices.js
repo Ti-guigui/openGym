@@ -7768,6 +7768,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const cles = f(pl.cles), h = cles[0].bras.G.ik;
       E("planche-ballon", { ...copie(pl), nom: "Planche, mains sur swiss ball", recalageDe: "planche-ballon", cles, clesFemme: f(pl.clesFemme), erreur: pl.erreur && { ...copie(pl.erreur), cles: f(pl.erreur.cles), clesFemme: f(pl.erreur.clesFemme) },
         camera: { cible: [0, 40, 0], dist: 340, el: 5 }, accessoires: [copie(pl.accessoires[0]), { type: "machine", pieces: [{ s: 30, p: [0, 30, h[2] - 14], m: "cuir" }] }] }); }
+    // LOT 618 : au disque tenu d'une main (prise par la tranche) — flexion latérale ; élévation latérale à deux mains (un disque dans chaque main)
+    { const DQ = main => ({ type: "machine", pieces: [{ c: [14, 3], r: [0, 0, 90], p: [0, -12, 0], m: "fonte" }], main });
+      const fl = EXERCICES["flexion-laterale-haltere"];
+      E("flexion-laterale-disque", { ...copie(fl), nom: "Flexion latérale avec un disque", recalageDe: "flexion-laterale-disque", accessoires: [DQ("G")] });
+      const el = EXERCICES["elevations-laterales"];
+      E("elevations-laterales-disques", { ...copie(el), nom: "Élévations latérales avec des disques", recalageDe: "elevations-laterales-disques", accessoires: [DQ("G"), DQ("D")] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
