@@ -8004,6 +8004,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const db = EXERCICES["dead-bug"], d = copie(db), haut = c => ({ fk: { flex: 90, abd: -9 }, coude: 3, doigts: 88, phal: 95, pouce: 80 });
       for (const k of [...d.cles, ...(d.erreur?.cles || [])]) { k.bras.G = haut(); k.bras.D = haut(); } delete d.clesFemme;
       E("dead-bug-kettlebell", { ...d, nom: "Dead bug lesté (kettlebell tenue bras tendus)", recalageDe: db.recalageDe || "dead-bug", accessoires: [...copie(db.accessoires), machine(copie(KBP), { main: "2" })] }); }
+    // LOT 651 : pompe mains sur deux kettlebells posées au sol — la pompe bascule autour des orteils (méthode du lot 616) pour monter les mains de 17 cm, sur les anses
+    { const po = EXERCICES["pompe"], a = -8, P0 = [0, 0, -82];
+      const rx = v => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]; };
+      const tp = q => { const r = rx([q[0] - P0[0], q[1] - P0[1], q[2] - P0[2]]); return [r[0] + P0[0], r[1] + P0[1], r[2] + P0[2]]; };
+      const f = l => l && l.map(k => { const n = copie(k); n.racine.p = tp(n.racine.p); n.racine.r = [n.racine.r[0] + a, n.racine.r[1] || 0, n.racine.r[2] || 0];
+        for (const m of [n.bras.G, n.bras.D, n.jambes.G, n.jambes.D]) if (m.ik) { m.ik = tp(m.ik); if (m.pole) m.pole = rx(m.pole); } return n; });
+      const cles = f(po.cles), g = cles[0].bras.G.ik, d = cles[0].bras.D.ik;
+      const KBs = (x, z) => [{ s: 8, p: [x, 8, z], m: "fonte" }, { b: [2.4, 2.4, 13], p: [x, g[1] - 3.5, z], m: "fonte" }, { b: [2.4, g[1] - 13, 2.4], p: [x, (g[1] - 3.5 + 12) / 2, z + 5.5], m: "fonte" }, { b: [2.4, g[1] - 13, 2.4], p: [x, (g[1] - 3.5 + 12) / 2, z - 5.5], m: "fonte" }];
+      E("pompe-kettlebells", { ...copie(po), nom: "Pompe mains sur kettlebells", recalageDe: "pompe-kettlebells", cles, clesFemme: f(po.clesFemme), erreur: po.erreur && { ...copie(po.erreur), cles: f(po.erreur.cles), clesFemme: f(po.erreur.clesFemme) },
+        accessoires: [copie(po.accessoires[0]), { type: "machine", pieces: [...KBs(g[0], g[2]), ...KBs(d[0], d[2])] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
