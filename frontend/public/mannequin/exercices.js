@@ -7937,6 +7937,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const bx = EXERCICES["boxe-direct"];
       E("boxe-direct-elastique", { ...copie(bx), nom: "Direct du bras arrière à l'élastique", recalageDe: bx.recalageDe || "boxe-direct",
         accessoires: [{ type: "machine", pieces: [{ b: [7, 160, 7], p: [-62, 80, -42] }, { b: [30, 2, 30], p: [-62, 1, -42] }] }, { type: "cable", de: [-58, 138, -38], main: "D", r: 1.1, couleur: BC }] }); }
+    // LOT 640 : dips assistés à l'élastique (boucle attachée à l'avant des deux barres, genoux posés dedans) ; nordic curl assisté à l'élastique (accroché haut derrière, passé autour du buste)
+    { const BC = 13650490, dp = EXERCICES["dips-barres"], nc = EXERCICES["nordic-curl"];
+      E("dips-elastique", { ...copie(dp), nom: "Dips assistés à l'élastique", recalageDe: dp.recalageDe || "dips-barres", accessoires: [...copie(dp.accessoires),
+        { type: "cable", de: [25, 112, 30], suit: ["genouG"], decal: [0, -5, 0], r: 1.4, couleur: BC }, { type: "cable", de: [-25, 112, 30], suit: ["genouD"], decal: [0, -5, 0], r: 1.4, couleur: BC }] });
+      E("nordic-curl-elastique", { ...copie(nc), nom: "Nordic curl assisté à l'élastique", recalageDe: nc.recalageDe || "nordic-curl", accessoires: [...copie(nc.accessoires),
+        { type: "machine", pieces: [{ b: [7, 130, 7], p: [0, 65, -75] }, { b: [30, 2, 30], p: [0, 1, -75] }] }, { type: "cable", de: [0, 124, -71], suit: ["thorax"], r: 1.4, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
