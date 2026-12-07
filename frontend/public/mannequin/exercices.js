@@ -7870,6 +7870,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const e = copie(EXERCICES["rotation-buste-poulie"]);
       E("rotation-buste-elastique", { ...e, nom: "Rotation du buste à l'élastique (accroché à hauteur de poitrine)", recalageDe: "rotation-buste-elastique",
         accessoires: [{ type: "machine", pieces: [{ b: [7, 160, 7], p: [-78, 80, 20] }, { b: [30, 2, 30], p: [-78, 1, 20] }] }, { type: "cable", de: [-74, 122, 20], main: "2", r: 1.2, couleur: 13650490 }] }); }
+    // LOT 631 : rotation du buste assis à la poulie (même arc de mains que le lot 630, corps assis sur la chaise)
+    { const ch = EXERCICES["chaise-rotation-buste"];
+      const cle = (t, a) => { const k = copie(ch.cles[0]), r = a * Math.PI / 180, R = 44, h = dx => [+(R * Math.sin(r) + dx * Math.cos(r)).toFixed(1), 90, +(R * Math.cos(r) - dx * Math.sin(r)).toFixed(1)];
+        k.t = t; k.bras.G = { ik: h(2), pole: [1, -1, 0], doigts: 88, phal: 95, pouce: 80 }; k.bras.D = { ik: h(-2), pole: [-1, -1, 0], doigts: 88, phal: 95, pouce: 80 };
+        k.colonne = { lomb: { flex: 0, rot: +(a / 2.4).toFixed(1) }, thorax: { flex: 0, rot: +(a / 2.4).toFixed(1) }, cou: { flex: 0 } }; return k; };
+      const d = copie(ch); d.cles = [cle(0, -40), cle(0.42, 40), cle(0.55, 40), cle(0.95, -40)]; delete d.clesFemme; delete d.erreur;
+      E("rotation-buste-assis-poulie", { ...d, nom: "Rotation du buste assis à la poulie", recalageDe: "rotation-buste-assis-poulie",
+        accessoires: [...copie(ch.accessoires), { type: "machine", pieces: [{ b: [12, 205, 12], p: [-80, 102.5, 10] }, { b: [10, 60, 22], p: [-88, 30, 10], m: "fonte" }, { b: [30, 1, 40], p: [-84, 0.5, 10] }] }, { type: "cable", de: [-74, 90, 10], main: "2", r: 0.9 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
