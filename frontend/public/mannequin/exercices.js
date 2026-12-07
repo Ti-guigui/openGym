@@ -7804,6 +7804,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const bg = EXERCICES["bucheron-elastique-genoux"];
       E("bucheron-poulie-genoux", { ...copie(bg), nom: "Bûcheron à la poulie haute, à genoux", recalageDe: "bucheron-poulie-genoux",
         accessoires: [copie(bg.accessoires[0]), COL(60, 90, 175), { type: "cable", de: [60, 170, 90], main: "2", r: 0.9 }] }); }
+    // LOT 623 : flexion / extension des poignets à la poulie basse, assis — barre courte au bout d'un câble venant d'une poulie au sol devant
+    { const P = [{ type: "poulie", h: 18, p0: [0, 0, 112] }, { type: "cable", de: [0, 18, 108], main: "2", r: 0.9 }, { type: "machine", pieces: [{ c: [1.4, 40], r: [0, 0, 90], m: "acier" }], main: "2" }];
+      for (const [src, id, nom] of [["curl-poignets-barre", "curl-poignets-poulie", "Flexion des poignets à la poulie basse, assis"], ["curl-poignets-inverse", "curl-poignets-inverse-poulie", "Extension des poignets à la poulie basse (paumes en bas), assis"]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires).filter(a => a.type === "banc"), ...copie(P)] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
