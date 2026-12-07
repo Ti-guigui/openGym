@@ -7749,6 +7749,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         muscles: { p: ["coiffe des rotateurs"], s: ["deltoides"] }, tempo: [[0, "Coude collé au flanc, avant-bras sur le ventre"], [0.4, "Tourner l'avant-bras vers le haut · 2 s"], [0.55, "Redescendre lentement"]] };
       E("rotation-externe-cote", { ...def, nom: "Rotation externe de l'épaule couché sur le côté, haltère", accessoires: [...copie(c.accessoires), { type: "haltere", main: "D" }] });
       E("rotation-externe-cote-libre", { ...copie(def), nom: "Rotation externe de l'épaule couché sur le côté, sans charge" }); }
+    // LOT 615 : rollout sur swiss ball, à genoux — mouvement de la roue abdominale, avant-bras posés sur le ballon qui roule (le ballon suit les coudes et poignets)
+    { const r = EXERCICES["roue-abdos"];
+      const f = l => l && l.map(k => { const n = copie(k), loin = n.racine.r[0] > 60;
+        for (const c of ["G", "D"]) { const x = c === "G" ? 11 : -11; if (loin) n.racine = { p: [0, 49, 12], r: [62, 0, 0] }; n.bras[c] = { ik: [x, 61, loin ? 86 : 50], pole: [c === "G" ? 0.4 : -0.4, -1, -0.4], coude: undefined, doigts: 30, phal: 20, pouce: 20, paume: [0, -1, 0] }; } return n; });
+      E("rollout-ballon", { ...copie(r), nom: "Rollout sur swiss ball (à genoux)", recalageDe: "rollout-ballon", cles: f(r.cles), clesFemme: undefined, erreur: undefined,
+        accessoires: [copie(r.accessoires[0]), { type: "machine", pieces: [{ s: 30, m: "cuir" }], suit: ["poignetG", "poignetD"], decal: [0, -31, 0] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
