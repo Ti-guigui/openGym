@@ -7903,6 +7903,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const db = EXERCICES["dead-bug"];
       E("dead-bug-elastique", { ...copie(db), nom: "Dead bug à l'élastique (tenu dans les mains, accroché derrière la tête)", recalageDe: db.recalageDe || "dead-bug",
         accessoires: [...copie(db.accessoires), POT(-140, 40), { type: "cable", de: [4, 38, -136], main: "G", r: 1.1, couleur: BC }, { type: "cable", de: [-4, 38, -136], main: "D", r: 1.1, couleur: BC }] }); }
+    // LOT 635 : good morning à l'élastique (sous les pieds, tenu aux épaules) ; leg curl debout à l'élastique (piquet devant, boucle à la cheville)
+    { const BC = 13650490, gm = EXERCICES["good-morning"], lc = EXERCICES["leg-curl-debout"];
+      E("good-morning-elastique", { ...copie(gm), nom: "Good morning à l'élastique (sous les pieds, sur les épaules)", recalageDe: gm.recalageDe || "good-morning",
+        accessoires: [{ type: "cable", de: [12, 1, 3], main: "G", r: 1.2, couleur: BC }, { type: "cable", de: [-12, 1, 3], main: "D", r: 1.2, couleur: BC }] });
+      E("leg-curl-debout-elastique", { ...copie(lc), nom: "Leg curl debout à l'élastique (une jambe)", recalageDe: lc.recalageDe || "leg-curl-debout",
+        accessoires: [...copie(lc.accessoires), { type: "machine", pieces: [{ b: [7, 14, 7], p: [12, 7, 48] }, { b: [24, 2, 24], p: [12, 1, 48] }] }, { type: "cable", de: [12, 10, 44], suit: ["chevilleG"], r: 1.2, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
