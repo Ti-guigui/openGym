@@ -7813,6 +7813,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const fs = EXERCICES["front-squat"], gs = EXERCICES["goblet-squat"];
       E("front-squat-poulie", { ...copie(fs), nom: "Front squat à la poulie basse", camera: { ...copie(fs.camera), dist: (fs.camera?.dist || 470) + 100 }, recalageDe: "front-squat-poulie", accessoires: [...copie(P), { type: "machine", pieces: [{ c: [1.4, 44], r: [0, 0, 90], m: "acier" }], main: "2" }] });
       E("goblet-squat-poulie", { ...copie(gs), nom: "Goblet squat à la poulie basse", camera: { ...copie(gs.camera), dist: (gs.camera?.dist || 470) + 100 }, recalageDe: "goblet-squat-poulie", accessoires: [...copie(P), { type: "machine", pieces: [{ c: [1.4, 22], r: [0, 0, 90], m: "acier" }], main: "2" }] }); }
+    // LOT 625 : mini-élastique en boucle (câble d'un os à l'autre, comme le lot 571) — autour des genoux ou des chevilles
+    { const MB = (os, dy) => ({ type: "cable", de: [os + "G"], deDecal: [0, dy, 0], suit: [os + "D"], decal: [0, dy, 0], r: 1.6, couleur: 13650490 });
+      for (const [src, id, nom, os, dy] of [["pas-cote-alterne", "pas-cote-elastique", "Pas chassés avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["abduction-hanche-debout", "abduction-hanche-debout-elastique", "Abduction de hanche debout avec mini-élastique (chevilles)", "cheville", 4],
+        ["donkey-kick", "donkey-kick-elastique", "Donkey kick avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["clamshell", "clamshell-elastique", "Clamshell avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["abduction-allonge", "abduction-allonge-elastique", "Abduction allongé sur le côté avec mini-élastique (chevilles)", "cheville", 4],
+        ["pont-fessier", "pont-fessier-mini-elastique", "Pont fessier avec mini-élastique (au-dessus des genoux)", "genou", 6]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), MB(os, dy)] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
