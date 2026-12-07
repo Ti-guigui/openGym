@@ -7796,6 +7796,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const su = EXERCICES["sit-up"], X = l => l && l.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.bras[c] = { fk: { flex: 35, abd: 0, rot: -70 }, coude: 135 }; return n; });
       E("sit-up-haltere", { ...copie(su), nom: "Sit-up avec un haltère sur la poitrine", recalageDe: "sit-up-haltere", cles: X(su.cles), clesFemme: X(su.clesFemme),
         erreur: su.erreur && { ...copie(su.erreur), cles: X(su.erreur.cles), clesFemme: X(su.erreur.clesFemme) }, accessoires: [...copie(su.accessoires || []), copie(HP)] }); }
+    // LOT 622 : bûcheron à la poulie haute (debout et à genoux) — mêmes mouvements, câble acier depuis une colonne placée devant, côté épaule de départ
+    { const COL = (x, z, h) => ({ type: "machine", pieces: [{ b: [12, h, 12], p: [x, h / 2, z + 6] }, { b: [22, 60, 10], p: [x, 30, z + 14], m: "fonte" }, { b: [40, 1, 30], p: [x, 0.5, z + 10] }] });
+      const sb = EXERCICES["squat-bucheron"];
+      E("bucheron-poulie", { ...copie(sb), nom: "Bûcheron à la poulie haute (du haut vers le bas)", recalageDe: "bucheron-poulie",
+        accessoires: [COL(70, 90, 205), { type: "cable", de: [70, 198, 90], main: "2", r: 0.9 }] });
+      const bg = EXERCICES["bucheron-elastique-genoux"];
+      E("bucheron-poulie-genoux", { ...copie(bg), nom: "Bûcheron à la poulie haute, à genoux", recalageDe: "bucheron-poulie-genoux",
+        accessoires: [copie(bg.accessoires[0]), COL(60, 90, 175), { type: "cable", de: [60, 170, 90], main: "2", r: 0.9 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
