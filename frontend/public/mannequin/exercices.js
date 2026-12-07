@@ -7992,6 +7992,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const su = EXERCICES["sit-up-haltere"], hp = su.accessoires[1];
       E("sit-up-kettlebell", { ...copie(su), nom: "Sit-up avec une kettlebell contre la poitrine", recalageDe: su.recalageDe || "sit-up-haltere", accessoires: [copie(su.accessoires[0]),
         { ...copie(hp), pieces: [{ s: 8, p: [0, -4, 0], m: "fonte" }, { b: [2.4, 2.4, 12], p: [0, 6, 0], m: "fonte" }] }] }); }
+    // LOT 649 : marches chargées et fente front rack avec kettlebells (mêmes mouvements, haltères ou barre remplacés)
+    { const KBP = [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }];
+      for (const [src, id, nom, mains] of [["marche-bras-tete", "marche-bras-tete-kettlebells", "Marche kettlebells tendues au-dessus de la tête", ["G", "D"]], ["marche-valise", "marche-valise-kettlebell", "Marche valise à la kettlebell (d'un côté)", ["G"]],
+        ["marche-un-bras-tete", "marche-un-bras-tete-kettlebell", "Marche une kettlebell tendue au-dessus de la tête", ["G"]], ["fente-avant-front", "fente-avant-front-kettlebells", "Fente avant, kettlebells en position rack", ["G", "D"]]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: mains.map(main => machine(copie(KBP), { main })) }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
