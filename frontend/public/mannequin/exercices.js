@@ -7943,6 +7943,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         { type: "cable", de: [25, 112, 30], suit: ["genouG"], decal: [0, -5, 0], r: 1.4, couleur: BC }, { type: "cable", de: [-25, 112, 30], suit: ["genouD"], decal: [0, -5, 0], r: 1.4, couleur: BC }] });
       E("nordic-curl-elastique", { ...copie(nc), nom: "Nordic curl assisté à l'élastique", recalageDe: nc.recalageDe || "nordic-curl", accessoires: [...copie(nc.accessoires),
         { type: "machine", pieces: [{ b: [7, 130, 7], p: [0, 65, -75] }, { b: [30, 2, 30], p: [0, 1, -75] }] }, { type: "cable", de: [0, 124, -71], suit: ["thorax"], r: 1.4, couleur: BC }] }); }
+    // LOT 641 : « hanging band technique » — kettlebells suspendues aux bouts de la barre par un élastique (barre olympique gardée)
+    { const SUSP = { type: "machine", main: "2", pieces: [-1, 1].flatMap(c => [{ c: [0.7, 26], p: [c * 98, -13, 0], m: "cuir" }, { s: 8, p: [c * 98, -34, 0], m: "fonte" }, { b: [12, 2.4, 2.4], p: [c * 98, -24, 0], m: "fonte" }]) };
+      for (const [src, id, nom] of [["squat-barre", "squat-barre-kettlebells-suspendues", "Squat à la barre, kettlebells suspendues par élastiques"], ["developpe-couche", "developpe-couche-kettlebells-suspendues", "Développé couché, kettlebells suspendues par élastiques"], ["developpe-militaire-barre", "developpe-militaire-kettlebells-suspendues", "Développé militaire, kettlebells suspendues par élastiques"]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires), copie(SUSP)] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
