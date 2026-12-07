@@ -7844,6 +7844,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const rj = EXERCICES["releve-jambes"];
       E("releve-jambes-elastique", { ...copie(rj), nom: "Relevés de jambes à l'élastique", recalageDe: "releve-jambes-elastique",
         accessoires: [...copie(rj.accessoires), POT(128, 12), { type: "cable", de: [0, 8, 124], suit: ["chevilleG", "chevilleD"], r: 1.2, couleur: BC }] }); }
+    // LOT 628 : extension lombaire au banc à 45° avec élastique (accroché au pied du banc, tenu contre la poitrine) ; bûcheron debout à l'élastique (accroché en haut d'un montant)
+    { const BC = 13650490, bl = EXERCICES["banc-lombaires"];
+      E("banc-lombaires-elastique", { ...copie(bl), nom: "Extension lombaire au banc à l'élastique", recalageDe: "banc-lombaires-elastique",
+        accessoires: [...copie(bl.accessoires), { type: "cable", de: [0, 4, 25], main: "2", r: 1.2, couleur: BC }] });
+      const bp = EXERCICES["bucheron-poulie"];
+      E("bucheron-elastique", { ...copie(bp), nom: "Bûcheron debout à l'élastique (du haut vers le bas)", recalageDe: "bucheron-elastique",
+        accessoires: [{ type: "machine", pieces: [{ b: [6, 205, 6], p: [70, 102.5, 96] }, { b: [30, 2, 30], p: [70, 1, 96] }] }, { type: "cable", de: [70, 198, 92], main: "2", r: 1.2, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
