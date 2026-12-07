@@ -7858,6 +7858,18 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "machine", pieces: [{ b: [12, 205, 12], p: [-60, 102.5, 96] }, { b: [22, 60, 10], p: [-60, 30, 104], m: "fonte" }, { b: [40, 1, 30], p: [-60, 0.5, 100] }] }, { type: "cable", de: [-60, 18, 90], main: "2", r: 0.9 }] });
       E("bucheron-inverse-elastique", { ...copie(base), nom: "Bûcheron inversé à l'élastique (du bas vers le haut)", recalageDe: "bucheron-inverse-elastique",
         accessoires: [{ type: "machine", pieces: [{ b: [7, 14, 7], p: [-60, 7, 90] }, { b: [30, 2, 30], p: [-60, 1, 90] }] }, { type: "cable", de: [-60, 12, 86], main: "2", r: 1.2, couleur: 13650490 }] }); }
+    // LOT 630 : rotation du buste à la poulie (câble horizontal à hauteur de poitrine, bras tendus, mains jointes qui balaient un arc en s'éloignant de la colonne)
+    { const pf = EXERCICES["pallof-elastique"], S = 1;   // S : signe de la rotation de colonne qui fait suivre le buste aux mains
+      const cle = (t, a) => { const k = copie(pf.cles[1]), r = a * Math.PI / 180, R = 48, h = (dx) => [+(R * Math.sin(r) + dx * Math.cos(r)).toFixed(1), 122, +(R * Math.cos(r) - dx * Math.sin(r) + 2).toFixed(1)];
+        k.t = t; k.bras.G.ik = h(2); k.bras.D.ik = h(-2); k.bras.G.pole = [1, -1, 0]; k.bras.D.pole = [-1, -1, 0];
+        for (const z of ["lomb", "thorax"]) k.colonne[z] = { ...(k.colonne[z] || {}), rot: +(S * a / 2.4).toFixed(1) };
+        return k; };
+      const d = copie(pf); d.cles = [cle(0, -40), cle(0.42, 40), cle(0.55, 40), cle(0.95, -40)]; delete d.clesFemme;
+      E("rotation-buste-poulie", { ...d, nom: "Rotation du buste à la poulie (câble à hauteur de poitrine)", recalageDe: "rotation-buste-poulie",
+        accessoires: [{ type: "machine", pieces: [{ b: [12, 205, 12], p: [-80, 102.5, 20] }, { b: [10, 60, 22], p: [-88, 30, 20], m: "fonte" }, { b: [30, 1, 40], p: [-84, 0.5, 20] }] }, { type: "cable", de: [-74, 122, 20], main: "2", r: 0.9 }] });
+      const e = copie(EXERCICES["rotation-buste-poulie"]);
+      E("rotation-buste-elastique", { ...e, nom: "Rotation du buste à l'élastique (accroché à hauteur de poitrine)", recalageDe: "rotation-buste-elastique",
+        accessoires: [{ type: "machine", pieces: [{ b: [7, 160, 7], p: [-78, 80, 20] }, { b: [30, 2, 30], p: [-78, 1, 20] }] }, { type: "cable", de: [-74, 122, 20], main: "2", r: 1.2, couleur: 13650490 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
