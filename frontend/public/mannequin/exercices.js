@@ -7955,6 +7955,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       for (const [src, id, nom] of [["rotation-buste-debout", "rotation-buste-barre", "Rotation du buste debout, barre sur le dos"], ["chaise-rotation-buste", "chaise-rotation-buste-barre", "Rotation du buste assis, barre sur le dos"]]) {
         const b = EXERCICES[src], d = copie(b); d.cles.forEach(k => { k.bras = copie(sq); }); delete d.clesFemme; delete d.erreur;
         E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), { type: "barre-olympique", main: "2" }] }); } }
+    // LOT 643 (relevé en V à l'haltère écarté : l'haltère traverse les tibias en haut) : mêmes mouvements avec haltères dans les mains (un haltère tenu à deux mains quand main "2") ; doigts refermés sur la poignée
+    { const PR = { doigts: 88, phal: 95, pouce: 80 };
+      for (const [src, id, nom, mains] of [["superman", "superman-halteres", "Superman avec haltères", ["G", "D"]],
+        ["y-sol", "y-sol-halteres", "Élévations en Y à plat ventre avec haltères", ["G", "D"]], ["wty-plat-ventre", "wty-plat-ventre-halteres", "W, T, Y à plat ventre avec haltères", ["G", "D"]],
+        ["cercles-bras", "cercles-bras-halteres", "Cercles de bras avec haltères", ["G", "D"]], ["presse-paumes", "svend-press-haltere", "Svend press (haltère serré entre les paumes)", ["2"]]]) {
+        const b = EXERCICES[src], d = copie(b);
+        const prise = k => { for (const c of ["G", "D"]) if (k.bras?.[c]) Object.assign(k.bras[c], PR); };
+        d.cles.forEach(prise); if (d.clesFemme) d.clesFemme.forEach(prise); if (d.erreur?.cles) d.erreur.cles.forEach(prise);
+        E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), ...mains.map(main => ({ type: "haltere", main }))] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
