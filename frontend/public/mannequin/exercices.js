@@ -7929,6 +7929,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const rh = EXERCICES["rotation-hanche-assis"];
       E("rotation-hanche-assis-elastique", { ...copie(rh), nom: "Rotation de hanche assis à l'élastique", recalageDe: rh.recalageDe || "rotation-hanche-assis",
         accessoires: [...copie(rh.accessoires), PQ(58, 34), { type: "cable", de: [55, 10, 34], suit: ["chevilleG"], r: 1.2, couleur: BC }] }); }
+    // LOT 639 : planche avec tirage d'un bras à l'élastique (bras droit seul, élastique accroché haut devant) ; direct du bras arrière à l'élastique (accroché derrière, à hauteur de poitrine)
+    { const BC = 13650490, pl = EXERCICES["planche-lever-bras"], d = copie(pl);
+      d.cles.forEach(k => { k.bras.G = copie(pl.cles[0].bras.G); }); delete d.clesFemme;
+      E("planche-tirage-elastique", { ...d, nom: "Planche avec tirage d'un bras à l'élastique", recalageDe: "planche-tirage-elastique",
+        accessoires: [...copie(pl.accessoires), { type: "machine", pieces: [{ b: [7, 80, 7], p: [-16, 40, 160] }, { b: [30, 2, 30], p: [-16, 1, 160] }] }, { type: "cable", de: [-16, 74, 156], main: "D", r: 1.1, couleur: BC }] });
+      const bx = EXERCICES["boxe-direct"];
+      E("boxe-direct-elastique", { ...copie(bx), nom: "Direct du bras arrière à l'élastique", recalageDe: bx.recalageDe || "boxe-direct",
+        accessoires: [{ type: "machine", pieces: [{ b: [7, 160, 7], p: [-62, 80, -42] }, { b: [30, 2, 30], p: [-62, 1, -42] }] }, { type: "cable", de: [-58, 138, -38], main: "D", r: 1.1, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
