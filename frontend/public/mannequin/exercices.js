@@ -7687,6 +7687,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         E(id, { ...copie(o), nom, recalageDe: id, cles, clesFemme: undefined, erreur: undefined, muscles }); };
       versAppui("elevation-frontale-appui", "Élévation frontale buste appuyé sur banc incliné", 150, 8, { p: ["deltoides"], s: ["trapezes", "dentele"] });
       versAppui("y-incline", "Élévation en Y buste appuyé sur banc incliné", 165, 38, { p: ["trapezes", "deltoides"], s: ["rhomboides", "dentele"] }); }
+    // LOT 605 : presse pectorale inclinée à la machine — mains qui montent en avançant (pente 0,7), départ un peu plus bas que la presse horizontale
+    { const b = EXERCICES["chest-press"], inc = k => { const n = copie(k);
+        for (const c of ["G", "D"]) { const a = n.bras[c]; if (a?.ik) a.ik = [a.ik[0], a.ik[1] - 6 + (a.ik[2] - 6) * 0.7, a.ik[2]]; } return n; }, f = l => l && l.map(inc);
+      E("chest-press-incline", { ...copie(b), nom: "Presse pectorale inclinée à la machine", recalageDe: "chest-press-incline", cles: f(b.cles), clesFemme: f(b.clesFemme),
+        erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+        muscles: { p: ["pectoraux", "deltoides"], s: ["triceps"] } }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
