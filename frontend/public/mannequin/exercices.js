@@ -7822,6 +7822,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         ["abduction-allonge", "abduction-allonge-elastique", "Abduction allongé sur le côté avec mini-élastique (chevilles)", "cheville", 4],
         ["pont-fessier", "pont-fessier-mini-elastique", "Pont fessier avec mini-élastique (au-dessus des genoux)", "genou", 6]]) {
         const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), MB(os, dy)] }); } }
+    // LOT 626 : traction aidée par un élastique (boucle accrochée à la barre, genoux posés dedans) ; pompe lestée par un élastique passé dans le dos (deux brins, du dos aux mains)
+    { const BC = 13650490;
+      for (const [src, id, nom] of [["traction-assistee", "traction-elastique", "Traction assistée à l'élastique"], ["traction-assistee-supination", "traction-elastique-supination", "Traction en supination assistée à l'élastique"]]) {
+        const b = EXERCICES[src];
+        E(id, { ...copie(b), nom, recalageDe: id, accessoires: [copie(b.accessoires[0]),
+          { type: "cable", de: [6, 217, -4], suit: ["genouG", "genouD"], decal: [4, -6, 0], r: 1.4, couleur: BC },
+          { type: "cable", de: [-6, 217, -4], suit: ["genouG", "genouD"], decal: [-4, -6, 0], r: 1.4, couleur: BC }] }); }
+      const po = EXERCICES["pompe"];
+      E("pompe-elastique", { ...copie(po), nom: "Pompe avec élastique dans le dos", recalageDe: "pompe-elastique", accessoires: [...copie(po.accessoires),
+        { type: "cable", de: ["thorax"], deDecal: [15, 7, 0], main: "G", r: 1.2, couleur: BC },
+        { type: "cable", de: ["thorax"], deDecal: [-15, 7, 0], main: "D", r: 1.2, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
