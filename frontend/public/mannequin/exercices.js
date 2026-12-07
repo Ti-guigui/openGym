@@ -7649,7 +7649,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       versGenoux("squat-bucheron", "bucheron-elastique-genoux", "Bûcheron à l'élastique, à genoux", true);
       EXERCICES["bucheron-elastique-genoux"].accessoires.push({ type: "cable", de: [60, 170, 90], main: "2", r: 0.9, couleur: 13650490 });   // élastique accroché haut, du côté où partent les mains
       versGenoux("squat-bucheron-haltere", "bucheron-haltere-genoux", "Bûcheron à l'haltère, à genoux", true);
-      versGenoux("thruster-landmine", "developpe-landmine-genoux", "Développé landmine à deux mains, à genoux", true); }
+      versGenoux("thruster-landmine", "developpe-landmine-genoux", "Développé landmine à deux mains, à genoux", true);
+      // LOT 617 : rowing à un bras à la poulie, à genoux — rowing debout câble à hauteur de taille passé à genoux, bras droit pendu, câble à la main gauche
+      versGenoux("rowing-debout-devant-poulie", "rowing-poulie-genoux-un-bras", "Rowing à un bras à la poulie, à genoux");
+      { const e = EXERCICES["rowing-poulie-genoux-un-bras"], L = l => l && l.forEach(k => { k.bras.D = { fk: { flex: 4, abd: 10 }, coude: 12 }; });
+        L(e.cles); L(e.clesFemme); for (const a of e.accessoires) if (a.type === "cable") { a.main = "G"; a.de = [a.de[0] + 14, a.de[1], a.de[2]]; a.poignee = 10; } } }
     // LOT 599 : crunch avec ballon lesté tenu sur la poitrine, bras croisés dessus (même pose que crunch-disque)
     { const c = EXERCICES["crunch-disque"];
       E("crunch-medecine", { ...copie(c), nom: "Crunch avec ballon lesté sur la poitrine", recalageDe: "crunch-medecine",
