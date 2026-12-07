@@ -7833,6 +7833,17 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("pompe-elastique", { ...copie(po), nom: "Pompe avec élastique dans le dos", recalageDe: "pompe-elastique", accessoires: [...copie(po.accessoires),
         { type: "cable", de: ["thorax"], deDecal: [15, 7, 0], main: "G", r: 1.2, couleur: BC },
         { type: "cable", de: ["thorax"], deDecal: [-15, 7, 0], main: "D", r: 1.2, couleur: BC }] }); }
+    // LOT 627 : élastique accroché à un point fixe et passé à la cheville — extension du genou assis (pied de chaise derrière), leg curl allongé (poteau au-delà des pieds), relevés de jambes (piquet au sol au-delà des pieds)
+    { const BC = 13650490, POT = (z, h) => ({ type: "machine", pieces: [{ b: [7, h, 7], p: [0, h / 2, z] }, { b: [30, 2, 30], p: [0, 1, z] }] });
+      const eg = EXERCICES["extension-genou-assis"];
+      E("extension-genou-assis-elastique", { ...copie(eg), nom: "Extension du genou assis à l'élastique", recalageDe: "extension-genou-assis-elastique",
+        accessoires: [...copie(eg.accessoires), { type: "cable", de: [10, 8, -22], suit: ["chevilleG"], r: 1.2, couleur: BC }] });
+      const lc = EXERCICES["leg-curl-allonge"];
+      E("leg-curl-allonge-elastique", { ...copie(lc), nom: "Leg curl allongé à l'élastique", recalageDe: "leg-curl-allonge-elastique",
+        accessoires: [copie(lc.accessoires[0]), POT(-128, 72), { type: "cable", de: [0, 70, -124], suit: ["chevilleG", "chevilleD"], r: 1.2, couleur: BC }] });
+      const rj = EXERCICES["releve-jambes"];
+      E("releve-jambes-elastique", { ...copie(rj), nom: "Relevés de jambes à l'élastique", recalageDe: "releve-jambes-elastique",
+        accessoires: [...copie(rj.accessoires), POT(128, 12), { type: "cable", de: [0, 8, 124], suit: ["chevilleG", "chevilleD"], r: 1.2, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
