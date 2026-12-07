@@ -7914,6 +7914,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("mobilite-cheville-elastique", { ...copie(mc), nom: "Mobilité de la cheville assis à l'élastique", recalageDe: mc.recalageDe || "mobilite-cheville",
         accessoires: [...copie(mc.accessoires), { type: "machine", pieces: [{ b: [7, 12, 7], p: [12, 6, 92] }, { b: [24, 2, 24], p: [12, 1, 92] }] },
           { type: "cable", de: [12, 9, 88], suit: ["chevilleG"], decal: [0, -4, 11], r: 1.2, couleur: 13650490 }] }); }
+    // LOT 637 : élastique à la cheville gauche accroché à un piquet bas — adduction (piquet côté gauche), flexion de hanche (piquet derrière) ; rotation du buste assis à l'élastique (copie du lot 631, montant léger)
+    { const BC = 13650490, PQ = (x, z) => ({ type: "machine", pieces: [{ b: [7, 14, 7], p: [x, 7, z] }, { b: [24, 2, 24], p: [x, 1, z] }] });
+      for (const [src, id, nom, x, z] of [["adduction-hanche-debout", "adduction-hanche-debout-elastique", "Adduction de hanche debout à l'élastique", 62, 3], ["flexion-hanche-debout", "flexion-hanche-debout-elastique", "Flexion de hanche debout à l'élastique", 12, -58]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires), PQ(x, z), { type: "cable", de: [x - Math.sign(x - 12) * 3, 10, z - Math.sign(z - 3) * 3], suit: ["chevilleG"], r: 1.2, couleur: BC }] }); }
+      const rp = EXERCICES["rotation-buste-assis-poulie"];
+      E("rotation-buste-assis-elastique", { ...copie(rp), nom: "Rotation du buste assis à l'élastique", recalageDe: "rotation-buste-assis-poulie",
+        accessoires: [...copie(rp.accessoires).filter(a => a.type === "machine" && a.pieces.length === 4), { type: "machine", pieces: [{ b: [7, 120, 7], p: [-80, 60, 10] }, { b: [30, 2, 30], p: [-80, 1, 10] }] }, { type: "cable", de: [-76, 90, 10], main: "2", r: 1.2, couleur: BC }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
