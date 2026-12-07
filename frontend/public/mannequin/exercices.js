@@ -7851,6 +7851,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const bp = EXERCICES["bucheron-poulie"];
       E("bucheron-elastique", { ...copie(bp), nom: "Bûcheron debout à l'élastique (du haut vers le bas)", recalageDe: "bucheron-elastique",
         accessoires: [{ type: "machine", pieces: [{ b: [6, 205, 6], p: [70, 102.5, 96] }, { b: [30, 2, 30], p: [70, 1, 96] }] }, { type: "cable", de: [70, 198, 92], main: "2", r: 1.2, couleur: BC }] }); }
+    // LOT 629 : bûcheron inversé (du genou vers l'épaule opposée) — mêmes clés que le squat bûcheron, démarrées à la position basse ; câble ou élastique accroché en bas, côté genou
+    { const sb = EXERCICES["squat-bucheron"], dec = ks => ks && [...ks.slice(8).map(k => ({ ...copie(k), t: +(k.t - 0.55).toFixed(3) })), ...ks.slice(0, 8).map(k => ({ ...copie(k), t: +(k.t + 0.45).toFixed(3) }))];
+      const base = { ...copie(sb), cles: dec(sb.cles), clesFemme: dec(sb.clesFemme) };
+      E("bucheron-inverse-poulie", { ...copie(base), nom: "Bûcheron inversé à la poulie basse (du bas vers le haut)", recalageDe: "bucheron-inverse-poulie",
+        accessoires: [{ type: "machine", pieces: [{ b: [12, 205, 12], p: [-60, 102.5, 96] }, { b: [22, 60, 10], p: [-60, 30, 104], m: "fonte" }, { b: [40, 1, 30], p: [-60, 0.5, 100] }] }, { type: "cable", de: [-60, 18, 90], main: "2", r: 0.9 }] });
+      E("bucheron-inverse-elastique", { ...copie(base), nom: "Bûcheron inversé à l'élastique (du bas vers le haut)", recalageDe: "bucheron-inverse-elastique",
+        accessoires: [{ type: "machine", pieces: [{ b: [7, 14, 7], p: [-60, 7, 90] }, { b: [30, 2, 30], p: [-60, 1, 90] }] }, { type: "cable", de: [-60, 12, 86], main: "2", r: 1.2, couleur: 13650490 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
