@@ -7883,6 +7883,19 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("step-up-poulie", { ...copie(su), nom: "Montée sur banc à la poulie basse (step-up)", recalageDe: "step-up-poulie",
         accessoires: [copie(su.accessoires[0]), { type: "poulie", h: 18, p0: [42, 0, 88] }, { type: "poulie", h: 18, p0: [-42, 0, 88] },
           { type: "cable", de: [42, 18, 84], main: "G", r: 0.9, poignee: 12 }, { type: "cable", de: [-42, 18, 84], main: "D", r: 0.9, poignee: 12 }] }); }
+    // LOT 633 : mini-élastique en boucle (même principe que le lot 625) sur dix autres exercices des fessiers et des jambes
+    { const MB = (os, dy) => ({ type: "cable", de: [os + "G"], deDecal: [0, dy, 0], suit: [os + "D"], decal: [0, dy, 0], r: 1.6, couleur: 13650490 });
+      for (const [src, id, nom, os, dy] of [["pont-fessier-une-jambe", "pont-fessier-une-jambe-elastique", "Pont fessier sur une jambe avec mini-élastique", "genou", 6],
+        ["pont-marche", "pont-marche-elastique", "Pont fessier en marche avec mini-élastique", "genou", 6],
+        ["kickback-jambe-tendue", "kickback-jambe-tendue-elastique", "Kickback jambe tendue debout avec mini-élastique (chevilles)", "cheville", 4],
+        ["extension-hanche-debout", "extension-hanche-debout-elastique", "Extension de hanche penché avec mini-élastique (chevilles)", "cheville", 4],
+        ["fire-hydrant", "fire-hydrant-elastique", "Fire hydrant avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["quadrupede-cote-tendu", "quadrupede-cote-tendu-elastique", "Jambe tendue sur le côté à quatre pattes avec mini-élastique (chevilles)", "cheville", 4],
+        ["plank-jack", "plank-jack-elastique", "Plank jack avec mini-élastique (chevilles)", "cheville", 4],
+        ["jumping-jack", "jumping-jack-elastique", "Jumping jack avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["squat-sumo", "squat-sumo-elastique", "Squat sumo avec mini-élastique (au-dessus des genoux)", "genou", 6],
+        ["squat-pas-lateral", "squat-pas-lateral-elastique", "Pas latéraux en squat avec mini-élastique", "genou", 6]]) {
+        const b = EXERCICES[src]; if (!b) throw new Error(src); E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), MB(os, dy)] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
