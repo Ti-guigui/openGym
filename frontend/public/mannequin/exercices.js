@@ -7774,6 +7774,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("flexion-laterale-disque", { ...copie(fl), nom: "Flexion latérale avec un disque", recalageDe: "flexion-laterale-disque", accessoires: [DQ("G")] });
       const el = EXERCICES["elevations-laterales"];
       E("elevations-laterales-disques", { ...copie(el), nom: "Élévations latérales avec des disques", recalageDe: "elevations-laterales-disques", accessoires: [DQ("G"), DQ("D")] }); }
+    // LOT 619 : versions kettlebell d'exercices aux haltères (même mouvement, chaque haltère remplacé par une kettlebell tenue par l'anse)
+    { const KB = main => ({ type: "machine", pieces: [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], main });
+      for (const [src, id, nom] of [["developpe-couche-un-bras", "developpe-couche-un-bras-kettlebell", "Développé couché à un bras, kettlebell"],
+        ["elevations-laterales", "elevations-laterales-kettlebells", "Élévations latérales aux kettlebells"], ["curl-concentration", "curl-concentration-kettlebell", "Curl concentration à la kettlebell"],
+        ["curl-biceps", "curl-kettlebells", "Curl biceps aux kettlebells"], ["elevation-frontale", "elevation-frontale-kettlebells", "Élévation frontale aux kettlebells"],
+        ["extension-nuque-un-bras", "extension-nuque-un-bras-kettlebell", "Extension des triceps au-dessus de la tête à un bras, kettlebell"],
+        ["ecarte-incline", "ecarte-incline-kettlebells", "Écarté incliné aux kettlebells"], ["developpe-arnold", "developpe-arnold-kettlebells", "Développé Arnold aux kettlebells"]]) {
+        const b = EXERCICES[src];
+        E(id, { ...copie(b), nom, recalageDe: id, accessoires: copie(b.accessoires).map(a => a.type === "haltere" ? KB(a.main) : a) }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
