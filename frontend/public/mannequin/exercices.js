@@ -7985,6 +7985,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         const b = EXERCICES[src], d = copie(b);
         for (const k of [...d.cles, ...(d.clesFemme || []), ...(d.erreur?.cles || [])]) for (const c of ["G", "D"]) if (k.bras?.[c]) Object.assign(k.bras[c], PR);
         E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), { type: "haltere", main: "G" }, { type: "haltere", main: "D" }] }); } }
+    // LOT 648 : good morning aux kettlebells (une dans chaque main, sur les épaules) ; sit-up avec une kettlebell contre la poitrine
+    { const KBP = [{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }];
+      const gm = EXERCICES["good-morning-halteres"];
+      E("good-morning-kettlebells", { ...copie(gm), nom: "Good morning aux kettlebells (sur les épaules)", recalageDe: "good-morning-halteres", accessoires: [machine(copie(KBP), { main: "G" }), machine(copie(KBP), { main: "D" })] });
+      const su = EXERCICES["sit-up-haltere"], hp = su.accessoires[1];
+      E("sit-up-kettlebell", { ...copie(su), nom: "Sit-up avec une kettlebell contre la poitrine", recalageDe: su.recalageDe || "sit-up-haltere", accessoires: [copie(su.accessoires[0]),
+        { ...copie(hp), pieces: [{ s: 8, p: [0, -4, 0], m: "fonte" }, { b: [2.4, 2.4, 12], p: [0, 6, 0], m: "fonte" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
