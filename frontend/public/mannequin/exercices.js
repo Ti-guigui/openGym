@@ -7947,6 +7947,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const SUSP = { type: "machine", main: "2", pieces: [-1, 1].flatMap(c => [{ c: [0.7, 26], p: [c * 98, -13, 0], m: "cuir" }, { s: 8, p: [c * 98, -34, 0], m: "fonte" }, { b: [12, 2.4, 2.4], p: [c * 98, -24, 0], m: "fonte" }]) };
       for (const [src, id, nom] of [["squat-barre", "squat-barre-kettlebells-suspendues", "Squat à la barre, kettlebells suspendues par élastiques"], ["developpe-couche", "developpe-couche-kettlebells-suspendues", "Développé couché, kettlebells suspendues par élastiques"], ["developpe-militaire-barre", "developpe-militaire-kettlebells-suspendues", "Développé militaire, kettlebells suspendues par élastiques"]]) {
         const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires), copie(SUSP)] }); } }
+    // LOT 642 : rowing debout à la kettlebell (tenue à deux mains par l'anse) ; rotation du buste barre sur le dos, debout et assis (bras du squat barre, rotation du lot 630)
+    { const KB2 = machine([{ s: 8, p: [0, -12, 0], m: "fonte" }, { b: [14, 2.4, 2.4], p: [0, 0, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [6, -4, 0], m: "fonte" }, { b: [2.4, 6, 2.4], p: [-6, -4, 0], m: "fonte" }], { main: "2" });
+      const rd = EXERCICES["rowing-debout"];
+      E("rowing-debout-kettlebell", { ...copie(rd), nom: "Rowing debout à la kettlebell (tirage menton)", recalageDe: rd.recalageDe || "rowing-debout", accessoires: [KB2] });
+      const sq = EXERCICES["squat-barre"].cles[0].bras;
+      for (const [src, id, nom] of [["rotation-buste-debout", "rotation-buste-barre", "Rotation du buste debout, barre sur le dos"], ["chaise-rotation-buste", "chaise-rotation-buste-barre", "Rotation du buste assis, barre sur le dos"]]) {
+        const b = EXERCICES[src], d = copie(b); d.cles.forEach(k => { k.bras = copie(sq); }); delete d.clesFemme; delete d.erreur;
+        E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), { type: "barre-olympique", main: "2" }] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
