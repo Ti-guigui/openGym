@@ -7975,6 +7975,10 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("dips-chaises-haltere", { ...copie(dc), nom: "Dips entre deux chaises, haltère sur les cuisses", recalageDe: dc.recalageDe || "dips-chaises", accessoires: [...copie(dc.accessoires),
         { type: "machine", pieces: [{ c: [1.6, 14], r: [0, 0, 90], m: "acier" }, { c: [5.5, 4], r: [0, 0, 90], p: [9, 0, 0], m: "fonte" }, { c: [5.5, 4], r: [0, 0, 90], p: [-9, 0, 0], m: "fonte" }],
           suit: ["genouG", "genouD", "genouG", "genouD", "bassin"], decal: [0, 11, 0] }] }); }
+    // LOT 646 : sit-up au banc décliné avec un haltère sur la poitrine (bras croisés et haltère du sit-up haltère)
+    { const sd = EXERCICES["sit-up-decline"], sh = EXERCICES["sit-up-haltere"], d = copie(sd), br = sh.cles[0].bras;
+      for (const k of [...d.cles, ...(d.erreur?.cles || [])]) k.bras = copie(br); delete d.clesFemme;
+      E("sit-up-decline-haltere", { ...d, nom: "Sit-up au banc décliné avec un haltère sur la poitrine", recalageDe: "sit-up-decline-haltere", accessoires: [...copie(sd.accessoires), copie(sh.accessoires[1])] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
