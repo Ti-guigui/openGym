@@ -7979,6 +7979,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const sd = EXERCICES["sit-up-decline"], sh = EXERCICES["sit-up-haltere"], d = copie(sd), br = sh.cles[0].bras;
       for (const k of [...d.cles, ...(d.erreur?.cles || [])]) k.bras = copie(br); delete d.clesFemme;
       E("sit-up-decline-haltere", { ...d, nom: "Sit-up au banc décliné avec un haltère sur la poitrine", recalageDe: "sit-up-decline-haltere", accessoires: [...copie(sd.accessoires), copie(sh.accessoires[1])] }); }
+    // LOT 647 (burpee aux haltères écarté : haltères dans les cuisses debout, corps qui flotte au sol) : fente arrière avec un haltère dans chaque main (doigts refermés)
+    { const PR = { doigts: 88, phal: 95, pouce: 80 };
+      for (const [src, id, nom] of [["fente-arriere", "fente-arriere-halteres", "Fente arrière aux haltères"]]) {
+        const b = EXERCICES[src], d = copie(b);
+        for (const k of [...d.cles, ...(d.clesFemme || []), ...(d.erreur?.cles || [])]) for (const c of ["G", "D"]) if (k.bras?.[c]) Object.assign(k.bras[c], PR);
+        E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), { type: "haltere", main: "G" }, { type: "haltere", main: "D" }] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
