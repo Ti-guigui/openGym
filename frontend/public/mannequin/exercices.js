@@ -7755,6 +7755,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         for (const c of ["G", "D"]) { const x = c === "G" ? 11 : -11; if (loin) n.racine = { p: [0, 49, 12], r: [62, 0, 0] }; n.bras[c] = { ik: [x, 61, loin ? 86 : 50], pole: [c === "G" ? 0.4 : -0.4, -1, -0.4], coude: undefined, doigts: 30, phal: 20, pouce: 20, paume: [0, -1, 0] }; } return n; });
       E("rollout-ballon", { ...copie(r), nom: "Rollout sur swiss ball (à genoux)", recalageDe: "rollout-ballon", cles: f(r.cles), clesFemme: undefined, erreur: undefined,
         accessoires: [copie(r.accessoires[0]), { type: "machine", pieces: [{ s: 30, m: "cuir" }], suit: ["poignetG", "poignetD"], decal: [0, -31, 0] }] }); }
+    // LOT 616 : planche, mains sur un swiss ball — la planche bascule autour des orteils jusqu'à poser les mains en haut du ballon (r 30)
+    { const pl = EXERCICES["planche"], a = -20.5, P0 = [0, 0, -92];
+      const rx = v => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c]; };
+      const tp = q => { const r = rx([q[0] - P0[0], q[1] - P0[1], q[2] - P0[2]]); return [r[0] + P0[0], r[1] + P0[1], r[2] + P0[2]]; };
+      const f = l => l && l.map(k => { const n = copie(k); n.racine.p = tp(n.racine.p); n.racine.r = [n.racine.r[0] + a, 0, 0];
+        for (const m of [n.bras.G, n.bras.D, n.jambes.G, n.jambes.D]) { m.ik = tp(m.ik); if (m.pole) m.pole = rx(m.pole); } return n; });
+      const cles = f(pl.cles), h = cles[0].bras.G.ik;
+      E("planche-ballon", { ...copie(pl), nom: "Planche, mains sur swiss ball", recalageDe: "planche-ballon", cles, clesFemme: f(pl.clesFemme), erreur: pl.erreur && { ...copie(pl.erreur), cles: f(pl.erreur.cles), clesFemme: f(pl.erreur.clesFemme) },
+        camera: { cible: [0, 40, 0], dist: 340, el: 5 }, accessoires: [copie(pl.accessoires[0]), { type: "machine", pieces: [{ s: 30, p: [0, 30, h[2] - 14], m: "cuir" }] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
