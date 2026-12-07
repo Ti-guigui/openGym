@@ -8014,6 +8014,22 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const KBs = (x, z) => [{ s: 8, p: [x, 8, z], m: "fonte" }, { b: [2.4, 2.4, 13], p: [x, g[1] - 3.5, z], m: "fonte" }, { b: [2.4, g[1] - 13, 2.4], p: [x, (g[1] - 3.5 + 12) / 2, z + 5.5], m: "fonte" }, { b: [2.4, g[1] - 13, 2.4], p: [x, (g[1] - 3.5 + 12) / 2, z - 5.5], m: "fonte" }];
       E("pompe-kettlebells", { ...copie(po), nom: "Pompe mains sur kettlebells", recalageDe: "pompe-kettlebells", cles, clesFemme: f(po.clesFemme), erreur: po.erreur && { ...copie(po.erreur), cles: f(po.erreur.cles), clesFemme: f(po.erreur.clesFemme) },
         accessoires: [copie(po.accessoires[0]), { type: "machine", pieces: [...KBs(g[0], g[2]), ...KBs(d[0], d[2])] }] }); }
+    // LOT 652 : versions à la poulie basse — curls au pupitre (barre courte, un bras, prise inversée) et curl incliné (deux câbles), poulie posée au sol devant ;
+    //           leg curls allongé et debout : l'élastique devient un câble acier et le piquet une poulie
+    { const POIDS = a => ["haltere", "barre-olympique", "barre-ez"].includes(a.type) || (a.type === "machine" && a.main);
+      const BARRE = { type: "machine", pieces: [{ c: [1.4, 40], r: [0, 0, 90], m: "acier" }], main: "2" };
+      const vers = (src, id, nom, z, mains) => { const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: b.recalageDe || src, accessoires: [...copie(b.accessoires).filter(a => !POIDS(a)),
+        { type: "poulie", h: 18, p0: [0, 0, z] }, ...mains.map(main => ({ type: "cable", de: [0, 18, z - 4], main, r: 0.9, poignee: main === "2" ? 0 : 10 })), ...(mains[0] === "2" ? [copie(BARRE)] : [])] }); };
+      vers("curl-pupitre-barre", "curl-pupitre-poulie", "Curl au pupitre à la poulie basse", 95, ["2"]);
+      vers("curl-pupitre-inverse", "curl-pupitre-inverse-poulie", "Curl au pupitre prise inversée à la poulie basse", 95, ["2"]);
+      vers("curl-pupitre-un-bras", "curl-pupitre-un-bras-poulie", "Curl au pupitre à un bras à la poulie basse", 95, ["G"]);
+      { const ci = EXERCICES["curl-incline"];   // deux poulies écartées : un câble central traversait les cuisses
+        E("curl-incline-poulie", { ...copie(ci), nom: "Curl incliné à la poulie basse (deux câbles)", recalageDe: ci.recalageDe || "curl-incline", accessoires: [...copie(ci.accessoires).filter(a => !POIDS(a)),
+          ...[["G", 50], ["D", -50]].flatMap(([main, x]) => [{ type: "poulie", h: 18, p0: [x, 0, 140] }, { type: "cable", de: [x, 18, 136], main, r: 0.9, poignee: 10 }])] }); }
+      for (const [src, id, nom] of [["leg-curl-allonge-elastique", "leg-curl-allonge-poulie", "Leg curl allongé à la poulie basse"], ["leg-curl-debout-elastique", "leg-curl-debout-poulie", "Leg curl debout à la poulie basse (une jambe)"]]) {
+        const b = EXERCICES[src], acc = copie(b.accessoires), c = acc.find(a => a.type === "cable"), post = acc.findIndex(a => a.type === "machine" && a.pieces.length === 2);
+        delete c.couleur; c.r = 0.9; acc[post] = { type: "poulie", h: 18, p0: [c.de[0], 0, c.de[2] + (c.de[2] > 0 ? 4 : -4)] }; c.de = [c.de[0], 18, c.de[2]];
+        E(id, { ...copie(b), nom, recalageDe: b.recalageDe, accessoires: acc }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
