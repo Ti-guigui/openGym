@@ -7878,6 +7878,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       const d = copie(ch); d.cles = [cle(0, -40), cle(0.42, 40), cle(0.55, 40), cle(0.95, -40)]; delete d.clesFemme; delete d.erreur;
       E("rotation-buste-assis-poulie", { ...d, nom: "Rotation du buste assis à la poulie", recalageDe: "rotation-buste-assis-poulie",
         accessoires: [...copie(ch.accessoires), { type: "machine", pieces: [{ b: [12, 205, 12], p: [-80, 102.5, 10] }, { b: [10, 60, 22], p: [-88, 30, 10], m: "fonte" }, { b: [30, 1, 40], p: [-84, 0.5, 10] }] }, { type: "cable", de: [-74, 90, 10], main: "2", r: 0.9 }] }); }
+    // LOT 632 : step-up à la poulie basse — haltères remplacés par deux câbles venant de poulies au sol, devant et de part et d'autre du banc
+    { const su = EXERCICES["step-up"];
+      E("step-up-poulie", { ...copie(su), nom: "Montée sur banc à la poulie basse (step-up)", recalageDe: "step-up-poulie",
+        accessoires: [copie(su.accessoires[0]), { type: "poulie", h: 18, p0: [42, 0, 88] }, { type: "poulie", h: 18, p0: [-42, 0, 88] },
+          { type: "cable", de: [42, 18, 84], main: "G", r: 0.9, poignee: 12 }, { type: "cable", de: [-42, 18, 84], main: "D", r: 0.9, poignee: 12 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
