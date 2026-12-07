@@ -7723,6 +7723,16 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("curl-poulie-allonge", { ...copie(b), nom: "Curl allongé à la poulie basse", recalageDe: "curl-poulie-allonge", cles: [cle(0, 8), cle(0.4, 135), cle(0.5, 135), cle(0.95, 8)], clesFemme: undefined, erreur: undefined,
         camera: { cible: [0, 20, 40], dist: 380, el: 20 }, accessoires: [...copie(b.accessoires), { type: "machine", pieces: [{ b: [14, 30, 14], p: [0, 15, 170], m: "cadre" }, { c: [5, 3], r: [0, 0, 90], p: [0, 26, 162], m: "acier" }] }, { type: "cable", de: [0, 26, 160], main: "2", r: 0.9 }, { type: "machine", pieces: [{ c: [1.4, 46], r: [0, 0, 90], m: "acier" }], main: "2" }],   // barre courte au bout du câble
         muscles: { p: ["biceps"], s: ["avant-bras"] }, tempo: [[0, "Coudes collés au corps"], [0.4, "Plier les coudes · 1 s"], [0.5, "Redescendre en 2 s"]] }); }
+    // LOT 611 : versions à un bras (bras gauche travaille ; bras droit sans charge, posé le long du corps ou figé sur sa pose de départ)
+    { const versUnBras = (src, id, nom, fige = false) => { const b = EXERCICES[src];
+        const f = l => l && l.map(k => { const n = copie(k); n.bras.D = fige ? copie(l[0].bras.D) : { fk: { flex: 35, abd: 0, rot: -70 }, coude: 135 }; return n; });   // bras libre posé en travers de la poitrine
+        E(id, { ...copie(b), nom, recalageDe: id, cles: f(b.cles), clesFemme: f(b.clesFemme), erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
+          accessoires: copie(b.accessoires).filter(a => !(a.type === "haltere" && a.main === "D")) }); };
+      versUnBras("developpe-incline", "developpe-incline-un-bras", "Développé incliné à un bras, haltère");
+      versUnBras("ecarte-halteres", "ecarte-un-bras", "Écarté couché à un bras, haltère");
+      versUnBras("ecarte-incline", "ecarte-incline-un-bras", "Écarté incliné à un bras, haltère");
+      versUnBras("curl-pupitre-halteres", "curl-pupitre-un-bras", "Curl au pupitre à un bras, haltère", true);
+      for (const id of ["curl-pupitre-halteres", "curl-pupitre-un-bras"]) { const a = EXERCICES[id].accessoires[1]; a.perp = ["epauleG", "coudeG", -12]; a.pieces[0].p = [0, -4, 0]; } }   // coussin 3 cm plus bas : le tronc et les bras le traversaient bras tendus
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
