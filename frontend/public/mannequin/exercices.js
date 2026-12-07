@@ -7909,6 +7909,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         accessoires: [{ type: "cable", de: [12, 1, 3], main: "G", r: 1.2, couleur: BC }, { type: "cable", de: [-12, 1, 3], main: "D", r: 1.2, couleur: BC }] });
       E("leg-curl-debout-elastique", { ...copie(lc), nom: "Leg curl debout à l'élastique (une jambe)", recalageDe: lc.recalageDe || "leg-curl-debout",
         accessoires: [...copie(lc.accessoires), { type: "machine", pieces: [{ b: [7, 14, 7], p: [12, 7, 48] }, { b: [24, 2, 24], p: [12, 1, 48] }] }, { type: "cable", de: [12, 10, 44], suit: ["chevilleG"], r: 1.2, couleur: BC }] }); }
+    // LOT 636 : mobilité de la cheville assis à l'élastique — boucle autour de l'avant du pied gauche, accrochée à un piquet bas devant
+    { const mc = EXERCICES["mobilite-cheville"];
+      E("mobilite-cheville-elastique", { ...copie(mc), nom: "Mobilité de la cheville assis à l'élastique", recalageDe: mc.recalageDe || "mobilite-cheville",
+        accessoires: [...copie(mc.accessoires), { type: "machine", pieces: [{ b: [7, 12, 7], p: [12, 6, 92] }, { b: [24, 2, 24], p: [12, 1, 92] }] },
+          { type: "cable", de: [12, 9, 88], suit: ["chevilleG"], decal: [0, -4, 11], r: 1.2, couleur: 13650490 }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
