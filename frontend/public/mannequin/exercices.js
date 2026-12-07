@@ -7808,6 +7808,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
     { const P = [{ type: "poulie", h: 18, p0: [0, 0, 112] }, { type: "cable", de: [0, 18, 108], main: "2", r: 0.9 }, { type: "machine", pieces: [{ c: [1.4, 40], r: [0, 0, 90], m: "acier" }], main: "2" }];
       for (const [src, id, nom] of [["curl-poignets-barre", "curl-poignets-poulie", "Flexion des poignets à la poulie basse, assis"], ["curl-poignets-inverse", "curl-poignets-inverse-poulie", "Extension des poignets à la poulie basse (paumes en bas), assis"]]) {
         const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires).filter(a => a.type === "banc"), ...copie(P)] }); } }
+    // LOT 624 : front squat et goblet squat à la poulie basse — câble venant d'une poulie au sol devant ; barre courte (front squat) ou poignée tenue à deux mains (goblet)
+    { const P = [{ type: "poulie", h: 18, p0: [0, 0, 135] }, { type: "cable", de: [0, 18, 131], main: "2", r: 0.9 }];
+      const fs = EXERCICES["front-squat"], gs = EXERCICES["goblet-squat"];
+      E("front-squat-poulie", { ...copie(fs), nom: "Front squat à la poulie basse", camera: { ...copie(fs.camera), dist: (fs.camera?.dist || 470) + 100 }, recalageDe: "front-squat-poulie", accessoires: [...copie(P), { type: "machine", pieces: [{ c: [1.4, 44], r: [0, 0, 90], m: "acier" }], main: "2" }] });
+      E("goblet-squat-poulie", { ...copie(gs), nom: "Goblet squat à la poulie basse", camera: { ...copie(gs.camera), dist: (gs.camera?.dist || 470) + 100 }, recalageDe: "goblet-squat-poulie", accessoires: [...copie(P), { type: "machine", pieces: [{ c: [1.4, 22], r: [0, 0, 90], m: "acier" }], main: "2" }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
