@@ -7783,6 +7783,11 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         ["ecarte-incline", "ecarte-incline-kettlebells", "Écarté incliné aux kettlebells"], ["developpe-arnold", "developpe-arnold-kettlebells", "Développé Arnold aux kettlebells"]]) {
         const b = EXERCICES[src];
         E(id, { ...copie(b), nom, recalageDe: id, accessoires: copie(b.accessoires).map(a => a.type === "haltere" ? KB(a.main) : a) }); } }
+    // LOT 620 : leg curl allongé à l'haltère — même banc, le rouleau remplacé par un haltère serré entre les pieds (aligné sur le tibia)
+    { const b = EXERCICES["leg-curl-allonge"];
+      E("leg-curl-allonge-haltere", { ...copie(b), nom: "Leg curl allongé à l'haltère (haltère entre les pieds)", recalageDe: "leg-curl-allonge-haltere",
+        accessoires: [copie(b.accessoires[0]), { type: "machine", pieces: [{ c: [1.6, 16], m: "acier" }, { c: [5, 4], p: [0, 9, 0], m: "fonte" }, { c: [5, 4], p: [0, -9, 0], m: "fonte" }],
+          suit: ["chevilleG", "chevilleD"], perp: ["genouG", "chevilleG", 7], axe: ["genouG", "chevilleG"] }] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
