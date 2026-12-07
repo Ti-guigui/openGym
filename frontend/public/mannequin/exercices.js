@@ -7742,6 +7742,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("oiseau-poulie-un-bras", { ...copie(o), nom: "Oiseau penché à la poulie basse, un bras", recalageDe: "oiseau-poulie-un-bras", cles: F(o.cles), clesFemme: F(o.clesFemme),
         erreur: o.erreur && { ...copie(o.erreur), cles: F(o.erreur.cles), clesFemme: F(o.erreur.clesFemme) },
         accessoires: [{ type: "poulie", h: 18, p0: [-48, 0, 40] }, { type: "cable", de: [-44, 18, 44], main: "G", poignee: 10 }] }); }
+    // LOT 613 : rotation externe couché sur le côté — corps du clamshell (jambes figées genoux fléchis), bras du dessus (D) coude collé au flanc à 90°, l'avant-bras monte
+    { const c = EXERCICES["clamshell"], K = c.cles[0];
+      const cle = (t, rot) => { const n = copie(K); n.t = t; n.bras.D = { fk: { flex: 0, abd: 4, rot }, coude: 90, doigts: 88, phal: 95, pouce: 80 }; return n; };
+      const def = { ...copie(c), recalageDe: "rotation-externe-cote", cles: [cle(0, -35), cle(0.4, 30), cle(0.55, 30), cle(0.9, -35)], clesFemme: undefined, erreur: undefined,
+        muscles: { p: ["coiffe des rotateurs"], s: ["deltoides"] }, tempo: [[0, "Coude collé au flanc, avant-bras sur le ventre"], [0.4, "Tourner l'avant-bras vers le haut · 2 s"], [0.55, "Redescendre lentement"]] };
+      E("rotation-externe-cote", { ...def, nom: "Rotation externe de l'épaule couché sur le côté, haltère", accessoires: [...copie(c.accessoires), { type: "haltere", main: "D" }] });
+      E("rotation-externe-cote-libre", { ...copie(def), nom: "Rotation externe de l'épaule couché sur le côté, sans charge" }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
