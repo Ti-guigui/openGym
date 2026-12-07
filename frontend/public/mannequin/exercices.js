@@ -7788,6 +7788,14 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("leg-curl-allonge-haltere", { ...copie(b), nom: "Leg curl allongé à l'haltère (haltère entre les pieds)", recalageDe: "leg-curl-allonge-haltere",
         accessoires: [copie(b.accessoires[0]), { type: "machine", pieces: [{ c: [1.6, 16], m: "acier" }, { c: [5, 4], p: [0, 9, 0], m: "fonte" }, { c: [5, 4], p: [0, -9, 0], m: "fonte" }],
           suit: ["chevilleG", "chevilleD"], perp: ["genouG", "chevilleG", 7], axe: ["genouG", "chevilleG"] }] }); }
+    // LOT 621 : haltère tenu sur la poitrine (couché le long du sternum, bras croisés dessus) — crunch, hyperextension, sit-up
+    { const HP = { type: "machine", pieces: [{ c: [1.6, 14], p: [0, -6, 0], m: "acier" }, { c: [5, 4], p: [0, 3, 0], m: "fonte" }, { c: [5, 4], p: [0, -15, 0], m: "fonte" }],
+        suit: ["epauleG", "epauleD", "thorax", "thorax"], perp: ["thorax", "bassin", 19], axe: ["bassin", "thorax"] };
+      for (const [src, id, nom] of [["crunch-disque", "crunch-haltere", "Crunch avec un haltère sur la poitrine"], ["banc-lombaires-disque", "banc-lombaires-haltere", "Hyperextension au banc à 45° avec un haltère"]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: copie(b.accessoires).map(a => a.axe ? copie(HP) : a) }); }
+      const su = EXERCICES["sit-up"], X = l => l && l.map(k => { const n = copie(k); for (const c of ["G", "D"]) n.bras[c] = { fk: { flex: 35, abd: 0, rot: -70 }, coude: 135 }; return n; });
+      E("sit-up-haltere", { ...copie(su), nom: "Sit-up avec un haltère sur la poitrine", recalageDe: "sit-up-haltere", cles: X(su.cles), clesFemme: X(su.clesFemme),
+        erreur: su.erreur && { ...copie(su.erreur), cles: X(su.erreur.cles), clesFemme: X(su.erreur.clesFemme) }, accessoires: [...copie(su.accessoires || []), copie(HP)] }); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
