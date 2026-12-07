@@ -7702,6 +7702,12 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           tempo: [[0, "Bras pendus, coudes fixes"], [0.4, "Plier les coudes · 1 s"], [0.5, "Redescendre en 2 s"]] }); };
       versSpider("curl-incline-ventre", "Curl allongé sur le ventre sur banc incliné (spider curl) aux haltères", [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]);
       versSpider("curl-incline-ventre-barre", "Curl allongé sur le ventre sur banc incliné (spider curl) à la barre", [{ type: "barre-olympique", main: "2" }]); }
+    // LOT 607 : extension des triceps et pull-over allongé à la poulie basse (corde) — corps des versions à la barre, câble tiré depuis une poulie basse derrière la tête
+    { const POULIE = { type: "machine", pieces: [{ b: [14, 36, 14], p: [0, 18, -150], m: "cadre" }, { c: [5, 3], r: [0, 0, 90], p: [0, 34, -142], m: "acier" }] };
+      const versPoulie = (src, id, nom) => { const b = EXERCICES[src];
+        E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires).filter(a => a.type !== "barre-olympique"), POULIE, { type: "cable", de: [0, 34, -140], main: "2", r: 0.9 }] }); };
+      versPoulie("barre-front", "extension-triceps-poulie-allonge", "Extension des triceps allongé à la poulie basse (corde)");
+      versPoulie("pullover-barre", "pullover-poulie", "Pull-over allongé à la poulie basse (corde)"); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
