@@ -7964,6 +7964,9 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         const prise = k => { for (const c of ["G", "D"]) if (k.bras?.[c]) Object.assign(k.bras[c], PR); };
         d.cles.forEach(prise); if (d.clesFemme) d.clesFemme.forEach(prise); if (d.erreur?.cles) d.erreur.cles.forEach(prise);
         E(id, { ...d, nom, recalageDe: id, accessoires: [...copie(b.accessoires || []), ...mains.map(main => ({ type: "haltere", main }))] }); } }
+    // LOT 644 : barre remplacée par deux haltères posés sur les épaules (mêmes bras) — good morning debout et assis (front squat écarté : l'haltère traverse la tête de 3 cm)
+    { for (const [src, id, nom] of [["good-morning", "good-morning-halteres", "Good morning aux haltères (sur les épaules)"], ["good-morning-assis", "good-morning-assis-halteres", "Good morning assis aux haltères"]]) {
+        const b = EXERCICES[src]; E(id, { ...copie(b), nom, recalageDe: id, accessoires: [...copie(b.accessoires).filter(a => a.type !== "barre-olympique"), { type: "haltere", main: "G" }, { type: "haltere", main: "D" }] }); } }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
