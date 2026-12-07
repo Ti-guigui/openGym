@@ -7693,6 +7693,15 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
       E("chest-press-incline", { ...copie(b), nom: "Presse pectorale inclinée à la machine", recalageDe: "chest-press-incline", cles: f(b.cles), clesFemme: f(b.clesFemme),
         erreur: b.erreur && { ...copie(b.erreur), cles: f(b.erreur.cles), clesFemme: f(b.erreur.clesFemme) },
         muscles: { p: ["pectoraux", "deltoides"], s: ["triceps"] } }); }
+    // LOT 606 : curl allongé sur le ventre sur banc incliné (spider curl) — corps de y-incline, bras pendus (flex 55), seul le coude plie
+    { const y = EXERCICES["y-incline"], C = y.cles;
+      const versSpider = (id, nom, acc) => { const cle = (k, t, coude) => { const n = copie(k); n.t = t;
+          for (const c of ["G", "D"]) n.bras[c] = { ...n.bras[c], fk: { flex: 55 + coude / 10, abd: 8 }, coude, paume: [0, 0, 1] }; return n; };   // bras qui avance un peu en pliant : la main passe devant le bout du banc
+        E(id, { ...copie(y), nom, recalageDe: id, cles: [cle(C[0], 0, 10), cle(C[0], 0.4, 130), cle(C[0], 0.5, 130), cle(C[0], 0.95, 10)], clesFemme: undefined, erreur: undefined,
+          accessoires: [...copie(y.accessoires).filter(a => a.type === "banc"), ...acc], muscles: { p: ["biceps"], s: ["avant-bras"] },
+          tempo: [[0, "Bras pendus, coudes fixes"], [0.4, "Plier les coudes · 1 s"], [0.5, "Redescendre en 2 s"]] }); };
+      versSpider("curl-incline-ventre", "Curl allongé sur le ventre sur banc incliné (spider curl) aux haltères", [{ type: "haltere", main: "G" }, { type: "haltere", main: "D" }]);
+      versSpider("curl-incline-ventre-barre", "Curl allongé sur le ventre sur banc incliné (spider curl) à la barre", [{ type: "barre-olympique", main: "2" }]); }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
