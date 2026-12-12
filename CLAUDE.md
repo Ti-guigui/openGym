@@ -181,6 +181,9 @@ repository, CI, the web image, the demo or a self-hosted server (`scripts/catalo
 enforces it). Larger sizes exist only inside the APK and store packages, built on the release
 machine, or as Apple-hosted / Play asset packs. Never commit, upload or serve anything larger, and
 never feed the media to an AI tool.
+Exception (Ti Guigui FIT fork): on 2026-12-07 the owner confirmed their Gym visual licence allows AI
+analysis of the media for the local animation check (skill `controle-anim`, frames in the ignored
+`.controle/` folder). That is the only allowed use; never commit, upload or serve those frames.
 
 ## Guidelines from CONTRIBUTING.md worth knowing before changing code
 
