@@ -504,7 +504,8 @@ export function colorer(corps, principaux = [], secondaires = [], erreur = []) {
 
 /* Intensité de chaque muscle allumé (lecteur d'exercices). */
 export function allumer(corps, nom, g, d) {
-  if (corps.uniformes) corps.uniformes.activation.value[MUSCLES.findIndex(m => m[0] === nom) + 1].set(g, d);
+  const i = MUSCLES.findIndex(m => m[0] === nom);       // muscle hors de la carte (rhomboïdes…) : ne rien allumer, l'indice 0 est la peau
+  if (corps.uniformes && i >= 0) corps.uniformes.activation.value[i + 1].set(g, d);
 }
 
 /* Accessoires simples. */
