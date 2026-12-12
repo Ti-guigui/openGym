@@ -8183,6 +8183,121 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           cles: [R(0, 0, !acc.length), R(0.25, 58, !acc.length), R(0.5, 0, !acc.length), R(0.75, -58, !acc.length)] });
         V("russian-twist-pont-ballon", "Russian twist, dos sur le swiss ball", []); V("russian-twist-pont-ballon-haltere", "Russian twist sur swiss ball avec haltère", [H2]); }
     }
+    // LOT 654 (contrôle 2D/3D, abdos 5-8) : anims refaites d'après la vidéo de référence
+    { const N = bras2({ fk: { flex: 8, abd: 85, rot: 85 }, coude: 152, doigts: 30 }), SOL = bras2({ fk: { flex: 0, abd: 14 }, coude: 0 }), MAT = { type: "tapis", p0: [0, 0, 0] };   // N : mains derrière la tête
+      const CAM = { cible: [0, 35, 5], dist: 380, el: 12 }, DISQ = { type: "machine", main: "2", pieces: [{ c: [12, 2.5], m: "fonte" }, { c: [2.5, 3.5], m: "cadre" }] };
+      const HP = { type: "machine", pieces: [{ c: [1.6, 14], m: "acier" }, { c: [6, 5], p: [0, 9, 0], m: "fonte" }, { c: [6, 5], p: [0, -9, 0], m: "fonte" }] };   // haltère serré entre les pieds
+      const FIL = (de, o) => ({ type: "cable", de, r: 0.9, couleur: 0xd04a4a, ...o });
+      const P = (t, y, r, colonne, bras, jambes, z = 0) => ({ t, racine: { p: [0, y, z], r: [r, 0, 0], tour: 0 }, colonne: copie(colonne), bras: copie(bras), jambes: copie(jambes) });
+      const J = (flex, genou = 2, abd = 3) => ({ fk: { flex, abd }, genou, cheville: -20 }), J2 = (...a) => jambes2(J(...a));
+      const pose = (id, nom, o, cles) => E(id, { vue: "profil", camera: CAM, ombre: [0, 0, 90, 200], accessoires: [MAT], duree: 3, reps: 12, affiche: 0.45, recalageDe: id, muscles: { p: ["abdominaux"], s: ["flechisseurs", "obliques"] }, nom, ...o, cles });
+      const AR = (bas, haut) => [bas(0), haut(0.4), haut(0.5), bas(0.95)];
+      const ALT = (bas, cote) => [bas(0), cote(0.22, 1), cote(0.3, 1), bas(0.5), cote(0.72, -1), cote(0.8, -1)];
+      const alt = { duree: 5, reps: 10, affiche: 0.26, vue: "3/4", muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] } };
+      const T3 = (a, b, c = "Redescendre lentement") => [[0, a], [0.4, b], [0.5, c]], TA = (a, b) => [[0, a], [0.2, b], [0.5, "Revenir, puis l'autre côté"]];
+      // crunch croisé : même base, buste tourné d'un côté puis de l'autre
+      const croise = (id, nom, base, bras, jambe, acc) => { const b = EXERCICES[base], y = b.cles[0].racine.p[1], j = jambe || b.cles[0].jambes;
+        pose(id, nom, { ...alt, vue: /banc/.test(id) ? "profil" : "3/4", accessoires: acc || copie(b.accessoires), tempo: TA("Allongé, épaules au sol", "Enrouler et tourner, épaule vers le genou opposé") },
+          ALT(t => P(t, y, -90, col(0, 0, 4), bras, j), (t, s) => P(t, y, -90, col(8, 30, 12, 26 * s), bras, j))); };
+      croise("crunch-croise-mollets-banc", "Crunch croisé, mollets sur un banc", "crunch-mollets-banc", N);   // 3280 0821 1495
+      croise("crunch-croise-mollets-banc-disque", "Crunch croisé lesté, mollets sur un banc", "crunch-mollets-banc-disque", EXERCICES["crunch-disque"].cles[0].bras);   // 3283
+      croise("crunch-croise-genoux-leves", "Crunch croisé, genoux levés", "crunch-genoux-leves", N);   // 5514
+      croise("crunch-croise-disque", "Crunch croisé, disque tenu à la tête", "crunch", bras2({ fk: { flex: 112, abd: 2 }, coude: 105, ...PRISE }), null, [MAT, DISQ]);   // 4158
+      // genoux basculés d'un côté, buste à plat qui s'enroule (0708, 0635)
+      { const B = (t, c) => { const k = P(t, 14, -90, c, N, jambes2({ fk: { flex: 55, abd: 0 }, genou: 75, cheville: -10 })); k.racine.tour = -62; return k; };
+        pose("crunch-genoux-bascules", "Crunch oblique, genoux basculés sur le côté", { vue: "3/4", muscles: { p: ["obliques", "abdominaux"], s: [] }, tempo: T3("Genoux serrés au sol d'un côté, mains derrière la tête", "Décoller les épaules vers le plafond") }, AR(t => B(t, col(0, 0, 6, 55)), t => B(t, col(8, 26, 10, 55)))); }
+      // jambe tendue qui monte vers le coude opposé (5032)
+      pose("crunch-oblique-jambe-tendue", "Crunch oblique avec montée de jambe tendue", { ...alt, tempo: TA("Jambes tendues près du sol, mains derrière la tête", "Coude vers la jambe tendue opposée") },
+        ALT(t => P(t, 10, -90, col(0, 4, 8), N, J2(8)), (t, s) => P(t, 10, -90, col(8, 30, 12, 26 * s), N, { G: J(s > 0 ? 80 : 8), D: J(s > 0 ? 8 : 80) })));
+      { const PAP = jambes2({ ik: [5, 9, 44], pole: [1, 0.6, 0], cheville: 0 });
+        pose("crunch-papillon", "Crunch papillon (plantes de pieds jointes)", { vue: "3/4", recalageDe: "crunch-papillon", tempo: T3("Plantes de pieds jointes, genoux ouverts", "Enrouler le haut du dos") }, AR(t => P(t, 8, -90, col(0, 0, 4), N, PAP), t => P(t, 8, -90, col(8, 30, 12), N, PAP))); }   // 0469
+      const PLAT = EXERCICES["crunch"].cles[0].jambes;
+      pose("crunch-bascule-bassin", "Mini-crunch avec bascule du bassin", { tempo: T3("Pieds à plat, mains derrière la tête", "Basculer le bassin et décoller à peine les épaules") }, AR(t => P(t, 13.5, -90, col(0, 0, 4), N, PLAT), t => P(t, 16, -99, col(10, 14, 8), N, PLAT)));   // 0487
+      // une jambe après l'autre : genou plié levé (2850), pointe du pied au sol depuis la chaise (5050)
+      { const L = J(92, 80), T = s => ({ ik: [12 * s, 14, 42], pole: [0.1 * s, 1, 0], cheville: -20 });
+        pose("montee-genou-alternee", "Montée de genou alternée, allongé", { ...alt, vue: "profil", tempo: TA("Pieds à plat, bras au sol", "Monter un genou, cuisse à la verticale") }, ALT(t => P(t, 13.5, -90, col(0, 0, 4), SOL, PLAT), (t, s) => P(t, 13.5, -90, col(0, 0, 4), SOL, s > 0 ? { G: L, D: PLAT.D } : { G: PLAT.G, D: L })));
+        pose("pointe-sol-alternee", "Pointe du pied au sol alternée, genoux pliés", { ...alt, vue: "profil", tempo: TA("Cuisses à la verticale, genoux pliés", "Descendre une pointe de pied au sol") }, ALT(t => P(t, 10, -90, col(0, 0, 4), SOL, { G: L, D: L }), (t, s) => P(t, 10, -90, col(0, 0, 4), SOL, s > 0 ? { G: T(1), D: L } : { G: L, D: T(-1) }))); }
+      // relevés de bassin : jambes tendues ou genoux pliés, au sol, sur banc plat, sur banc incliné
+      const GROUPE = (t, y, bras) => P(t, y + 4.5, -118, col(18, 12, 10), bras, J2(112, 108), -2), MONTE = (t, y, bras, c = col(0, 0, 18)) => P(t, y + 10, -106, c, bras, J2(76), -1);
+      pose("releve-jambes-bassin-groupe", "Relevé de jambes et de bassin, genoux pliés", { tempo: T3("Jambes tendues au sol", "Ramener les genoux et décoller le bassin") }, AR(t => P(t, 10, -90, col(0, 0, 6), SOL, J2(6)), t => GROUPE(t, 10, SOL)));   // 3393
+      { const BC = bras2({ fk: { flex: 30, abd: 14 }, coude: 0 }), phases = (id, nom, c, c2, SOL) => pose(id, nom, { duree: 4.5, affiche: 0.55, tempo: [[0, "Jambes tendues près du sol"], [0.35, "Monter les jambes à la verticale"], [0.5, "Décoller le bassin"], [0.65, "Redescendre lentement"]] },
+          [P(0, 10.5, -90, c, SOL, J2(8)), P(0.35, 10.5, -90, c, SOL, J2(88)), P(0.5, SOL === BC ? 14.5 : 20.5, SOL === BC ? -110 : -106, c2, SOL, J2(SOL === BC ? 72 : 76), -1), P(0.65, 10.5, -90, c, SOL, J2(88))]);
+        phases("releve-jambes-bassin", "Relevé de jambes puis de bassin", col(0, 0, 8), col(0, 0, 18), SOL);   // 1852
+        phases("releve-jambes-bassin-tete-levee", "Relevé de jambes puis de bassin, tête levée", col(6, 28, 14), col(12, 8, 28), BC);   // 1855
+      pose("pulse-up", "Pulse-up (relevé de bassin, épaules décollées)", { duree: 2.4, tempo: T3("Jambes à la verticale, épaules décollées", "Pousser les pieds vers le plafond") }, AR(t => P(t, 10.5, -90, col(6, 28, 14), BC, J2(88)), t => P(t, 14.5, -110, col(12, 8, 28), BC, J2(72), -1))); }   // 3459
+      { const BR = bras2({ ik: [17, 52, -70], pole: [1, 1, 0.2], doigts: 60 }), BANC = [{ type: "banc", l: 120, p0: [0, 0, -38] }], C = { accessoires: BANC, camera: { cible: [0, 75, -5], dist: 440, el: 10 } };
+        pose("releve-bassin-banc", "Relevé de bassin sur un banc, jambes à la verticale", { ...C, tempo: T3("Jambes à la verticale, mains au banc derrière la tête", "Décoller le bassin vers le plafond") }, AR(t => P(t, 57, -90, col(0, 0, 4), BR, J2(88)), t => MONTE(t, 57, BR)));   // 4886
+        pose("releve-genoux-bassin-banc", "Genoux-poitrine et bassin levé sur un banc", { ...C, tempo: T3("Jambes tendues dans le prolongement du banc", "Ramener les genoux et décoller le bassin") }, AR(t => P(t, 57, -90, col(0, 0, 4), BR, J2(4)), t => GROUPE(t, 57, BR)));   // 0865
+        // un genou tenu, l'autre jambe remonte l'haltère (8873)
+        const TG = { G: { ik: [-4, 88, -2], pole: [1, -0.4, 0], doigts: 60 }, D: { ik: [-17, 88, -2], pole: [-1, -0.4, 0], doigts: 60 } };
+        const U = (t, y, z) => P(t, 57, -90, col(0, 0, 4), TG, { G: { ik: [11, y, z], pole: [0.1, 1, 0.4], cheville: 10 }, D: J(112, 112) });
+        pose("releve-genou-haltere-banc", "Relevé de genou avec haltère au pied, allongé sur un banc", { ...C, accessoires: [...BANC, { ...HP, suit: ["chevilleG"], decal: [0, 0, 11] }], camera: { cible: [0, 60, 0], dist: 440, el: 10 }, tempo: T3("Un genou tenu, l'autre pied sous le banc", "Remonter le genou") }, AR(t => U(t, 24, 64), t => U(t, 52, 50))); }
+      { const BR = bras2({ ik: [17, 92, -50], pole: [1, 1, 0.2], doigts: 60 }), C = { accessoires: copie(EXERCICES["developpe-incline"].accessoires).slice(0, 1), camera: { cible: [0, 95, 0], dist: 480, el: 10 } };
+        const V = (y, z) => jambes2({ ik: [7, y, z], pole: [0.1, 0.2, -1], cheville: -20 });
+        pose("releve-bassin-incline", "Relevé de bassin sur banc incliné", { ...C, tempo: T3("Jambes à la verticale, mains au banc", "Décoller le bassin vers le plafond") }, AR(t => P(t, 62, -58, col(0, -2, 10), BR, V(148, 24), 18), t => P(t, 73, -74, col(8, 4, 14), BR, V(159, 18), 14)));   // 9049
+        pose("releve-genoux-incline", "Genoux-poitrine sur banc incliné", { ...C, tempo: T3("Jambes basses, mains au banc derrière la tête", "Ramener les genoux, décoller le bassin") }, AR(t => P(t, 62, -58, col(0, -2, 10), BR, jambes2({ ik: [9, 40, 94], pole: [0.1, 1, 0.2], cheville: -20 }), 18), t => P(t, 73, -84, col(16, 10, 14), BR, J2(112, 105), 14))); }   // 1845
+      // assis en appui arrière
+      { const b = EXERCICES["genoux-poitrine-assis"], A = b.cles[0], G = b.cles[1], haut = (k, d) => { k = copie(k); k.racine.p[1] += d; for (const s of ["G", "D"]) { k.bras[s].ik[0] = Math.sign(k.bras[s].ik[0]) * 13; k.bras[s].ik[1] += d; } return k; };
+        const M = (k, t, x, y, z) => ({ ...copie(k), t, jambes: jambes2({ ik: [x, y, z], pole: [0.2, 1, 0.4], cheville: -10 }) });
+        pose("genoux-poitrine-barre", "Genoux-poitrine, barre sur les chevilles", { recalageDe: "releve-jambes-assis", accessoires: [MAT, { type: "machine", pieces: [{ c: [1.4, 110], r: [0, 0, 90], m: "acier" }], suit: ["chevilleG", "chevilleD"], decal: [0, 6, 0] }], tempo: T3("Assis en arrière, jambes tendues", "Ramener les genoux vers la poitrine") }, [M(A, 0, 8, 22, 90), M(G, 0.4, 8, 40, 26), M(G, 0.5, 8, 40, 26), M(A, 0.95, 8, 22, 90)]);   // 4188
+        pose("crunch-inverse-kick", "Crunch inversé assis avec extension", { duree: 4, affiche: 0.6, recalageDe: "releve-jambes-assis", muscles: copie(b.muscles), tempo: [[0, "Assis en arrière, jambes tendues près du sol"], [0.3, "Ramener les genoux"], [0.6, "Tendre les jambes vers le haut"], [0.8, "Redescendre"]] },
+          [M(A, 0, 9, 20, 88), M(G, 0.3, 9, 30, 30), M(G, 0.6, 9, 80, 58), M(G, 0.7, 9, 80, 58)]);   // 4330
+        const BANC = { type: "banc", l: 120, p0: [0, 0, -40] }, C = { camera: { cible: [0, 70, 10], dist: 440, el: 10 } };
+        const B = (k, t, y, z, s) => M(haut(k, 47), t, 6, y, z);
+        pose("genoux-poitrine-banc-haltere", "Genoux-poitrine assis sur un banc, haltère entre les pieds", { ...C, accessoires: [BANC, { ...HP, suit: ["chevilleG", "chevilleD"], decal: [0, 0, 8] }], tempo: T3("Buste en arrière, jambes tendues", "Ramener les genoux vers la poitrine") }, [B(A, 0, 38, 84), B(G, 0.4, 76, 32), B(G, 0.5, 76, 32), B(A, 0.95, 38, 84)]);   // 1188
+        const ASS = t => { const k = B(A, t, 22, 76); k.racine.p[1] -= 1.2; return k; }, X = (t, s) => { const k = ASS(t); k.racine.r = [-8, 0, 0]; k.racine.p[1] -= 1.5; k.colonne = col(8, 14, 4, 24 * s); k.bras = bras2({ fk: { flex: 40, abd: 14 }, coude: 70 }); k.jambes[s > 0 ? "G" : "D"] = { fk: { flex: 108, abd: 0 }, genou: 80, cheville: -10 }; return k; };
+        pose("coude-genou-assis-banc", "Crunch croisé assis sur un banc", { ...alt, ...C, accessoires: [BANC], tempo: TA("Buste en arrière, mains au banc, jambes tendues", "Se redresser, genou vers le coude opposé") }, ALT(ASS, X)); }   // 3944
+      // pieds dans les sangles, dos au sol : genoux vers la poitrine (1147)
+      { const M = bras2({ ik: [19, 6, -46], pole: [0.1, 0.2, -1], main: [90, 180, 0] }), F = z => jambes2({ ik: [10, 44, z], pole: [0.1, 1, 0], cheville: 0 });
+        pose("genoux-poitrine-sangles", "Genoux-poitrine en appui arrière, pieds dans les sangles", { camera: { cible: [0, 50, 10], dist: 420, el: 8 }, accessoires: [MAT, ...[["G", 8], ["D", -8]].map(([c, x]) => ({ type: "cable", de: [x, 232, 60], suit: ["cheville" + c], r: 1.3, couleur: 15249722 }))], tempo: T3("Bassin levé, corps gainé, talons dans les sangles", "Ramener les genoux vers la poitrine") },
+          AR(t => P(t, 36, -62, col(0, 0, 6), M, F(84)), t => P(t, 18, -42, col(14, 8, 8), M, F(32), -8))); }
+      // planche sur avant-bras, fesses vers le plafond (0870)
+      { const b = copie(EXERCICES["planche"].cles[0]), h = t => { const k = { ...copie(b), t }; k.racine.p = [0, 48, -4]; k.racine.r = [104, 0, 0]; k.colonne = col(12, 4, 0); return k; };
+        pose("planche-fesses-hautes", "Planche, montée des fesses", { camera: { cible: [0, 30, 0], dist: 340, el: 6 }, accessoires: copie(EXERCICES["planche"].accessoires), tempo: T3("Planche sur les avant-bras", "Monter les fesses vers le plafond", "Revenir en planche") }, [{ ...b, t: 0 }, h(0.4), h(0.5), { ...copie(b), t: 0.95 }]); }
+      // sur le côté, jambes tendues serrées qui montent avec le buste (3330, 3331, 3515)
+      { const b = EXERCICES["crunch-cote"], e = copie(b); delete e.clesFemme; delete e.erreur;
+        e.cles.forEach(k => { const a = Math.abs(k.jambes.G.fk.abd) > 8 ? 24 : 0; if (a) k.racine.p[1] -= 3; k.jambes = { G: J(6, 2, -a), D: J(6, 2, a) }; });
+        E("crunch-cote-jambes-tendues", { ...e, nom: "Crunch latéral au sol, jambes tendues levées", recalageDe: "crunch-cote-jambes-tendues" }); }
+      // jambes à la verticale : mains derrière la tête (6005), main vers le pied opposé (4992)
+      { const b = EXERCICES["crunch-jambes-mur"], JV = b.cles[0].jambes, y = b.cles[0].racine.p[1], H = { fk: { flex: 122, abd: -10 }, coude: 4 }, O = { fk: { flex: 60, abd: 35 }, coude: 4 };
+        E("crunch-nuque-jambes-verticales", { ...copie(b), nom: "Crunch jambes à la verticale, mains derrière la tête", accessoires: [MAT] });
+        pose("crunch-main-pied-oppose", "Crunch main vers le pied opposé, jambes à la verticale", { ...alt, vue: "profil", camera: { ...CAM, cible: [0, 45, 0] }, tempo: TA("Bras et jambes vers le plafond", "Une main vers le pied opposé") },
+          ALT(t => P(t, y, -90, col(0, 0, 6), bras2({ fk: { flex: 92, abd: 0 }, coude: 4 }), JV), (t, s) => P(t, y, -90, col(8, 30, 12, 26 * s), s > 0 ? { G: O, D: H } : { G: H, D: O }, JV))); }
+      { const e = copie(EXERCICES["crunch-jambe-tendue"]); for (const l of [e.cles, e.clesFemme, e.erreur?.cles, e.erreur?.clesFemme]) if (l) l.forEach(k => { k.bras = copie(N); k.jambes.D.pied && (delete k.jambes.D.pied, k.jambes.D.cheville = -10); });
+        E("crunch-nuque-jambe-tendue", { ...e, vue: "profil", nom: "Crunch mains derrière la tête, une jambe tendue" }); }   // 4095
+      // charges
+      E("crunch-disque-arc", { ...copie(EXERCICES["crunch-haltere-arc"]), nom: "Crunch disque : des bras derrière la tête jusqu'à la verticale", accessoires: [MAT, DISQ] });   // 10871 10877
+      E("crunch-medecine-bras-verticaux", { ...copie(EXERCICES["crunch-haltere-bras-verticaux"]), nom: "Crunch médecine-ball tenu bras tendus", accessoires: [MAT, { type: "machine", main: "2", pieces: [{ s: 12, m: "cuir" }] }] });   // 3422
+      { const e = copie(EXERCICES["crunch-decline"]), B = EXERCICES["crunch-disque"].cles[0].bras; for (const l of [e.cles, e.clesFemme, e.erreur?.cles, e.erreur?.clesFemme]) if (l) l.forEach(k => { k.bras = copie(B); });
+        E("crunch-decline-disque", { ...e, nom: "Crunch lesté sur banc décliné", accessoires: [...e.accessoires, copie(EXERCICES["crunch-disque"].accessoires[1])] }); }   // 2130
+      // élastique et poulie
+      for (const [src, id, nom] of [["crunch-elastique-debout", "crunch-croise-elastique-debout", "Crunch croisé debout à l'élastique"], ["crunch-elastique-genoux", "crunch-croise-elastique-genoux", "Crunch croisé à genoux à l'élastique"]]) {   // 1007, 0985
+        const b = EXERCICES[src], bas = t => ({ ...copie(b.cles[0]), t }), c = (t, s) => { const k = { ...copie(b.cles[1]), t }; k.colonne.lomb.rot = 10 * s; k.colonne.thorax.rot = 18 * s; return k; };
+        E(id, { ...copie(b), clesFemme: undefined, erreur: undefined, nom, ...alt, tempo: TA("Buste droit, mains aux tempes", "Enrouler et tourner, coude vers la hanche opposée"), cles: ALT(bas, c) }); }
+      pose("crunch-elastique-allonge", "Crunch allongé à l'élastique", { camera: { ...CAM, cible: [0, 35, -30], dist: 440 }, recalageDe: "crunch", accessoires: [MAT, FIL([8, 48, -125], { main: "G" }), FIL([-8, 48, -125], { main: "D" }), { type: "machine", pieces: [{ b: [6, 100, 6], p: [-30, 50, -128] }, { b: [6, 100, 6], p: [30, 50, -128] }, { c: [2, 66], r: [0, 0, 90], p: [0, 48, -128], m: "acier" }] }], tempo: T3("Élastique tenu au-dessus de la poitrine", "Enrouler contre l'élastique") },
+        AR(t => P(t, 13.5, -90, col(0, 0, 4), bras2({ fk: { flex: 88, abd: 0 }, coude: 35, ...PRISE }), PLAT), t => P(t, 13.5, -90, col(8, 32, 12), bras2({ fk: { flex: 88, abd: 0 }, coude: 35, ...PRISE }), PLAT)));   // 4083
+      { const PO = { type: "machine", pieces: [{ b: [34, 130, 12], p: [0, 65, 150], m: "cadre" }, { b: [40, 2, 40], p: [0, 1, 145] }] }, C1 = FIL([0, 10, 142], { suit: ["chevilleG", "chevilleD"], couleur: 0x555b63 });
+        pose("crunch-inverse-poulie", "Crunch inversé à la poulie basse", { camera: { cible: [0, 45, 35], dist: 480, el: 10 }, accessoires: [MAT, PO, C1], tempo: T3("Genoux pliés, câble aux chevilles", "Enrouler le bassin, genoux vers la poitrine") }, AR(t => P(t, 10, -90, col(0, 0, 4), SOL, J2(80, 85)), t => GROUPE(t, 10, SOL)));   // 0873
+        pose("crunch-groupe-poulie", "Crunch groupé entre deux poulies", { camera: { cible: [0, 45, 20], dist: 500, el: 10 }, accessoires: [MAT, PO, C1, FIL([0, 10, -150], { main: "2", couleur: 0x555b63 })], tempo: T3("Jambes tendues, câble aux chevilles", "Ramener les genoux en enroulant le buste") }, AR(t => P(t, 10, -90, col(0, 0, 4), N, J2(8)), t => P(t, 9, -98, col(12, 28, 12), N, J2(100, 100)))); }   // 0242
+      { const e = copie(EXERCICES["flexion-laterale-elastique"]); for (const l of [e.cles, e.clesFemme, e.erreur?.cles, e.erreur?.clesFemme]) if (l) l.forEach(k => { k.bras.G = { fk: { flex: 10, abd: 30 }, coude: 142, ...PRISE }; k.bras.D = { fk: { flex: 0, abd: 9 }, coude: 8 }; });
+        E("crunch-lateral-elastique-haut", { ...e, nom: "Crunch latéral à l'élastique ancré en hauteur", accessoires: [FIL([75, 225, -10], { main: "G", poignee: 10 })] }); }   // 1020
+      // machine à crunch : d'un côté (3882 gauche, 3883 droite), avec montée des genoux (0600)
+      { const b = EXERCICES["crunch-machine"], V = (id, nom, f) => { const e = copie(b); delete e.erreur; for (const l of [e.cles, e.clesFemme]) if (l) l.forEach(k => { if (k.colonne.lomb.flex > 5) f(k); }); E(id, { ...e, nom, recalageDe: f === R0 ? id : "crunch-machine" }); };
+        const R0 = k => { k.racine.p[1] -= 2.5; k.jambes = jambes2({ fk: { flex: 106, abd: 6 }, genou: 80, cheville: 0 }); }, R = s => k => { k.colonne.lomb.rot = 10 * s; k.colonne.thorax.rot = 20 * s; };
+        V("crunch-machine-gauche", "Crunch à la machine, vers la gauche", R(1)); V("crunch-machine-droite", "Crunch à la machine, vers la droite", R(-1));
+        V("crunch-machine-genoux", "Crunch à la machine avec montée des genoux", R0); }
+      // chaise au mur, inclinaisons du buste (0691)
+      { const b = EXERCICES["chaise-mur"], k0 = b.cles[0], K = (t, s) => { const k = { ...copie(k0), t }; k.colonne = { lomb: { flex: 0, lat: 12 * s }, thorax: { flex: 0, lat: 12 * s }, cou: { flex: 0, lat: -4 * s } }; return k; };
+        E("chaise-mur-inclinaison", { ...copie(b), clesFemme: undefined, erreur: undefined, nom: "Chaise au mur avec inclinaisons du buste", duree: 4, reps: 12, vue: "3/4", recalageDe: "chaise-mur", muscles: { p: ["obliques", "quadriceps"], s: ["abdominaux"] }, tempo: TA("Dos au mur, cuisses à l'horizontale", "Incliner le buste d'un côté, main vers le sol"), cles: ALT(t => K(t, 0), K) }); }
+      for (const id of ["crunch-genoux-bascules", "crunch-oblique-jambe-tendue", "releve-jambes-bassin-groupe", "crunch-groupe-poulie", "releve-genoux-bassin-banc", "releve-genou-haltere-banc"]) { const e = EXERCICES[id]; e.clesFemme = copie(e.cles); for (const k of e.clesFemme) if (k.racine.r[0] > -100) k.racine.p[1] += 1.8; }   // bassin féminin plus épais
+      const mi = (a, b) => typeof a === "number" ? (a + b) / 2 : Array.isArray(a) ? a.map((v, i) => mi(v, b[i])) : a && typeof a === "object" ? Object.fromEntries(Object.keys(a).map(k => [k, k in b ? mi(a[k], b[k]) : a[k]])) : a;
+      // le dos se déroule : à mi-course le corps est plus bas que la moyenne des deux poses
+      for (const id of ["pulse-up", "releve-jambes-bassin-tete-levee"]) { const e = EXERCICES[id]; e.cles = e.cles.flatMap((k, i, l) => { const n = l[i + 1]; if (!n || k.racine.r[0] === n.racine.r[0]) return [k]; const m = mi(k, n); m.racine.p[1] -= 3.6; return [k, m]; }); e.clesFemme = copie(e.cles); for (const k of e.cles) if (k.racine.r[0] === -90) k.racine.p[1] -= 1; }
+     // crunch latéral debout : genou plié qui monte sur le côté vers le coude (4366)
+      for (const k of EXERCICES["crunch-lateral-debout"].cles) for (const [c, x] of [["G", 1], ["D", -1]]) if (k.jambes[c].fk) k.jambes[c] = { ik: [30 * x, 64, 6], pole: [x, 0.9, 0.35], cheville: -15 };
+     // clés à mi-course : le recalage pose le corps au sol aussi pendant le trajet
+      { const e = EXERCICES["crunch-cote-jambes-tendues"]; e.cles = e.cles.flatMap((k, i, l) => l[i + 1] && Math.abs(k.jambes.G.fk.abd) !== Math.abs(l[i + 1].jambes.G.fk.abd) ? [k, mi(k, l[i + 1])] : [k]); }
+    }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
     { const ef = EXERCICES["etirement-flechisseurs"].cles[0], jambes = copie(ef.jambes);
