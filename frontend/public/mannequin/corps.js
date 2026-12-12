@@ -679,6 +679,7 @@ export function suivreAccessoires(corps, groupe) {
     if (!u.main) continue;           // boudin, plateau : orientation fixe
     const axe = u.main === "2" ? poing(corps, "G").sub(poing(corps, "D"))
       : (prise(corps, u.main)?.axe || new THREE.Vector3(1, 0, 0).applyQuaternion(corps.os["poignet" + u.main].getWorldQuaternion(new THREE.Quaternion())));  // ligne des doigts
+    if (u.main !== "2" && axe.x < 0) axe.negate();       // la ligne des doigts n'a pas de sens : sinon une kettlebell se retourne au-dessus de la main
     if (axe.lengthSq() > 1e-6) g.quaternion.setFromUnitVectors(AXE_X, axe.normalize());
   }
 }
