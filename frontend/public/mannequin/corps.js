@@ -557,7 +557,7 @@ export function accessoire(type, o = {}) {
       d.position.set(0, 44 + Math.sin(a) * (l - 40) / 2, -l / 2 + 40 + Math.cos(a) * (l - 40) / 2); d.rotation.x = -a;
       boite(5, 40, 5, 0, 20, -l / 2 + 40 + Math.cos(a) * (l - 40) * 0.6);
     } else boite(28, 7, l, 0, 44, 0, cuir);
-    for (const z of [-l / 2 + 12, l / 2 - 12]) { boite(5, 40, 5, 0, 20, z); boite(40, 4, 6, 0, 2, z); }
+    for (const z of [-l / 2 + 12, o.dossier > 75 ? -l / 2 + 54 : l / 2 - 12]) { boite(5, 40, 5, 0, 20, z); boite(40, 4, 6, 0, 2, z); }
   } else if (type === "haltere" || type === "barre-olympique") {  // poids tenus en main : le lecteur les replace à chaque image (o.main)
     const acier = new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 });
     const fonte = new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 });
