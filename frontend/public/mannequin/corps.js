@@ -4,6 +4,7 @@
    Peau : un corps humain lisse (homme ou femme, MPFB / MakeHuman, CC0) recalé sur ce squelette (corps-homme.bin, corps-femme.bin) ;
    ses zones musculaires s'allument directement sur la peau. Si le fichier manque, le mannequin en volumes reste. */
 import * as THREE from "./three.module.min.js";
+import { FORMES } from "./materiel.js";
 
 const D = Math.PI / 180;
 
@@ -508,12 +509,35 @@ export function allumer(corps, nom, g, d) {
   if (corps.uniformes && i >= 0) corps.uniformes.activation.value[i + 1].set(g, d);
 }
 
+/* Formes modelées dans Blender (materiel.js), étirées aux dimensions voulues. Chaque géométrie garde le type et les paramètres
+   du pavé ou du cylindre qu'elle remplace : le contrôle des contacts (outils/verifier.html) mesure toujours les mêmes volumes. */
+const lues = {};
+function forme(nom, change, type, parameters) {
+  const f = lues[nom] || (lues[nom] = (([e, ...t]) => { const [p, n, i] = t.map(x => Uint8Array.from(atob(x), c => c.charCodeAt(0)).buffer);
+    return { p: Float32Array.from(new Int16Array(p), v => v * e / 32767), n: new THREE.BufferAttribute(new Int8Array(n), 3, true), i: new THREE.BufferAttribute(new Uint16Array(i), 1) }; })(FORMES[nom]));
+  const g = new THREE.BufferGeometry(), p = f.p.slice();
+  for (let k = 0; k < p.length; k += 3) change(p, k);
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("normal", f.n); g.setIndex(f.i);
+  if (type) { g.type = type; g.parameters = parameters; }
+  return g;
+}
+/* Arrondi constant : dans la forme unité, les bords ronds occupent 0,2 sur 1. */
+const bord = (v, demi, r) => { const a = Math.abs(v); return Math.sign(v) * (a < 0.79 ? a / 0.8 * (demi - r) : demi - r + (a - 0.8) * 5 * r); };
+function pave(w, h, d, r = Math.min(1, Math.min(w, h, d) * 0.3)) {
+  return forme("cube", (p, k) => { p[k] = bord(p[k], w / 2, r); p[k + 1] = bord(p[k + 1], h / 2, r); p[k + 2] = bord(p[k + 2], d / 2, r); }, "BoxGeometry", { width: w, height: h, depth: d });
+}
+function rond(R, l, r = Math.min(0.8, R * 0.4, l * 0.3)) {
+  return forme("rond", (p, k) => { const a = Math.hypot(p[k], p[k + 2]), b = a ? bord(a, R, r) / a : 0; p[k] *= b; p[k + 2] *= b; p[k + 1] = bord(p[k + 1], l / 2, r); }, "CylinderGeometry", { radiusTop: R, radiusBottom: R, height: l });
+}
+const fonte3d = (nom, R, l) => forme(nom, (p, k) => { p[k] *= R; p[k + 1] *= l; p[k + 2] *= R; }, "CylinderGeometry", { radiusTop: R, radiusBottom: R, height: l });
+const assise = (nom, l) => forme(nom, (p, k) => { p[k + 2] += Math.sign(p[k + 2]) * (l - 120) / 2; }, nom === "assise" && "BoxGeometry", { width: 28, height: 7, depth: l });
+
 /* Accessoires simples. */
 export function accessoire(type, o = {}) {
-  const mat = new THREE.MeshStandardMaterial({ color: o.couleur || COULEURS.accessoire, roughness: 0.8 });
+  const mat = new THREE.MeshStandardMaterial({ color: o.couleur || COULEURS.accessoire, roughness: 0.5 });
   const bois = new THREE.MeshStandardMaterial({ color: COULEURS.bois, roughness: 0.85 });
   const g = new THREE.Group();
-  const boite = (w, h, d, x, y, z, m = mat) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+  const boite = (w, h, d, x, y, z, m = mat) => { const b = new THREE.Mesh(pave(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
   if (type === "chaise") {           // assise à 45 cm
     boite(42, 4, 40, 0, 45, 0, bois);
     for (const [x, z] of [[-18, -17], [18, -17], [-18, 17], [18, 17]]) boite(3, 43, 3, x, 21.5, z);
@@ -550,35 +574,45 @@ export function accessoire(type, o = {}) {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.5, l, 12), new THREE.MeshPhysicalMaterial({ color: 0x8cc4e4, transparent: true, opacity: 0.7, roughness: 0.05, clearcoat: 1 }));
     c.position.copy(a.clone().add(b).multiplyScalar(0.5)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); g.add(c);
   } else if (type === "banc") {      // banc de musculation, assise à 45 cm ; o.dossier : angle du dossier en degrés (0 = à plat)
-    const cuir = new THREE.MeshStandardMaterial({ color: 0x2b2f35, roughness: 0.6 }), l = o.l || 120;
+    const cuir = new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }), fil = new THREE.MeshStandardMaterial({ color: 0x78808a, roughness: 0.6 });
+    const gomme = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.85 }), acier = new THREE.MeshStandardMaterial({ color: 0xc8ced4, roughness: 0.3, metalness: 0.8 });
+    const l = o.l || 120, coussin = (long, y, z, rx = 0) => { for (const [n, m] of [["assise", cuir], ["lisere", fil]]) { const c = new THREE.Mesh(assise(n, long), m); c.position.set(0, y, z); c.rotation.x = rx; g.add(c); } };
     if (o.dossier) {
-      boite(28, 7, 40, 0, 44, -l / 2 + 20, cuir);                                            // assise
-      const d = boite(28, 7, l - 40, 0, 0, 0, cuir), a = o.dossier * D;                          // dossier qui pivote au bout de l'assise
-      d.position.set(0, 44 + Math.sin(a) * (l - 40) / 2, -l / 2 + 40 + Math.cos(a) * (l - 40) / 2); d.rotation.x = -a;
-      boite(5, 40, 5, 0, 20, -l / 2 + 40 + Math.cos(a) * (l - 40) * 0.6);
-    } else boite(28, 7, l, 0, 44, 0, cuir);
-    for (const z of [-l / 2 + 12, o.dossier > 75 ? -l / 2 + 54 : l / 2 - 12]) { boite(5, 40, 5, 0, 20, z); boite(40, 4, 6, 0, 2, z); }
+      const a = o.dossier * D;
+      coussin(40, 44, -l / 2 + 20);                                                              // assise
+      coussin(l - 40, 44 + Math.sin(a) * (l - 40) / 2, -l / 2 + 40 + Math.cos(a) * (l - 40) / 2, -a);   // dossier qui pivote au bout de l'assise
+      const z = -l / 2 + 40 + Math.cos(a) * (l - 40) * 0.6, h = o.dossier > 75 ? 40 : 44 + Math.sin(a) * (l - 40) * 0.6 - 3 / Math.cos(a);   // béquille : du sol au dessous du dossier
+      boite(5, h, 5, 0, h / 2, z);
+      if (o.dossier <= 75) boite(5, 4, l - 24, 0, 2, 0);                                         // poutre au sol, d'un pied à l'autre
+    } else coussin(l, 44, 0);
+    [-l / 2 + 12, o.dossier > 75 ? -l / 2 + 54 : l / 2 - 12].forEach((z, arriere) => {
+      const poteau = !arriere || !o.dossier || o.dossier > 75;       // dossier incliné : l'arrière ne porte que la traverse
+      if (poteau) boite(5, 40, 5, 0, 20, z);
+      boite(40, 4, 6, 0, 2, z);
+      for (const [n, m] of [["embouts", gomme], ...(poteau ? [["boulons", acier]] : []), ...(o.dossier && arriere ? [] : [["platine", mat], ["renfort", mat]])]) {
+        const q = new THREE.Mesh(forme(n, () => {}), m); q.position.z = z; if (arriere) q.rotation.y = Math.PI; g.add(q); }
+    });
   } else if (type === "haltere" || type === "barre-olympique") {  // poids tenus en main : le lecteur les replace à chaque image (o.main)
     const acier = new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 });
-    const fonte = new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 });
-    const cyl = (r, l, x, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 24), m); c.rotation.z = Math.PI / 2; c.position.x = x; g.add(c); };
-    if (type === "haltere") { cyl(1.6, 30, 0, acier); for (const x of [-11, 11]) cyl(o.r || 7, 6, x, fonte); }
+    const fonte = new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 });
+    const cyl = (r, l, x, m, f) => { const c = new THREE.Mesh(f ? fonte3d(f, r, l) : rond(r, l), m); c.rotation.z = Math.PI / 2; c.position.x = x; g.add(c); };
+    if (type === "haltere") { cyl(1.6, 30, 0, acier); for (const x of [-11, 11]) cyl(o.r || 7, 6, x, fonte, "tete"); }
     else if (o.baton) cyl(1.4, o.l || 150, 0, new THREE.MeshStandardMaterial({ color: 0xb08850, roughness: 0.8 }));   // bâton d'étirement : sans disques
     else if (o.ez) {                   // barre EZ : plus courte, coudée au milieu (deux vagues), petits disques
       const tube = (a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 16), acier);
         c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(c); };
       const pts = [[-50, 0], [-24, 0], [-18, 1.6], [-11, -1.6], [-5, 0], [5, 0], [11, -1.6], [18, 1.6], [24, 0], [50, 0]];
       pts.slice(1).forEach((q, i) => tube([pts[i][0], 0, pts[i][1]], [q[0], 0, q[1]], 1.4));
-      for (const x of [-1, 1]) { cyl(2.5, 22, x * 61, acier); cyl(o.r || 16, 5, x * 56, fonte); }
+      for (const x of [-1, 1]) { cyl(2.5, 22, x * 61, acier); cyl(o.r || 16, 5, x * 56, fonte, "disque"); }
     }
     else if (o.hex) {                  // barre hexagonale (trap bar) : poignées le long de l'axe avant-arrière, cadre autour des jambes, manchons sur les côtés
       const tube = (a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 16), acier);
         c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(c); };
       const h = o.h || 28, pts = [[h, -14], [h, 14], [14, 38], [-14, 38], [-h, 14], [-h, -14], [-14, -52], [14, -52]];
       pts.forEach((q, i) => { const n = pts[(i + 1) % pts.length]; tube([q[0], 0, q[1]], [n[0], 0, n[1]], 1.5); });
-      for (const x of [-1, 1]) { tube([x * h, 0, 0], [x * 76, 0, 0], 2.5); cyl(o.r || 22, 6, x * 62, fonte); cyl((o.r || 22) * 0.8, 4, x * 67, fonte); }
+      for (const x of [-1, 1]) { tube([x * h, 0, 0], [x * 76, 0, 0], 2.5); cyl(o.r || 22, 6, x * 62, fonte, "disque"); cyl((o.r || 22) * 0.8, 4, x * 67, fonte, "disque"); }
     }
-    else { cyl(1.4, o.l || 200, 0, acier); for (const x of [-1, 1]) { cyl(2.5, 40, x * 80, acier); cyl(o.r || 22, 6, x * 68, fonte); cyl((o.r || 22) * 0.8, 4, x * 73, fonte); } }
+    else { cyl(1.4, o.l || 200, 0, acier); for (const x of [-1, 1]) { cyl(2.5, 40, x * 80, acier); cyl(o.r || 22, 6, x * 68, fonte, "disque"); cyl((o.r || 22) * 0.8, 4, x * 73, fonte, "disque"); } }
   } else if (type === "poulie") {    // colonne de poulie : o.h hauteur du point d'accroche
     const h = o.h || 210;
     boite(8, h + 10, 8, 0, (h + 10) / 2, 0); boite(60, 4, 50, 0, 2, 0);
@@ -592,10 +626,10 @@ export function accessoire(type, o = {}) {
     c.name = "fil"; g.add(c);
     if (o.poignee) { const p = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, o.poignee, 16), mat); p.rotation.z = Math.PI / 2; p.name = "poignee"; g.add(p); }
   } else if (type === "machine") {   // machine de salle décrite pièce par pièce : { b: [l, h, p] ou c: [rayon, longueur], p: [x, y, z], r: [rx, ry, rz] en degrés, m }
-    const MATS = { cadre: mat, cuir: new THREE.MeshStandardMaterial({ color: 0x2b2f35, roughness: 0.6 }),
-      fonte: new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
+    const MATS = { cadre: mat, bois, cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
+      fonte: new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
     for (const q of o.pieces || []) {
-      const m = new THREE.Mesh(q.b ? new THREE.BoxGeometry(...q.b) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : q.t ? new THREE.TorusGeometry(q.t[0], q.t[1], 12, 28) : new THREE.CylinderGeometry(q.c[0], q.c[0], q.c[1], 20), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), t : anneau [rayon, épaisseur], c : cylindre [rayon, hauteur]
+      const m = new THREE.Mesh(q.b ? pave(...q.b, q.m === "cuir" ? Math.min(2.2, Math.min(...q.b) * 0.4) : undefined) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : q.t ? new THREE.TorusGeometry(q.t[0], q.t[1], 12, 28) : q.m === "fonte" && q.r && Math.max(Math.abs(q.r[0]), Math.abs(q.r[2])) > 45 && q.c[0] >= 9 && q.c[0] <= 23 && q.c[1] <= 8 ? fonte3d("disque", ...q.c) : rond(...q.c, q.m === "cuir" ? Math.min(2, q.c[0] * 0.4, q.c[1] * 0.3) : undefined), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), t : anneau [rayon, épaisseur], c : cylindre [rayon, hauteur]
       m.position.set(...(q.p || [0, 0, 0]));
       if (q.r) m.rotation.set(q.r[0] * D, q.r[1] * D, q.r[2] * D, "YXZ");
       g.add(m);
