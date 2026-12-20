@@ -61,6 +61,19 @@ async function lireAthlete(nom) {
   const yeux = Array.from(new Float32Array(b.slice(o + 72, o + 104)));
   return { g, nv, doigts, yeux, athlete: true };
 }
+/* Aspect humain (humain-*.bin, calculé dans Blender par outils/humain.py) : teinte de peau par sommet, cheveux. Format en tête de humain.py. */
+async function lireHumain(nom, m) {
+  const r = await fetch(new URL(`./humain-${nom}.bin`, import.meta.url));
+  if (!r.ok) throw new Error(r.status);
+  const b = await r.arrayBuffer(), [nv, nc, ni] = new Uint32Array(b.slice(0, 12)), L = Float32Array.from({ length: 256 }, (_, i) => new THREE.Color().setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
+  let o = 12;
+  const lire = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; }, teinte = n => new THREE.BufferAttribute(Float32Array.from(lire(Uint8Array, n * 3), v => L[v]), 3);
+  m.g.setAttribute("color", teinte(nv));
+  const g = m.cheveux = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(lire(Int16Array, nc * 3), (v, i) => v / 300 - (i % 3 === 1 ? 55 : 0)), 3));   // repère de l'os de la tête (y = 55 au repos)
+  g.setAttribute("normal", new THREE.BufferAttribute(lire(Int8Array, nc * 3), 3, true));
+  g.setAttribute("color", teinte(nc)); g.setIndex(new THREE.BufferAttribute(lire(Uint16Array, ni), 1));
+}
 export async function chargerAthletes() {
   try {
     const tl = new THREE.TextureLoader(), carte = n => tl.loadAsync(new URL(`./${n}`, import.meta.url).href);
@@ -69,6 +82,7 @@ export async function chargerAthletes() {
     const zonesN = zones.clone();                       // le n° de muscle ne s'interpole pas
     zonesN.minFilter = zonesN.magFilter = THREE.NearestFilter; zonesN.generateMipmaps = false; zonesN.needsUpdate = true;
     for (const m of [h, f]) Object.assign(m, { relief, zonesL: zones, zonesN });
+    await Promise.all([lireHumain("homme", h), lireHumain("femme", f)]);
     MODELES.homme = h; MODELES.femme = f;
   } catch (e) { /* hors ligne ou fichier absent : mannequin en volumes */ }
 }
@@ -272,14 +286,14 @@ function teinter(k, habits) {
 /* Corps des exercices : gris satiné à visage neutre. L'anatomie vient de deux cartes cuites par outils/cuire.py (atlas Z-Anatomy) :
    relief.webp (sillons et fibres), zones.png (R = n° de muscle × 10, G = distance au bord, B = short / brassière).
    Chaque muscle s'allume côté par côté : activation[n] = (gauche, droite), de 0 (éteint) à 1 (pleine charge). */
-const ATHLETE = { gris: 0x8f949b, tissu: 0x50545c };
+const ATHLETE = { tissu: 0x2f3744 };
 function athlete(k, modele, genre) {
   const u = {
     zonesN: { value: modele.zonesN }, zonesL: { value: modele.zonesL }, femme: { value: genre === "femme" ? 1 : 0 }, tissu: { value: new THREE.Color(ATHLETE.tissu) },
     activation: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Vector2()) },
     teinte: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Color()) }
   };
-  const mat = new THREE.MeshStandardMaterial({ color: ATHLETE.gris, roughness: 0.64, metalness: 0, bumpMap: modele.relief, bumpScale: 1.9, side: THREE.DoubleSide });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.56, metalness: 0, bumpMap: modele.relief, bumpScale: 1.3, side: THREE.DoubleSide });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRepos;")
@@ -293,7 +307,7 @@ function athlete(k, modele, genre) {
       int zid = int(texture2D(zonesN, vBumpMapUv).r * 25.5 + 0.5);
       float cav = smoothstep(0.40, 0.56, texture2D(bumpMap, vBumpMapUv).r);
       float enTenue = smoothstep(0.4, 0.6, zl.b) * (vRepos.y >= 10.0 ? femme : 1.0);
-      diffuseColor.rgb = mix(diffuseColor.rgb * mix(0.66, 1.04, cav), tissu, enTenue);
+      diffuseColor.rgb = mix(diffuseColor.rgb * mix(vec3(0.92, 0.87, 0.85), vec3(1.02), cav), tissu, enTenue);   // sillons : peau à peine plus sombre, pas de trait
       float act = (vRepos.x >= 0.0 ? activation[zid].x : activation[zid].y) * smoothstep(0.02, 0.2, zl.g);
       vec3 tn = teinte[zid];
       // la couleur monte avec l'effort : braise sombre, puis couleur franche, puis cœur du muscle presque incandescent
@@ -301,13 +315,14 @@ function athlete(k, modele, genre) {
       lueurMuscle = tn * act * act * (0.04 + 0.2 * zl.g) * cav + vec3(1.0, 0.6, 0.3) * pow(act, 4.0) * zl.g * zl.g * 0.05;`)
       .replace("#include <normal_fragment_maps>", "normal = perturbNormalArb(-vViewPosition, normal, dHdxy_fwd() * (1.0 - 0.45 * enTenue), faceDirection);")   // le tissu reste lisse
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += lueurMuscle;")
-      .replace("#include <opaque_fragment>", `// liseré froid de contour : détache le corps du fond sombre
-      outgoingLight += vec3(0.42, 0.52, 0.72) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * 0.55;
+      .replace("#include <opaque_fragment>", `// liseré chaud de contour : détache le corps du fond sombre
+      outgoingLight += vec3(0.62, 0.46, 0.40) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * 0.32;
       #include <opaque_fragment>`);
   };
   const m = attacher(k, modele.g.clone(), mat);
   Object.assign(k, { peau: m, modele, genre, uniformes: u });
   yeuxNeutres(k, modele.yeux);
+  const ch = new THREE.Mesh(modele.cheveux, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 })); ch.name = "cheveux"; k.os.tete.add(ch);
 }
 
 /* Yeux dans le gris du corps : blanc clair, iris et pupille sombres. Attachés à l'os de la tête (articulation au repos à y = 55). */
@@ -316,7 +331,7 @@ const GEO_OEIL = (() => {
   const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const a = Math.acos(Math.max(-1, Math.min(1, p.getZ(i))));
-    c.setHex(a < 0.22 ? 0x121316 : a < 0.5 ? 0x3d4148 : 0xc9ccd0).toArray(col, i * 3);
+    c.setHex(a < 0.24 ? 0x0c0a09 : a < 0.54 ? 0x5a3d28 : a < 0.6 ? 0x2a1c14 : 0xdcd6d0).toArray(col, i * 3);
   }
   g.setAttribute("color", new THREE.BufferAttribute(col, 3));
   return g;
