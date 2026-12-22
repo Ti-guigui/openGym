@@ -657,7 +657,7 @@ export function accessoire(type, o = {}) {
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
-  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe, pivot: o.pivot };   // pièce mobile : le lecteur la replace à chaque image
   if (type === "corde-sauter") g.userData = { type, main: "2", tours: o.tours || 1, cale: o.cale ?? 180, long: o.long };
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
@@ -745,6 +745,7 @@ export function suivreAccessoires(corps, groupe) {
       }
       continue;
     }
+    if (u.pivot) { g.position.set(...u.pivot); g.quaternion.setFromUnitVectors(AXE_Y, p.sub(g.position).normalize()); continue; }   // pivot : [x, y, z] fixe, l'axe y de la pièce va du pivot vers les mains (pneu qui bascule)
     g.position.copy(p);
     if (u.axe) { g.quaternion.setFromUnitVectors(AXE_Y, pos(corps, u.axe[1]).sub(pos(corps, u.axe[0])).normalize()); continue; }   // axe : [os A, os B] : l'axe y de la pièce suit A→B (disque plaqué sur la poitrine qui s'incline avec le buste)
     if (!u.main) continue;           // boudin, plateau : orientation fixe
