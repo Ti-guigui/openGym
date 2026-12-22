@@ -19023,6 +19023,70 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
             P(0.31, 26, 92, 8, J(44, 8, 8, 18)), P(0.37, 32, 99, 0, J(44, 20)), P(0.44, 32, 88, 14, J(44, 20), BRA), P(0.49, 23, 114, 0, J(35, 11, 26, 26, 40)), P(0.54, 14, 98, 4, J(40, -12, 12, 12, 20)), P(0.58, 14, 84, 16, J(40, -12), BRA),
             P(0.64, 14, 85, 14, J(40, -12), BRA), P(0.69, 7, 92, 8, J(24, -12, 18, 8)), P(0.75, 0, 99, 0, J(12, -12)), P(0.95, 0, 99, 0, J(12, -12))] }); }   // 4706
       // LOT 728F9 fin
+      // LOT 728O1 début (passe finale des ouverts abdos/dos : n'écrire qu'ici)
+      // 0532 : huit à la kettlebell entre les jambes. Pieds très écartés, genoux fléchis, buste penché à 45° qui ne se redresse pas ;
+      // la kettlebell passe entre les jambes, autour de la jambe droite, et l'autre main vient la prendre derrière la cuisse
+      // shortcut: la kettlebell reste dans la main droite (un accessoire ne change pas de main) ; la gauche la rejoint à chaque passage, à revoir si le lecteur sait changer de main
+      { const KB = { ...copie(EXERCICES["swing-kettlebell"].accessoires[0]), main: "D" }, J = jambes2({ ik: [36, 8, 4], pole: [0.6, 0, 1], pied: PIED_PLAT(18) });
+        const CUISSE = { ik: [27, 56, 20], pole: [1, 0.2, -0.4], doigts: 20, phal: 20 }, PR = (ik, pole) => ({ ik, pole, ...PRISE });
+        const P = (t, d, g = CUISSE, rot = 0) => ({ t, racine: { p: [0, 71, -15], r: [56, 0, 0] }, colonne: col(4, 8, -26, rot), bras: { G: copie(g), D: PR(d, [-0.8, 0.6, -0.4]) }, jambes: copie(J) });
+        const avant = t => P(t, [6, 38, 18]), arriere = t => P(t, [4, 32, -12], PR([-2, 36, -8], [1, 0.4, -0.2]), 4), dehorsAv = t => P(t, [-44, 40, 20], CUISSE, -12), dehorsAr = t => P(t, [-42, 34, -10], PR([-27, 36, -6], [1, 0.4, -0.2]), -10);
+        E("huit-kettlebell-jambes", { nom: "Huit à la kettlebell entre les jambes (figure 8)", recalageDe: "huit-kettlebell-jambes", duree: 4, reps: 8, affiche: 0.55, vue: "3/4",
+          camera: { cible: [0, 70, 0], dist: 480, el: 8 }, ombre: [0, 0, 110, 100], accessoires: [KB], muscles: { p: ["obliques", "fessiers"], s: ["lombaires", "ischios", "avant-bras"] },
+          tempo: [[0, "Pieds très écartés, genoux fléchis, buste penché, kettlebell entre les jambes"], [0.08, "La passer entre les jambes, l'autre main la prend derrière"], [0.35, "La faire tourner autour de la jambe, changer de main derrière la cuisse"], [0.86, "Revenir devant, sans se redresser"]],
+          cles: [avant(0), arriere(0.13), arriere(0.2), avant(0.32), dehorsAv(0.43), dehorsAr(0.55), dehorsAr(0.78), dehorsAv(0.88)] }); }   // 0532
+      // 10195 : Thor lift, un genou au sol, barre libre (sans landmine). Barre à plat au sol devant soi, buste plié bas, les deux mains sur son bout ;
+      // se redresser en la dressant presque verticale, tenue par son bout bas devant le visage, la barre entièrement en l'air
+      { const CV = EXERCICES["tenue-baton-chevalier"].cles[0].jambes, n = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+        const BARRE = { type: "machine", main: "2", axe: ["poignetD", "poignetG"], pieces: [{ c: [1.4, 128], p: [0, 52, 0], m: "acier" }, { c: [2.6, 26], p: [0, 104, 0], m: "acier" }, { c: [3.6, 2.5], p: [0, 90, 0], m: "acier" }] };   // axe local y : du poignet droit (bout bas) vers le gauche, puis le reste de la barre
+        const M = (d, u) => { u = n(u); return { D: { ik: d, pole: [-1, -0.6, -0.3], ...PRISE }, G: { ik: d.map((v, i) => v + 11 * u[i]), pole: [1, -0.6, -0.3], ...PRISE } }; };   // main droite au bout bas, gauche juste au-dessus
+        const P = (t, d, u, r, c) => ({ t, racine: { p: [0, 54, 0], r: [r, 0, 0] }, colonne: c, bras: M(d, u), jambes: copie(CV) });
+        const bas = t => P(t, [-12, 6, 58], [0.85, 0, 0.5], 44, col(22, 18, -12, -6)), mi = t => P(t, [-10, 58, 50], [0.45, 0.7, 0.55], 18, col(8, 4, -4, 0)), haut = t => P(t, [-2, 111, 28], [0.06, 0.97, 0.22], 0, col(0, -2, -6, 4));
+        E("thor-lift-landmine-genou", { nom: "Thor lift à la barre, un genou au sol", recalageDe: "thor-lift-landmine-genou", duree: 4, reps: 8, affiche: 0.45, vue: "3/4",
+          camera: { cible: [0, 95, 30], dist: 600, el: 8 }, ombre: [0, 20, 90, 200], accessoires: [{ type: "tapis", p0: [0, 0, 0] }, BARRE],
+          muscles: { p: ["obliques", "deltoides"], s: ["fessiers", "abdominaux", "trapezes"] },
+          tempo: [[0, "Un genou au sol, buste plié, mains sur le bout de la barre posée à plat"], [0.1, "Se redresser en dressant la barre"], [0.4, "Barre presque verticale, tenue par son bout bas devant le visage"], [0.6, "La reposer à plat au sol"]],
+          cles: [bas(0), bas(0.24), mi(0.32), haut(0.4), haut(0.82), mi(0.89), bas(0.96)] }); }   // 10195
+      // 6335 : side kick-through. À quatre pattes de profil (genoux juste décollés), lever une main, pivoter sur l'autre et passer la jambe opposée sous le corps :
+      // assis bas face à la caméra, main d'appui derrière, jambe passée levée pied à hauteur de tête ; revenir, puis l'autre côté (dos à la caméra)
+      { const H = (ik, o) => ({ ik, ...o });
+        const B = t => ({ t, racine: { p: [0, 50, 0], r: [86, 90, 0], tour: 0 }, colonne: col(0, 0, -14),
+          bras: { G: H([44, 4.5, -17], { pole: [0, 0, -1], main: [90, -90, 0] }), D: H([44, 4.5, 17], { pole: [0, 0, 1], main: [90, -90, 0] }) },
+          jambes: { G: H([-42, 16, -11], { pole: [0.3, -1, 0], pied: [100, 90, 0] }), D: H([-42, 16, 11], { pole: [0.3, -1, 0], pied: [100, 90, 0] }) } });
+        const K = (t, s) => { const A = s > 0 ? "G" : "D", L = s > 0 ? "D" : "G";   // A : main d'appui et jambe passée ; L : main levée et pied au sol
+          const k = { t, racine: { p: [5, 20, -5 * s], r: [30, 90, 0], tour: -90 * s }, colonne: col(-8, -6, 10), bras: {}, jambes: {} };
+          k.bras[A] = H([45, 3, -20 * s], { pole: [0, 0, -s], main: [90, s > 0 ? 0 : -180, 0] }); k.bras[L] = H([4, 62, 22 * s], { pole: [-1, -1, 0], doigts: 70, phal: 80 });
+          k.jambes[L] = H([-40, 8, 15 * s], { pole: [0, 1, s], pied: [0, s > 0 ? -20 : 200, 0] }); k.jambes[A] = H([-22, 86, 25 * s], { pole: [0, 0, s] }); return k; };
+        const M = (t, s) => { const A = s > 0 ? "G" : "D", L = s > 0 ? "D" : "G";   // à mi-pivot : bassin encore haut, la jambe passe sous le corps genou plié
+          const k = { t, racine: { p: [3, 34, -3 * s], r: [58, 90, 0], tour: -50 * s }, colonne: col(-4, -3, 0), bras: {}, jambes: {} };
+          k.bras[A] = H([45, 3, -18 * s], { pole: [0, 0, -s], main: [90, s > 0 ? -45 : -135, 0] }); k.bras[L] = H([22, 42, 20 * s], { pole: [-1, -1, 0], doigts: 40 });
+          k.jambes[L] = H([-41, 20, 13 * s], { pole: [0, 0, s], pied: [72, s > 0 ? 35 : 145, 0] }); k.jambes[A] = H([-30, 32, 4 * s], { pole: [0, 1, 0.5 * s] }); return k; };
+        E("kick-through-lateral", { nom: "Kick-through latéral depuis quatre pattes", recalageDe: "kick-through-lateral", duree: 4, reps: 8, affiche: 0.3, vue: "face",
+          camera: { cible: [0, 40, 0], dist: 480, el: 10 }, ombre: [0, 0, 160, 110], accessoires: [{ type: "tapis", p0: [0, 0, 0], ry: 90 }],
+          muscles: { p: ["obliques", "abdominaux"], s: ["deltoides", "fessiers", "flechisseurs"] },
+          tempo: [[0, "À quatre pattes, genoux juste décollés"], [0.1, "Lever une main, pivoter et passer la jambe sous le corps"], [0.25, "Assis bas, jambe levée haut, main d'appui derrière"], [0.5, "Revenir, puis l'autre côté"]],
+          cles: [B(0), B(0.07), M(0.145, 1), K(0.22, 1), K(0.34, 1), M(0.41, 1), B(0.48), B(0.58), M(0.65, -1), K(0.72, -1), K(0.84, -1), M(0.91, -1), B(0.98)] }); }   // 6335
+      // 10853 : long spine au reformer, pieds dans les sangles reliées aux montants côté tête. Allongé sur le chariot, bras le long du corps ;
+      // genoux au-dessus du bassin, jambes tendues à 45°, puis rouler le bassin jusqu'aux jambes verticales (appui sur les épaules), dérouler et replier
+      { const ACC = copie(EXERCICES["cercles-jambes-pilates"].accessoires), BR = bras2({ ik: [22, 16, 2], pole: [1, 0.4, 0], main: [90, 180, 0] });
+        const P = (t, y, r, c, j, z = 0) => ({ t, racine: { p: [0, y, z], r: [r, 0, 0], tour: 0 }, colonne: c, bras: copie(BR), jambes: copie(j) });
+        const JP = jambes2({ fk: { flex: 118, abd: 4 }, genou: 105, cheville: -10 }), JD = f => jambes2({ fk: { flex: f, abd: 3 }, genou: 2, cheville: -20 });
+        const plie = t => P(t, 24, -90, col(0, 0, 6), JP), diag = (t, f = 45) => P(t, 24, -90, col(0, 0, 6), JD(f)), roule = t => P(t, 44, -150, col(18, 14, 26), JD(60), -10);
+        E("pilates-long-spine-reformer", { nom: "Pilates au reformer : long spine, pieds dans les sangles", recalageDe: "pilates-long-spine-reformer", duree: 7, reps: 6, affiche: 0.8, vue: "profil",
+          camera: { cible: [0, 55, -15], dist: 480, el: 10 }, ombre: [0, -10, 90, 240], accessoires: ACC, muscles: { p: ["abdominaux"], s: ["lombaires", "ischios", "adducteurs"] },
+          tempo: [[0, "Sur le dos, pieds dans les sangles, genoux au-dessus du bassin"], [0.1, "Tendre les jambes en diagonale"], [0.55, "Monter les jambes et rouler le bassin hors du chariot"], [0.85, "Dérouler vertèbre par vertèbre, replier"]],
+          cles: [plie(0), plie(0.1), diag(0.24), diag(0.5, 40), diag(0.6, 88), roule(0.7), roule(0.86), diag(0.93, 88)] }); }   // 10853
+      // 1802 : étirement latéral au montant. Debout de côté contre un montant haut, pieds joints près de sa base, les deux mains agrippées au montant
+      // au-dessus de la tête (le bras droit passe par-dessus) ; laisser partir les hanches à l'opposé, corps en arc, tenir ; vue de dos
+      { const MT = machine([{ b: [10, 230, 10], p: [40, 115, 0] }, { b: [40, 3, 40], p: [40, 1.5, 0] }]), D0 = EXERCICES["flexion-laterale-bras-joints"].cles[0];
+        const MA = { G: { ik: [28, 165, 3], pole: [0.2, -1, 0.8], ...PRISE }, D: { ik: [28, 179, 5], pole: [-0.5, 1, 0.3], ...PRISE } };
+        const P = (t, x, inc, lat, y = 98) => ({ ...copie(D0), t, racine: { p: [x, y, 0], r: [0, 0, inc] }, colonne: { lomb: { flex: 0, lat: lat * 0.55 }, thorax: { flex: 0, lat: lat * 0.45 }, cou: { flex: 0, lat: -lat * 0.2 } },
+          bras: copie(MA), jambes: { G: { ik: [15, 8, 2], pole: [0.2, 0, 1], pied: [0, 4, 0] }, D: { ik: [1, 8, 2], pole: [-0.2, 0, 1], pied: [0, -4, 0] } } });
+        E("etirement-lateral-montant", { nom: "Étirement latéral, mains agrippées à un montant au-dessus de la tête", recalageDe: "etirement-lateral-montant", duree: 8, reps: 2, affiche: 0.5, vue: "dos",
+          camera: { cible: [10, 110, 0], dist: 480, el: 6 }, ombre: [10, 0, 90, 70], accessoires: [MT], muscles: { p: ["dorsaux", "obliques"], s: ["deltoides"] },
+          tempo: [[0, "De côté contre le montant, mains agrippées au-dessus de la tête"], [0.2, "Laisser partir les hanches à l'opposé, corps en arc · tenir"], [0.75, "Revenir doucement"]],
+          cles: [P(0, -6, 5, 16), P(0.25, -20, 14, 40, 95), P(0.75, -20, 14, 40, 95)] }); }   // 1802
+      // LOT 728O1 fin
     }
     for (const id of ["curl-assis-ballon", "curl-assis-alterne-ballon", "developpe-epaules-ballon", "extension-hanche-elastique", "pont-fessier-barre"]) EXERCICES[id].recalageDe = id;
     // LOT 529 (qualité) : Thor lift, un genou au sol — l'haltère tenu à deux mains part de l'extérieur de la hanche arrière (droite) et monte en diagonale au-dessus de l'épaule gauche
