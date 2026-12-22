@@ -355,6 +355,7 @@ export function poser(corps, pose) {
   const p = r.p || [0, 99, 0], ro = r.r || [0, 0, 0];
   racine.position.set(p[0], p[1], p[2]);
   racine.rotation.set(ro[0] * D, ro[1] * D, ro[2] * D, "YXZ");
+  corps.u = pose.u;                    // temps de l'animation (poseA) : la corde à sauter tourne avec lui
   if (r.tour) racine.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r.tour * D)); // rouler sur l'axe du corps
   const col = pose.colonne || {};
   for (const n of ["lomb", "thorax", "cou"]) {
@@ -649,10 +650,15 @@ export function accessoire(type, o = {}) {
       if (q.r) m.rotation.set(q.r[0] * D, q.r[1] * D, q.r[2] * D, "YXZ");
       g.add(m);
     }
+  } else if (type === "corde-sauter") {   // corde à sauter : arc d'une main à l'autre, son plan tourne autour de l'axe des poignets (o.tours par tour d'animation ; o.cale : angle à u = 0, 0 = sous les pieds, 180 = au-dessus de la tête)
+    const m = new THREE.MeshStandardMaterial({ color: o.couleur || 0x3d6fb0, roughness: 0.6 });
+    for (let i = 0; i < 24; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(o.r || 0.7, o.r || 0.7, 1, 8), m); b.name = "brin"; g.add(b); }
+    for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 12, 12), mat); b.name = "manche"; g.add(b); }
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
   if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe };   // pièce mobile : le lecteur la replace à chaque image
+  if (type === "corde-sauter") g.userData = { type, main: "2", tours: o.tours || 1, cale: o.cale ?? 180, long: o.long };
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
   if (o.ry) g.rotation.y = o.ry * D;
@@ -706,9 +712,25 @@ function point(corps, u) {
   }
   return p;
 }
+/* Corde à sauter : arc d'une main à l'autre, qui descend jusqu'au sol (ou o.long cm) ; son plan tourne autour de l'axe
+   des poignets selon le temps de l'animation (corps.u, posé par poser) : un tour vers l'avant par répétition (u.tours). */
+function cordeSauter(corps, g) {
+  const u = g.userData, a = poing(corps, "G"), b = poing(corps, "D"), ax = b.clone().sub(a), L = ax.length(); ax.normalize();
+  const bas = new THREE.Vector3(0, -1, 0).addScaledVector(ax, ax.y).normalize(), av = new THREE.Vector3().crossVectors(ax, bas);
+  const th = (u.cale - 360 * u.tours * (corps.u || 0)) * D, d = bas.multiplyScalar(Math.cos(th)).addScaledVector(av, Math.sin(th));
+  const R = u.long || Math.max(20, (a.y + b.y) / 2 - 3);
+  const pt = s => { const e = Math.sin(Math.PI * s); return a.clone().addScaledVector(ax, L * (0.5 + (s - 0.5) * (1 + 0.5 * e))).addScaledVector(d, R * Math.pow(e, 0.8)); };
+  const brins = g.children.filter(c => c.name === "brin"), n = brins.length;
+  g.position.set(0, 0, 0); g.quaternion.identity();
+  for (let i = 0; i < n; i++) { const p = pt(i / n), q = pt((i + 1) / n), s = brins[i];
+    s.position.copy(p).add(q).multiplyScalar(0.5); s.scale.set(1, Math.max(0.01, p.distanceTo(q)), 1); s.quaternion.setFromUnitVectors(AXE_Y, q.sub(p).normalize()); }
+  g.children.filter(c => c.name === "manche").forEach((m, i) => { const c = i ? "D" : "G"; m.position.copy(i ? b : a);
+    const pr = prise(corps, c); m.quaternion.setFromUnitVectors(AXE_Y, pr ? pr.axe : new THREE.Vector3(0, 1, 0)); });
+}
 export function suivreAccessoires(corps, groupe) {
   for (const g of groupe.children) {
     const u = g.userData; if (!u.main && !u.suit) continue;
+    if (u.type === "corde-sauter") { cordeSauter(corps, g); continue; }
     const p = point(corps, u);
     if (u.de) {                      // câble ou levier : du point fixe à la pièce mobile
       const a = typeof u.de[0] === "string" ? point(corps, { suit: u.de, decal: u.deDecal }) : new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
@@ -791,5 +813,7 @@ export function poseA(cles, u) {
   const h1 = t2 - t1, h0 = Math.max(1e-3, t1 - (tk(i - 1) < t1 ? tk(i - 1) : tk(i - 1) - 1)), h2 = Math.max(1e-3, (tk(i + 2) > t2 ? tk(i + 2) : tk(i + 2) + 1) - t2);
   const uu = u < t1 ? u + 1 : u;
   const t = h1 > 0 ? Math.max(0, Math.min(1, (uu - t1) / h1)) : 0;
-  return courbe(k(i - 1), k(i), k(i + 1), k(i + 2), h0, h1, h2, t);
+  const p = courbe(k(i - 1), k(i), k(i + 1), k(i + 2), h0, h1, h2, t);
+  p.u = u;                             // temps de l'animation : lu par la corde à sauter (cordeSauter)
+  return p;
 }
