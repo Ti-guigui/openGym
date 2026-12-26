@@ -86,6 +86,12 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
      l'anglais), comme le mannequin 3D. Pour ajouter un repas : une ligne dans `MEALS` ;
    - écran `frontend/src/views/Nutrition.jsx`, carte `frontend/src/components/NutritionCard.jsx`,
      style `.nut-*` dans `index.css`, icônes `utensils` et `leaf` dans `Icon.jsx`.
+   - **Journal alimentaire** (en haut de l'écran Nutrition) : `frontend/src/components/FoodDiary.jsx`,
+     calculs dans `frontend/src/lib/meals.js` (tests `meals.test.js` et `FoodDiary.test.jsx`). Un repas =
+     `S.meals[id] = { d, slot, name, kcal, p }`, fusionné repas par repas entre appareils (liste
+     `STAMPED_MAPS`, à garder identique dans `sync-merge.js` et `api/sync-stamps.js`). Les calories
+     brûlées à la séance ne s'ajoutent pas au restant : l'activité est déjà dans l'objectif. Compter
+     environ 100 octets par repas (limite du compte en ligne : 1,9 Mo, `MAX_DOC` dans `functions/`).
 10. **Mannequin des mensurations** (Stats → Mensurations) : `frontend/src/components/MeasureFigure.jsx`.
     - Profil homme : ton image du mannequin, recadrée sur le corps, dans
       `frontend/public/mensurations-homme.webp` (448 × 1072). Retouches : logo de marque du short
