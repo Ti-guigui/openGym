@@ -1,5 +1,11 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "เวลา",
+  "1Y": "1ปี",
+  "30d": "30 วัน",
+  "90d": "90 วัน",
+  "based on {0}": "พัฒนาจาก {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "ดูแบบ 2D",
   "Show in 3D": "ดูแบบ 3D",

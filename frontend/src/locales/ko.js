@@ -1,5 +1,11 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "시각",
+  "1Y": "1년",
+  "30d": "30일",
+  "90d": "90일",
+  "based on {0}": "{0} 기반",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D로 보기",
   "Show in 3D": "3D로 보기",

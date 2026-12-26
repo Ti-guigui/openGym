@@ -1,5 +1,11 @@
 // French UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Heure",
+  "1Y": "1A",
+  "30d": "30 j",
+  "90d": "90 j",
+  "based on {0}": "basé sur {0}",
+  "BMI": "IMC",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Voir en 2D",
   "Show in 3D": "Voir en 3D",

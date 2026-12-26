@@ -1,5 +1,11 @@
 // Arabic UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "الوقت",
+  "1Y": "1س",
+  "30d": "30 ي",
+  "90d": "90 ي",
+  "based on {0}": "مبني على {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "عرض ثنائي الأبعاد",
   "Show in 3D": "عرض ثلاثي الأبعاد",

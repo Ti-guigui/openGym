@@ -1,5 +1,11 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Laikas",
+  "1Y": "1 met.",
+  "30d": "30 d.",
+  "90d": "90 d.",
+  "based on {0}": "sukurta {0} pagrindu",
+  "BMI": "KMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Rodyti 2D",
   "Show in 3D": "Rodyti 3D",

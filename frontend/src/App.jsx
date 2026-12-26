@@ -10,7 +10,7 @@ import { bindUI } from './components/ui.jsx'
 import { setWeightDecimals } from './lib/format.js'
 import { accentValue, applyAccent } from './lib/accent.js'
 import { seasonAccent } from './lib/seasonal.js'
-import { setLang, useLang, baseLang, t } from './lib/i18n.js'
+import { setLang, useLang, getLang, baseLang, t } from './lib/i18n.js'
 import { effectiveLang } from './lib/default-lang.js'
 import { setPlayOnSilent, setVibrate, setAlarmBuzzer, setNativeBuzzer } from './lib/sound.js'
 import { setKnownBands } from './lib/bands.js'
@@ -252,6 +252,11 @@ function Shell() {
   const config = useStore(s => s.config)
   const lang = effectiveLang(S, config)
   useEffect(() => { setLang(lang, S.enParens?.[baseLang(lang)] ?? true, S.enOnly?.[baseLang(lang)] === true) }, [lang, S.enParens, S.enOnly])
+  const [langLate, setLangLate] = useState(false)
+  useEffect(() => { const id = setTimeout(() => setLangLate(true), 5000); return () => clearTimeout(id) }, [])
+  const [langSeen, setLangSeen] = useState(false)
+  const langIn = langSeen || langLate || getLang() === lang
+  useEffect(() => { if (langIn) setLangSeen(true) }, [langIn])
   // Same shape as the language: a module-level display setting, pushed when it changes (#139).
   // The profile's weight step (Settings → Weight step, lib/weight-step.js) stands in for each lift's
   // default step. Set while the shell renders, before the screens under it work out a step, and
@@ -389,8 +394,10 @@ function Shell() {
   useRoutineLinks(setupDone)
   useTourOffer(setupDone, loadTour)
   // The boot screen in index.html covers the start; it goes once there is something to show.
-  useEffect(() => { if (ready || authed) hideBoot() }, [ready, authed])
-  if (!ready && !authed) return (
+  useEffect(() => { if ((ready || authed) && langIn) hideBoot() }, [ready, authed, langIn])
+  // Nor before the language is in: the first screen used to come up in English and turn French a
+  // moment later (Ti Guigui FIT). After five seconds it draws anyway, in English.
+  if ((!ready && !authed) || !langIn) return (
     <div id="app">
       <div style={{ paddingTop: '44vh', display: 'flex', justifyContent: 'center' }}>
         <BrandMark height={28} />

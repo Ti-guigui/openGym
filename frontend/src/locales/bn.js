@@ -1,5 +1,11 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "সময়",
+  "1Y": "১ব",
+  "30d": "30 দিন",
+  "90d": "90 দিন",
+  "based on {0}": "{0}-এর উপর ভিত্তি করে",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D-তে দেখুন",
   "Show in 3D": "3D-তে দেখুন",

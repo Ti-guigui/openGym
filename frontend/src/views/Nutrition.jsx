@@ -192,7 +192,7 @@ function MealIdeas({ dayKcal }) {
     {SLOTS.map(slot => <section key={slot} className="card nut-meals">
       <div className="nut-slot">{pick(SLOT_NAME[slot])}</div>
       {mealIdeas(slot, dayKcal, seed, 2).map(m => <div key={m.id} className="nut-meal">
-        <div className="row between"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
+        <div className="nut-meal-h"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
         <div className="row between"><div className="small dim">{pick(m.what)}</div>
           <Button size="sm" variant="ghost" icon="plus" aria-label={nameIn(pick(m.name), t('Add to the diary'))}
             onClick={() => mealSheet({ from: { slot, name: pick(m.name), kcal: m.kcal, p: m.p } })} /></div>

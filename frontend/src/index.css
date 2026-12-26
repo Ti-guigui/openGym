@@ -416,6 +416,8 @@ button.conn:active{filter:brightness(1.12)}
 .hdr h1{font-size:var(--fs-large);line-height:var(--lh-tight);font-weight:700;letter-spacing:var(--ls-large);overflow-wrap:break-word}
 /* the page title drops a step on phone widths (the Library's header leaves it the least room) */
 @media (max-width:420px){:root{--fs-large:1.875rem}}
+/* 320px (iPhone SE): "Historique" and "Mensurations" still broke mid-word beside their buttons */
+@media (max-width:359px){:root{--fs-large:1.5rem}.hdr{gap:8px}.hdr>.iconbtn+div{margin-inline-start:4px !important}}
 .hdr .sub{color:var(--label-2);font-size:var(--fs-subhead);letter-spacing:-.006em;margin-top:4px}
 /* Library: the count line runs under the title row at full width instead of beside the "By muscle"
    button, which left it ~200px on a phone: the catalogue count plus your own exercises stays one
@@ -605,6 +607,10 @@ h4.sec{
    two lines tall, so the value may take two lines too instead of holding 55% of the row on one: the
    title column was left its longest word and stacked "Rest / between / warm-ups" one word a line
    (design review 1.4.5). */
+/* 320px: a row's value takes two lines rather than an ellipsis */
+@media (max-width:359px){.lrow>.lrow-v{white-space:normal;text-align:end;font-size:var(--fs-subhead);overflow-wrap:break-word}}
+/* in a sheet the value is the choice itself ("Suivre la routine (Progression linéaire)"): shown whole */
+.sheet .lrow:not(.lrow-stack-value)>.lrow-v{white-space:normal;text-align:end}
 .lrow:has(.lrow-s)>.lrow-v{max-width:44%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;text-wrap:balance}
 /* Still too tight on a phone when the value is words, not a number: in German "Wie die
    Arbeitssätze" beside "Pause vor der nächsten Übung" left the title a narrow column (QA 1.4.5).
@@ -818,6 +824,8 @@ h4.sec{
 .re-rail .re-down::before{inset:0 -2px -10px}
 .re-rail .re-link::before{inset:-2px}
 .re-rail span.re-link{display:block}
+/* 320px: the rail left the name one word per line */
+@media (max-width:359px){.re-rail{grid-template-columns:32px 34px;column-gap:2px}.item:has(>.re-rail){gap:8px;padding-inline:8px}}
 .re-rail .iconbtn.on-ss{background:var(--acc-soft);color:var(--acc-ink)}
 /* the routine's actions (P4): a grouped list, then Delete apart, red, saying what it removes */
 .re-acts{margin-top:14px}
@@ -1182,6 +1190,13 @@ body.chips-dragging *{cursor:inherit}
 .lrow:has(.seg-inline){flex-wrap:wrap}
 .lrow:has(.seg-inline) .lrow-m{min-width:min(150px,100%)}
 .seg-range{margin-bottom:10px}
+/* one long label among short ones (Structural balance): each segment as wide as its label needs */
+.seg.seg-fit>button{flex:1 1 auto;min-width:64px}
+@media (max-width:359px){.seg.seg-fit>button{min-width:0;padding-inline:4px;font-size:.8125rem;white-space:nowrap}
+  .datef{gap:4px}.field.datef{padding-inline:10px;font-size:var(--fs-footnote)}}
+.seg.seg-fit>.seg-sel{display:none}
+.seg.seg-fit>button.on{background:#636366;border-radius:7px}
+:root[data-theme="light"] .seg.seg-fit>button.on{background:#fff}
 /* More choices than a phone row holds (Stats → Exercise progress can offer five): each segment as
    wide as its label, the row scrolling sideways inside its track, the chosen one lifted in place.
    Squeezed into fifths, "Top set" broke onto two lines and "Bodyweight" ran out of the track.
@@ -2469,7 +2484,7 @@ body.no-tabbar #timer.countin{box-shadow:inset 0 var(--hair) 0 var(--acc),0 -10p
 /* --- activity heatmap --- */
 .hm-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .hm-wrap::-webkit-scrollbar{display:none}
-.hm-months{display:flex;margin-inline-start:28px;margin-bottom:5px}
+.hm-months{display:flex;margin-inline-start:28px;margin-block:8px 5px}
 /* Month names and the legend are read, not decoration: --label-3 was 1.7:1 on a light card (QA 1.4.5). */
 .hm-months span{flex:none;width:14px;font-size:var(--fs-caption2);color:var(--label-2);white-space:nowrap;overflow:visible}
 .hm-body{display:flex}
@@ -2774,6 +2789,7 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
 .streak-flame-wrap{position:relative;display:inline-flex}
 .streak-num{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:2.125rem;font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .streak-num .flame{font-size:.92em;vertical-align:0}
+.streak-best,.nowrap{white-space:nowrap}
 .streak-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:end}
 
 /* Freezes: a snowflake in a round chip, filled when banked, outlined while still to earn. */
@@ -4234,11 +4250,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .tools-big{font-size:var(--fs-title2);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tools-tiles{margin-bottom:4px}
 .tools-tiles .tile{background:var(--surface-2)}
+.tools-card .tools-tiles:not(.tools-kcal-tiles)>.tile:last-child:nth-child(odd){grid-column:1/-1}
 .tools-table td:first-of-type{text-align:start}
 .tools-table tbody th{width:auto;white-space:nowrap}
+.tools-table thead th:last-child{text-align:end}   /* over its right-aligned column */
 .tools-time{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
-.tools-time .stp-l{text-align:start}
-.tools-time input{width:100%;font-variant-numeric:tabular-nums}
+.tools-time .stp-l{text-align:center}
+.tools-time input{width:100%;min-height:44px;text-align:center;background:var(--surface-2);border-radius:10px;font-variant-numeric:tabular-nums}
 .tools-foot{text-align:center;margin:4px 16px 24px}
 /* Calories card: the activity picker full width (four choices), and three tiles in one row. */
 .tools-kcal-act{display:flex;flex-direction:column;gap:6px;margin:10px 0}
@@ -4695,8 +4713,13 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .nut .seg{margin-top:10px}
 .nut .seg-inline{width:100%;margin-inline-start:0}
 .nut .seg-inline button span{white-space:normal;line-height:1.15}
-.nut-profile{flex-wrap:wrap;gap:12px;margin-top:12px;align-items:flex-end}
-.nut-bw{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+@media (max-width:359px){.nut .seg-inline button{padding-inline:3px}}
+/* two by two on a phone, the year under them: three abreast cut "1995" and ran the labels together */
+.row.nut-profile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:end}
+.nut-profile>:last-child{grid-column:1/-1}
+.nut-bw{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.nut-bw .btn{width:100%;min-height:44px;white-space:nowrap}
+@media (min-width:640px){.row.nut-profile{grid-template-columns:repeat(3,minmax(0,1fr))}.nut-profile>:last-child{grid-column:auto}}
 .nut-lab{font-size:var(--fs-footnote);color:var(--label-2);margin:12px 0 0}
 .nut-target{text-align:center;margin:16px 0 10px}
 .nut-big{font-size:44px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--acc)}
@@ -4712,7 +4735,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .nut-eta .icn{color:var(--label-2);flex:none}
 .nut-goal{gap:10px;margin:10px 0 0;align-items:flex-end}
 .nut-chart{position:relative;display:flex;align-items:flex-end;gap:10px;height:150px;margin:28px 34px 0 0;border-bottom:1px solid var(--sep)}
-.nut-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.nut-col{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
 .nut-col-b{width:100%;max-width:30px;border-radius:6px 6px 2px 2px;background:var(--surface-3)}
 .nut-col.hit .nut-col-b{background:var(--grey)}
 .nut-col.now .nut-col-b{background:var(--acc)}
@@ -4722,7 +4745,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .nut-goal-line{position:absolute;inset-inline:0 -34px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--label-2) 0 10px,transparent 10px 16px);z-index:1;pointer-events:none}
 .nut-goal-line i{position:absolute;inset-inline-end:0;top:-9px;font-style:normal;font-size:var(--fs-caption);color:var(--label-2);background:var(--surface);padding-inline-start:4px}
 .nut-axis{display:flex;gap:10px;margin:6px 34px 0 0}
-.nut-axis span{flex:1;text-align:center;font-size:var(--fs-caption);color:var(--label-2);white-space:nowrap;overflow:hidden}
+.nut-axis span{flex:1 1 0;min-width:0;text-align:center;font-size:var(--fs-caption);line-height:1.2;color:var(--label-2)}   /* "21 déc." takes two lines where the column is narrow */
 .nut-tip{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-subhead);line-height:1.4}
 .nut-tip .icn{color:var(--label-2);flex:none;margin-top:2px}
 .nut-foods{margin:10px 0 4px}
@@ -4732,7 +4755,7 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .nut-slot{font-size:var(--fs-footnote);font-weight:600;color:var(--label-2);margin-bottom:4px}
 .nut-meal{padding:8px 0;border-top:1px solid var(--sep-op)}
 .nut-meal:first-of-type{border-top:0}
-.nut-meal .row{gap:10px;margin-bottom:3px}
+.nut-meal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;margin-bottom:3px}
 .nut-meal-n{white-space:nowrap;font-size:var(--fs-footnote);color:var(--label-2);font-variant-numeric:tabular-nums}
 .nut-meal .btn{flex:none}
 /* The food diary (components/FoodDiary.jsx) and its sheet. */
@@ -4779,11 +4802,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .mfig-row.off{opacity:.55}
 .mfig-dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.12);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent);display:grid;place-items:center;color:#1f2329;font-size:12px}
 .mfig-row.off .mfig-dot{background:none;border:2px solid var(--c);box-shadow:none}
-.mfig-n{flex:1;min-width:0;font-size:var(--fs-footnote);color:var(--label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfig-n{flex:1;min-width:0;font-size:var(--fs-footnote);color:var(--label);overflow-wrap:break-word}   /* two lines rather than "Avant-br…": left and right looked the same */
 .mfig-v{flex:none;font-size:var(--fs-subhead);font-weight:700;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mfig-v small{font-size:10px;font-weight:500;color:var(--label-2)}
 .mfig-row.empty .mfig-v{opacity:.75}
-@media (max-width:360px){.mfig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mfig-n{font-size:12px}}
+@media (max-width:430px){.mfig{grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:8px}.mfig-row{gap:7px;padding-inline:7px 8px}.mfig-dot{width:14px;height:14px}.mfig-n{font-size:12px}}
+@media (max-width:360px){.mfig{grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:6px}.mfig-row{gap:6px}.mfig-row .mfig-v{font-size:var(--fs-footnote)}.scale-card{padding:8px}.scale-i,.scale-edit{display:none}}
 /* The ruler beside the body (height) and the scale under it (weight): each a tap to change it. */
 .mfig-fig.with-ruler{display:grid;grid-template-columns:16px minmax(0,1fr);gap:4px}
 .mfig-ruler{position:relative;display:block;padding:0;border:0;background:none;color:var(--teal);cursor:pointer;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none;z-index:1}
@@ -4826,10 +4850,19 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .cia-compose .composer-grow{flex:none}
 .cia-send{width:44px;height:44px;padding:0;border-radius:50%;flex:none}
 .cia-foot{margin:10px 4px 0;line-height:1.35}
+.login-privacy{display:flex;align-items:center;justify-content:center;min-height:44px}
 .nut-macro-g{display:block;font-size:var(--fs-title3,20px);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ---- Guided workout (Ti Guigui FIT, components/GuidedPlayer.jsx; built on the circuit player's .cp-*) ---- */
 .gp .cp-body{gap:12px}
+/* Done and Skip only: no empty third column pushing them to the right */
+.gp-ctrl{grid-template-columns:1.6fr 1fr}
+/* short screens (iPhone SE): Done stays in view, the set above it scrolls */
+.gp .cp-ctrl{position:sticky;bottom:0;z-index:2;background:var(--bg)}
+@media (max-height:640px){.gp .cp-body{gap:8px}.gp .gp-media{width:min(100%,24vh)}.gp .gp-nums{gap:8px 12px}.gp .gp-big{font-size:2rem}.gp .cp-ctrl button{min-height:52px}}
+/* the pause pill covered the small animation: its icon is enough here */
+.gp .gifhint{font-size:0;padding:6px}
+.gp .gifhint .icn{font-size:14px;margin:0}
 .gp-prog{width:100%;margin:0}
 .gp-media{width:min(100%,38vh,340px)}
 .gp-media-sm{width:min(70%,24vh,220px)}
@@ -4874,5 +4907,6 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .scale-edit{flex:none;color:var(--label-2)}
 .scale-pic{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;
   -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%)}
+:root[data-theme="light"] .scale-pic{-webkit-mask-image:none;mask-image:none;border-radius:14px;overflow:hidden}   /* the fade left a dark smudge on white */
 .scale-pic svg{display:block;width:100%;height:auto}
 .scale-lcd{fill:#1e2836;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.5px}

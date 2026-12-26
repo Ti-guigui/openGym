@@ -91,7 +91,11 @@ export function t(s, ...args) {
     const forms = v
     v = (typeof args[0] === 'number' && forms[pluralCategory(args[0])]) || forms.other || forms.many || forms.one || s
   }
-  for (let i = 0; i < args.length; i++) v = v.replaceAll('{' + i + '}', args[i])
+  for (let i = 0; i < args.length; i++) {
+    // "le {0}." with "sam. 26 déc." in it: one full stop, not two (Ti Guigui FIT).
+    if (/[^.]\.$/.test(args[i])) v = v.replace(new RegExp('\\{' + i + '\\}\\.(?!\\.)', 'g'), () => args[i])
+    v = v.replaceAll('{' + i + '}', args[i])
+  }
   return brandName(v)
 }
 

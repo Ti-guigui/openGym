@@ -50,7 +50,7 @@ export default function StructuralBalance() {
       <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Structural balance')}</h1>
         <div className="sub">{t('Compare your lifts against a published ratio table to find the weak link.')}</div></div></div>
 
-    <Segmented className="seg-range" value={templateId}
+    <Segmented className="seg-range seg-fit" value={templateId}
       onChange={id => update(s => { s.balanceTemplate = id })}
       options={TEMPLATE_LIST.map(tpl => ({ value: tpl.id, label: t(tpl.label) }))} />
 

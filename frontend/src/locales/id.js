@@ -1,5 +1,11 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Jam",
+  "1Y": "1T",
+  "30d": "30 hr",
+  "90d": "90 hr",
+  "based on {0}": "berbasis {0}",
+  "BMI": "IMT",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Tampilkan 2D",
   "Show in 3D": "Tampilkan 3D",
