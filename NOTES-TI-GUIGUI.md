@@ -234,8 +234,11 @@ docker compose down           # arrêter l'appli
   ```powershell
   cd "$HOME\openGym\frontend"; npm run build:pages; cd ..
   node scripts/catalogue/stage-media.mjs frontend/dist
+  node scripts/check-pages-files.mjs frontend/dist
   npx wrangler pages deploy frontend/dist --project-name ti-guigui-fit --branch main --commit-dirty=true --force
   ```
+
+  `check-pages-files.mjs` compte les fichiers : Cloudflare Pages gratuit en accepte 20 000. S'il affiche une erreur, ne pas publier.
 
   `--force` est nécessaire : sans lui, wrangler essaie de transformer le projet Pages en Worker et échoue.
   La dernière commande se lance depuis `openGym` (pas `frontend`) : c'est là qu'elle trouve `functions/` (le serveur des comptes) et `wrangler.toml` (la base D1).
