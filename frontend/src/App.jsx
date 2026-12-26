@@ -94,6 +94,7 @@ function lazyView(load) {
 const Admin = lazyView(() => import('./views/Admin.jsx'))
 // Cloudflare Pages build: its server (functions/) only lists accounts and makes reset codes.
 const AdminComptes = lazyView(() => import('./views/AdminComptes.jsx'))
+const Controle3D = lazyView(() => import('./views/Controle3D.jsx'))
 const CoachChat = lazyView(() => import('./views/CoachChat.jsx'))
 const Connect = lazyView(() => import('./views/Connect.jsx'))
 const Measurements = lazyView(() => import('./views/Measurements.jsx'))
@@ -438,6 +439,7 @@ function Shell() {
           none yet): a reload on /admin waits for the answer instead of bouncing to Home. */}
       <Route path="/admin" element={user?.admin ? (import.meta.env.VITE_LOCAL_ONLY === '1' ? <AdminComptes /> : <Admin />) : ready ? <Navigate to="/home" replace /> : null} />
       {/* The dashboard decides for itself once the config is in, so a deep link survives the boot. */}
+      {import.meta.env.VITE_LOCAL_ONLY === '1' && user?.admin && <Route path="/admin/animations" element={<Controle3D />} />}
       {user && <Route path="/trainer" element={<Trainer />} />}
       {user && <Route path="/trainer/m/:id" element={<Trainer />} />}
       <Route path="*" element={<Navigate to="/home" replace />} />

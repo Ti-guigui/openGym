@@ -1,0 +1,9 @@
+.c3d-filtres{display:flex;gap:8px;margin:12px 0}
+.c3d-filtres>*{flex:1;min-width:0}
+.c3d-nom{margin:0}
+.c3d-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}
+.c3d-leg{font-weight:600;margin-bottom:6px}
+.c3d textarea{width:100%;box-sizing:border-box}
+.c3d-avis{display:flex;gap:8px;margin-top:10px}
+.c3d-avis>*{flex:1}
+.c3d li{margin-bottom:6px}
