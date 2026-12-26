@@ -14,6 +14,7 @@ import './index.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
+import { setUnavailableModules } from './lib/modules.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 
@@ -36,6 +37,9 @@ if (MOBILE) startNetLog()
 const render = () => createRoot(document.getElementById('root')).render(
   <StrictMode><App /></StrictMode>
 )
+// The Cloudflare site's server (functions/) has no community library: leave the module out there.
+// Remove this line to bring the page back.
+if (import.meta.env.VITE_LOCAL_ONLY === '1') setUnavailableModules(['community'])
 // The phone app first asks which build it is (lib/build-caps.js): openGym Offline must never show
 // a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
 // answers still gets its app after a moment.
