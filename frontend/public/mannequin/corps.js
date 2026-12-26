@@ -402,7 +402,7 @@ function setEuler(g, rx, ry, rz, ordre = "ZXY") { g.rotation.set(rx * D, ry * D,
 
 export function poser(corps, pose) {
   if (pose.arcs) preparerArcs(corps, pose.arcs);
-  corps.arcs = pose.arcs;
+  corps.arcs = pose.arcs; corps.pose = pose;
   const { os, racine } = corps;
   for (const k in os) if (k !== "racine" && os[k].isGroup) os[k].rotation.set(0, 0, 0);
   const r = pose.racine || {};
@@ -735,7 +735,7 @@ export function accessoire(type, o = {}) {
       const e = new THREE.Mesh(corde ? new THREE.SphereGeometry(2.3, 14, 10) : new THREE.SphereGeometry(1.8, 14, 10), corde ? new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }) : mat); e.name = "bout" + n; g.add(e);
     }
   } else if (type === "machine") {   // machine de salle décrite pièce par pièce : { b: [l, h, p] ou c: [rayon, longueur], p: [x, y, z], r: [rx, ry, rz] en degrés, m }
-    const MATS = { cadre: mat, bois, plot: new THREE.MeshStandardMaterial({ color: 0xf08a00, roughness: 0.6 }), bouteille: new THREE.MeshStandardMaterial({ color: 0x5fb4e0, roughness: 0.25 }), cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
+    const MATS = { cadre: mat, bois, eau: new THREE.MeshStandardMaterial({ color: 0x5cc8e8, roughness: 0.2, transparent: true, opacity: 0.28, depthWrite: false }), plot: new THREE.MeshStandardMaterial({ color: 0xf08a00, roughness: 0.6 }), bouteille: new THREE.MeshStandardMaterial({ color: 0x5fb4e0, roughness: 0.25 }), cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
       fonte: new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
     for (const q of o.pieces || []) {
       const m = new THREE.Mesh(q.b ? pave(...q.b, q.m === "cuir" ? Math.min(2.2, Math.min(...q.b) * 0.4) : undefined) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : q.t ? new THREE.TorusGeometry(q.t[0], q.t[1], 12, 28) : q.m === "fonte" && q.r && Math.max(Math.abs(q.r[0]), Math.abs(q.r[2])) > 45 && q.c[0] >= 9 && q.c[0] <= 23 && q.c[1] <= 8 ? fonte3d("disque", ...q.c) : rond(...q.c, q.m === "cuir" ? Math.min(2, q.c[0] * 0.4, q.c[1] * 0.3) : undefined), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), t : anneau [rayon, épaisseur], c : cylindre [rayon, hauteur]
@@ -751,6 +751,7 @@ export function accessoire(type, o = {}) {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
   if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe, pivot: o.pivot, brins: o.brins };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.libre) g.userData = { type, libre: o.libre };   // objet lancé ou posé : sa position est écrite dans les images clés (cle[libre] = [x, y, z])
   if (type === "corde-sauter") g.userData = { type, main: "2", tours: o.tours || 1, cale: o.cale ?? 180, long: o.long };
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
@@ -822,7 +823,8 @@ function cordeSauter(corps, g) {
 }
 export function suivreAccessoires(corps, groupe) {
   for (const g of groupe.children) {
-    const u = g.userData; if (!u.main && !u.suit) continue;
+    const u = g.userData; if (u.libre) { const q = corps.pose?.[u.libre]; if (q) g.position.set(...q); continue; }
+    if (!u.main && !u.suit) continue;
     if (u.type === "corde-sauter") { cordeSauter(corps, g); continue; }
     const p = point(corps, u);
     if (u.de) {                      // câble ou levier : du point fixe à la pièce mobile
