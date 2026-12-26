@@ -1,5 +1,11 @@
 // Czech UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Čas",
+  "1Y": "1R",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "založeno na {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Zobrazit ve 2D",
   "Show in 3D": "Zobrazit ve 3D",
@@ -5993,4 +5999,24 @@ export default {
   "Warm-up {0} / {1}": "Rozcvička {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g bílkovin",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Jídelní deník",
+  "Add a meal": "Přidat jídlo",
+  "Edit meal": "Upravit jídlo",
+  "Meal": "Jídlo",
+  "Meal removed": "Jídlo odstraněno",
+  "Add to the diary": "Přidat do deníku",
+  "Previous day": "Předchozí den",
+  "Next day": "Další den",
+  "Yesterday": "Včera",
+  "What did you eat?": "Co jsi jedl(a)?",
+  "Calories (kcal)": "Kalorie (kcal)",
+  "Protein (g)": "Bílkoviny (g)",
+  "{0} kcal left": "Zbývá {0} kcal",
+  "{0} kcal over": "{0} kcal navíc",
+  "{0} g protein left": "Zbývá {0} g bílkovin",
+  "Protein reached": "Bílkoviny splněny",
+  "{0} of {1} kcal": "{0} z {1} kcal",
+  "{0} of {1} g": "{0} z {1} g",
+  "Fill in your profile below to see what is left to eat.": "Vyplň níže svůj profil a uvidíš, kolik ti zbývá sníst.",
 }

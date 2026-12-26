@@ -1,5 +1,11 @@
 // Korean UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "시각",
+  "1Y": "1년",
+  "30d": "30일",
+  "90d": "90일",
+  "based on {0}": "{0} 기반",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D로 보기",
   "Show in 3D": "3D로 보기",
@@ -6027,4 +6033,24 @@ export default {
   "Warm-up {0} / {1}": "워밍업 {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "단백질 {0}g",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "식단 일기",
+  "Add a meal": "식사 추가",
+  "Edit meal": "식사 수정",
+  "Meal": "식사",
+  "Meal removed": "식사를 삭제했습니다",
+  "Add to the diary": "일기에 추가",
+  "Previous day": "이전 날",
+  "Next day": "다음 날",
+  "Yesterday": "어제",
+  "What did you eat?": "무엇을 먹었나요?",
+  "Calories (kcal)": "칼로리 (kcal)",
+  "Protein (g)": "단백질 (g)",
+  "{0} kcal left": "{0} kcal 남음",
+  "{0} kcal over": "{0} kcal 초과",
+  "{0} g protein left": "단백질 {0}g 남음",
+  "Protein reached": "단백질 목표 달성",
+  "{0} of {1} kcal": "{1} kcal 중 {0}",
+  "{0} of {1} g": "{1}g 중 {0}g",
+  "Fill in your profile below to see what is left to eat.": "아래에서 프로필을 입력하면 얼마나 더 먹을 수 있는지 볼 수 있어요.",
 }

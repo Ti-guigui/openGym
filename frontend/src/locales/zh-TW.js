@@ -1,4 +1,10 @@
 export default {
+  "Time of day": "時間",
+  "1Y": "1年",
+  "30d": "30 天",
+  "90d": "90 天",
+  "based on {0}": "基於 {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "以 2D 顯示",
   "Show in 3D": "以 3D 顯示",
@@ -6020,4 +6026,24 @@ export default {
   "Warm-up {0} / {1}": "熱身 {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "蛋白質 {0} 克",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "飲食日記",
+  "Add a meal": "新增一餐",
+  "Edit meal": "編輯這一餐",
+  "Meal": "餐次",
+  "Meal removed": "已移除這一餐",
+  "Add to the diary": "加入日記",
+  "Previous day": "前一天",
+  "Next day": "後一天",
+  "Yesterday": "昨天",
+  "What did you eat?": "你吃了什麼？",
+  "Calories (kcal)": "熱量 (kcal)",
+  "Protein (g)": "蛋白質 (克)",
+  "{0} kcal left": "還剩 {0} kcal",
+  "{0} kcal over": "超出 {0} kcal",
+  "{0} g protein left": "還差 {0} 克蛋白質",
+  "Protein reached": "蛋白質已達標",
+  "{0} of {1} kcal": "{0} / {1} kcal",
+  "{0} of {1} g": "{0} / {1} 克",
+  "Fill in your profile below to see what is left to eat.": "在下方填寫個人資料，看看今天還能吃多少。",
 }

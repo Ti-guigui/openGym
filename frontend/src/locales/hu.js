@@ -1,5 +1,11 @@
 // Hungarian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Időpont",
+  "1Y": "1É",
+  "30d": "30 n",
+  "90d": "90 n",
+  "based on {0}": "az {0} alapján",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Megjelenítés 2D-ben",
   "Show in 3D": "Megjelenítés 3D-ben",
@@ -6030,4 +6036,24 @@ export default {
   "Warm-up {0} / {1}": "{0}. / {1} bemelegítés",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g fehérje",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Étkezési napló",
+  "Add a meal": "Étkezés hozzáadása",
+  "Edit meal": "Étkezés szerkesztése",
+  "Meal": "Étkezés",
+  "Meal removed": "Étkezés eltávolítva",
+  "Add to the diary": "Hozzáadás a naplóhoz",
+  "Previous day": "Előző nap",
+  "Next day": "Következő nap",
+  "Yesterday": "Tegnap",
+  "What did you eat?": "Mit ettél?",
+  "Calories (kcal)": "Kalória (kcal)",
+  "Protein (g)": "Fehérje (g)",
+  "{0} kcal left": "Még {0} kcal",
+  "{0} kcal over": "{0} kcal többlet",
+  "{0} g protein left": "Még {0} g fehérje",
+  "Protein reached": "Fehérjecél teljesítve",
+  "{0} of {1} kcal": "{0} / {1} kcal",
+  "{0} of {1} g": "{0} / {1} g",
+  "Fill in your profile below to see what is left to eat.": "Töltsd ki lent a profilodat, hogy lásd, mennyit ehetsz még.",
 }

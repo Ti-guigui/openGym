@@ -2,6 +2,12 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "Time of day": "Ora",
+  "1Y": "1A",
+  "30d": "30 g",
+  "90d": "90 g",
+  "based on {0}": "basato su {0}",
+  "BMI": "IMC",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Vedi in 2D",
   "Show in 3D": "Vedi in 3D",
@@ -6037,4 +6043,24 @@ export default {
   "Warm-up {0} / {1}": "Riscaldamento {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g di proteine",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Diario alimentare",
+  "Add a meal": "Aggiungi un pasto",
+  "Edit meal": "Modifica pasto",
+  "Meal": "Pasto",
+  "Meal removed": "Pasto rimosso",
+  "Add to the diary": "Aggiungi al diario",
+  "Previous day": "Giorno precedente",
+  "Next day": "Giorno successivo",
+  "Yesterday": "Ieri",
+  "What did you eat?": "Cosa hai mangiato?",
+  "Calories (kcal)": "Calorie (kcal)",
+  "Protein (g)": "Proteine (g)",
+  "{0} kcal left": "{0} kcal rimaste",
+  "{0} kcal over": "{0} kcal di troppo",
+  "{0} g protein left": "{0} g di proteine rimasti",
+  "Protein reached": "Proteine raggiunte",
+  "{0} of {1} kcal": "{0} di {1} kcal",
+  "{0} of {1} g": "{0} di {1} g",
+  "Fill in your profile below to see what is left to eat.": "Completa il tuo profilo qui sotto per vedere quanto ti resta da mangiare.",
 }

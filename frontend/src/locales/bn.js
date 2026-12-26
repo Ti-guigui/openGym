@@ -1,5 +1,11 @@
 // Bengali UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "সময়",
+  "1Y": "১ব",
+  "30d": "30 দিন",
+  "90d": "90 দিন",
+  "based on {0}": "{0}-এর উপর ভিত্তি করে",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D-তে দেখুন",
   "Show in 3D": "3D-তে দেখুন",
@@ -6106,4 +6112,24 @@ export default {
   "Warm-up {0} / {1}": "ওয়ার্ম-আপ {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} গ্রা প্রোটিন",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "খাবারের ডায়েরি",
+  "Add a meal": "খাবার যোগ করুন",
+  "Edit meal": "খাবার সম্পাদনা করুন",
+  "Meal": "খাবার",
+  "Meal removed": "খাবার সরানো হয়েছে",
+  "Add to the diary": "ডায়েরিতে যোগ করুন",
+  "Previous day": "আগের দিন",
+  "Next day": "পরের দিন",
+  "Yesterday": "গতকাল",
+  "What did you eat?": "আপনি কী খেয়েছেন?",
+  "Calories (kcal)": "ক্যালোরি (kcal)",
+  "Protein (g)": "প্রোটিন (গ্রা)",
+  "{0} kcal left": "{0} kcal বাকি",
+  "{0} kcal over": "{0} kcal বেশি",
+  "{0} g protein left": "{0} গ্রা প্রোটিন বাকি",
+  "Protein reached": "প্রোটিন পূর্ণ হয়েছে",
+  "{0} of {1} kcal": "{1} এর মধ্যে {0} kcal",
+  "{0} of {1} g": "{1} এর মধ্যে {0} গ্রা",
+  "Fill in your profile below to see what is left to eat.": "আর কতটা খাওয়া বাকি তা দেখতে নিচে আপনার প্রোফাইল পূরণ করুন।",
 }

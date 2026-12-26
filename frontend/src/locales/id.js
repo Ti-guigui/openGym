@@ -1,5 +1,11 @@
 // Indonesian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Jam",
+  "1Y": "1T",
+  "30d": "30 hr",
+  "90d": "90 hr",
+  "based on {0}": "berbasis {0}",
+  "BMI": "IMT",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Tampilkan 2D",
   "Show in 3D": "Tampilkan 3D",
@@ -5992,4 +5998,24 @@ export default {
   "Warm-up {0} / {1}": "Pemanasan {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g protein",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Catatan makan",
+  "Add a meal": "Tambah makanan",
+  "Edit meal": "Edit makanan",
+  "Meal": "Makanan",
+  "Meal removed": "Makanan dihapus",
+  "Add to the diary": "Tambahkan ke catatan",
+  "Previous day": "Hari sebelumnya",
+  "Next day": "Hari berikutnya",
+  "Yesterday": "Kemarin",
+  "What did you eat?": "Kamu makan apa?",
+  "Calories (kcal)": "Kalori (kcal)",
+  "Protein (g)": "Protein (g)",
+  "{0} kcal left": "Sisa {0} kcal",
+  "{0} kcal over": "Lebih {0} kcal",
+  "{0} g protein left": "Sisa {0} g protein",
+  "Protein reached": "Protein tercapai",
+  "{0} of {1} kcal": "{0} dari {1} kcal",
+  "{0} of {1} g": "{0} dari {1} g",
+  "Fill in your profile below to see what is left to eat.": "Isi profilmu di bawah untuk melihat sisa yang bisa dimakan.",
 }

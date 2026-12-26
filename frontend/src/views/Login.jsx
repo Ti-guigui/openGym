@@ -107,7 +107,7 @@ export default function Login() {
   const update = useStore(s => s.update)
   const head = <>
     {/* The official lockup (assets/logo), not an icon from the app's set. */}
-    <h1 style={{ margin: '0 0 10px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
+    <h1 style={{ margin: '0 0 24px', display: 'flex', justifyContent: 'center' }}><BrandLogo size={36} /></h1>
     <div style={{ textAlign: 'start', marginBottom: 6 }}>
       <Section>
         <SelectRow icon="globe" iconTint="var(--blue)" title={t('Language')}
@@ -129,7 +129,7 @@ export default function Login() {
       <div style={{ height: 10 }} />
       <Button icon="play" onClick={() => setGuest(true)}>{t('Continue without account')}</Button>
       <div className="dim small" style={{ marginTop: 22, lineHeight: 1.5 }}>{t('Guest data stays on this device, so export a backup now and then!')}</div>
-      <a className="dim small" href="/confidentialite" style={{ marginTop: 14 }}>{t('Privacy policy')}</a>
+      <a className="dim small login-privacy" href="/confidentialite" style={{ marginTop: 4 }}>{t('Privacy policy')}</a>
     </div>
   )
 

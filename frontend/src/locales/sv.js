@@ -1,5 +1,11 @@
 // Swedish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Klockslag",
+  "1Y": "1Å",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "baserad på {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Visa i 2D",
   "Show in 3D": "Visa i 3D",
@@ -6074,4 +6080,24 @@ export default {
   "Warm-up {0} / {1}": "Uppvärmning {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g protein",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Matdagbok",
+  "Add a meal": "Lägg till en måltid",
+  "Edit meal": "Redigera måltid",
+  "Meal": "Måltid",
+  "Meal removed": "Måltiden borttagen",
+  "Add to the diary": "Lägg till i dagboken",
+  "Previous day": "Föregående dag",
+  "Next day": "Nästa dag",
+  "Yesterday": "Igår",
+  "What did you eat?": "Vad har du ätit?",
+  "Calories (kcal)": "Kalorier (kcal)",
+  "Protein (g)": "Protein (g)",
+  "{0} kcal left": "{0} kcal kvar",
+  "{0} kcal over": "{0} kcal för mycket",
+  "{0} g protein left": "{0} g protein kvar",
+  "Protein reached": "Proteinmålet nått",
+  "{0} of {1} kcal": "{0} av {1} kcal",
+  "{0} of {1} g": "{0} av {1} g",
+  "Fill in your profile below to see what is left to eat.": "Fyll i din profil nedan för att se vad du har kvar att äta.",
 }

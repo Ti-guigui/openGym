@@ -349,6 +349,8 @@ function yeuxNeutres(k, y) {
 function setEuler(g, rx, ry, rz, ordre = "ZXY") { g.rotation.set(rx * D, ry * D, rz * D, ordre); }
 
 export function poser(corps, pose) {
+  if (pose.arcs) preparerArcs(corps, pose.arcs);
+  corps.arcs = pose.arcs;
   const { os, racine } = corps;
   for (const k in os) if (k !== "racine" && os[k].isGroup) os[k].rotation.set(0, 0, 0);
   const r = pose.racine || {};
@@ -370,8 +372,33 @@ export function poser(corps, pose) {
   racine.updateMatrixWorld(true);
 }
 
+/* D'une rotation d'épaule ou de hanche à une autre : la direction du membre suit un arc, sa rotation sur lui-même est mélangée à part. Un mélange
+   direct saute d'un côté à l'autre quand les deux rotations sont presque opposées ; l'arc passe alors par « cote » (bras : le côté et l'avant, jambe : l'avant). */
+function fonduMembre(q0, q1, t, cote) {
+  const d0 = new THREE.Vector3(0, -1, 0).applyQuaternion(q0), d1 = new THREE.Vector3(0, -1, 0).applyQuaternion(q1);
+  const w = Math.max(0, Math.min(1, (-d0.dot(d1) - 0.1) / 0.7)), dir = u => d0.clone().multiplyScalar(1 - u).addScaledVector(d1, u).addScaledVector(cote, 4 * u * (1 - u) * w).normalize();
+  const mi = dir(0.5), tourne = (a, b) => new THREE.Quaternion().setFromUnitVectors(a, b), aller = u => u <= 0.5 ? tourne(d0, dir(u)) : tourne(mi, dir(u)).multiply(tourne(d0, mi));
+  const T = aller(1).multiply(q0).invert().multiply(q1);
+  let a = 2 * Math.atan2(T.y, T.w); a = ((a + 5 * Math.PI / 6) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - 5 * Math.PI / 6;   // de -150° à 210° : jamais de changement de sens autour de 180°
+  return aller(t).multiply(q0).multiply(new THREE.Quaternion().setFromAxisAngle(AXE_Y, a * t));
+}
+const NOMS_MEMBRE = { bras: ["epaule", "coude", "poignet", "doigts", "phal", "pouce"], jambe: ["hanche", "genou", "cheville"] };
+/* Rotations des quatre membres quand le corps est posé sur une image clé (gardées par corps). */
+function preparerArcs(corps, cles) {
+  const c = corps.rotations || (corps.rotations = new WeakMap());
+  for (const cle of cles) if (!c.has(cle)) {
+    poser(corps, cle); const r = {};
+    for (const type of ["bras", "jambe"]) for (const cote of ["G", "D"]) r[type + cote] = NOMS_MEMBRE[type].map(n => corps.os[n + cote].quaternion.clone());
+    c.set(cle, r);
+  }
+}
 function membre(corps, type, cote, s, m) {
   const { os } = corps;
+  if (m.fondu && m.fondu[0].arc && corps.arcs) {   // segment relevé dans arcs.js : rotations des deux images clés elles-mêmes, corps compris ; rien ne peut se retourner entre les deux
+    const [A, B] = corps.arcs.map(cle => corps.rotations.get(cle)[type + cote]), t = m.fondu[2], noms = NOMS_MEMBRE[type];
+    noms.forEach((n, i) => { const o = os[n + cote]; if (i) o.quaternion.copy(A[i]).slerp(B[i], t); else o.quaternion.copy(fonduMembre(A[0], B[0], t, new THREE.Vector3(type === "bras" ? 0.6 * s : 0.15 * s, 0, 0.8))); });
+    return;
+  }
   if (m.fondu) {                   // d'une pose en cible (ik) à une pose en angles : fondu des rotations, sans à-coup
     const noms = (type === "bras" ? ["epaule", "coude", "poignet", "doigts", "phal", "pouce"] : ["hanche", "genou", "cheville"]).map(n => os[n + cote]);
     membre(corps, type, cote, s, m.fondu[0]);
@@ -641,8 +668,13 @@ export function accessoire(type, o = {}) {
       : o.r ? mat : new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.5 }));
     c.name = "fil"; g.add(c);
     if (o.poignee) { const p = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, o.poignee, 16), mat); p.rotation.z = Math.PI / 2; p.name = "poignee"; g.add(p); }
+    if (o.brins) for (const n of ["G", "D"]) {   // corde de musculation ou barre en V (o.brins : "corde" | "v") : du nœud au bout du câble vers chaque main
+      const corde = o.brins === "corde", m = corde ? new THREE.MeshStandardMaterial({ color: 0xb79a6b, roughness: 0.95 }) : mat;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(corde ? 1.3 : 1.5, corde ? 1.3 : 1.5, 1, 12), m); b.name = "brin" + n; g.add(b);
+      const e = new THREE.Mesh(corde ? new THREE.SphereGeometry(2.3, 14, 10) : new THREE.SphereGeometry(1.8, 14, 10), corde ? new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }) : mat); e.name = "bout" + n; g.add(e);
+    }
   } else if (type === "machine") {   // machine de salle décrite pièce par pièce : { b: [l, h, p] ou c: [rayon, longueur], p: [x, y, z], r: [rx, ry, rz] en degrés, m }
-    const MATS = { cadre: mat, bois, cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
+    const MATS = { cadre: mat, bois, plot: new THREE.MeshStandardMaterial({ color: 0xf08a00, roughness: 0.6 }), bouteille: new THREE.MeshStandardMaterial({ color: 0x5fb4e0, roughness: 0.25 }), cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
       fonte: new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
     for (const q of o.pieces || []) {
       const m = new THREE.Mesh(q.b ? pave(...q.b, q.m === "cuir" ? Math.min(2.2, Math.min(...q.b) * 0.4) : undefined) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : q.t ? new THREE.TorusGeometry(q.t[0], q.t[1], 12, 28) : q.m === "fonte" && q.r && Math.max(Math.abs(q.r[0]), Math.abs(q.r[2])) > 45 && q.c[0] >= 9 && q.c[0] <= 23 && q.c[1] <= 8 ? fonte3d("disque", ...q.c) : rond(...q.c, q.m === "cuir" ? Math.min(2, q.c[0] * 0.4, q.c[1] * 0.3) : undefined), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), t : anneau [rayon, épaisseur], c : cylindre [rayon, hauteur]
@@ -657,7 +689,7 @@ export function accessoire(type, o = {}) {
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
-  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe, pivot: o.pivot };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe, pivot: o.pivot, brins: o.brins };   // pièce mobile : le lecteur la replace à chaque image
   if (type === "corde-sauter") g.userData = { type, main: "2", tours: o.tours || 1, cale: o.cale ?? 180, long: o.long };
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
@@ -734,6 +766,15 @@ export function suivreAccessoires(corps, groupe) {
     const p = point(corps, u);
     if (u.de) {                      // câble ou levier : du point fixe à la pièce mobile
       const a = typeof u.de[0] === "string" ? point(corps, { suit: u.de, decal: u.deDecal }) : new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
+      if (u.brins) {                 // le câble s'arrête au nœud, à quelques cm des mains du côté de la poulie ; chaque brin dépasse un peu de la main
+        const noeud = p.clone().add(a.clone().sub(p).setLength(Math.min(u.brins === "corde" ? 16 : 9, a.distanceTo(p) * 0.5)));
+        for (const c of ["G", "D"]) {
+          const b = g.getObjectByName("brin" + c), e = g.getObjectByName("bout" + c); b.visible = e.visible = u.main === "2" || u.main === c; if (!b.visible) continue;
+          const m = poing(corps, c), dir = m.clone().sub(noeud).normalize(), fin = m.addScaledVector(dir, 7);
+          b.position.copy(noeud).add(fin).multiplyScalar(0.5); b.scale.set(1, noeud.distanceTo(fin), 1); b.quaternion.setFromUnitVectors(AXE_Y, dir); e.position.copy(fin);
+        }
+        p.copy(noeud);
+      }
       f.position.copy(a).add(p).multiplyScalar(0.5); f.scale.set(1, a.distanceTo(p), 1);
       f.quaternion.setFromUnitVectors(AXE_Y, p.clone().sub(a).normalize());
       if (poi) {
@@ -785,15 +826,18 @@ function hermite(p0, p1, p2, p3, h0, h1, h2, t) {
   const t2 = t * t, t3 = t2 * t;
   return (2 * t3 - 3 * t2 + 1) * p1 + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2 + (t3 - t2) * m2;
 }
+const NUL = { flex: 0, rot: 0, lat: 0, abd: 0, tour: 0, hausse: 0, poignet: 0, doigts: 0, phal: 0, lomb: {}, thorax: {}, cou: {} };
 function courbe(p0, p1, p2, p3, h0, h1, h2, t) {
-  if (p1 && p2 && typeof p1 === "object" && !Array.isArray(p1) && ("ik" in p1) !== ("ik" in p2) && ("ik" in p1 || "fk" in p1 || "coude" in p1 || "genou" in p1)) return { fondu: [p1, p2, doux(t)] };
+  if (p1 && p2 && typeof p1 === "object" && !Array.isArray(p1) && (p1.arc || ("ik" in p1) !== ("ik" in p2)) && ("ik" in p1 || "fk" in p1 || "coude" in p1 || "genou" in p1)) return { fondu: [p1, p2, doux(t)] };
   if (typeof p1 === "number") return hermite(p0, p1, p2, p3, h0, h1, h2, t);
   if (Array.isArray(p1)) return Array.isArray(p2) && p2.length === p1.length
     ? p1.map((x, i) => courbe(p0?.[i], x, p2[i], p3?.[i], h0, h1, h2, t)) : melanger(p1, p2, doux(t));
   if (p1 && typeof p1 === "object" && p2 && typeof p2 === "object") {
     const o = {};
     for (const k of new Set([...Object.keys(p1), ...Object.keys(p2)])) {
-      if (!(k in p1)) o[k] = p2[k]; else if (!(k in p2)) o[k] = p1[k];
+      const nul = NUL[k];               // angle absent d'une image clé : il vaut 0, sans quoi il sauterait d'un coup à l'image suivante
+      if (nul !== undefined) { const v = p => p && typeof p === "object" ? p[k] ?? (k === "phal" ? p.doigts : undefined) ?? nul : undefined; o[k] = courbe(v(p0), v(p1), v(p2), v(p3), h0, h1, h2, t); }
+      else if (!(k in p1)) o[k] = p2[k]; else if (!(k in p2)) o[k] = p1[k];
       else o[k] = courbe(p0?.[k], p1[k], p2[k], p3?.[k], h0, h1, h2, t);
     }
     return o;
@@ -801,13 +845,15 @@ function courbe(p0, p1, p2, p3, h0, h1, h2, t) {
   return melanger(p1, p2, doux(t));
 }
 
+/* p1.arc : la main ou le pied passerait en ligne droite tout près de l'épaule ou de la hanche (le membre se replie et se retourne d'un coup) ;
+   le membre tourne alors autour de l'articulation, comme d'une cible à des angles. */
 /* Pose au temps u (0..1) d'une suite d'images clés [{t, ...pose}] qui boucle. */
 export function poseA(cles, u) {
   u = ((u % 1) + 1) % 1;
   const n = cles.length;
   if (n === 1) return cles[0];
-  let i = 0;
-  while (i < n - 1 && cles[i + 1].t <= u) i++;
+  let i = u < cles[0].t ? -1 : 0;      // avant la première image clé : on vient de la dernière (sinon la pose suivante apparaît d'un coup à chaque tour)
+  while (i >= 0 && i < n - 1 && cles[i + 1].t <= u) i++;
   const k = j => cles[((j % n) + n) % n];
   const tk = j => cles[((j % n) + n) % n].t + Math.floor(j / n);           // temps « déroulés » sur la boucle
   const t1 = tk(i), t2 = tk(i + 1) > t1 ? tk(i + 1) : tk(i + 1) + 1;
@@ -815,6 +861,7 @@ export function poseA(cles, u) {
   const uu = u < t1 ? u + 1 : u;
   const t = h1 > 0 ? Math.max(0, Math.min(1, (uu - t1) / h1)) : 0;
   const p = courbe(k(i - 1), k(i), k(i + 1), k(i + 2), h0, h1, h2, t);
+  if (["bras", "jambes"].some(a => ["G", "D"].some(c => p[a]?.[c]?.fondu?.[0].arc))) p.arcs = [k(i), k(i + 1)];
   p.u = u;                             // temps de l'animation : lu par la corde à sauter (cordeSauter)
   return p;
 }

@@ -32,6 +32,8 @@ function appui(hs, ha, Lepaule, Lappui, zAppui) {
   return { pitch: 90 - th, y: yb, z: zb, ys: yb + Lepaule * sin(th), zs: zb + Lepaule * cos(th) };
 }
 
+import { CADRAGES } from "./cadrages.js";
+import { ARCS } from "./arcs.js";
 import { RECALAGE } from "./recalage.js";
 import { ECARTS } from "./ecarts.js";
 
@@ -8982,7 +8984,7 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
         pose("balle-trapeze-montant", "Balle de massage sur le trapèze, contre un montant", { ...o, accessoires: mur([11, 114, 37], { b: [6, 210, 6], p: [11, 105, 45], m: "cadre" }), tempo: [[0, "Buste penché, balle calée entre le trapèze et le montant"], [0.15, "Petits mouvements pour masser le trapèze"]] }, AR(t => V(t, 90), t => V(t, 87))); }
       // swiss ball : bras alternés à plat ventre (1332), flanc étiré (1715, 1342), dorsaux à genoux (1339)
       { const b = EXERCICES["extension-dos-ballon"], A = (t, s) => { const u = c => ({ fk: { flex: c === s ? 172 : 84, abd: 12 }, coude: 6, doigts: 8 }); return { ...copie(b.cles[0]), t, colonne: col(0, 0, -8), racine: { p: [0, 52, -4], r: [80, 0, 0] }, bras: { G: u(1), D: u(-1) } }; };
-        pose("ballon-bras-alternes-ventre", "À plat ventre sur swiss ball, bras levés en alternance", { vue: "3/4", duree: 3, reps: 12, affiche: 0.04, camera: { cible: [0, 50, 0], dist: 420, el: 10 }, ombre: copie(b.ombre), accessoires: copie(b.accessoires), muscles: { p: ["trapezes", "deltoides"], s: ["lombaires"] }, tempo: [[0, "Ventre sur le ballon, un bras tendu devant"], [0.1, "Changer de bras sans bouger le buste"]] }, CYC(A));
+        pose("ballon-bras-alternes-ventre", "À plat ventre sur swiss ball, bras levés en alternance", { vue: "3/4", duree: 3, reps: 12, affiche: 0.04, camera: { cible: [0, 50, 0], dist: 420, el: 10 }, ombre: copie(b.ombre), accessoires: copie(b.accessoires), muscles: { p: ["trapezes", "deltoides"], s: ["lombaires"] }, tempo: [[0, "Ventre sur le ballon, un bras tendu devant"], [0.1, "Changer de bras sans bouger le buste"]], camera: { cible: [-10, 45, 0], dist: 440, el: 30 } }, CYC(A));
         const f = EXERCICES["flexion-laterale-ballon-cote"], L = (t, h) => { const k = { ...copie(f.cles[0]), t, colonne: LAT(h ? 34 : 14), bras: { G: { fk: { flex: 60, abd: 20 }, coude: 40, doigts: 20 }, D: { fk: { flex: 0, abd: h === 1 ? 90 : h ? 172 : 14 }, coude: 8, doigts: 8 } } }; return k; };
         pose("ballon-etirement-flanc", "Étirement du flanc, allongé de côté sur swiss ball", { vue: "face", duree: 8, reps: 2, affiche: 0.45, camera: copie(f.camera), ombre: copie(f.ombre), accessoires: copie(f.accessoires), muscles: { p: ["dorsaux", "obliques"], s: [] }, tempo: T3("De côté sur le ballon, bras le long du corps", "Passer le bras du haut au-dessus de la tête", "Revenir") }, [L(0, 0), L(0.2, 1), L(0.4, 2), L(0.55, 2), L(0.78, 1), L(0.95, 0)]);
         const r = EXERCICES["rollout-ballon"], K = (t, p, rr, c, z) => { const k = { ...copie(r.cles[0]), t, racine: { p, r: [rr, 0, 0] }, colonne: col(...c) }; MGD(k, "bras", a => { a.ik[2] = z; }); return k; };
@@ -17986,6 +17988,13 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
           const add = (dt, k) => { tm += dt; ks.push([tm, k]); };
           ks.push([0, KK(o, 95, 8, yaw, PIED(o, yaw, 1, 0, 11, 8, 0), PIED(o, yaw, -1, 0, 11, 8, 0), BR(0))]);
           for (const [type, dx, dz, ny] of segs) {
+            // demi-tour en deux appuis ; dx donne le lacet de passage
+            if (type === "tour") { for (const y of [dx, dz]) { yaw = y; add(0.2, KK(o, 88, 16, yaw, PIED(o, yaw, 1, 4, 14, 8, 0), PIED(o, yaw, -1, -8, 14, 8, 0), BR(0))); } continue; }
+            // se baisser et toucher de la main gauche un plot posé à dx devant soi et dz sur sa gauche
+            if (type === "touche") { const f = [sin(yaw), cos(yaw)], T = (dt, u) => { const k = KK(o, u ? 62 : 90, u ? 48 : 12, yaw, PIED(o, yaw, 1, 16, 14, 8, 0), PIED(o, yaw, -1, -26, 13, 15, 32), BR(0)); if (u) { k.colonne = col(16, 14, -20); k.bras.G = { ik: [o[0] + f[0] * dx + f[1] * dz, 19, o[1] + f[1] * dx - f[0] * dz], pole: [cos(yaw), 0.3, -sin(yaw)], doigts: 12 }; } add(dt, k); }; T(0.18, 0); T(0.24, 1); T(0.12, 1); T(0.24, 0); continue; }
+            // course avant le long d'une suite d'appuis [x, z] : le corps regarde la trajectoire et penche vers l'intérieur du virage
+            if (type === "courbe") { for (const R of dx) { let y = Math.atan2(R[0] - o[0], R[1] - o[1]) * 180 / Math.PI; while (y - yaw > 180) y -= 360; while (y - yaw < -180) y += 360; const v = y - yaw; yaw = y; o = R; sd = -sd;
+                const ap = PIED(R, yaw, sd, 0, 9, 8, 0), vol = PIED(R, yaw, -sd, -24, 11, 24, 40), k = KK(R, 93, 12, yaw, sd > 0 ? ap : vol, sd > 0 ? vol : ap, BR(sd * 40)); k.racine.r[2] = -Math.max(-12, Math.min(12, v * 0.35)); add(0.15, k); } continue; }
             if (type === "pivot") { yaw = ny; add(0.25, KK(o, 94, 8, yaw, PIED(o, yaw, 1, 0, 11, 8, 0), PIED(o, yaw, -1, 0, 11, 8, 0), BR(0))); continue; }
             const dist = Math.hypot(dx, dz), av = type === "avant";
             if (type === "chasse") { const n = Math.max(1, Math.round(dist / 30)), v = [dx / n, dz / n], l = [cos(yaw), -sin(yaw)], s = dx * l[0] + dz * l[1] > 0 ? 1 : -1;
@@ -18001,15 +18010,25 @@ const BRAS_BAS = bras2({ fk: { flex: 4, abd: 8 }, coude: 8 });
                 const ap = PIED(R, yaw, sd, 0, 11, 8, 0), vol = PIED(R, yaw, -sd, av ? -24 : 20, 11, av ? 24 : 18, av ? 40 : -15);
                 add(av ? 0.15 : 0.17, KK(R, av ? 95 : 91, av ? 12 : 6, yaw, sd > 0 ? ap : vol, sd > 0 ? vol : ap, BR(sd * (av ? 40 : 25)))); } }
             o = [o[0] + dx, o[1] + dz]; }
-          return ks.map(([t, k]) => ({ t: t / tm * 0.98, ...k })); };
+          const tour = Math.abs(ks[ks.length - 1][1].racine.r[1] - ks[0][1].racine.r[1]) > 300 ? 1 : 0.98; return ks.map(([t, k]) => ({ t: t / tm * tour, ...k })); };
         const OD = { vue: "3/4", ombre: [0, 0, 260, 260], muscles: { p: ["quadriceps", "fessiers", "mollets"], s: ["adducteurs", "abducteurs", "ischios", "abdominaux"] } };
-        const PLOTS = (...xz) => [{ type: "machine", pieces: xz.map(([x, z]) => ({ c: [5, 12], p: [x, 6, z], m: "cuir" })) }];
+        const PLOTS = (...xz) => [{ type: "machine", pieces: xz.map(([x, z]) => ({ c: [6, 16], p: [x, 8, z], m: "plot" })) }];
         E("t-drill", { ...OD, nom: "T-drill (sprint, pas chassés, course arrière)", recalageDe: "t-drill", duree: 9, reps: 4, affiche: 0.3, accessoires: PLOTS([0, -190], [0, 190], [195, 150], [-195, 150]),camera: { cible: [0, 60, 0], dist: 1000, el: 28 },
           tempo: [[0, "Sprint droit devant jusqu'au plot central"], [0.14, "Pas chassés vers la gauche"], [0.3, "Pas chassés jusqu'au plot de droite"], [0.62, "Pas chassés retour au centre"], [0.8, "Course arrière jusqu'au départ"]],
           cles: PARCOURS([0, -150], 0, [["avant", 0, 300], ["chasse", 150, 0], ["chasse", -300, 0], ["chasse", 150, 0], ["arriere", 0, -300]]) });   // 5976
         E("x-drill", { ...OD, nom: "X-drill (diagonales en sprint et en course arrière, pas chassés)", recalageDe: "x-drill", duree: 9, reps: 4, affiche: 0.3, accessoires: PLOTS([-160, -160], [160, 160], [-160, 160], [160, -160]),camera: { cible: [0, 60, 0], dist: 1000, el: 30 },
           tempo: [[0, "Sprint en diagonale vers le plot opposé"], [0.22, "Pas chassés vers le plot d'à côté"], [0.5, "Course arrière en diagonale"], [0.75, "Pas chassés jusqu'au départ"]],
           cles: PARCOURS([-120, -120], 45, [["avant", 240, 240], ["pivot", 0, 0, 0], ["chasse", -240, 0], ["pivot", 0, 0, -45], ["arriere", 240, -240], ["pivot", 0, 0, 0], ["chasse", -240, 0], ["pivot", 0, 0, 45]]) });   // 5979
+        E("navette-trois-plots", { ...OD, nom: "Navette : toucher le 1er, le 2e puis le 3e plot, retour au départ à chaque fois", recalageDe: "navette-trois-plots", duree: 13, reps: 3, affiche: 0.09, accessoires: PLOTS([26, -150], [26, -42], [26, 48], [26, 138]), camera: { cible: [0, 70, 0], dist: 800, el: 22 },
+          tempo: [[0, "Sprint jusqu'au premier plot, le toucher, revenir"], [0.24, "Sprint jusqu'au deuxième plot, le toucher, revenir"], [0.57, "Sprint jusqu'au troisième plot, le toucher, revenir"]],
+          cles: PARCOURS([0, -150], 0, [90, 180, 270].flatMap(d => [["avant", 0, d], ["touche", 18, 26], ["tour", 90, 180], ["avant", 0, -d], ["tour", 90, 0]])) });   // 5984
+        const ARC = (cx, cz, r, a0, a1, n) => Array.from({ length: n }, (_, i) => { const a = a0 + (a1 - a0) * (i + 1) / n; return [cx + r * sin(a), cz + r * cos(a)]; }), DROIT = (a, b, n) => Array.from({ length: n }, (_, i) => [a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n]);
+        E("l-drill", { ...OD, nom: "L-drill (sprint, course arrière, puis tour des plots en L)", recalageDe: "l-drill", duree: 12, reps: 3, affiche: 0.06, accessoires: PLOTS([0, -185], [0, 125], [-190, 125]), camera: { cible: [-80, 60, -20], dist: 1050, el: 32 },
+          tempo: [[0, "Sprint jusqu'au deuxième plot, le toucher"], [0.2, "Course arrière jusqu'au départ"], [0.38, "Contourner le deuxième plot, puis tourner autour du troisième"], [0.72, "Revenir au départ par le même chemin"]],
+          cles: PARCOURS([0, -180], 0, [["avant", 0, 270], ["touche", 35, 0], ["arriere", 0, -270], ["courbe", [...DROIT([0, -180], [45, 90], 6), ...ARC(0, 125, 50, 120, -20, 4), ...DROIT([-17, 172], [-160, 90], 3), ...ARC(-190, 125, 48, 145, 405, 8), ...DROIT([-156, 159], [-30, 165], 3), ...ARC(0, 125, 48, -30, 100, 4), ...DROIT([47, 117], [0, -180], 6)]], ["tour", 270, 360]]) });   // 5971
+        E("course-en-huit", { ...OD, nom: "Course en huit autour de deux plots", recalageDe: "course-en-huit", duree: 6, reps: 5, affiche: 0.3, accessoires: PLOTS([0, -130], [0, 130]), camera: { cible: [0, 60, 0], dist: 900, el: 30 },
+          tempo: [[0, "Tourner autour du premier plot, le corps penché vers l'intérieur"], [0.5, "Croiser au milieu et tourner autour du second"]],
+          cles: (() => { const pt = u => { const a = u * 360; return [115 * Math.sin(2 * a * Math.PI / 180) * 0.62, 205 * Math.sin(a * Math.PI / 180)]; }, N = 24, ks = PARCOURS(pt(-1 / N), 0, [["courbe", Array.from({ length: N * 2 }, (_, i) => pt(i / N))]]), l = ks.slice(N + 1, N * 2 + 1) ; const T = l.map((k, i) => ({ ...k, t: i / N })); const fin = copie(T[0]); fin.t = 1; const dy = Math.round((T[N - 1].racine.r[1] - T[0].racine.r[1]) / 360) * 360; fin.racine.r[1] += dy; for (const j of ["G", "D"]) fin.jambes[j].pied[1] += dy; return [...T, fin]; })() });   // 5989
       }
       { // debout avec ou sans charge : développé + coup de pied arrière, jack press, Hercules hold, dalle portée, balle contre le mur, disque, fentes latérales avec curl ou développé
         const c = copie, PIEDS = jambes2({ ik: [12, 8, 3], pole: [0.2, 0, 1], pied: [0, 6, 0] });
@@ -19266,6 +19285,200 @@ for (const [id, base, nom] of [["curl-ez", "curl-barre", "Curl à la barre EZ"],
   EXERCICES[id] = { ...copie(b), nom, recalageDe: b.recalageDe || base, ecartsDe: base, accessoires: b.accessoires.map(a => a.type === "barre-olympique" ? { ...a, ez: true } : a) };
 }
 
+/* LOT 729 pour l'appli : exercices qui montraient une animation voisine (contrôle nom et étapes de chaque fiche, 26/12) */
+{
+  const c = copie, X = EXERCICES, N = (id, base, nom, o, f) => { const e = c(X[base]); delete e.erreur; delete e.clesFemme; if (f) e.cles.forEach(f); X[id] = { ...e, recalageDe: id, nom, ...o }; };
+  const BRAS_MARCHE = f => ({ G: { fk: { flex: f, abd: 8 }, coude: 80, doigts: 40, phal: 40 }, D: { fk: { flex: -f, abd: 8 }, coude: 80, doigts: 40, phal: 40 } });
+  const JB = (x, h, z, a = 0, y = 0) => ({ ik: [x, h, z], pole: [0.1 * Math.sign(x), 0.2, 1], pied: [a, y, 0] });
+  // 5265 : dessous, main sur le ventre ; dessus, main derrière la tête ; le buste pivote vers le genou qui monte
+  for (const k of X["flexion-laterale-45-genou"].cles) { const h = k.t > 0.1 && k.t < 0.9; k.colonne.lomb.rot = h ? 12 : 0; k.colonne.thorax.rot = h ? 16 : 0; k.bras.G = { ik: h ? [11, 118, 17] : [14, 114, 17], pole: [1, -0.7, 0.2], paume: [0, 0, -1], doigts: 12 }; }
+  Object.assign(X["flexion-laterale-45-genou"], { nom: "Crunch latéral à 45° avec rotation, genou vers le coude", tempo: [[0, "Buste incliné vers le sol, jambe libre tendue"], [0.2, "Remonter en pivotant, genou libre vers le coude"], [0.5, "Redescendre et retendre la jambe"]] });
+  // 7154 : pas de côté, genou à hauteur de hanche à chaque pas, aller puis retour
+  { const pas = [], P = 26, n = 4, x0 = -52; let t = 0, x = x0;
+    const K = (cx, g, d, b) => { pas.push([t++, { racine: { p: [cx, 98, 0], r: [2, 0, 0] }, colonne: { lomb: {}, thorax: {}, cou: { flex: -2 } }, bras: BRAS_MARCHE(b), jambes: { G: g, D: d } }]); };
+    const SOL = (cx, s) => JB(cx + 10 * s, 8, 2), HAUT = (cx, s) => JB(cx + 11 * s, 54, 34, -10);
+    K(x, SOL(x, 1), SOL(x, -1), 0);
+    for (const sens of [1, -1]) for (let i = 0; i < n; i++) { const y = x + P * sens; for (const s of [sens, -sens]) { const g = s > 0, cx = g === sens > 0 ? x : y, av = SOL(x, -s), ap = SOL(y, -s);
+        const pose = s === sens ? SOL(x, -s) : SOL(y, -s), m = (x + y) / 2;
+        K(s === sens ? x + P * sens * 0.25 : y - P * sens * 0.25, g ? HAUT(m, 1) : pose, g ? pose : HAUT(m, -1), g ? -35 : 35);
+        K(s === sens ? m : y, g ? SOL(y, 1) : pose, g ? pose : SOL(y, -1), 0); } x = y; }
+    const T = t - 1;
+    X["genoux-hauts-lateral"] = { ...c(X["montees-genoux"]), erreur: undefined, clesFemme: undefined, nom: "Genoux hauts en se déplaçant sur le côté", recalageDe: "genoux-hauts-lateral", duree: 6.4, reps: 8, affiche: 0.03, vue: "face", camera: { cible: [0, 90, 0], dist: 560, el: 6 }, ombre: [0, 0, 150, 70],
+      tempo: [[0, "Se déplacer d'un côté, genou haut à chaque pas"], [0.5, "Repartir de l'autre côté"]], cles: pas.map(([u, k]) => ({ t: u / T * 0.98, ...k })) }; }
+  // marche sur place vue comme sur un tapis : le pied d'appui recule, l'autre passe devant
+  const MARCHE = (pas, haut, lat, y, bras, o = {}) => { const ks = []; for (let i = 0; i <= 8; i++) { const u = i / 8, J = (s, v) => { v = (v + 1) % 1; if (v <= 0.5) return JB(lat * s, 8, pas * (0.5 - 2 * v), 0); const w = (v - 0.5) * 2, h = Math.sin(w * Math.PI); return JB((lat + (o.ecart || 0) * h) * s, 8 + haut * h, pas * (w - 0.5) + (o.avance || 0) * h, (o.pied || 0) * h); };
+      ks.push({ t: u, racine: { p: [0, y, 0], r: [2, 0, 0] }, colonne: { lomb: {}, thorax: {}, cou: { flex: -2 } }, bras: bras(Math.cos(u * 2 * Math.PI)), jambes: { G: J(1, u), D: J(-1, u + 0.5) } }); } return ks; };
+  // 10759
+  N("marche-genoux-hauts", "marche", "Marche genoux hauts", { duree: 2.4, reps: 15, affiche: 0.25, muscles: { p: ["flechisseurs", "quadriceps"], s: ["fessiers", "abdominaux", "mollets"] }, tempo: [[0, "Lever un genou vers la poitrine, avancer"], [0.5, "L'autre genou"]], cles: MARCHE(36, 48, 10, 97.5, v => BRAS_MARCHE(-30 * v), { avance: 34, pied: -8 }) });
+  // 1589
+  N("sauts-une-jambe-talon-fesse", "sauts-une-jambe", "Sauts sur une jambe, l'autre talon vers la fesse", { affiche: 0.5, vue: "profil", tempo: [[0, "En appui sur l'avant du pied"], [0.5, "Sauter, talon libre vers la fesse"]] }, k => { k.jambes.D = { fk: { flex: -4, abd: 2 }, genou: k.t > 0.1 && k.t < 0.9 ? 128 : 62, cheville: -20 }; });
+}
+
+/* LOT 730 pour l'appli : l'accessoire nommé par la fiche. Corde ou barre en V au bout du câble au lieu d'une barre droite ; élastiques, sangles,
+   serviettes, bouteilles et kettlebells là où la même posture se montrait avec un autre matériel */
+{
+  const c = copie, X = EXERCICES, NB = (id, base, nom, o, f) => { const e = c(X[base]); delete e.erreur; if (f) for (const l of [e.cles, e.clesFemme]) if (l) l.forEach(f); X[id] = { ...e, recalageDe: X[base].recalageDe || base, ecartsDe: X[base].ecartsDe || base, nom, ...o }; };
+  const BOUT = (acc, brins) => acc.map(a => { if (a.type !== "cable" || !a.main) return a; const n = { ...a, brins }; delete n.poignee; return n; });
+  for (const id of ["squat-rowing-poulie", "pull-through-squat-poulie", "extension-triceps-poulie-allonge", "face-pull-allonge", "rowing-incline-poulie-corde", "tirage-menton-corde-haut", "extension-nuque-poulie-basse",
+    "tirage-bras-tendus-corde", "rowing-sol-poulie", "curl-corde-poulie-haute", "extension-poulie-haute-corde", "triceps-poulie-un-bras-penche", "curl-marteau-poulie", "rowing-poulie-basse-corde-debout", "crunch-poulie-genoux",
+    "face-pull-assis-sol", "face-pull-chevalier", "extension-genoux-coudes-banc-poulie", "pullover-poulie", "tirage-bras-tendus-corde-penche", "extension-nuque-poulie-basse-genoux", "face-pull-assis-banc", "pullover-assis-poulie",
+    "extension-sol-poulie-haute", "curl-pupitre-marteau-poulie-un-bras", "extension-sol-corde", "pull-through-genoux-poulie", "tirage-vertical-corde", "pull-through-poulie", "curl-marteau-poulie-un-bras", "goblet-squat-poulie", "curl-pupitre-corde", "face-pull"])
+    for (const o of [X[id], X[id].erreur]) if (o && o.accessoires) o.accessoires = BOUT(o.accessoires, "corde");
+  for (const [id, nom] of [["triceps-poulie", "Extension des triceps à la poulie, à la corde"], ["crunch-poulie-debout", "Crunch debout à la poulie, à la corde"], ["rowing-assis", "Rowing assis à la poulie, à la corde"],
+    ["rowing-assis-coudes-hauts", "Rowing assis coudes hauts, à la corde"], ["elevation-frontale-poulie", "Élévation frontale à la poulie, à la corde"], ["extension-nuque-poulie-basse-un-bras", "Extension derrière la nuque d'un bras à la poulie, à la corde"],
+    ["extension-nuque-poulie-basse-deux", "Extension derrière la nuque à la poulie basse, à la corde"], ["kickback-poulie-face", "Kickback à deux bras à la poulie, à la corde"], ["extension-incline-poulie-basse", "Extension des triceps sur banc incliné à la poulie, à la corde"],
+    ["extension-poulie-haute-penche", "Extension des triceps penché, dos à la poulie haute, à la corde"], ["kickback-banc-poulie", "Kickback d'un bras sur banc à la poulie, à la corde"], ["rowing-assis-grand-mouvement", "Rowing assis grand mouvement, à la corde"],
+    ["rowing-poulie-basse-un-bras-debout", "Rowing d'un bras debout à la poulie basse, à la corde"]]) NB(id + "-corde", id, nom, { accessoires: BOUT(c(X[id].accessoires), "corde") });
+  // mains face à face sur la corde, elles s'écartent en bas du mouvement
+  for (const l of [X["triceps-poulie-corde"].cles, X["triceps-poulie-corde"].clesFemme]) if (l) for (const k of l) for (const [g, s] of [["G", 1], ["D", -1]]) { const b = k.bras[g], bas = b.coude < 40; b.paume = [-s, 0, 0]; b.fk.abd = bas ? 12 : 6; b.fk.rot = bas ? 0 : 22; }
+  for (const [id, nom] of [["triceps-poulie", "Extension des triceps à la poulie, barre en V"], ["rowing-assis", "Rowing assis à la poulie, poignée en V"]]) NB(id + "-v", id, nom, { accessoires: BOUT(c(X[id].accessoires), "v") });
+  const NN = (id, base, nom, o, f) => NB(id, base, nom, { recalageDe: id, ecartsDe: undefined, clesFemme: undefined, ...o }, f);
+  const SANGLES = c(X["jackknife-sangles"].accessoires), ELA = (a, b, d = [0, 0, 0]) => ({ type: "cable", de: [a], deDecal: d, suit: [b], decal: d, r: 1.6, couleur: 0xd04a4a });
+  const AT = (k, t, f) => { const n = { ...c(k), t }; if (f) f(n); return n; };
+  // 1084 : planche, pieds dans les sangles, un genou puis l'autre
+  { const [P0, P1] = X["jackknife-sangles"].cles, G = (t, s) => AT(P0, t, k => { k.racine.p[1] += 5; const g = s > 0 ? "G" : "D"; k.jambes[g] = c(P1.jambes[g]); });
+    NN("mountain-climber-sangles", "jackknife-sangles", "Mountain climber, pieds dans les sangles", { duree: 1.6, reps: 16, affiche: 0.25, tempo: [[0, "Un genou vers la poitrine"], [0.5, "Changer de jambe, bassin stable"]], cles: [AT(P0, 0), G(0.25, 1), AT(P0, 0.5), G(0.75, -1), AT(P0, 0.98)] });
+    // 1106 : les deux genoux ensemble, tournés d'un côté puis de l'autre
+    const T = (t, s) => AT(P1, t, k => { k.racine.r[1] = 0; k.racine.r[2] = 0; k.colonne = { ...k.colonne, lomb: { ...(k.colonne.lomb || {}), rot: 18 * s }, thorax: { ...(k.colonne.thorax || {}), rot: 12 * s } }; for (const g of ["G", "D"]) { k.jambes[g].ik[0] += 14 * s; k.jambes[g].pole = [0.9 * s, -1, 0.3]; } });
+    NN("jackknife-rotation-sangles", "jackknife-sangles", "Jackknife avec rotation, pieds dans les sangles", { duree: 6, reps: 6, affiche: 0.25, vue: "3/4", muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs", "deltoides"] }, tempo: [[0, "Ramener les genoux vers un coude"], [0.28, "Revenir en planche"], [0.5, "Vers l'autre coude"], [0.78, "Revenir en planche"]],
+      cles: [AT(P0, 0), T(0.2, 1), T(0.28, 1), AT(P0, 0.48), T(0.68, -1), T(0.76, -1), AT(P0, 0.98)] });
+    // 1112 : sur les avant-bras
+    const AB = c(X["planche-lever-jambe"].cles[0].bras), Q = (t, u) => AT(u ? P1 : P0, t, k => { k.racine.p = [0, u ? 58 : 41, u ? 10 : 5]; k.racine.r = [u ? 112 : 92, 0, 0]; k.colonne = { lomb: { flex: u ? 14 : 0 }, thorax: { flex: u ? 8 : 0 }, cou: { flex: -8 } }; k.bras = c(AB); for (const g of ["G", "D"]) k.jambes[g].ik = [g === "G" ? 10 : -10, 36, u ? -42 : -86]; });
+    NN("crunch-avant-bras-sangles", "jackknife-sangles", "Genoux à la poitrine sur les avant-bras, pieds dans les sangles", { tempo: [[0, "Planche sur les avant-bras, pieds dans les sangles"], [0.1, "Ramener les genoux en arrondissant le dos"], [0.55, "Tendre lentement les jambes"]], cles: [Q(0, 0), Q(0.42, 1), Q(0.54, 1), Q(0.96, 0)] }); }
+  // 5156 : les pieds glissent au sol, chacun sur une serviette
+  NN("mountain-climber-serviettes", "mountain-climber", "Mountain climber glissé, pieds sur des serviettes", { duree: 2.4, accessoires: ["G", "D"].map(g => ({ type: "machine", suit: ["cheville" + g], decal: [0, -16.2, -4], pieces: [{ b: [15, 1.4, 22], m: "bois" }] })) }, k => { for (const g of ["G", "D"]) if (k.jambes[g].ik[2] > -60) { k.jambes[g].ik = [g === "G" ? 10 : -10, 17.2, -30]; k.racine.p[1] += 5; } });
+  // élastiques en boucle
+  NB("planche-lever-jambe-elastique", "planche-lever-jambe", "Planche avec lever de jambe contre un élastique aux chevilles", { accessoires: [...c(X["planche-lever-jambe"].accessoires), ELA("chevilleG", "chevilleD", [0, 0, 4])] });
+  NB("planche-laterale-jambe-elastique", "planche-laterale-jambe", "Planche latérale, lever la jambe contre un élastique aux cuisses", { accessoires: [...c(X["planche-laterale-jambe"].accessoires), ELA("genouG", "genouD")] });
+  NN("planche-laterale-genoux-elastique", "planche-laterale-coquillage", "Planche latérale sur la main, genoux fléchis, lever la jambe contre l'élastique", { accessoires: [...c(X["planche-laterale-coquillage"].accessoires), ELA("genouG", "genouD")], tempo: [[0, "En appui sur la main et le genou, hanches hautes"], [0.1, "Lever la jambe du dessus contre l'élastique"], [0.55, "Redescendre lentement"]] },
+    k => { const h = k.t > 0.1 && k.t < 0.9; k.racine.p[1] = 36; k.racine.r = [0, 0, -52]; k.bras.G = { ik: [47, 6, 4], pole: [0, 0, -1], main: [90, 180, 0] }; k.jambes.G = { ik: [-33, 11, -38], pole: [-1, -0.6, 0.6], cheville: -30 }; k.jambes.D = { fk: { abd: h ? 36 : 2, flex: 10, rot: 0 }, genou: 95 }; });
+  // 5879 : appui bras tendu, kettlebell vers le plafond
+  { const KB = c(X["good-morning-kettlebells"].accessoires[1]);
+    NN("planche-laterale-kettlebell", "planche-laterale-haltere", "Planche latérale bras tendu, kettlebell vers le plafond", { accessoires: [X["planche-laterale-haltere"].accessoires[0], KB] }, k => { k.racine.p[1] = 53; k.racine.r = [0, 0, -66]; k.bras.G = { ik: [44, 6, 2], pole: [0, 0, -1], main: [90, 180, 0] }; }); }
+  // 11275 : poulie basse au lieu de l'élastique
+  NB("planche-laterale-rowing-poulie", "planche-laterale-rowing", "Planche latérale avec rowing à la poulie basse", { accessoires: [X["planche-laterale-rowing"].accessoires[0], { type: "poulie", h: 200, y: 30, ry: 180, p0: [40, 0, 150] }, { type: "cable", de: [40, 28, 144], main: "D", poignee: 10 }] });
+  // 8225 : un rowing, puis la main avance ; deux pas en avant, deux pas en arrière
+  { const R = X["renegade-row-halteres"].cles, L = [[0, 0, 0], [0.09, 0, 0, "G"], [0.17, 0, 0], [0.23, 20, 0], [0.31, 20, 0, "D"], [0.39, 20, 0], [0.45, 20, 20], [0.54, 20, 20, "G"], [0.62, 20, 20], [0.68, 0, 20], [0.77, 0, 20, "D"], [0.86, 0, 20], [0.94, 0, 0], [0.98, 0, 0]], hG = R[1].bras.G, hD = R[3].bras.D;
+    NN("renegade-row-marche-halteres", "renegade-row-halteres", "Renegade row en avançant, haltères en mains", { duree: 9, reps: 4, affiche: 0.09, tempo: [[0, "Tirer un haltère, le reposer plus loin"], [0.23, "Tirer l'autre, avancer la main et les pieds"], [0.5, "Même chose en reculant"]],
+      cles: L.map(([t, g, d, h]) => AT(R[0], t, k => { const m = (g + d) / 2 - 10; k.racine.p[2] += m; if (h === "G") k.bras.G = c(hG); if (h === "D") k.bras.D = c(hD); k.bras.G.ik[2] += g - 10; k.bras.D.ik[2] += d - 10; k.jambes.G.ik[2] += d - 10; k.jambes.D.ik[2] += g - 10; })) }); }
+  // 7566 : haltères tenus derrière les cuisses, talons surélevés
+  NN("hack-squat-halteres", "squat-halteres-talons-sureleves", "Hack squat, haltères derrière soi, talons surélevés", { muscles: { p: ["quadriceps"], s: ["fessiers", "ischios"] } }, k => { const r = k.racine.r[0]; for (const g of ["G", "D"]) k.bras[g] = { fk: { flex: -17 + r, abd: 9 }, coude: 4, doigts: 88, phal: 95, pouce: 80, paume: [0, 0, -1] }; });
+  // 5147 : élastique accroché devant, les mains en position « front rack »
+  NB("front-rack-etirement-elastique", "front-rack-etirement", "Étirement « front rack » assisté à l'élastique", { accessoires: [{ type: "machine", pieces: [{ b: [8, 210, 8], p: [0, 105, 130] }, { b: [50, 2, 40], p: [0, 1, 130] }] }, ...["G", "D"].map(g => ({ type: "cable", de: [0, 190, 126], main: g, r: 1.4, couleur: 0xd04a4a }))], tempo: [[0, "Reculer, élastique tenu à deux mains aux épaules"], [0.25, "Laisser l'élastique monter les coudes, tenir"]] });
+  // 6693 : crunch à genoux en tournant, un coude vers la hanche opposée
+  { const [H, B] = X["crunch-poulie-genoux"].cles, T = (t, s) => AT(B, t, k => { k.colonne.lomb.rot = 16 * s; k.colonne.thorax.rot = 20 * s; });
+    NB("crunch-poulie-genoux-rotation", "crunch-poulie-genoux", "Crunch à genoux à la poulie haute avec rotation", { recalageDe: "crunch-poulie-genoux-rotation", clesFemme: undefined, duree: 6, reps: 8, affiche: 0.2, vue: "3/4", muscles: { p: ["obliques", "abdominaux"], s: ["flechisseurs"] }, tempo: [[0, "S'enrouler en tournant, un coude vers la hanche opposée"], [0.27, "Revenir lentement"], [0.5, "De l'autre côté"], [0.77, "Revenir"]], cles: [AT(H, 0), T(0.2, 1), T(0.27, 1), AT(H, 0.48), T(0.7, -1), T(0.77, -1), AT(H, 0.98)] }); for (const k of X["crunch-poulie-genoux-rotation"].cles) k.racine.p[1] += 5.8; }
+  // grosses bouteilles à poignée, comme les autres exercices au bidon
+  { const BI = [{ b: [12, 20, 15], p: [0, -14, 0], m: "cuir" }, { b: [12, 2.4, 2.4], m: "fonte" }], BO = m => ({ type: "machine", main: m, pieces: c(BI) }), REMP = id => [...c(X[id].accessoires).filter(a => !a.main && a.type !== "haltere")];
+    NB("flexion-laterale-bouteille", "flexion-laterale-haltere", "Flexion latérale avec une bouteille", { accessoires: [BO("G")] });
+    NB("curl-concentration-inverse-bouteille", "curl-concentration-inverse", "Curl concentré en pronation avec une bouteille", { accessoires: [...REMP("curl-concentration-inverse"), BO("G")] });
+    NB("russian-twist-bouteille", "russian-twist-kettlebell", "Rotation russe avec une bouteille", { accessoires: [...REMP("russian-twist-kettlebell"), { type: "machine", main: "2", pieces: [{ b: [20, 12, 15], m: "cuir" }] }] });
+    NB("rowing-bouteilles", "rowing-halteres", "Rowing buste penché avec deux bouteilles", { accessoires: [BO("G"), BO("D")] });
+    NB("pont-fessier-bouteille", "pont-fessier-haltere", "Pont fessier, bouteille sur les hanches", { accessoires: [...REMP("pont-fessier-haltere"), { type: "machine", main: "2", pieces: [{ b: [30, 12, 18], m: "cuir" }] }] });
+    NB("crunch-grenouille-bouteille", "crunch-grenouille", "Crunch grenouille, bouteille sur la poitrine", { accessoires: [...REMP("crunch-grenouille"), { type: "machine", pieces: [{ b: [24, 18, 10], m: "cuir" }], suit: ["epauleG", "epauleD", "thorax", "thorax"], perp: ["thorax", "bassin", 26] }] }, k => { k.bras = c(X["crunch-disque"].cles[0].bras); }); }
+  // 5973 : échelle au sol, deux appuis par case, de côté, aller et retour
+  { const P = 40, n = 3, ks = []; let t = 0, x = -60; const J = (y, s, h) => ({ ik: [y + 9 * s, 8 + h, 4], pole: [0.2 * s, 0, 1], pied: [0, 0, 0] });
+    const K = (cx, g, d, b) => ks.push([t++, { racine: { p: [cx, 88, -6], r: [16, 0, 0] }, colonne: { lomb: { flex: 4 }, thorax: { flex: 4 }, cou: { flex: 6 } }, bras: { G: { fk: { flex: b, abd: 12 }, coude: 90, doigts: 50, phal: 65 }, D: { fk: { flex: -b, abd: 12 }, coude: 90, doigts: 50, phal: 65 } }, jambes: { G: g, D: d } }]);
+    K(x, J(x, 1, 0), J(x, -1, 0), 0);
+    for (const v of [1, -1]) for (let i = 0; i < n; i++) { const y = x + P * v, m = (x + y) / 2, L = (a, b, ha, hb) => v > 0 ? [J(a, 1, ha), J(b, -1, hb)] : [J(b, 1, hb), J(a, -1, ha)];
+      K(x + P * v * 0.25, ...L(m, x, 14, 0), 25); K(m, ...L(y, x, 0, 0), 0); K(y - P * v * 0.25, ...L(y, m, 0, 14), -25); K(y, ...L(y, y, 0, 0), 0); x = y; }
+    X["echelle-laterale"] = { nom: "Échelle au sol, deux appuis par case, de côté", duree: 4.2, reps: 8, affiche: 0.05, vue: "3/4", recalageDe: "echelle-laterale", camera: { cible: [0, 75, 0], dist: 600, el: 14 }, ombre: [0, 0, 180, 90], muscles: { p: ["quadriceps", "mollets"], s: ["fessiers", "abducteurs", "adducteurs"] },
+      accessoires: [{ type: "machine", pieces: [...[-20, 30].map(z => ({ b: [162, 0.8, 2.4], p: [0, 0.4, z], m: "plot" })), ...[-80, -40, 0, 40, 80].map(q => ({ b: [2.4, 0.8, 50], p: [q, 0.4, 5], m: "plot" }))] }], tempo: [[0, "Les deux pieds dans chaque case, l'un après l'autre"], [0.5, "Revenir de l'autre côté"]], cles: ks.map(([u, k]) => ({ t: u / (t - 1) * 0.98, ...k })) }; }
+  // 2745 : à plat ventre au bout d'un banc, barre du multipower posée sur les talons
+  { const b = X["hyper-inverse-banc"], sm = c(X["kickback-banc-smith"].accessoires).slice(1), z = b.cles[0].jambes.G.ik ? b.cles[0].jambes.G.ik[2] : -95; for (const q of sm[0].pieces) q.p[2] = -100; sm[1].suit = ["chevilleG", "chevilleD"]; sm[1].decal = [0, 9, 0];
+    NB("hyper-inverse-smith", "hyper-inverse-banc", "Hyperextension inversée, talons sous la barre de la machine Smith", { accessoires: [...c(b.accessoires), ...sm] }); }
+}
+
+/* LOT 731 pour l'appli : écarts vus en comparant avec l'animation d'origine */
+{
+  const c = copie, X = EXERCICES, ND = (id, base, nom, o, f) => { const e = c(X[base]); delete e.erreur; delete e.clesFemme; e.cles.forEach(f); X[id] = { ...e, recalageDe: id, nom, ...o }; };
+  // 1394, 0763 : barre dans les mains, bras tendus ; ce sont les pointes qui montent
+  ND("tibial-smith-barre-basse", "mollets-smith-barre-basse-sol", "Relever les pointes debout, barre Smith tenue devant les cuisses", { vue: "3/4", muscles: c(X["tibial-smith"].muscles), tempo: [[0, "Debout, barre contre les cuisses"], [0.1, "Relever les pointes, talons au sol"], [0.55, "Reposer lentement"]] },
+    k => { const h = k.t > 0.3 && k.t < 0.7; k.racine.p[1] = 98.3; for (const [g, s] of [["G", 1], ["D", -1]]) k.jambes[g] = { ik: [10 * s, h ? 9 : 8, h ? -1.5 : 0], pole: [0.15 * s, 0, 1], pied: [h ? -24 : 0, 4 * s, 0] }; });
+  // 3638 : le genou monte, puis la jambe se tend devant
+  { const b = X["montees-genoux"].cles, R = b[0], G = b[1], A = (k, t, f) => { const n = { ...c(k), t }; if (f) f(n); return n; };
+    const T = g => k => { k.jambes[g] = { fk: { flex: 82, abd: 3 }, genou: 12, cheville: 0 }; k.racine.r[0] = -6; };
+    ND("genou-coup-de-pied-avant", "montees-genoux", "Monter le genou puis tendre la jambe devant", { duree: 2.4, reps: 12, tempo: [[0, "Monter le genou"], [0.2, "Tendre la jambe devant soi"], [0.5, "Même chose de l'autre côté"]] }, () => {});
+    X["genou-coup-de-pied-avant"].cles = [A(R, 0), A(G, 0.15), A(G, 0.28, T("G")), A(G, 0.38), A(R, 0.5), A(b[3], 0.65), A(b[3], 0.78, T("D")), A(b[3], 0.88), A(R, 0.98)]; for (const k of X["genou-coup-de-pied-avant"].cles) k.racine.p[1] += 4.4; }
+}
+
+/* LOT 732 pour l'appli : même contrôle, tout le catalogue ; machine, support ou prise qui manquait */
+{
+  const c = copie, X = EXERCICES, N = (id, base, nom, o, f) => { const e = c(X[base]); delete e.erreur; delete e.clesFemme; if (f) e.cles.forEach(f); X[id] = { ...e, recalageDe: id, nom, ...o }; };
+  const decale = (ps, x, y, z) => ps.map(q => ({ ...c(q), p: [q.p[0] + x, q.p[1] + y, q.p[2] + z] })), S = [["G", 1], ["D", -1]];
+  const ESP = c(X["releve-jambes-espalier"].accessoires[0]), COL = X["bucheron-poulie"].accessoires, REF = X["reformer-extension"].accessoires;
+  const plot = (x, z) => ({ c: [6, 16], p: [x, 8, z], m: "plot" });
+  // 2700, 0212 : assis au bout d'un banc, dos à la poulie haute
+  N("crunch-poulie-assis-banc", "crunch-machine", "Crunch assis sur un banc, dos à la poulie haute", { accessoires: [{ type: "machine", pieces: [{ b: [30, 8, 90], p: [0, 43, -14], m: "cuir" }, ...[-48, 22].map(z => ({ b: [8, 39, 8], p: [0, 19.5, z] })), { b: [12, 215, 12], p: [0, 107.5, -92] }, { b: [22, 70, 12], p: [0, 38, -104], m: "fonte" }, { b: [50, 1, 40], p: [0, 0.5, -98] }] }, { type: "cable", de: [0, 205, -86], main: "2", brins: "corde", r: 0.9 }] });
+  // 2577, 0223 : le câble d'une poulie, pas un élastique
+  N("crunch-lateral-poulie", "crunch-lateral-elastique-haut", "Flexion latérale debout à la poulie haute", { recalageDe: X["crunch-lateral-elastique-haut"].recalageDe || "crunch-lateral-elastique-haut", ecartsDe: X["crunch-lateral-elastique-haut"].ecartsDe || "crunch-lateral-elastique-haut", accessoires: [{ type: "machine", pieces: [{ b: [12, 230, 12], p: [82, 115, -10] }, { b: [12, 60, 22], p: [94, 30, -10], m: "fonte" }, { b: [40, 1, 30], p: [88, 0.5, -10] }] }, { type: "cable", de: [75, 222, -10], main: "G", poignee: 10, r: 0.9 }] });
+  // 4573, 7584 : un genou au sol, l'autre pied devant
+  for (const [m, nom] of [["elastique", "à l'élastique"], ["poulie", "à la poulie"]]) N(`bucheron-${m}-chevalier`, `bucheron-${m}-genoux`, `Bûcheron de haut en bas ${nom}, un genou au sol`, {}, k => { const z = k.racine.p[2]; k.jambes.G = { ik: [13, 8, 36], pole: [0.2, 0, 1], pied: [0, 6, 0] }; k.racine.p = [k.racine.p[0], 56, z]; k.jambes.D.ik = [-12, 8.4, -40]; });
+  // de face, la colonne de la poulie ne cache plus le corps
+  for (const id of ["bucheron-poulie", "bucheron-poulie-genoux", "bucheron-poulie-chevalier"]) X[id].vue = "face";
+  // 2865 : allongé sur le côté, la jambe du dessus va devant puis derrière
+  N("coup-de-pied-cote-allonge", "releve-jambe-cote-complet", "Allongé sur le côté, balancer la jambe devant puis derrière", { vue: "3/4", tempo: [[0, "Jambe du dessus un peu décollée"], [0.1, "Balancer la jambe devant"], [0.55, "Puis derrière, sans bouger le buste"]] },
+    k => { const f = k.t > 0.3 && k.t < 0.7; k.jambes.D = { fk: { flex: f ? 80 : -14, abd: 8 }, genou: 3, cheville: 0 }; });
+  // 4058, 4982, 5264 sur un banc ; 9318, 9319, 9322 mains à l'espalier
+  { const h = X["releve-jambes-banc"].cles[0].racine.p[1] - X["releve-jambes"].cles[0].racine.p[1];
+    N("dragon-flag-negatif-banc", "dragon-flag-negatif", "Dragon flag négatif sur un banc", { accessoires: c(X["releve-jambes-banc"].accessoires) }, k => { k.racine.p[1] += h; for (const [g] of S) k.bras[g].ik[1] += h; });
+    const esp = { type: "machine", pieces: decale(ESP.pieces, 0, 0, -60) };
+    for (const [id, nom] of [["dragon-flag-negatif", "Dragon flag négatif au sol, mains à l'espalier"], ["dragon-flag-une-jambe", "Dragon flag une jambe au sol, mains à l'espalier"]]) N(id + "-espalier", id, nom, { accessoires: [...c(X[id].accessoires), esp] }, k => { for (const [g, s] of S) k.bras[g].ik = [14 * s, 14, -81]; }); }
+  // 1402 : tenue en équerre sur des barres hautes
+  N("l-sit-barres", "barres-jambes-equerre", "Équerre tenue sur les barres parallèles", { duree: 6, muscles: c(X["l-sit"].muscles), tempo: [[0, "Bras tendus, jambes à l'horizontale"], [0.5, "Tenir en respirant"]] });
+  { const P = c(X["barres-jambes-equerre"].cles[1]); X["l-sit-barres"].cles = [0, 0.5, 0.98].map((t, i) => { const k = { ...c(P), t }; if (i === 1) k.racine.p[1] += 0.8; for (const [g] of S) k.jambes[g].fk.flex = 98; return k; }); }
+  // 4347 : debout à la machine, le boudin derrière la cheville
+  N("leg-curl-debout-machine", "leg-curl-debout", "Curl des ischios debout à la machine", { accessoires: [{ type: "machine", pieces: [{ b: [40, 14, 10], p: [0, 88, 20], m: "cuir" }, { b: [8, 118, 8], p: [0, 59, 34] }, { c: [1.8, 52], r: [0, 0, 90], p: [0, 118, 34], m: "acier" }, { b: [60, 3, 90], p: [0, 1.5, 6] }, { b: [22, 70, 12], p: [-46, 36, 24], m: "fonte" }] }, { type: "machine", suit: ["chevilleG"], decal: [0, 4, -14], pieces: [{ c: [5.5, 22], r: [0, 0, 90], m: "cuir" }, { c: [1.6, 26], r: [0, 0, 90], p: [14, 0, 0], m: "acier" }] }] },
+    k => { k.racine.p[1] += 3; k.racine.r[0] = 12; k.jambes.D.ik[1] += 3; for (const [g, s] of S) k.bras[g] = { ik: [20 * s, 118, 34], pole: [s, -0.6, -0.4], doigts: 88, phal: 95, pouce: 80 }; });
+  // 3314, 3315 : au sol, sans anneaux
+  for (const [id, base, nom] of [["maltese-sol-ecart", "planche-ecartee", "Maltaise au sol, jambes écartées"], ["maltese-sol", "planche-complete", "Maltaise au sol, jambes serrées"]]) N(id, base, nom, { vue: "3/4" }, k => { k.racine.p[1] = 26; for (const [g, s] of S) { k.bras[g].ik = [54 * s, 5.5, 10]; k.bras[g].pole = [0, 1, 0.3]; } });
+  // 10658 : le « hundred » sur le reformer
+  N("hundred-reformer", "hundred-pilates", "Hundred sur le reformer", { accessoires: c(REF) }, k => { k.racine.p[1] += 43; k.racine.p[2] += 20; });
+  X["hundred-reformer"].accessoires.push(...["G", "D"].map(g => ({ type: "cable", de: [g === "G" ? 28 : -28, 44, -106], main: g, poignee: 9, r: 0.8 })));
+  // 0424 : l'autre main posée sur un dossier
+  N("developpe-neutre-un-bras-appui", "developpe-neutre-un-bras", "Développé d'un bras prise neutre, une main sur le dossier", { accessoires: [...c(X["developpe-neutre-un-bras"].accessoires), { type: "machine", pieces: [{ b: [8, 80, 34], p: [-54, 74, 4], r: [0, 0, 14], m: "cuir" }, { b: [34, 7, 34], p: [-82, 42, 4], m: "cuir" }, { b: [6, 42, 6], p: [-72, 21, 4] }, { b: [60, 5, 6], p: [-72, 2.5, 4] }] }] }, k => { k.bras.D = { ik: [-43, 118, 6], pole: [-1, -0.6, -0.3], doigts: 45, phal: 30 }; });
+  // 1805, 4311 : jambes écartées ; 1918, 0693 : une jambe tendue, les mains vers le pied
+  N("etirement-dos-jambes-ecartees", "etirement-ischios-assis", "Assis jambes écartées, arrondir le dos bras devant", {}, k => { const b = k.racine.r[0] > 0; for (const [g, s] of S) { k.jambes[g] = { fk: { flex: b ? 118 : 89, abd: 24 }, genou: 4, cheville: -5 }; k.bras[g] = { ik: [5 * s, b ? 32 : 50, b ? 66 : 50], pole: [s, -0.5, 0], doigts: 20, phal: 10 }; } if (b) k.colonne = { lomb: { flex: 20 }, thorax: { flex: 18 }, cou: { flex: 16 } }; });
+  N("etirement-mollet-assis-genou-plie", "etirement-ischios-assis", "Assis, une jambe tendue, tirer la pointe vers soi", {}, k => { const b = k.racine.r[0] > 0; k.jambes.D = { ik: [-14, 8, 38], pole: [-0.3, 1, 0], pied: [0, -8, 0] }; if (b) { k.bras.G.ik = [12, 18, 74]; k.bras.D.ik = [4, 20, 74]; k.jambes.G.cheville = -22; } });
+  // 1385, 2610 : pousser sur la presse, puis monter sur les pointes
+  { const A = X["presse-horizontale"].cles, B = X["mollets-presse-horizontale"].cles, f = (k, t) => ({ ...c(k), t }), p0 = f(A[0], 0); for (const [g, s] of S) p0.jambes[g] = { ik: [12 * s, 55.1, 67], pole: [0.2 * s, 1, 0.2], pied: [-98, 0, 0] };
+    p0.racine.p[2] = 14; for (const [g] of S) p0.bras[g].ik[2] = 24;
+    N("presse-horizontale-mollets", "mollets-presse-horizontale", "Presse horizontale, puis monter sur les pointes", { duree: 5, tempo: [[0, "Pousser, jambes presque tendues"], [0.35, "Monter sur les pointes"], [0.65, "Reposer les talons, puis fléchir"]] }); X["presse-horizontale-mollets"].cles = [p0, f(B[0], 0.35), f(B[1], 0.5), f(B[1], 0.58), f(B[0], 0.7), { ...c(p0), t: 0.98 }]; }
+  // 5965, 5986 : entre des plots
+  N("pas-chasses-plots", "pas-chasses-lateraux", "Pas chassés entre des plots", { recalageDe: X["pas-chasses-lateraux"].recalageDe || "pas-chasses-lateraux", ecartsDe: X["pas-chasses-lateraux"].ecartsDe || "pas-chasses-lateraux", accessoires: [{ type: "machine", pieces: [-60, 0, 60].map((x, i) => plot(x, i % 2 ? 52 : 46)) }] });
+  // 5974 : montées de genoux au-dessus d'une échelle au sol
+  N("montees-genoux-echelle", "montees-genoux", "Montées de genoux dans une échelle au sol", { recalageDe: X["montees-genoux"].recalageDe || "montees-genoux", ecartsDe: X["montees-genoux"].ecartsDe || "montees-genoux", accessoires: [{ type: "machine", pieces: [...[-22, 22].map(x => ({ b: [2.4, 0.8, 200], p: [x, 0.4, 0], m: "plot" })), ...[-100, -60, -20, 20, 60, 100].map(z => ({ b: [46, 0.8, 2.4], p: [0, 0.4, z], m: "plot" }))] }] });
+  // 10554 : le ballon devant un mur
+  N("planche-touche-ballon-mur", "planche-touche-ballon", "Planche, taper la balle contre le mur", { recalageDe: X["planche-touche-ballon"].recalageDe || "planche-touche-ballon", ecartsDe: X["planche-touche-ballon"].ecartsDe || "planche-touche-ballon", accessoires: [...c(X["planche-touche-ballon"].accessoires), { type: "machine", pieces: [{ b: [110, 120, 4], p: [0, 60, 150], m: "cadre" }] }] });
+  // 3982 : la jambe monte derrière, puis le genou vient à la poitrine
+  { const L = c(X["planche-coudes-jambe-levee"].cles[1].jambes.D); N("planche-coudes-jambe-puis-genou", "planche-coudes-genou-poitrine", "Planche sur les coudes, lever la jambe puis genou à la poitrine", { recalageDe: X["planche-coudes-genou-poitrine"].recalageDe || "planche-coudes-genou-poitrine", ecartsDe: X["planche-coudes-genou-poitrine"].ecartsDe || "planche-coudes-genou-poitrine", }, k => { if (k.t === 0.3) { k.jambes.G = c(L); k.jambes.G.ik = [10, 62, -80]; } }); }
+  // 5395, 5437 : en planche sur les avant-bras, un tibia sur le rouleau
+  N("rouleau-tibia-une-jambe", "planche-coudes-jambe-levee", "Rouler un tibia sur le rouleau, en appui sur les avant-bras", { muscles: c(X["rouleau-tibias"].muscles), accessoires: [{ type: "tapis", p0: [0, 0, 5] }, { type: "machine", pieces: [{ c: [7, 44], r: [0, 0, 90], p: [0, 7, -58], m: "cuir" }] }], tempo: [[0, "Tibia sur le rouleau, l'autre jambe posée dessus"], [0.1, "Rouler doucement d'avant en arrière"]] },
+    k => { const d = k.t > 0.2 && k.t < 0.8 ? 7 : -7; k.racine.p[2] += d; k.jambes.G = { ik: [6, 29, -78 + d], pole: [0, -1, 0], pied: [150, 0, 0] }; k.jambes.D = { ik: [-4, 38, -80 + d], pole: [0, -1, 0], pied: [150, 0, 0] }; });
+  // 4328 : mains aux hanches ; 5124 : bras tendus à l'horizontale
+  N("sauts-croises-ecartes-mains-hanches", "sauts-croises-ecartes", "Sauts jambes croisées puis écartées, mains aux hanches", {}, k => { const y = k.racine.p[1] + 14; for (const [g, s] of S) k.bras[g] = { ik: [20 * s, y, 2], pole: [s, -0.3, -1] }; });
+  N("saut-torsion-bras-tendus", "saut-torsion", "Sauts avec torsion, bras tendus à l'horizontale", {}, k => { const m = Math.sign(k.colonne.lomb.rot || 0); for (const [g, s] of S) k.bras[g] = { fk: { flex: 0, abd: 84 }, coude: 8 }; if (m) k.bras[m < 0 ? "G" : "D"] = { fk: { flex: 82, abd: -20 }, coude: 20 }; });
+  // 1799 : suspendu à l'espalier
+  N("suspension-espalier", "suspension-barre", "Suspension à l'espalier, étirer le dos", { vue: "3/4", accessoires: [c(ESP)] }, k => { k.racine.p[1] -= 0; for (const [g, s] of S) { k.bras[g].ik = [30 * s, 209.6, -4.2]; delete k.bras[g].hausse; } k.racine.p[1] = 110; });
+  // 2989 : du squat profond, tendre les jambes mains au sol
+  N("squat-profond-tendre-jambes", "squat-profond-mains-pieds", "Du squat profond, tendre les jambes, mains aux pieds", { tempo: [[0, "En squat profond, mains sur les pieds"], [0.15, "Tendre les jambes, tête relâchée"], [0.6, "Redescendre en squat"]] }, k => { if (k.t > 0.1 && k.t < 0.9) { k.racine.p = [0, 95, -14]; k.racine.r = [104, 0, 0]; k.colonne = { lomb: { flex: 26 }, thorax: { flex: 22 }, cou: { flex: 16 } }; for (const [g, s] of S) k.bras[g] = { ik: [10 * s, 18, 14], pole: [s, 0.2, -0.4], doigts: 30, phal: 20 }; } });
+  // 1549 : les deux talons vers les fesses
+  N("saut-deux-talons-fesses", "saut-vertical-bras", "Saut, les deux talons vers les fesses", { tempo: [[0, "Prendre de l'élan"], [0.35, "Sauter, talons vers les fesses"], [0.6, "Amortir la réception"]] }, k => { for (const [g] of S) if (k.bras[g].fk.flex > 100) k.bras[g].fk.flex = 80; if (k.t === 0.5) for (const [g] of S) k.jambes[g] = { fk: { flex: -4, abd: 6 }, genou: 118, cheville: -25 }; });
+  // 9890 : debout sur un step
+  N("bascule-bassin-debout-step", "bascule-bassin-debout", "Bascule du bassin debout sur un step", { vue: "3/4", accessoires: [{ type: "machine", pieces: [{ b: [70, 14, 36], p: [0, 7, 6], m: "cuir" }] }] }, k => { k.racine.p[1] += 14; for (const [g, s] of S) { k.jambes[g].ik[1] += 14; k.bras[g] = { fk: { flex: 2, abd: 9 }, coude: 8 }; } });
+  // 4156 : sur le dos, genoux ramenés d'un côté
+  N("releve-genoux-bassin-cote", "releve-jambes-bassin-groupe", "Allongé, ramener les genoux sur le côté en décollant le bassin", { vue: "3/4", duree: 5 }, k => { });
+  { const [a, b] = X["releve-genoux-bassin-cote"].cles, T = (t, s) => { const k = { ...c(b), t }; k.racine.tour = 20 * s; k.colonne.lomb.rot = -10 * s; k.colonne.thorax.rot = -10 * s; for (const [g] of S) k.jambes[g].fk.abd = g === "G" === (s > 0) ? 14 : -8; return k; }; X["releve-genoux-bassin-cote"].cles = [{ ...c(a), t: 0 }, T(0.2, 1), T(0.28, 1), { ...c(a), t: 0.48 }, T(0.7, -1), T(0.78, -1), { ...c(a), t: 0.98 }]; }
+  // 4019 : genoux à la poitrine, puis jambes vers le plafond
+  { const a = X["releve-jambes-bassin-groupe"].cles, b = X["releve-jambes-bassin"].cles, f = (k, t) => ({ ...c(k), t }), h = b.reduce((m, k) => k.racine.p[1] > m.racine.p[1] ? k : m); N("releve-genoux-puis-chandelle", "releve-jambes-bassin-groupe", "Ramener les genoux, puis tendre les jambes vers le plafond", { duree: 4.5, tempo: [[0, "Ramener les genoux"], [0.25, "Tendre les jambes vers le plafond"], [0.55, "Redescendre avec contrôle"]] }); const g = f(a[1], 0.25); g.racine = c(b[1].racine); g.colonne = c(b[1].colonne); for (const [s] of S) g.jambes[s].fk.flex = 95; X["releve-genoux-puis-chandelle"].cles = [f(a[0], 0), g, f(h, 0.45), f(h, 0.55), { ...c(g), t: 0.75 }, f(a[0], 0.97)]; }
+  // 8893 : pied arrière sur le banc, kettlebells
+  N("squat-bulgare-kettlebells", "squat-bulgare-halteres", "Squat bulgare avec deux kettlebells", { recalageDe: X["squat-bulgare-halteres"].recalageDe || "squat-bulgare-halteres", ecartsDe: X["squat-bulgare-halteres"].ecartsDe || "squat-bulgare-halteres", accessoires: [c(X["squat-bulgare-halteres"].accessoires[0]), ...["G", "D"].map(main => ({ ...c(X["squat-bulgare-kettlebell-appui"].accessoires[1]), main }))] });
+  // 0583 : à genoux sur la machine de rotation
+  N("rotation-buste-genoux-machine", "rotation-buste-genoux", "Rotation du buste à genoux à la machine", { vue: "3/4", accessoires: [{ type: "machine", pieces: [{ b: [50, 8, 66], p: [0, 30, -16], m: "cuir" }, { b: [10, 26, 10], p: [0, 13, -16] }, { b: [60, 2, 90], p: [0, 1, 0] }, { b: [10, 150, 10], p: [0, 75, 52] }, { b: [44, 10, 8], p: [0, 128, 34], m: "cuir" }, { b: [8, 8, 18], p: [0, 128, 44] }, { b: [22, 60, 10], p: [0, 32, 64], m: "fonte" }] }] }, k => { k.racine.p[1] += 34; for (const [g, s] of S) { k.jambes[g].ik[1] += 34; k.bras[g].ik[1] += 34; } });
+  // 4768 : à plat ventre, tête en bas du banc incliné
+  N("battements-ventre-banc-incline", "battements-ventre-banc", "Battements de jambes à plat ventre sur un banc incliné, tête en bas", { accessoires: [{ type: "machine", pieces: [{ b: [30, 8, 116], p: [0, 44, 42], r: [22, 0, 0], m: "cuir" }, { b: [8, 62, 8], p: [0, 30, -4] }, { b: [8, 18, 8], p: [0, 9, 88] }, { b: [44, 5, 8], p: [0, 2.5, -4] }, { b: [44, 5, 8], p: [0, 2.5, 88] }] }] }, k => { k.racine.p = [0, 80.5, -2]; k.racine.r[0] += 22; for (const [g, s] of S) k.bras[g] = { ik: [17 * s, 38, 73], pole: [s, 0.1, -0.6], doigts: 80, phal: 80 }; });
+}
+
 /* Recalage automatique (mannequin/outils/verifier.js --recaler [ids] homme|femme) : hauteur et inclinaison du corps, et appuis en
    cinématique inverse, ajustés image clé par image clé et pour chaque mannequin, afin que mains et pieds touchent leur surface
    sans la traverser. ex.cles (homme) et ex.clesFemme ; même chose dans ex.erreur. */
@@ -19299,3 +19512,16 @@ for (const [id, ex] of Object.entries(EXERCICES)) for (const [variante, o] of [[
   const ec = g => ECARTS[g]?.[id] || ECARTS[g]?.[ex.ecartsDe];   // variante copiée (barre EZ…) : mêmes écarts que l'exercice d'origine, sauf les siens
   if (!sansEcart) { o.cles = ecarter(o.cles, ec("homme")?.[variante]); o.clesFemme = ecarter(o.clesFemme, ec("femme")?.[variante]); }
 }
+/* Exercices qui avancent : au lieu de réapparaître au départ, demi-tour au bout et même chose dans l'autre sens. */
+const tourner = (k, [cx, cz], a, t) => { const n = copie(k), co = Math.cos(a * Math.PI / 180), si = Math.sin(a * Math.PI / 180), v = q => { const [x, , z] = q; q[0] = x * co + z * si; q[2] = -x * si + z * co; }, P = q => { q[0] -= cx; q[2] -= cz; v(q); q[0] += cx; q[2] += cz; };
+  n.t = t; P(n.racine.p); n.racine.r = [...(n.racine.r || [0, 0, 0])]; n.racine.r[1] += a;
+  for (const m of [n.bras.G, n.bras.D, n.jambes.G, n.jambes.D]) { if (m.ik) P(m.ik); if (m.pole) v(m.pole); for (const o of ["pied", "main"]) if (m[o]) m[o][1] += a; }
+  return n; };
+for (const id of ["sauts-mini-haies", "bonds-zigzag-plots", "saut-longueur", "saut-longueur-vertical"]) { const e = EXERCICES[id], v = e.cles === e.clesFemme;
+  for (const q of v ? ["cles"] : ["cles", "clesFemme"]) if (e[q]) { const l = e[q], d = l[0].racine.p, f = l[l.length - 1], C = [(d[0] + f.racine.p[0]) / 2, (d[2] + f.racine.p[2]) / 2], fin = l[l.length - 1].t, u = t => t / fin * 0.45, XZ = k => [k.racine.p[0], k.racine.p[2]];
+    const A = l.map(k => ({ ...copie(k), t: u(k.t) })), B = l.map(k => tourner(k, C, 180, 0.5 + u(k.t))), b = B[B.length - 1];
+    e[q] = [...A, tourner(f, XZ(f), 90, 0.475), ...B, tourner(b, XZ(b), 90, 0.975), tourner(l[0], XZ(l[0]), 360, 1)]; }
+  if (v) e.clesFemme = e.cles;
+  const fin = 0.45; e.duree = Math.round(e.duree * 2.3 * 10) / 10; e.reps = Math.max(3, Math.ceil(e.reps / 2)); e.affiche *= fin; e.tempo = [...e.tempo.map(([t, x]) => [t * fin, x]), [0.455, "Demi-tour"], ...e.tempo.map(([t, x]) => [0.5 + t * fin, x])]; }
+for (const [id, [x, y, z, dist]] of Object.entries(CADRAGES)) if (EXERCICES[id]) EXERCICES[id].camera = { ...EXERCICES[id].camera, cible: [x, y, z], dist };
+for (const [id, l] of Object.entries(ARCS)) for (const cles of new Set([EXERCICES[id]?.cles, EXERCICES[id]?.clesFemme])) if (cles) for (const m of l) { const [i, a, c] = m.split("."); if (cles[i]) cles[i][a][c] = { ...cles[i][a][c], arc: true }; }

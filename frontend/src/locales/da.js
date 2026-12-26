@@ -1,6 +1,12 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "Time of day": "Klokkeslæt",
+  "1Y": "1Å",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "baseret på {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Vis i 2D",
   "Show in 3D": "Vis i 3D",
@@ -5967,4 +5973,24 @@ export default {
   "Warm-up {0} / {1}": "Opvarmning {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g protein",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Maddagbog",
+  "Add a meal": "Tilføj et måltid",
+  "Edit meal": "Rediger måltid",
+  "Meal": "Måltid",
+  "Meal removed": "Måltid fjernet",
+  "Add to the diary": "Føj til dagbogen",
+  "Previous day": "Forrige dag",
+  "Next day": "Næste dag",
+  "Yesterday": "I går",
+  "What did you eat?": "Hvad har du spist?",
+  "Calories (kcal)": "Kalorier (kcal)",
+  "Protein (g)": "Protein (g)",
+  "{0} kcal left": "{0} kcal tilbage",
+  "{0} kcal over": "{0} kcal for meget",
+  "{0} g protein left": "{0} g protein tilbage",
+  "Protein reached": "Proteinmålet nået",
+  "{0} of {1} kcal": "{0} af {1} kcal",
+  "{0} of {1} g": "{0} af {1} g",
+  "Fill in your profile below to see what is left to eat.": "Udfyld din profil nedenfor for at se, hvad du har tilbage at spise.",
 }

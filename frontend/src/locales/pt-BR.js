@@ -4456,6 +4456,26 @@ export const PT_BR_OVERRIDES = {
   "Warm-up {0} / {1}": "Aquecimento {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g de proteína",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Diário alimentar",
+  "Add a meal": "Adicionar uma refeição",
+  "Edit meal": "Editar refeição",
+  "Meal": "Refeição",
+  "Meal removed": "Refeição removida",
+  "Add to the diary": "Adicionar ao diário",
+  "Previous day": "Dia anterior",
+  "Next day": "Próximo dia",
+  "Yesterday": "Ontem",
+  "What did you eat?": "O que você comeu?",
+  "Calories (kcal)": "Calorias (kcal)",
+  "Protein (g)": "Proteína (g)",
+  "{0} kcal left": "Restam {0} kcal",
+  "{0} kcal over": "{0} kcal a mais",
+  "{0} g protein left": "Restam {0} g de proteína",
+  "Protein reached": "Proteína atingida",
+  "{0} of {1} kcal": "{0} de {1} kcal",
+  "{0} of {1} g": "{0} de {1} g",
+  "Fill in your profile below to see what is left to eat.": "Preencha seu perfil abaixo para ver o que ainda falta comer.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

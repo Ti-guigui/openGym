@@ -244,6 +244,8 @@
 .xm-plandeco .xm-pk-gift{right:0;width:17px;animation-delay:.7s}
 [dir="rtl"] .xm-plandeco .xm-pk{right:auto;left:18px}
 [dir="rtl"] .xm-plandeco .xm-pk-gift{left:0}
+/* wide screens put the week/rotation switch on this row: the tree stood on "Rotation", so it stays off there */
+@media (min-width:480px){.xm-plandeco{display:none}}
 @keyframes xm-popin{from{transform:scale(.6);opacity:0}}
 .xm-decotree{display:block;width:100%;height:auto}
 .xm-decotree .xm-b1{fill:var(--xm-red)}.xm-decotree .xm-b2{fill:var(--xm-gold)}.xm-decotree .xm-b3{fill:#7fd3ff}

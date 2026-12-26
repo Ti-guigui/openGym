@@ -1,5 +1,11 @@
 // Thai UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "เวลา",
+  "1Y": "1ปี",
+  "30d": "30 วัน",
+  "90d": "90 วัน",
+  "based on {0}": "พัฒนาจาก {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "ดูแบบ 2D",
   "Show in 3D": "ดูแบบ 3D",
@@ -6038,4 +6044,24 @@ export default {
   "Warm-up {0} / {1}": "วอร์มอัพ {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "โปรตีน {0} ก.",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "บันทึกอาหาร",
+  "Add a meal": "เพิ่มมื้ออาหาร",
+  "Edit meal": "แก้ไขมื้ออาหาร",
+  "Meal": "มื้ออาหาร",
+  "Meal removed": "ลบมื้ออาหารแล้ว",
+  "Add to the diary": "เพิ่มลงบันทึก",
+  "Previous day": "วันก่อนหน้า",
+  "Next day": "วันถัดไป",
+  "Yesterday": "เมื่อวาน",
+  "What did you eat?": "คุณกินอะไรไป?",
+  "Calories (kcal)": "แคลอรี (kcal)",
+  "Protein (g)": "โปรตีน (ก.)",
+  "{0} kcal left": "เหลือ {0} kcal",
+  "{0} kcal over": "เกิน {0} kcal",
+  "{0} g protein left": "เหลือโปรตีน {0} ก.",
+  "Protein reached": "โปรตีนครบแล้ว",
+  "{0} of {1} kcal": "{0} จาก {1} kcal",
+  "{0} of {1} g": "{0} จาก {1} ก.",
+  "Fill in your profile below to see what is left to eat.": "กรอกโปรไฟล์ด้านล่างเพื่อดูว่ายังกินได้อีกเท่าไร",
 }

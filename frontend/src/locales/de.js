@@ -1,5 +1,11 @@
 // German UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Uhrzeit",
+  "1Y": "1J",
+  "30d": "30 T",
+  "90d": "90 T",
+  "based on {0}": "basiert auf {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "In 2D zeigen",
   "Show in 3D": "In 3D zeigen",
@@ -6047,4 +6053,24 @@ export default {
   "Warm-up {0} / {1}": "Aufwärmen {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g Eiweiß",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Ernährungstagebuch",
+  "Add a meal": "Mahlzeit hinzufügen",
+  "Edit meal": "Mahlzeit bearbeiten",
+  "Meal": "Mahlzeit",
+  "Meal removed": "Mahlzeit entfernt",
+  "Add to the diary": "Zum Tagebuch hinzufügen",
+  "Previous day": "Vorheriger Tag",
+  "Next day": "Nächster Tag",
+  "Yesterday": "Gestern",
+  "What did you eat?": "Was hast du gegessen?",
+  "Calories (kcal)": "Kalorien (kcal)",
+  "Protein (g)": "Eiweiß (g)",
+  "{0} kcal left": "{0} kcal übrig",
+  "{0} kcal over": "{0} kcal zu viel",
+  "{0} g protein left": "{0} g Eiweiß übrig",
+  "Protein reached": "Eiweiß erreicht",
+  "{0} of {1} kcal": "{0} von {1} kcal",
+  "{0} of {1} g": "{0} von {1} g",
+  "Fill in your profile below to see what is left to eat.": "Fülle unten dein Profil aus, um zu sehen, was noch übrig ist.",
 }

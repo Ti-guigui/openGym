@@ -1,5 +1,11 @@
 // Russian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Время",
+  "1Y": "1Г",
+  "30d": "30 дн",
+  "90d": "90 дн",
+  "based on {0}": "на основе {0}",
+  "BMI": "ИМТ",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Показать в 2D",
   "Show in 3D": "Показать в 3D",
@@ -6031,4 +6037,24 @@ export default {
   "Warm-up {0} / {1}": "Разминка {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} г белка",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Дневник питания",
+  "Add a meal": "Добавить приём пищи",
+  "Edit meal": "Изменить приём пищи",
+  "Meal": "Приём пищи",
+  "Meal removed": "Приём пищи удалён",
+  "Add to the diary": "Добавить в дневник",
+  "Previous day": "Предыдущий день",
+  "Next day": "Следующий день",
+  "Yesterday": "Вчера",
+  "What did you eat?": "Что было в тарелке?",
+  "Calories (kcal)": "Калории (ккал)",
+  "Protein (g)": "Белок (г)",
+  "{0} kcal left": "Осталось {0} ккал",
+  "{0} kcal over": "Лишние {0} ккал",
+  "{0} g protein left": "Осталось {0} г белка",
+  "Protein reached": "Белок набран",
+  "{0} of {1} kcal": "{0} из {1} ккал",
+  "{0} of {1} g": "{0} из {1} г",
+  "Fill in your profile below to see what is left to eat.": "Заполни профиль ниже, чтобы увидеть, сколько осталось съесть.",
 }

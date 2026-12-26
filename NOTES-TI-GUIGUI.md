@@ -63,14 +63,26 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
    télécharger celles d'openGym.
 8. **Mannequin 3D de L'Atelier.** Le lecteur 3D du site (dépôt `atelier`, dossier `mannequin/`)
    est copié dans `frontend/public/mannequin/` :
-   - 66 exercices animés en 3D, reliés aux exercices du catalogue dans
+   - tous les exercices ont une animation 3D (4 652 animations), reliés aux exercices du catalogue dans
      `frontend/src/lib/mannequin3d.js` (test : `mannequin3d.test.js`) ;
    - affichage : `frontend/src/components/Mannequin3D.jsx`, branché dans `Media.jsx`. Bouton
      « Voir en 2D / Voir en 3D » (choix gardé sur l'appareil, clé `mq:2d`). Les petites vues
      (superséries, animation réduite) gardent l'animation 2D ;
    - après une modification des animations sur le site : `cd frontend; node scripts/sync-mannequin.mjs`
      (le dépôt `atelier` doit être à côté d'`openGym`), puis reconstruire et republier ;
+   - à la construction (`npm run build`), les animations sont découpées en petits groupes par muscle
+     (`frontend/scripts/mannequin-groups.mjs`) : l'appli ne télécharge que le groupe de l'exercice
+     ouvert (environ 35 Ko compressés au lieu de 990). Rien à lancer à la main, rien à enregistrer
+     dans Git. Dans l'appli installée, les groupes du programme sont gardés pour le mode hors connexion ;
    - les textes du lecteur sont en français seulement ; crédits (Z-Anatomy, CMU, three.js) dans `NOTICE.md`.
+   - **contrôler soi-même** (compte administrateur, version téléphone) : Admin → Animations 3D → Contrôler
+     (`/admin/animations`). La 2D et la 3D sont côte à côte, avec « Bon » / « À corriger » et une note.
+     Le bouton de partage copie la liste à corriger, à coller à Claude. Les avis restent sur l'appareil
+     (clé `mq:controle`). Code : `views/Controle3D.jsx`, `lib/controle-3d.js` (tests à côté) ;
+   - dans `atelier/mannequin`, deux fichiers calculés : `cadrages.js` (caméra qui garde tout le corps
+     dans l'image) et `arcs.js` (membres qui tournent autour de l'articulation au lieu de sauter) ;
+   - contrôle du 26/12/2026 : chaque animation comparée à la 2D sur deux images par exercice. La 2D
+     décide quand le texte de la fiche dit autre chose. Les images extraites restent en local.
 
 9. **Nutrition** (Accueil → carte Nutrition, ou Stats → Nutrition ; module Corps) :
    - calculs dans `frontend/src/lib/nutrition.js` (tests `nutrition.test.js`) : besoin du jour
@@ -86,6 +98,12 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
      l'anglais), comme le mannequin 3D. Pour ajouter un repas : une ligne dans `MEALS` ;
    - écran `frontend/src/views/Nutrition.jsx`, carte `frontend/src/components/NutritionCard.jsx`,
      style `.nut-*` dans `index.css`, icônes `utensils` et `leaf` dans `Icon.jsx`.
+   - **Journal alimentaire** (en haut de l'écran Nutrition) : `frontend/src/components/FoodDiary.jsx`,
+     calculs dans `frontend/src/lib/meals.js` (tests `meals.test.js` et `FoodDiary.test.jsx`). Un repas =
+     `S.meals[id] = { d, slot, name, kcal, p }`, fusionné repas par repas entre appareils (liste
+     `STAMPED_MAPS`, à garder identique dans `sync-merge.js` et `api/sync-stamps.js`). Les calories
+     brûlées à la séance ne s'ajoutent pas au restant : l'activité est déjà dans l'objectif. Compter
+     environ 100 octets par repas (limite du compte en ligne : 1,9 Mo, `MAX_DOC` dans `functions/`).
 10. **Mannequin des mensurations** (Stats → Mensurations) : `frontend/src/components/MeasureFigure.jsx`.
     - Profil homme : ton image du mannequin, recadrée sur le corps, dans
       `frontend/public/mensurations-homme.webp` (448 × 1072). Retouches : logo de marque du short
@@ -202,6 +220,17 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
 L'appli s'utilise sur **https://ti-guigui-fit.pages.dev** (Cloudflare Pages) : tous les téléphones, partout, même hors connexion.
 Comptes (depuis le 23/11/2026) : un surnom et un mot de passe, rien d'autre (pas d'e-mail). Le petit serveur est dans `functions/api/[[path]].js`, les comptes et les séances dans la base Cloudflare D1 `ti-guigui-fit` (tables dans `migrations/`). On retrouve ses séances sur n'importe quel téléphone. Le mode invité existe toujours (données gardées sur le téléphone).
 Ce que ce serveur ne fait pas : passkeys, e-mail, montre, notifications push, le coach d'openGym (mais il a son propre Coach IA, voir le point 12). Le mot de passe se change dans Réglages → Compte. Politique de confidentialité : `frontend/public/confidentialite.html` (https://ti-guigui-fit.pages.dev/confidentialite), sans aucun nom ; à mettre à jour si on ajoute un service ou une donnée. 10 mauvais mots de passe d'affilée bloquent le compte 15 minutes.
+Limites par jour (`functions/lib/limits.js`, compteurs dans la table D1 `limits`, remise à zéro à minuit UTC) :
+
+| Limite | Valeur | Pour la changer (secret Pages, puis redéployer) |
+| --- | --- | --- |
+| Nouveaux comptes depuis une même connexion internet | 5 | `SIGNUPS_PER_ADDRESS` |
+| Nouveaux comptes en tout | 50 | `SIGNUPS_PER_DAY` |
+| Questions au Coach IA par personne | 20 | `AI_DAILY` |
+| Questions au Coach IA pour toute l'appli | 100 | `AI_DAILY_TOTAL` |
+
+Elles ne touchent ni la connexion ni la synchronisation des comptes existants. Avant le déploiement qui les apporte : `npx wrangler d1 migrations apply ti-guigui-fit --remote` (`migrations/0004_limites.sql`). Sans cette table, l'appli marche mais les limites sur les nouveaux comptes et sur le total du coach sont inactives.
+Tests du serveur des comptes : `api/test/pages-*.test.js`, lancés avec `cd api; npm test` (une base SQLite en mémoire remplace D1).
 Administration (Réglages → Compte → Tableau d'administration, réservé aux comptes admin) : liste des comptes et code de réinitialisation (une fois, 24 h) pour un mot de passe oublié. La personne le saisit via « Se connecter avec un mot de passe » → « Tu as un code de réinitialisation… ». Le compte « Ti Guigui » est admin. Rendre un autre compte admin :
 `npx wrangler d1 execute ti-guigui-fit --remote --command "UPDATE users SET admin = 1 WHERE name_key = 'pseudo en minuscules'"`
 
@@ -234,8 +263,11 @@ docker compose down           # arrêter l'appli
   ```powershell
   cd "$HOME\openGym\frontend"; npm run build:pages; cd ..
   node scripts/catalogue/stage-media.mjs frontend/dist
+  node scripts/check-pages-files.mjs frontend/dist
   npx wrangler pages deploy frontend/dist --project-name ti-guigui-fit --branch main --commit-dirty=true --force
   ```
+
+  `check-pages-files.mjs` compte les fichiers : Cloudflare Pages gratuit en accepte 20 000. S'il affiche une erreur, ne pas publier.
 
   `--force` est nécessaire : sans lui, wrangler essaie de transformer le projet Pages en Worker et échoue.
   La dernière commande se lance depuis `openGym` (pas `frontend`) : c'est là qu'elle trouve `functions/` (le serveur des comptes) et `wrangler.toml` (la base D1).
