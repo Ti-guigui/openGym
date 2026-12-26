@@ -70,6 +70,10 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
      (superséries, animation réduite) gardent l'animation 2D ;
    - après une modification des animations sur le site : `cd frontend; node scripts/sync-mannequin.mjs`
      (le dépôt `atelier` doit être à côté d'`openGym`), puis reconstruire et republier ;
+   - à la construction (`npm run build`), les animations sont découpées en petits groupes par muscle
+     (`frontend/scripts/mannequin-groups.mjs`) : l'appli ne télécharge que le groupe de l'exercice
+     ouvert (environ 35 Ko compressés au lieu de 990). Rien à lancer à la main, rien à enregistrer
+     dans Git. Dans l'appli installée, les groupes du programme sont gardés pour le mode hors connexion ;
    - les textes du lecteur sont en français seulement ; crédits (Z-Anatomy, CMU, three.js) dans `NOTICE.md`.
 
 9. **Nutrition** (Accueil → carte Nutrition, ou Stats → Nutrition ; module Corps) :
