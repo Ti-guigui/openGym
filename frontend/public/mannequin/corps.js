@@ -41,50 +41,61 @@ export async function chargerCorps() {
   try { [MODELES.homme, MODELES.femme] = await Promise.all([lireModele("homme"), lireModele("femme")]); }
   catch (e) { /* hors ligne ou fichier absent : mannequin en volumes */ }
 }
-/* Exercices : athlete-*.bin + cartes d'anatomie, partagées par les deux corps. Format : en-tête (3 Uint32 : signature, sommets, indices),
-   positions Int16 (1/20 cm), normales Int8, UV Uint16, os Uint8 ×4, poids Uint8 ×4, triangles Uint16, articulations des doigts Float32 ×18, yeux Float32 ×8 (centre, rayon). */
+/* Exercices : manga-*.bin (corps musclé, tête et cheveux façon manga, outils/manga.py) + cartes d'anatomie partagées par les deux corps. Format en tête de manga.py. */
+const GRIS = [192, 195, 201];                               // peau des exercices
 async function lireAthlete(nom) {
-  const r = await fetch(new URL(`./athlete-${nom}.bin`, import.meta.url));
+  const r = await fetch(new URL(`./manga-${nom}.bin`, import.meta.url));
   if (!r.ok) throw new Error(r.status);
-  const b = await r.arrayBuffer(), [, nv, ni] = new Uint32Array(b.slice(0, 12));
-  let o = 12;
+  const b = await r.arrayBuffer(), [, nv, ni, nc, nci, qv, qi, ns, nsi] = new Uint32Array(b.slice(0, 36)), attache = Array.from(new Float32Array(b.slice(36, 48)));
+  let o = 48;
   const lire = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; };
-  const pos = lire(Int16Array, nv * 3), nor = lire(Int8Array, nv * 3), uv = lire(Uint16Array, nv * 2), idx = lire(Uint8Array, nv * 4), pds = lire(Uint8Array, nv * 4), tri = lire(Uint16Array, ni);
-  const doigts = Array.from({ length: 6 }, (_, j) => Array.from(new Float32Array(b.slice(o + j * 12, o + j * 12 + 12))));
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(pos, v => v / 20), 3));
-  g.setAttribute("normal", new THREE.BufferAttribute(nor, 3, true));
-  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2, true));
-  g.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(Uint16Array.from(idx), 4));
-  g.setAttribute("skinWeight", new THREE.BufferAttribute(Float32Array.from(pds, v => v / 255), 4));
-  g.setIndex(new THREE.BufferAttribute(tri, 1));
-  const yeux = Array.from(new Float32Array(b.slice(o + 72, o + 104)));
-  return { g, nv, doigts, yeux, athlete: true };
+  const L = Float32Array.from({ length: 256 }, (_, i) => new THREE.Color().setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);     // teintes sRGB -> linéaire
+  const g = new THREE.BufferGeometry(), c = new THREE.BufferGeometry(), A = (a, n, norme) => new THREE.BufferAttribute(a, n, norme);
+  g.setAttribute("position", A(Float32Array.from(lire(Int16Array, nv * 3), v => v / 20), 3));
+  g.setAttribute("normal", A(lire(Int8Array, nv * 3), 3, true));
+  g.setAttribute("uv", A(lire(Uint16Array, nv * 2), 2, true));
+  g.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(Uint16Array.from(lire(Uint8Array, nv * 4)), 4));
+  g.setAttribute("skinWeight", A(Float32Array.from(lire(Uint8Array, nv * 4), v => v / 255), 4));
+  const teinte = lire(Uint8Array, nv * 2), rvb = new Float32Array(nv * 3), buste = new Float32Array(nv);                       // ombre des plis ; tronc et jambes (tenue)
+  for (let i = 0; i < nv; i++) { for (let j = 0; j < 3; j++) rvb[i * 3 + j] = L[Math.min(255, Math.round(GRIS[j] * teinte[i * 2] / 230))]; buste[i] = teinte[i * 2 + 1] / 255; }
+  g.setAttribute("color", A(rvb, 3)); g.setAttribute("buste", A(buste, 1));
+  c.setAttribute("position", A(Float32Array.from(lire(Int16Array, nc * 3), (v, i) => v / 300 - (i % 3 === 1 ? 55 : 0)), 3));   // repère de l'os de la tête (y = 55 au repos)
+  c.setAttribute("normal", A(lire(Int8Array, nc * 3), 3, true));
+  c.setAttribute("color", A(Float32Array.from(lire(Uint8Array, nc * 3), v => L[v]), 3));
+  if (o % 4) o += 4 - o % 4;
+  const f = lire(Float32Array, 18), doigts = Array.from({ length: 6 }, (_, j) => Array.from(f.slice(j * 3, j * 3 + 3)));
+  g.setIndex(A(lire(Uint16Array, ni), 1)); const ic = lire(Uint16Array, nci); c.setIndex(A(ic.slice(0, qi * 3), 1));
+  const m = { g, nv, doigts, cheveux: c, athlete: true };
+  if (qi * 3 < nci) {                      // queue de cheval : à part, dans le repère de son attache, pour pendre avec la pesanteur
+    const q = m.queue = new THREE.BufferGeometry(); m.attache = [attache[0], attache[1] - 55, attache[2]];
+    for (const n of ["position", "normal", "color"]) { const a = c.attributes[n]; q.setAttribute(n, A(a.array.slice(qv * 3), 3, a.normalized)); }
+    q.translate(...m.attache.map(v => -v)); q.setIndex(A(ic.slice(qi * 3).map(v => v - qv), 1));
+  }
+  if (ns) {                                // short : coque qui reprend les cartes et les os du sommet de peau le plus proche
+    const h = m.short = new THREE.BufferGeometry(), ps = Float32Array.from(lire(Int16Array, ns * 3), v => v / 20), de = lire(Uint16Array, ns), it = lire(Uint16Array, nsi), no = lire(Int8Array, ns * 3);
+    h.setAttribute("position", A(ps, 3)); h.setAttribute("normal", A(no, 3, true)); h.setIndex(A(it, 1));
+    for (const n of ["uv", "skinIndex", "skinWeight", "color", "buste"]) { const a = g.attributes[n], t = a.itemSize, v = new a.array.constructor(ns * t); de.forEach((d, i) => { for (let j = 0; j < t; j++) v[i * t + j] = a.array[d * t + j]; }); h.setAttribute(n, A(v, t, a.normalized)); }
+  }
+  return m;
 }
-/* Aspect humain (humain-*.bin, calculé dans Blender par outils/humain.py) : teinte de peau par sommet, cheveux. Format en tête de humain.py. */
-async function lireHumain(nom, m) {
-  const r = await fetch(new URL(`./humain-${nom}.bin`, import.meta.url));
-  if (!r.ok) throw new Error(r.status);
-  const b = await r.arrayBuffer(), [nv, nc, ni] = new Uint32Array(b.slice(0, 12)), L = Float32Array.from({ length: 256 }, (_, i) => new THREE.Color().setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
-  let o = 12;
-  const lire = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; }, teinte = n => new THREE.BufferAttribute(Float32Array.from(lire(Uint8Array, n * 3), v => L[v]), 3);
-  m.g.setAttribute("color", teinte(nv));
-  const g = m.cheveux = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(lire(Int16Array, nc * 3), (v, i) => v / 300 - (i % 3 === 1 ? 55 : 0)), 3));   // repère de l'os de la tête (y = 55 au repos)
-  g.setAttribute("normal", new THREE.BufferAttribute(lire(Int8Array, nc * 3), 3, true));
-  g.setAttribute("color", teinte(nc)); g.setIndex(new THREE.BufferAttribute(lire(Uint16Array, ni), 1));
+let cartes;                                                 // relief et zones : communs aux deux corps, chargés une fois
+async function lireCartes(carte) {
+  const [relief, zones] = await Promise.all([carte("relief-manga.webp"), carte("zones-manga.png")]);
+  relief.anisotropy = 4;
+  const zonesN = zones.clone();                       // le n° de muscle ne s'interpole pas
+  zonesN.minFilter = zonesN.magFilter = THREE.NearestFilter; zonesN.generateMipmaps = false; zonesN.needsUpdate = true;
+  return { relief, zonesL: zones, zonesN };
 }
-export async function chargerAthletes() {
+/* Charge les deux corps, ou seulement ceux demandés : le lecteur ne prend l'autre que si on change de mannequin. */
+export async function chargerAthletes(genres = ["homme", "femme"]) {
+  const tl = new THREE.TextureLoader(), carte = n => tl.loadAsync(new URL(`./${n}`, import.meta.url).href);
   try {
-    const tl = new THREE.TextureLoader(), carte = n => tl.loadAsync(new URL(`./${n}`, import.meta.url).href);
-    const [h, f, relief, zones] = await Promise.all([lireAthlete("homme"), lireAthlete("femme"), carte("relief.webp"), carte("zones.png")]);
-    relief.anisotropy = 4;
-    const zonesN = zones.clone();                       // le n° de muscle ne s'interpole pas
-    zonesN.minFilter = zonesN.magFilter = THREE.NearestFilter; zonesN.generateMipmaps = false; zonesN.needsUpdate = true;
-    for (const m of [h, f]) Object.assign(m, { relief, zonesL: zones, zonesN });
-    await Promise.all([lireHumain("homme", h), lireHumain("femme", f)]);
-    MODELES.homme = h; MODELES.femme = f;
-  } catch (e) { /* hors ligne ou fichier absent : mannequin en volumes */ }
+    await Promise.all(genres.filter(n => !MODELES[n]?.athlete).map(async n => {
+      const [m, c, visage] = await Promise.all([lireAthlete(n), cartes ||= lireCartes(carte), carte(`visage-${n}.webp`)]);
+      visage.colorSpace = THREE.SRGBColorSpace; visage.anisotropy = 8;
+      MODELES[n] = Object.assign(m, c, { visage });
+    }));
+  } catch (e) { cartes = null; /* hors ligne ou fichier absent : mannequin en volumes */ }
 }
 
 export const COULEURS = { peau: 0xd5d9dd, muscle: 0xc3c9cf, principal: 0xd9200f, secondaire: 0xd98a0c, erreur: 0xf08a00, accessoire: 0x8c959c, bois: 0xa07a52 };
@@ -283,66 +294,107 @@ function teinter(k, habits) {
   g.attributes.color.needsUpdate = true;
 }
 
-/* Corps des exercices : gris satiné à visage neutre. L'anatomie vient de deux cartes cuites par outils/cuire.py (atlas Z-Anatomy) :
-   relief.webp (sillons et fibres), zones.png (R = n° de muscle × 10, G = distance au bord, B = short / brassière).
+/* Corps des exercices : gris neutre, visage dessiné façon manga. L'anatomie vient de deux cartes cuites par outils/cuire.py (atlas Z-Anatomy) :
+   relief-manga.webp (sillons, adoucis par outils/manga.py), zones-manga.png (R = n° de muscle × 10, G = distance au bord, B = short / brassière).
    Chaque muscle s'allume côté par côté : activation[n] = (gauche, droite), de 0 (éteint) à 1 (pleine charge). */
-const ATHLETE = { tissu: 0x2f3744 };
+const ATHLETE = { tissu: 0x2b2c2f, menton: { homme: [54.9, 5.4, 1.05], femme: [56.8, 3.8, 1.03] } };   // menton : hauteur, axe du crâne, échelle (BASE et ECH de manga.py)
 function athlete(k, modele, genre) {
   const u = {
-    zonesN: { value: modele.zonesN }, zonesL: { value: modele.zonesL }, femme: { value: genre === "femme" ? 1 : 0 }, tissu: { value: new THREE.Color(ATHLETE.tissu) },
+    zonesN: { value: modele.zonesN }, zonesL: { value: modele.zonesL }, visage: { value: modele.visage }, menton: { value: new THREE.Vector3(...ATHLETE.menton[genre]) },
+    femme: { value: genre === "femme" ? 1 : 0 }, tissu: { value: new THREE.Color(ATHLETE.tissu) },
     activation: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Vector2()) },
     teinte: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Color()) }
   };
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.56, metalness: 0, bumpMap: modele.relief, bumpScale: 1.3, side: THREE.DoubleSide });
+  const matiere = coque => {
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: coque ? 0.85 : 0.52, metalness: 0, bumpMap: modele.relief, bumpScale: 1.5, side: coque ? THREE.DoubleSide : THREE.FrontSide });
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, u);
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRepos;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRepos = position;");
+    Object.assign(s.uniforms, u, { coque: { value: coque ? 1 : 0 } });
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float buste; varying vec3 vRepos; varying float vBuste;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRepos = position; vBuste = buste;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
-      uniform sampler2D zonesN, zonesL; uniform float femme; uniform vec3 tissu;
+      uniform sampler2D zonesN, zonesL, visage; uniform float femme; uniform vec3 tissu; uniform vec3 menton; uniform float coque;
       uniform vec2 activation[${MUSCLES.length + 1}]; uniform vec3 teinte[${MUSCLES.length + 1}];
-      varying vec3 vRepos; vec3 lueurMuscle;`)
+      varying vec3 vRepos; varying float vBuste; vec3 lueurMuscle; float dessin;
+      float hasard(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float bruit(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hasard(i), hasard(i + vec2(1, 0)), f.x), mix(hasard(i + vec2(0, 1)), hasard(i + vec2(1, 1)), f.x), f.y); }
+      // coordonnées (en travers, le long) des fibres de chaque muscle, au repos, en cm
+      vec2 eventail(vec2 p, vec2 o) { vec2 d = p - o; return vec2(atan(d.x, d.y) * 11.0, length(d)); }
+      vec2 fibre(int n, vec3 p) {
+        float x = abs(p.x);
+        if (n == 1) return eventail(vec2(x, p.y), vec2(18.0, 40.0));                                          // pectoral : éventail vers l'épaule
+        if (n == 2 || n == 6) return vec2(x, p.y);                                                            // grand droit, lombaires
+        if (n == 3) return vec2(p.y * 0.8 + x * 0.35 + p.z * 0.5, x - p.y);                                    // obliques
+        if (n == 4) return eventail(vec2(x, p.y), vec2(17.0, 40.0));                                          // grand dorsal
+        if (n == 5) return eventail(vec2(x, p.y), vec2(17.0, 45.0));                                          // trapèze
+        if (n == 7) return vec2(p.y * 0.8 + x * 0.6, x - p.y);                                                // fessiers
+        if (n == 9) return vec2(atan(p.x - sign(p.x) * 17.0, p.z) * (3.0 + 0.12 * (p.y - 28.0)) * 1.6, p.y);   // deltoïde
+        if (n <= 12) { return vec2(atan(p.x - sign(p.x) * 17.0, p.z) * 4.2, p.y); }                           // bras
+        float a = atan(p.x - sign(p.x) * 9.0, p.z) * (n >= 16 ? 5.0 : 7.0);
+        return vec2(a + (n == 13 ? 0.16 * abs(a) * (p.y + 30.0) * 0.12 : 0.0), p.y);                          // jambes ; quadriceps penné
+      }`)
       .replace("#include <color_fragment>", `#include <color_fragment>
       vec3 zl = texture2D(zonesL, vBumpMapUv).rgb;
       int zid = int(texture2D(zonesN, vBumpMapUv).r * 25.5 + 0.5);
-      float cav = smoothstep(0.40, 0.56, texture2D(bumpMap, vBumpMapUv).r);
-      float enTenue = smoothstep(0.4, 0.6, zl.b) * (vRepos.y >= 10.0 ? femme : 1.0);
-      diffuseColor.rgb = mix(diffuseColor.rgb * mix(vec3(0.92, 0.87, 0.85), vec3(1.02), cav), tissu, enTenue);   // sillons : peau à peine plus sombre, pas de trait
+      // atlas corrigé : bas de la nuque au trapèze, poignet à l'avant-bras, bas de la poitrine de la femme au pectoral
+      float nuque = vRepos.z < 0.0 ? 1.0 - smoothstep(3.5, 7.0, length(vRepos.xy - vec2(0.0, 42.0))) : 0.0;
+      if (nuque > 0.0) { if (zid == 4) zid = 5; zl.g = max(zl.g, nuque); }
+      if (zid == 11 && vRepos.y < 6.0) zid = 12;
+      if (femme > 0.5 && vRepos.z > 3.0 && vBuste > 0.5) {
+        if (zid == 1 || (zid == 2 && vRepos.y > 25.0)) zl.g = max(zl.g * step(33.0, vRepos.y), smoothstep(0.0, 2.0, vRepos.y - 25.0) * smoothstep(0.0, 1.0, abs(vRepos.x)));
+        else if (zid == 2) zl.g = min(zl.g, smoothstep(0.0, 2.0, 25.0 - vRepos.y));
+        if (zid == 2 && vRepos.y > 25.0) zid = 1;
+      }
+      float cav = max(smoothstep(0.12, 0.6, texture2D(bumpMap, vBumpMapUv).r), nuque);
+      float ax = abs(vRepos.x), enTenue = femme * smoothstep(-0.12, 0.12, min(6.0 - vRepos.y, vRepos.y + 25.0)) * smoothstep(0.45, 0.55, vBuste);   // short moulant (femme) ; celui de l'homme est une coque à part
+      if (femme < 0.5 && coque < 0.5) enTenue = smoothstep(-24.6, -24.4, vRepos.y) * smoothstep(3.4, 3.2, vRepos.y) * smoothstep(0.45, 0.55, vBuste);          // sous la coque : même tissu, aucun jour possible
+      if (femme > 0.5 && vRepos.y >= 15.0) {              // brassière : bande sous la poitrine, encolure ronde, bretelles
+        float haut, dehors, hd, dd, cote = smoothstep(-4.0, 3.0, vRepos.z);
+        { haut = ax > 9.0 ? 60.0 : 34.0 + 13.0 * pow(ax / 7.4, 3.6); dehors = mix(17.5, 11.2, smoothstep(30.5, 39.0, vRepos.y)); }
+        { hd = 41.0 + ax * 1.35; dd = mix(17.5, 5.6, smoothstep(28.5, 36.0, vRepos.y)) + 5.2 * smoothstep(37.0, 46.0, vRepos.y); }                     // dos nageur
+        haut = mix(hd, haut, cote); dehors = mix(dd, dehors, cote);
+        float b = min(min(vRepos.y - 22.6, haut - vRepos.y), dehors - ax);
+        enTenue = smoothstep(-0.12, 0.12, b) * smoothstep(0.22, 0.32, vBuste);
+      }
       float act = (vRepos.x >= 0.0 ? activation[zid].x : activation[zid].y) * smoothstep(0.02, 0.2, zl.g);
-      vec3 tn = teinte[zid];
-      // la couleur monte avec l'effort : braise sombre, puis couleur franche, puis cœur du muscle presque incandescent
-      diffuseColor.rgb = mix(diffuseColor.rgb, mix(tn * 0.5, tn, smoothstep(0.1, 0.8, act)) * mix(0.55, 1.0, cav) * mix(0.72, 1.0, zl.g), smoothstep(0.0, 0.95, act) * (1.0 - 0.15 * enTenue));
-      lueurMuscle = tn * act * act * (0.04 + 0.2 * zl.g) * cav + vec3(1.0, 0.6, 0.3) * pow(act, 4.0) * zl.g * zl.g * 0.05;`)
-      .replace("#include <normal_fragment_maps>", "normal = perturbNormalArb(-vViewPosition, normal, dHdxy_fwd() * (1.0 - 0.45 * enTenue), faceDirection);")   // le tissu reste lisse
+      // le short reste en place : il ne s'ouvre que sur les fessiers, au bas des cuisses, et sur les fléchisseurs quand ils sont le muscle principal
+      if (vBuste > 0.3 && vRepos.y < 5.0 && zid != 7) act *= zid == 8 ? step(teinte[8].g, 0.1) : zid >= 13 ? smoothstep(-16.8, -17.0, vRepos.y + 0.12 * ax) : smoothstep(3.8, 4.0, vRepos.y);
+      vec2 cuisse = max(activation[13], max(activation[14], activation[15]));       // cuisse au travail : le bas du short remonte d'un seul trait
+      float ourlet = (vRepos.x >= 0.0 ? cuisse.x : cuisse.y) > 0.02 && vRepos.y + 0.12 * ax < -16.9 ? 1.0 : 0.0;
+      enTenue *= (1.0 - ourlet) * (1.0 - smoothstep(0.0, 0.06, act));          // le tissu s'efface sur un muscle allumé, sans l'assombrir
+      diffuseColor.rgb = mix(diffuseColor.rgb * mix(0.86, 1.02, cav), tissu, enTenue);
+      if (coque > 0.5) {                                   // short : s'ouvre au-dessus des muscles qui travaillent
+        if (act > 0.03 || ourlet > 0.5) discard;
+        enTenue = 1.0; float ceinture = smoothstep(1.4, 1.7, vRepos.y);
+        diffuseColor.rgb = tissu * mix(1.0, 0.72 + 0.4 * abs(sin(atan(vRepos.x, vRepos.z) * 46.0)), ceinture) * (1.0 - 0.5 * smoothstep(-25.1, -25.25, vRepos.y) * smoothstep(-25.5, -25.35, vRepos.y));
+      }
+      // muscle qui travaille : fibres orientées, tendons clairs aux extrémités, lueur qui monte avec l'effort
+      vec3 tn = teinte[zid]; vec2 fb = fibre(zid, vRepos);
+      float brin = 0.55 * bruit(vec2(fb.x * 3.4, fb.y * 0.16)) + 0.45 * bruit(vec2(fb.x * 7.5 + 9.0, fb.y * 0.3)), sillon = smoothstep(0.30, 0.52, brin), tendon = 1.0 - smoothstep(0.08, 0.62, zl.g + 0.35 * (brin - 0.5));
+      vec3 chair = mix(tn * 0.62, tn, sillon) + vec3(0.10, 0.06, 0.05) * smoothstep(0.62, 0.8, brin);
+      chair = mix(chair, mix(vec3(0.62, 0.50, 0.47), vec3(0.80, 0.70, 0.66), sillon), tendon * 0.72);
+      float force = smoothstep(0.0, 0.5, act);
+      diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * 0.6 + tn * 0.18, chair, smoothstep(0.05, 0.75, act)) * mix(0.8, 1.0, cav), force);
+      lueurMuscle = tn * act * (0.32 + 0.30 * sillon) * (1.0 - tendon * 0.8);
+      // visage : dessin projeté de face
+      dessin = 0.0;
+      if (coque < 0.5 && vRepos.y > menton.x - 0.8 && vRepos.z > menton.y + 1.5 && ax < 9.0) {
+        vec4 v = texture2D(visage, vec2((vRepos.x / menton.z + 10.0) / 20.0, ((vRepos.y - menton.x) / menton.z + 1.0) / 20.0));
+        dessin = v.a; diffuseColor.rgb = mix(diffuseColor.rgb, v.rgb, v.a);
+        lueurMuscle += v.rgb * v.a * v.a * 0.12;                 // les yeux restent lisibles dans l'ombre
+      }`)
+      .replace("#include <normal_fragment_maps>", "normal = perturbNormalArb(-vViewPosition, normal, dHdxy_fwd() * (vRepos.y > 10.0 ? 1.0 - enTenue : 1.0 - 0.45 * enTenue), faceDirection);")   // le tissu reste lisse
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += lueurMuscle;")
-      .replace("#include <opaque_fragment>", `// liseré chaud de contour : détache le corps du fond sombre
-      outgoingLight += vec3(0.62, 0.46, 0.40) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * 0.32;
+      .replace("#include <opaque_fragment>", `// liseré froid de contour : détache le corps du fond sombre
+      outgoingLight += vec3(0.46, 0.50, 0.58) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * (enTenue > 0.5 ? 0.12 : 0.3) * (1.0 - dessin);
       #include <opaque_fragment>`);
   };
-  const m = attacher(k, modele.g.clone(), mat);
+  return mat;
+  };
+  const m = attacher(k, modele.g.clone(), matiere(false));
   Object.assign(k, { peau: m, modele, genre, uniformes: u });
-  yeuxNeutres(k, modele.yeux);
-  const ch = new THREE.Mesh(modele.cheveux, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 })); ch.name = "cheveux"; k.os.tete.add(ch);
-}
-
-/* Yeux dans le gris du corps : blanc clair, iris et pupille sombres. Attachés à l'os de la tête (articulation au repos à y = 55). */
-const GEO_OEIL = (() => {
-  const g = new THREE.SphereGeometry(1, 28, 20); g.rotateX(Math.PI / 2);            // pôle vers l'avant (+Z)
-  const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-  for (let i = 0; i < p.count; i++) {
-    const a = Math.acos(Math.max(-1, Math.min(1, p.getZ(i))));
-    c.setHex(a < 0.24 ? 0x0c0a09 : a < 0.54 ? 0x5a3d28 : a < 0.6 ? 0x2a1c14 : 0xdcd6d0).toArray(col, i * 3);
-  }
-  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  return g;
-})();
-function yeuxNeutres(k, y) {
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3 });
-  for (const i of [0, 4]) {
-    const m = new THREE.Mesh(GEO_OEIL, mat);
-    m.position.set(y[i], y[i + 1] - 55, y[i + 2]); m.scale.setScalar(y[i + 3]);
-    m.name = "oeil"; k.os.tete.add(m);
-  }
+  if (modele.short) { attacher(k, modele.short, matiere(true)).name = "short"; m.visible = true; }
+  const ch = new THREE.Mesh(modele.cheveux, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, side: THREE.DoubleSide })); ch.name = "cheveux"; k.os.tete.add(ch);
+  if (modele.queue) { const q = k.queue = new THREE.Mesh(modele.queue, ch.material); q.name = "queue"; q.position.set(...modele.attache); k.os.tete.add(q); }
 }
 
 /* Applique une pose : racine, colonne, membres en angles (fk) ou en cible (ik). */
@@ -370,6 +422,15 @@ export function poser(corps, pose) {
     membre(corps, "jambe", cote, s, (pose.jambes || {})[cote] || {});
   }
   racine.updateMatrixWorld(true);
+  if (corps.queue) pendre(corps);
+}
+/* Queue de cheval : pend dans le sens de la pesanteur, déviée sur le côté quand elle entrerait dans le crâne, le dos ou le banc. */
+const _g = new THREE.Vector3(), _bas = new THREE.Vector3(0, -1, 0), _qt = new THREE.Quaternion();
+function pendre(corps) {
+  _g.set(0, -1, 0).applyQuaternion(corps.os.tete.getWorldQuaternion(_qt).invert());
+  _g.set(_g.x + 0.8 * Math.abs(_g.z), _g.y, borne(_g.z, [-0.12, 0.2])).normalize();
+  if (_g.y > 0.98) _g.x += 0.2;                       // tête en bas : jamais exactement à l'opposé
+  corps.queue.quaternion.setFromUnitVectors(_bas, _g.normalize()); corps.queue.updateMatrixWorld(true);
 }
 
 /* D'une rotation d'épaule ou de hanche à une autre : la direction du membre suit un arc, sa rotation sur lui-même est mélangée à part. Un mélange
