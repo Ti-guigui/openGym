@@ -83,6 +83,10 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
      dans l'image) et `arcs.js` (membres qui tournent autour de l'articulation au lieu de sauter) ;
    - contrôle du 26/12/2026 : chaque animation comparée à la 2D sur deux images par exercice. La 2D
      décide quand le texte de la fiche dit autre chose. Les images extraites restent en local.
+     Puis le mouvement entier comparé pour les exercices à plusieurs temps : une centaine d'animations
+     créées ou refaites. Restent approximatives : 3318, 5990, 6768 et 1960 (filtre « Douteux ») ;
+   - dans `atelier/mannequin/exercices.js`, la table `PORTEE` rapproche le tronc quand un bras ou une
+     jambe était trop court pour toucher son appui (calculée pour les deux mannequins).
 
 9. **Nutrition** (Accueil → carte Nutrition, ou Stats → Nutrition ; module Corps) :
    - calculs dans `frontend/src/lib/nutrition.js` (tests `nutrition.test.js`) : besoin du jour

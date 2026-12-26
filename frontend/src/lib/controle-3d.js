@@ -7,8 +7,7 @@ import { normalizeStr } from './exercises.js'
 export const CLE = 'mq:controle'
 
 // Fiches dont le texte laisse un doute sur le mouvement ou l'appareil : à regarder en premier.
-export const DOUTEUX = ['3637', '10729', '5990', '2331', '1856', '2276', '2314', '1960', '4812', '4386', '5516', '2463', '1164',
-  '5965', '5986', '5974', '0628', '0565', '11283', '2286', '6601', '6768', '4557', '12018', '5147', '2745']
+export const DOUTEUX = ['3318', '5990', '6768', '1960']
 
 export function lireAvis(brut) {
   let o
