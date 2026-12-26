@@ -66,6 +66,11 @@ export default function AdminComptes() {
       <div className="adm-lead" style={{ marginBottom: 0 }}>{err}</div>
     </div>}
     <div className="card">
+      <div className="row between"><h2 style={{ margin: 0 }}>Animations 3D</h2>
+        <Button size="sm" icon="magnifier" onClick={() => nav('/admin/animations')}>Contrôler</Button></div>
+      <div className="adm-lead" style={{ marginBottom: 0 }}>Comparer chaque animation 3D à l’animation 2D et noter celles à corriger.</div>
+    </div>
+    <div className="card">
       <h2 style={{ margin: 0 }}>Comptes</h2>
       <div className="list">
         {(users || []).map(u => <div key={u.id} className="item">

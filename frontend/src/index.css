@@ -4759,6 +4759,25 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .nut-meal:first-of-type{border-top:0}
 .nut-meal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;margin-bottom:3px}
 .nut-meal-n{white-space:nowrap;font-size:var(--fs-footnote);color:var(--label-2);font-variant-numeric:tabular-nums}
+.nut-meal .btn{flex:none}
+/* The food diary (components/FoodDiary.jsx) and its sheet. */
+.nut-days{gap:2px}
+.nut-left{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.nut-left .nut-macro{display:flex;flex-direction:column;justify-content:flex-end}
+.nut-left-n{font-size:var(--fs-body);font-variant-numeric:tabular-nums;line-height:1.25}
+.nut-left-n.over{color:var(--orange)}
+.nut-sum{display:block;color:var(--label);margin-bottom:4px}
+.nut-log{margin:16px 0 10px}
+.nut-log .nut-slot{margin:10px 0 0}
+.nut-log-row{width:100%;align-items:center;min-height:44px;border-top:0;border-bottom:1px solid var(--sep-op);text-align:start;color:inherit;background:none}
+.nut-log-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.nut-log-row .chev{flex:none;color:var(--label-3)}
+.nut-log-none{margin:14px 0 10px}
+.nut-form{display:flex;flex-direction:column;gap:12px}
+.nut-form h3{margin-bottom:0}
+.nut-form .measure-date{margin-bottom:0}
+.nut-form-n{flex-wrap:wrap;gap:12px}
+.nut-chips{margin:0;padding-inline:0}
 
 /* ---- Measurements figure (Ti Guigui FIT, components/MeasureFigure.jsx) ---- */
 .mfig-card{padding:12px 8px 12px}

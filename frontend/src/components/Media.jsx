@@ -4,6 +4,7 @@ import { MOBILE } from '../lib/mobile.js'
 import { useStore } from '../store/useStore.js'
 import { t, exerciseNameFor } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
+import { tappable } from '../lib/use-sheet-keyboard.js'
 import { exerciseNameText } from '../lib/format.js'
 import Icon from './Icon.jsx'
 import CustomMedia, { CustomThumb, LinkCard } from './CustomMedia.jsx'
@@ -73,7 +74,7 @@ function BuiltinOr3D(p) {
 // future workouts (issue #12). Settings can also turn workout media off entirely
 // (gifSize 'off') — then nothing renders here and the exercise card closes up, exactly like
 // an exercise without media. Any other/legacy value behaves as 'full'.
-function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
+export function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
   const [playing, setPlaying] = useState(true)
   // 'gif' → the animation failed, the still is showing; 'all' → the still failed too. Media is
   // fetched from wherever the build points (a mount, a CDN): a dropped connection, an expired
@@ -109,8 +110,10 @@ function BuiltinMedia({ ex, id, compact, minimizable, sayAs }) {
     if (anim.still) return
     setPlaying(p => !p)
   }
+  // A tap pauses or plays it, so Enter and Space do too. With 'Still only' there is nothing to press.
+  const press = anim.still && !failed ? {} : { ...tappable(onTap), 'aria-label': nameIn(sayAs || exerciseNameText(ex), showGif ? t('Pause') : t('Play')) }
   return (
-    <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} onClick={onTap}>
+    <div className={'exmedia' + (compact ? ' compact' : '') + (mini ? ' mini' : '') + (failed === 'all' ? ' broken' : '')} id={id} {...press}>
       {failed === 'all'
         ? <div className="exmedia-x"><Icon name="dumbbell" /></div>
         : showGif && clip && clipSrc

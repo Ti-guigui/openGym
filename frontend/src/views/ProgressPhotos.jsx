@@ -164,7 +164,7 @@ export function openProgressCompare(...list) {
 const MAX_AT_ONCE = 20
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 
-function Preview({ file }) {
+function Preview({ file, alt }) {
   const [url, setUrl] = useState(null)
   useEffect(() => {
     if (!file || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return undefined
@@ -173,7 +173,7 @@ function Preview({ file }) {
     setUrl(u)
     return () => URL.revokeObjectURL(u)
   }, [file])
-  return <div className="pp-preview">{url ? <img src={url} alt="" /> : <Icon name="image" />}</div>
+  return <div className="pp-preview">{url ? <img src={url} alt={alt} /> : <Icon name="image" />}</div>
 }
 
 const sourceLine = it => it.source === 'photo' ? t('Date from the photo itself.')
@@ -202,7 +202,7 @@ export function AddPhotosSheet({ items, close, save }) {
   }
   return <>
     <h3>{tn('Add {0} photo', 'Add {0} photos', n)}</h3>
-    <Preview file={it.file} />
+    <Preview file={it.file} alt={okDay(dates[at]) ? t('Photo from {0}', fmtDate(dates[at])) : t('{0} of {1}', at + 1, n)} />
     {n > 1 && <div className="pp-step" dir="ltr">
       <button type="button" className="iconbtn" aria-label={t('Previous')} disabled={at === 0} onClick={() => setAt(a => a - 1)}><Icon name="chevronLeft" /></button>
       <span className="small" aria-live="polite">{t('{0} of {1}', at + 1, n)}</span>
