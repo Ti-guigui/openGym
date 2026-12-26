@@ -170,7 +170,7 @@ function activer(l) {
 function construire(fig) {
   const ex = EXERCICES[fig.dataset.ex];
   if (!ex) return null;
-  const l = { fig, ex, u: ex.depart || 0, vitesse: 1, lecture: !matchMedia("(prefers-reduced-motion: reduce)").matches, erreur: false, reps: 0, az: VUES[ex.vue || "3/4"], tempoAffiche: true };
+  const l = { fig, ex, u: ex.depart || 0, vitesse: 1, lecture: !matchMedia("(prefers-reduced-motion: reduce)").matches, erreur: false, reps: 0, az: VUES[ex.vue] ?? VUES["3/4"], tempoAffiche: true };
   fig.classList.add("mq-pret");
   const poster = fig.querySelector(".mq-poster");
   l.scene = document.createElement("div"); l.scene.className = "mq-scene";

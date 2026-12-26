@@ -4,6 +4,7 @@
    Peau : un corps humain lisse (homme ou femme, MPFB / MakeHuman, CC0) recalé sur ce squelette (corps-homme.bin, corps-femme.bin) ;
    ses zones musculaires s'allument directement sur la peau. Si le fichier manque, le mannequin en volumes reste. */
 import * as THREE from "./three.module.min.js";
+import { FORMES } from "./materiel.js";
 
 const D = Math.PI / 180;
 
@@ -60,6 +61,19 @@ async function lireAthlete(nom) {
   const yeux = Array.from(new Float32Array(b.slice(o + 72, o + 104)));
   return { g, nv, doigts, yeux, athlete: true };
 }
+/* Aspect humain (humain-*.bin, calculé dans Blender par outils/humain.py) : teinte de peau par sommet, cheveux. Format en tête de humain.py. */
+async function lireHumain(nom, m) {
+  const r = await fetch(new URL(`./humain-${nom}.bin`, import.meta.url));
+  if (!r.ok) throw new Error(r.status);
+  const b = await r.arrayBuffer(), [nv, nc, ni] = new Uint32Array(b.slice(0, 12)), L = Float32Array.from({ length: 256 }, (_, i) => new THREE.Color().setRGB(i / 255, 0, 0, THREE.SRGBColorSpace).r);
+  let o = 12;
+  const lire = (T, n) => { const a = new T(b.slice(o, o + n * T.BYTES_PER_ELEMENT)); o += n * T.BYTES_PER_ELEMENT; return a; }, teinte = n => new THREE.BufferAttribute(Float32Array.from(lire(Uint8Array, n * 3), v => L[v]), 3);
+  m.g.setAttribute("color", teinte(nv));
+  const g = m.cheveux = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(Float32Array.from(lire(Int16Array, nc * 3), (v, i) => v / 300 - (i % 3 === 1 ? 55 : 0)), 3));   // repère de l'os de la tête (y = 55 au repos)
+  g.setAttribute("normal", new THREE.BufferAttribute(lire(Int8Array, nc * 3), 3, true));
+  g.setAttribute("color", teinte(nc)); g.setIndex(new THREE.BufferAttribute(lire(Uint16Array, ni), 1));
+}
 export async function chargerAthletes() {
   try {
     const tl = new THREE.TextureLoader(), carte = n => tl.loadAsync(new URL(`./${n}`, import.meta.url).href);
@@ -68,6 +82,7 @@ export async function chargerAthletes() {
     const zonesN = zones.clone();                       // le n° de muscle ne s'interpole pas
     zonesN.minFilter = zonesN.magFilter = THREE.NearestFilter; zonesN.generateMipmaps = false; zonesN.needsUpdate = true;
     for (const m of [h, f]) Object.assign(m, { relief, zonesL: zones, zonesN });
+    await Promise.all([lireHumain("homme", h), lireHumain("femme", f)]);
     MODELES.homme = h; MODELES.femme = f;
   } catch (e) { /* hors ligne ou fichier absent : mannequin en volumes */ }
 }
@@ -271,14 +286,14 @@ function teinter(k, habits) {
 /* Corps des exercices : gris satiné à visage neutre. L'anatomie vient de deux cartes cuites par outils/cuire.py (atlas Z-Anatomy) :
    relief.webp (sillons et fibres), zones.png (R = n° de muscle × 10, G = distance au bord, B = short / brassière).
    Chaque muscle s'allume côté par côté : activation[n] = (gauche, droite), de 0 (éteint) à 1 (pleine charge). */
-const ATHLETE = { gris: 0x8f949b, tissu: 0x50545c };
+const ATHLETE = { tissu: 0x2f3744 };
 function athlete(k, modele, genre) {
   const u = {
     zonesN: { value: modele.zonesN }, zonesL: { value: modele.zonesL }, femme: { value: genre === "femme" ? 1 : 0 }, tissu: { value: new THREE.Color(ATHLETE.tissu) },
     activation: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Vector2()) },
     teinte: { value: Array.from({ length: MUSCLES.length + 1 }, () => new THREE.Color()) }
   };
-  const mat = new THREE.MeshStandardMaterial({ color: ATHLETE.gris, roughness: 0.64, metalness: 0, bumpMap: modele.relief, bumpScale: 1.9, side: THREE.DoubleSide });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.56, metalness: 0, bumpMap: modele.relief, bumpScale: 1.3, side: THREE.DoubleSide });
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRepos;")
@@ -292,7 +307,7 @@ function athlete(k, modele, genre) {
       int zid = int(texture2D(zonesN, vBumpMapUv).r * 25.5 + 0.5);
       float cav = smoothstep(0.40, 0.56, texture2D(bumpMap, vBumpMapUv).r);
       float enTenue = smoothstep(0.4, 0.6, zl.b) * (vRepos.y >= 10.0 ? femme : 1.0);
-      diffuseColor.rgb = mix(diffuseColor.rgb * mix(0.66, 1.04, cav), tissu, enTenue);
+      diffuseColor.rgb = mix(diffuseColor.rgb * mix(vec3(0.92, 0.87, 0.85), vec3(1.02), cav), tissu, enTenue);   // sillons : peau à peine plus sombre, pas de trait
       float act = (vRepos.x >= 0.0 ? activation[zid].x : activation[zid].y) * smoothstep(0.02, 0.2, zl.g);
       vec3 tn = teinte[zid];
       // la couleur monte avec l'effort : braise sombre, puis couleur franche, puis cœur du muscle presque incandescent
@@ -300,13 +315,14 @@ function athlete(k, modele, genre) {
       lueurMuscle = tn * act * act * (0.04 + 0.2 * zl.g) * cav + vec3(1.0, 0.6, 0.3) * pow(act, 4.0) * zl.g * zl.g * 0.05;`)
       .replace("#include <normal_fragment_maps>", "normal = perturbNormalArb(-vViewPosition, normal, dHdxy_fwd() * (1.0 - 0.45 * enTenue), faceDirection);")   // le tissu reste lisse
       .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += lueurMuscle;")
-      .replace("#include <opaque_fragment>", `// liseré froid de contour : détache le corps du fond sombre
-      outgoingLight += vec3(0.42, 0.52, 0.72) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * 0.55;
+      .replace("#include <opaque_fragment>", `// liseré chaud de contour : détache le corps du fond sombre
+      outgoingLight += vec3(0.62, 0.46, 0.40) * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.2) * 0.32;
       #include <opaque_fragment>`);
   };
   const m = attacher(k, modele.g.clone(), mat);
   Object.assign(k, { peau: m, modele, genre, uniformes: u });
   yeuxNeutres(k, modele.yeux);
+  const ch = new THREE.Mesh(modele.cheveux, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 })); ch.name = "cheveux"; k.os.tete.add(ch);
 }
 
 /* Yeux dans le gris du corps : blanc clair, iris et pupille sombres. Attachés à l'os de la tête (articulation au repos à y = 55). */
@@ -315,7 +331,7 @@ const GEO_OEIL = (() => {
   const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const a = Math.acos(Math.max(-1, Math.min(1, p.getZ(i))));
-    c.setHex(a < 0.22 ? 0x121316 : a < 0.5 ? 0x3d4148 : 0xc9ccd0).toArray(col, i * 3);
+    c.setHex(a < 0.24 ? 0x0c0a09 : a < 0.54 ? 0x5a3d28 : a < 0.6 ? 0x2a1c14 : 0xdcd6d0).toArray(col, i * 3);
   }
   g.setAttribute("color", new THREE.BufferAttribute(col, 3));
   return g;
@@ -339,6 +355,7 @@ export function poser(corps, pose) {
   const p = r.p || [0, 99, 0], ro = r.r || [0, 0, 0];
   racine.position.set(p[0], p[1], p[2]);
   racine.rotation.set(ro[0] * D, ro[1] * D, ro[2] * D, "YXZ");
+  corps.u = pose.u;                    // temps de l'animation (poseA) : la corde à sauter tourne avec lui
   if (r.tour) racine.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r.tour * D)); // rouler sur l'axe du corps
   const col = pose.colonne || {};
   for (const n of ["lomb", "thorax", "cou"]) {
@@ -504,15 +521,39 @@ export function colorer(corps, principaux = [], secondaires = [], erreur = []) {
 
 /* Intensité de chaque muscle allumé (lecteur d'exercices). */
 export function allumer(corps, nom, g, d) {
-  if (corps.uniformes) corps.uniformes.activation.value[MUSCLES.findIndex(m => m[0] === nom) + 1].set(g, d);
+  const i = MUSCLES.findIndex(m => m[0] === nom);       // muscle hors de la carte (rhomboïdes…) : ne rien allumer, l'indice 0 est la peau
+  if (corps.uniformes && i >= 0) corps.uniformes.activation.value[i + 1].set(g, d);
 }
+
+/* Formes modelées dans Blender (materiel.js), étirées aux dimensions voulues. Chaque géométrie garde le type et les paramètres
+   du pavé ou du cylindre qu'elle remplace : le contrôle des contacts (outils/verifier.html) mesure toujours les mêmes volumes. */
+const lues = {};
+function forme(nom, change, type, parameters) {
+  const f = lues[nom] || (lues[nom] = (([e, ...t]) => { const [p, n, i] = t.map(x => Uint8Array.from(atob(x), c => c.charCodeAt(0)).buffer);
+    return { p: Float32Array.from(new Int16Array(p), v => v * e / 32767), n: new THREE.BufferAttribute(new Int8Array(n), 3, true), i: new THREE.BufferAttribute(new Uint16Array(i), 1) }; })(FORMES[nom]));
+  const g = new THREE.BufferGeometry(), p = f.p.slice();
+  for (let k = 0; k < p.length; k += 3) change(p, k);
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("normal", f.n); g.setIndex(f.i);
+  if (type) { g.type = type; g.parameters = parameters; }
+  return g;
+}
+/* Arrondi constant : dans la forme unité, les bords ronds occupent 0,2 sur 1. */
+const bord = (v, demi, r) => { const a = Math.abs(v); return Math.sign(v) * (a < 0.79 ? a / 0.8 * (demi - r) : demi - r + (a - 0.8) * 5 * r); };
+function pave(w, h, d, r = Math.min(1, Math.min(w, h, d) * 0.3)) {
+  return forme("cube", (p, k) => { p[k] = bord(p[k], w / 2, r); p[k + 1] = bord(p[k + 1], h / 2, r); p[k + 2] = bord(p[k + 2], d / 2, r); }, "BoxGeometry", { width: w, height: h, depth: d });
+}
+function rond(R, l, r = Math.min(0.8, R * 0.4, l * 0.3)) {
+  return forme("rond", (p, k) => { const a = Math.hypot(p[k], p[k + 2]), b = a ? bord(a, R, r) / a : 0; p[k] *= b; p[k + 2] *= b; p[k + 1] = bord(p[k + 1], l / 2, r); }, "CylinderGeometry", { radiusTop: R, radiusBottom: R, height: l });
+}
+const fonte3d = (nom, R, l) => forme(nom, (p, k) => { p[k] *= R; p[k + 1] *= l; p[k + 2] *= R; }, "CylinderGeometry", { radiusTop: R, radiusBottom: R, height: l });
+const assise = (nom, l) => forme(nom, (p, k) => { p[k + 2] += Math.sign(p[k + 2]) * (l - 120) / 2; }, nom === "assise" && "BoxGeometry", { width: 28, height: 7, depth: l });
 
 /* Accessoires simples. */
 export function accessoire(type, o = {}) {
-  const mat = new THREE.MeshStandardMaterial({ color: o.couleur || COULEURS.accessoire, roughness: 0.8 });
+  const mat = new THREE.MeshStandardMaterial({ color: o.couleur || COULEURS.accessoire, roughness: 0.5 });
   const bois = new THREE.MeshStandardMaterial({ color: COULEURS.bois, roughness: 0.85 });
   const g = new THREE.Group();
-  const boite = (w, h, d, x, y, z, m = mat) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+  const boite = (w, h, d, x, y, z, m = mat) => { const b = new THREE.Mesh(pave(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
   if (type === "chaise") {           // assise à 45 cm
     boite(42, 4, 40, 0, 45, 0, bois);
     for (const [x, z] of [[-18, -17], [18, -17], [-18, 17], [18, 17]]) boite(3, 43, 3, x, 21.5, z);
@@ -549,35 +590,45 @@ export function accessoire(type, o = {}) {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.5, l, 12), new THREE.MeshPhysicalMaterial({ color: 0x8cc4e4, transparent: true, opacity: 0.7, roughness: 0.05, clearcoat: 1 }));
     c.position.copy(a.clone().add(b).multiplyScalar(0.5)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); g.add(c);
   } else if (type === "banc") {      // banc de musculation, assise à 45 cm ; o.dossier : angle du dossier en degrés (0 = à plat)
-    const cuir = new THREE.MeshStandardMaterial({ color: 0x2b2f35, roughness: 0.6 }), l = o.l || 120;
+    const cuir = new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }), fil = new THREE.MeshStandardMaterial({ color: 0x78808a, roughness: 0.6 });
+    const gomme = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.85 }), acier = new THREE.MeshStandardMaterial({ color: 0xc8ced4, roughness: 0.3, metalness: 0.8 });
+    const l = o.l || 120, coussin = (long, y, z, rx = 0) => { for (const [n, m] of [["assise", cuir], ["lisere", fil]]) { const c = new THREE.Mesh(assise(n, long), m); c.position.set(0, y, z); c.rotation.x = rx; g.add(c); } };
     if (o.dossier) {
-      boite(28, 7, 40, 0, 44, -l / 2 + 20, cuir);                                            // assise
-      const d = boite(28, 7, l - 40, 0, 0, 0, cuir), a = o.dossier * D;                          // dossier qui pivote au bout de l'assise
-      d.position.set(0, 44 + Math.sin(a) * (l - 40) / 2, -l / 2 + 40 + Math.cos(a) * (l - 40) / 2); d.rotation.x = -a;
-      boite(5, 40, 5, 0, 20, -l / 2 + 40 + Math.cos(a) * (l - 40) * 0.6);
-    } else boite(28, 7, l, 0, 44, 0, cuir);
-    for (const z of [-l / 2 + 12, l / 2 - 12]) { boite(5, 40, 5, 0, 20, z); boite(40, 4, 6, 0, 2, z); }
+      const a = o.dossier * D;
+      coussin(40, 44, -l / 2 + 20);                                                              // assise
+      coussin(l - 40, 44 + Math.sin(a) * (l - 40) / 2, -l / 2 + 40 + Math.cos(a) * (l - 40) / 2, -a);   // dossier qui pivote au bout de l'assise
+      const z = -l / 2 + 40 + Math.cos(a) * (l - 40) * 0.6, h = o.dossier > 75 ? 40 : 44 + Math.sin(a) * (l - 40) * 0.6 - 3 / Math.cos(a);   // béquille : du sol au dessous du dossier
+      boite(5, h, 5, 0, h / 2, z);
+      if (o.dossier <= 75) boite(5, 4, l - 24, 0, 2, 0);                                         // poutre au sol, d'un pied à l'autre
+    } else coussin(l, 44, 0);
+    [-l / 2 + 12, o.dossier > 75 ? -l / 2 + 54 : l / 2 - 12].forEach((z, arriere) => {
+      const poteau = !arriere || !o.dossier || o.dossier > 75;       // dossier incliné : l'arrière ne porte que la traverse
+      if (poteau) boite(5, 40, 5, 0, 20, z);
+      boite(40, 4, 6, 0, 2, z);
+      for (const [n, m] of [["embouts", gomme], ...(poteau ? [["boulons", acier]] : []), ...(o.dossier && arriere ? [] : [["platine", mat], ["renfort", mat]])]) {
+        const q = new THREE.Mesh(forme(n, () => {}), m); q.position.z = z; if (arriere) q.rotation.y = Math.PI; g.add(q); }
+    });
   } else if (type === "haltere" || type === "barre-olympique") {  // poids tenus en main : le lecteur les replace à chaque image (o.main)
     const acier = new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 });
-    const fonte = new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 });
-    const cyl = (r, l, x, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 24), m); c.rotation.z = Math.PI / 2; c.position.x = x; g.add(c); };
-    if (type === "haltere") { cyl(1.6, 30, 0, acier); for (const x of [-11, 11]) cyl(o.r || 7, 6, x, fonte); }
+    const fonte = new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 });
+    const cyl = (r, l, x, m, f) => { const c = new THREE.Mesh(f ? fonte3d(f, r, l) : rond(r, l), m); c.rotation.z = Math.PI / 2; c.position.x = x; g.add(c); };
+    if (type === "haltere") { cyl(1.6, 30, 0, acier); for (const x of [-11, 11]) cyl(o.r || 7, 6, x, fonte, "tete"); }
     else if (o.baton) cyl(1.4, o.l || 150, 0, new THREE.MeshStandardMaterial({ color: 0xb08850, roughness: 0.8 }));   // bâton d'étirement : sans disques
     else if (o.ez) {                   // barre EZ : plus courte, coudée au milieu (deux vagues), petits disques
       const tube = (a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 16), acier);
         c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(c); };
       const pts = [[-50, 0], [-24, 0], [-18, 1.6], [-11, -1.6], [-5, 0], [5, 0], [11, -1.6], [18, 1.6], [24, 0], [50, 0]];
       pts.slice(1).forEach((q, i) => tube([pts[i][0], 0, pts[i][1]], [q[0], 0, q[1]], 1.4));
-      for (const x of [-1, 1]) { cyl(2.5, 22, x * 61, acier); cyl(o.r || 16, 5, x * 56, fonte); }
+      for (const x of [-1, 1]) { cyl(2.5, 22, x * 61, acier); cyl(o.r || 16, 5, x * 56, fonte, "disque"); }
     }
     else if (o.hex) {                  // barre hexagonale (trap bar) : poignées le long de l'axe avant-arrière, cadre autour des jambes, manchons sur les côtés
       const tube = (a, b, r) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(B), 16), acier);
         c.position.copy(A).add(B).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.add(c); };
       const h = o.h || 28, pts = [[h, -14], [h, 14], [14, 38], [-14, 38], [-h, 14], [-h, -14], [-14, -52], [14, -52]];
       pts.forEach((q, i) => { const n = pts[(i + 1) % pts.length]; tube([q[0], 0, q[1]], [n[0], 0, n[1]], 1.5); });
-      for (const x of [-1, 1]) { tube([x * h, 0, 0], [x * 76, 0, 0], 2.5); cyl(o.r || 22, 6, x * 62, fonte); cyl((o.r || 22) * 0.8, 4, x * 67, fonte); }
+      for (const x of [-1, 1]) { tube([x * h, 0, 0], [x * 76, 0, 0], 2.5); cyl(o.r || 22, 6, x * 62, fonte, "disque"); cyl((o.r || 22) * 0.8, 4, x * 67, fonte, "disque"); }
     }
-    else { cyl(1.4, o.l || 200, 0, acier); for (const x of [-1, 1]) { cyl(2.5, 40, x * 80, acier); cyl(o.r || 22, 6, x * 68, fonte); cyl((o.r || 22) * 0.8, 4, x * 73, fonte); } }
+    else { cyl(1.4, o.l || 200, 0, acier); for (const x of [-1, 1]) { cyl(2.5, 40, x * 80, acier); cyl(o.r || 22, 6, x * 68, fonte, "disque"); cyl((o.r || 22) * 0.8, 4, x * 73, fonte, "disque"); } }
   } else if (type === "poulie") {    // colonne de poulie : o.h hauteur du point d'accroche
     const h = o.h || 210;
     boite(8, h + 10, 8, 0, (h + 10) / 2, 0); boite(60, 4, 50, 0, 2, 0);
@@ -585,24 +636,29 @@ export function accessoire(type, o = {}) {
     const bras = o.bras || 0;         // potence horizontale vers +Z (tirage vertical) : la roue est au bout
     if (bras) boite(6, 6, bras, 0, h, bras / 2);
     const r = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 3, 20), mat); r.rotation.z = Math.PI / 2; r.position.set(0, (o.y ?? h) - (bras ? 6 : 0), bras || 6); g.add(r);
-  } else if (type === "cable") {     // câble de poulie ou levier (o.r) : de o.de (monde) jusqu'à la main, recalculé à chaque image par le lecteur
+  } else if (type === "cable") {     // câble de poulie ou levier (o.r) : de o.de (monde, ou noms d'os : boucle d'élastique entre deux genoux) jusqu'à la main, recalculé à chaque image par le lecteur
     const c = new THREE.Mesh(new THREE.CylinderGeometry(o.r || 0.5, o.r || 0.5, 1, 8), o.couleur ? new THREE.MeshStandardMaterial({ color: o.couleur, roughness: 0.6 })   // élastique coloré
       : o.r ? mat : new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.5 }));
     c.name = "fil"; g.add(c);
     if (o.poignee) { const p = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, o.poignee, 16), mat); p.rotation.z = Math.PI / 2; p.name = "poignee"; g.add(p); }
   } else if (type === "machine") {   // machine de salle décrite pièce par pièce : { b: [l, h, p] ou c: [rayon, longueur], p: [x, y, z], r: [rx, ry, rz] en degrés, m }
-    const MATS = { cadre: mat, cuir: new THREE.MeshStandardMaterial({ color: 0x2b2f35, roughness: 0.6 }),
-      fonte: new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.7 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
+    const MATS = { cadre: mat, bois, cuir: new THREE.MeshStandardMaterial({ color: 0x26292f, roughness: 0.5 }),
+      fonte: new THREE.MeshStandardMaterial({ color: 0x24282e, roughness: 0.5, metalness: 0.15 }), acier: new THREE.MeshStandardMaterial({ color: 0xb9c0c7, roughness: 0.35, metalness: 0.8 }) };
     for (const q of o.pieces || []) {
-      const m = new THREE.Mesh(q.b ? new THREE.BoxGeometry(...q.b) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : new THREE.CylinderGeometry(q.c[0], q.c[0], q.c[1], 20), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), c : cylindre [rayon, hauteur]
+      const m = new THREE.Mesh(q.b ? pave(...q.b, q.m === "cuir" ? Math.min(2.2, Math.min(...q.b) * 0.4) : undefined) : q.s ? new THREE.SphereGeometry(q.s, 20, 14) : q.t ? new THREE.TorusGeometry(q.t[0], q.t[1], 12, 28) : q.m === "fonte" && q.r && Math.max(Math.abs(q.r[0]), Math.abs(q.r[2])) > 45 && q.c[0] >= 9 && q.c[0] <= 23 && q.c[1] <= 8 ? fonte3d("disque", ...q.c) : rond(...q.c, q.m === "cuir" ? Math.min(2, q.c[0] * 0.4, q.c[1] * 0.3) : undefined), MATS[q.m || "cadre"]);   // b : boîte, s : boule (rayon), t : anneau [rayon, épaisseur], c : cylindre [rayon, hauteur]
       m.position.set(...(q.p || [0, 0, 0]));
       if (q.r) m.rotation.set(q.r[0] * D, q.r[1] * D, q.r[2] * D, "YXZ");
       g.add(m);
     }
+  } else if (type === "corde-sauter") {   // corde à sauter : arc d'une main à l'autre, son plan tourne autour de l'axe des poignets (o.tours par tour d'animation ; o.cale : angle à u = 0, 0 = sous les pieds, 180 = au-dessus de la tête)
+    const m = new THREE.MeshStandardMaterial({ color: o.couleur || 0x3d6fb0, roughness: 0.6 });
+    for (let i = 0; i < 24; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(o.r || 0.7, o.r || 0.7, 1, 8), m); b.name = "brin"; g.add(b); }
+    for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 12, 12), mat); b.name = "manche"; g.add(b); }
   } else if (type === "tapis") {
     boite(o.l || 70, 1, o.p || 180, 0, 0.5, 0, new THREE.MeshStandardMaterial({ color: o.couleur || 0x6f8a7a, roughness: 0.95 }));
   }
-  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, decal: o.decal, perp: o.perp };   // pièce mobile : le lecteur la replace à chaque image
+  if (o.main || o.suit) g.userData = { type, main: o.main, suit: o.suit, de: o.de, deDecal: o.deDecal, decal: o.decal, perp: o.perp, axe: o.axe, pivot: o.pivot };   // pièce mobile : le lecteur la replace à chaque image
+  if (type === "corde-sauter") g.userData = { type, main: "2", tours: o.tours || 1, cale: o.cale ?? 180, long: o.long };
   if (o.rx) g.rotation.x = o.rx * D;
   if (o.p0) g.position.set(...o.p0);
   if (o.ry) g.rotation.y = o.ry * D;
@@ -656,12 +712,28 @@ function point(corps, u) {
   }
   return p;
 }
+/* Corde à sauter : arc d'une main à l'autre, qui descend jusqu'au sol (ou o.long cm) ; son plan tourne autour de l'axe
+   des poignets selon le temps de l'animation (corps.u, posé par poser) : un tour vers l'avant par répétition (u.tours). */
+function cordeSauter(corps, g) {
+  const u = g.userData, a = poing(corps, "G"), b = poing(corps, "D"), ax = b.clone().sub(a), L = ax.length(); ax.normalize();
+  const bas = new THREE.Vector3(0, -1, 0).addScaledVector(ax, ax.y).normalize(), av = new THREE.Vector3().crossVectors(ax, bas);
+  const th = (u.cale - 360 * u.tours * (corps.u || 0)) * D, d = bas.multiplyScalar(Math.cos(th)).addScaledVector(av, Math.sin(th));
+  const R = u.long || Math.max(20, (a.y + b.y) / 2 - 3);
+  const pt = s => { const e = Math.sin(Math.PI * s); return a.clone().addScaledVector(ax, L * (0.5 + (s - 0.5) * (1 + 0.5 * e))).addScaledVector(d, R * Math.pow(e, 0.8)); };
+  const brins = g.children.filter(c => c.name === "brin"), n = brins.length;
+  g.position.set(0, 0, 0); g.quaternion.identity();
+  for (let i = 0; i < n; i++) { const p = pt(i / n), q = pt((i + 1) / n), s = brins[i];
+    s.position.copy(p).add(q).multiplyScalar(0.5); s.scale.set(1, Math.max(0.01, p.distanceTo(q)), 1); s.quaternion.setFromUnitVectors(AXE_Y, q.sub(p).normalize()); }
+  g.children.filter(c => c.name === "manche").forEach((m, i) => { const c = i ? "D" : "G"; m.position.copy(i ? b : a);
+    const pr = prise(corps, c); m.quaternion.setFromUnitVectors(AXE_Y, pr ? pr.axe : new THREE.Vector3(0, 1, 0)); });
+}
 export function suivreAccessoires(corps, groupe) {
   for (const g of groupe.children) {
     const u = g.userData; if (!u.main && !u.suit) continue;
+    if (u.type === "corde-sauter") { cordeSauter(corps, g); continue; }
     const p = point(corps, u);
     if (u.de) {                      // câble ou levier : du point fixe à la pièce mobile
-      const a = new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
+      const a = typeof u.de[0] === "string" ? point(corps, { suit: u.de, decal: u.deDecal }) : new THREE.Vector3(...u.de), f = g.getObjectByName("fil"), poi = g.getObjectByName("poignee");
       f.position.copy(a).add(p).multiplyScalar(0.5); f.scale.set(1, a.distanceTo(p), 1);
       f.quaternion.setFromUnitVectors(AXE_Y, p.clone().sub(a).normalize());
       if (poi) {
@@ -673,10 +745,13 @@ export function suivreAccessoires(corps, groupe) {
       }
       continue;
     }
+    if (u.pivot) { g.position.set(...u.pivot); g.quaternion.setFromUnitVectors(AXE_Y, p.sub(g.position).normalize()); continue; }   // pivot : [x, y, z] fixe, l'axe y de la pièce va du pivot vers les mains (pneu qui bascule)
     g.position.copy(p);
+    if (u.axe) { g.quaternion.setFromUnitVectors(AXE_Y, pos(corps, u.axe[1]).sub(pos(corps, u.axe[0])).normalize()); continue; }   // axe : [os A, os B] : l'axe y de la pièce suit A→B (disque plaqué sur la poitrine qui s'incline avec le buste)
     if (!u.main) continue;           // boudin, plateau : orientation fixe
     const axe = u.main === "2" ? poing(corps, "G").sub(poing(corps, "D"))
       : (prise(corps, u.main)?.axe || new THREE.Vector3(1, 0, 0).applyQuaternion(corps.os["poignet" + u.main].getWorldQuaternion(new THREE.Quaternion())));  // ligne des doigts
+    if (u.main !== "2" && axe.x < 0) axe.negate();       // la ligne des doigts n'a pas de sens : sinon une kettlebell se retourne au-dessus de la main
     if (axe.lengthSq() > 1e-6) g.quaternion.setFromUnitVectors(AXE_X, axe.normalize());
   }
 }
@@ -739,5 +814,7 @@ export function poseA(cles, u) {
   const h1 = t2 - t1, h0 = Math.max(1e-3, t1 - (tk(i - 1) < t1 ? tk(i - 1) : tk(i - 1) - 1)), h2 = Math.max(1e-3, (tk(i + 2) > t2 ? tk(i + 2) : tk(i + 2) + 1) - t2);
   const uu = u < t1 ? u + 1 : u;
   const t = h1 > 0 ? Math.max(0, Math.min(1, (uu - t1) / h1)) : 0;
-  return courbe(k(i - 1), k(i), k(i + 1), k(i + 2), h0, h1, h2, t);
+  const p = courbe(k(i - 1), k(i), k(i + 1), k(i + 2), h0, h1, h2, t);
+  p.u = u;                             // temps de l'animation : lu par la corde à sauter (cordeSauter)
+  return p;
 }

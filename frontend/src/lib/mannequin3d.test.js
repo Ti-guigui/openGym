@@ -15,7 +15,7 @@ describe('3D animations table', () => {
       expect(EXERCICES[anim], anim).toBeTruthy()
       expect(fs.existsSync(new URL('affiches/' + anim + '.webp', player)), anim).toBe(true)
     }
-  })
+  }, 30000)   // the player's table is 2 MB: importing it can take over 5 s
   it('gives nothing for custom or unknown exercises', () => {
     expect(anim3dOf({ id: '0662' })).toBe('pompe')
     expect(anim3dOf({ id: '0662', custom: true })).toBe(null)
