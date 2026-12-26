@@ -1020,6 +1020,8 @@ body.chips-dragging *{cursor:inherit}
 /* The weigh-in sheet's date and time side by side (#859); the list's rows open a weigh-in to edit. */
 .bw-when{gap:10px;align-items:stretch;margin-bottom:14px}
 .bw-when>.measure-date{flex:1;min-width:0;margin-bottom:0}
+/* 320px: the year needs the room of the little calendar */
+@media (max-width:359px){.bw-when .datef>.icn{display:none}}
 .bw-when>.bw-time{flex:0 0 auto;display:flex;flex-direction:column}
 .bw-time .timef{display:flex;flex:1;min-height:44px;width:100%;box-sizing:border-box;background:var(--surface-2)}
 .bw-row{padding:9px 2px;border-bottom:1px solid var(--sep)}
