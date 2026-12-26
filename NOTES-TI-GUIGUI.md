@@ -202,6 +202,17 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
 L'appli s'utilise sur **https://ti-guigui-fit.pages.dev** (Cloudflare Pages) : tous les téléphones, partout, même hors connexion.
 Comptes (depuis le 23/11/2026) : un surnom et un mot de passe, rien d'autre (pas d'e-mail). Le petit serveur est dans `functions/api/[[path]].js`, les comptes et les séances dans la base Cloudflare D1 `ti-guigui-fit` (tables dans `migrations/`). On retrouve ses séances sur n'importe quel téléphone. Le mode invité existe toujours (données gardées sur le téléphone).
 Ce que ce serveur ne fait pas : passkeys, e-mail, montre, notifications push, le coach d'openGym (mais il a son propre Coach IA, voir le point 12). Le mot de passe se change dans Réglages → Compte. Politique de confidentialité : `frontend/public/confidentialite.html` (https://ti-guigui-fit.pages.dev/confidentialite), sans aucun nom ; à mettre à jour si on ajoute un service ou une donnée. 10 mauvais mots de passe d'affilée bloquent le compte 15 minutes.
+Limites par jour (`functions/lib/limits.js`, compteurs dans la table D1 `limits`, remise à zéro à minuit UTC) :
+
+| Limite | Valeur | Pour la changer (secret Pages, puis redéployer) |
+| --- | --- | --- |
+| Nouveaux comptes depuis une même connexion internet | 5 | `SIGNUPS_PER_ADDRESS` |
+| Nouveaux comptes en tout | 50 | `SIGNUPS_PER_DAY` |
+| Questions au Coach IA par personne | 20 | `AI_DAILY` |
+| Questions au Coach IA pour toute l'appli | 100 | `AI_DAILY_TOTAL` |
+
+Elles ne touchent ni la connexion ni la synchronisation des comptes existants. Avant le déploiement qui les apporte : `npx wrangler d1 migrations apply ti-guigui-fit --remote` (`migrations/0004_limites.sql`). Sans cette table, l'appli marche mais les limites sur les nouveaux comptes et sur le total du coach sont inactives.
+Tests du serveur des comptes : `api/test/pages-*.test.js`, lancés avec `cd api; npm test` (une base SQLite en mémoire remplace D1).
 Administration (Réglages → Compte → Tableau d'administration, réservé aux comptes admin) : liste des comptes et code de réinitialisation (une fois, 24 h) pour un mot de passe oublié. La personne le saisit via « Se connecter avec un mot de passe » → « Tu as un code de réinitialisation… ». Le compte « Ti Guigui » est admin. Rendre un autre compte admin :
 `npx wrangler d1 execute ti-guigui-fit --remote --command "UPDATE users SET admin = 1 WHERE name_key = 'pseudo en minuscules'"`
 
