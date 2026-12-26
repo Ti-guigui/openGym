@@ -39,7 +39,7 @@ function Cell({ p, size, pos, onPos, urls }) {
   const up = () => { drag.current = null }
   return <div className="pcmp-cell" style={{ width: size.w, height: size.h }}
     onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-    {url && <img src={url} alt="" draggable={false} style={{ objectPosition: posCss(pos) }} />}
+    {url && <img src={url} alt={t('Photo from {0}', fmtDate(p.d))} draggable={false} style={{ objectPosition: posCss(pos) }} />}
     <span className="pp-pill">{fmtDate(p.d, true)}</span>
   </div>
 }
@@ -62,7 +62,7 @@ function Slider({ a, b, size, pos, pct, setPct, urls }) {
     if (e.key === 'ArrowRight') { e.preventDefault(); setPct(v => Math.min(100, v + 5)) }
   }
   return <div className="pp-compare pcmp-slider" ref={ref} style={{ width: size.w, height: size.h }}
-    role="slider" tabIndex={0} aria-label={t('Before and after')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}
+    role="slider" tabIndex={0} aria-label={`${t('Before and after')}: ${fmtDate(a.d, true)}, ${fmtDate(b.d, true)}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}
     onKeyDown={onKey} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
     {after.url && <img className="pp-img" src={after.url} alt="" draggable={false} style={{ objectPosition: posCss(pos[b.key]) }} />}
     {before.url && <img className="pp-img" src={before.url} alt="" draggable={false}

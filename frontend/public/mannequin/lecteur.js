@@ -42,7 +42,6 @@ function initGL() {
   ombre.rotation.x = -Math.PI / 2; ombre.position.y = 0.2; ombre.name = "ombre"; scene.add(ombre);
   corps = creerCorps(genre); scene.add(corps.racine);
   groupeAcc = new THREE.Group(); scene.add(groupeAcc);
-  rendu.setAnimationLoop(boucle);
   return true;
 }
 
@@ -118,7 +117,8 @@ function majEffort(l) {
 }
 
 function boucle() {
-  if (!actif) return;
+  // La figure a quitté la page (exercice fermé) : plus rien à calculer, activer() relance la boucle au prochain exercice.
+  if (!actif || !actif.fig.isConnected) { actif = null; rendu.setAnimationLoop(null); return; }
   const l = actif, dt = Math.min(0.1, horloge.getDelta());
   const nc = l.ex.cycle || 1, avant = Math.floor(l.u * nc);         // cycle : répétitions par tour d'animation (jambes alternées)
   if (l.lecture) { l.u += dt * l.vitesse / (l.ex.duree || 3); l.demarre = true; }
@@ -159,6 +159,7 @@ function activer(l) {
   if (actif) { actif.scene.classList.remove("on"); }
   if (!initGL()) { l.fig.classList.add("sans-3d"); return; }
   actif = l;
+  rendu.setAnimationLoop(boucle);
   l.scene.appendChild(rendu.domElement);
   l.scene.classList.add("on");
   preparerScene(l);

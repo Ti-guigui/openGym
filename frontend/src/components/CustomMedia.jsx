@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { t, exerciseNameFor } from '../lib/i18n.js'
 import { nameIn } from '../lib/a11y-name.js'
+import { tappable } from '../lib/use-sheet-keyboard.js'
 import { exerciseNameText } from '../lib/format.js'
 import { mediaOf, cleanUrl, linkKind } from '../lib/media-refs.js'
 import { mediaStore } from '../lib/media-store.js'
@@ -184,6 +185,10 @@ export function MediaView({ m, cls = 'exmedia', name = '', still = false }) {
 
 // The tile that stands in for a file that is not here: a spinner-less dumbbell (nothing new to
 // translate), and a tap that asks again.
+// A tap pauses or plays it (or asks again for a missing file), and so do Enter and Space.
+const pressable = (onTap, name, playing) =>
+  onTap ? { ...tappable(onTap), 'aria-label': nameIn(name, playing ? t('Pause') : t('Play')) } : {}
+
 const Tile = () => <div className="exmedia-x"><Icon name="dumbbell" /></div>
 
 function CustomImage({ m, id, cls, name, toggle }) {
@@ -191,7 +196,7 @@ function CustomImage({ m, id, cls, name, toggle }) {
   const [broken, setBroken] = useState(false)
   const ok = main.url && !broken
   return (
-    <div className={cls + (ok ? '' : ' broken')} id={id} onClick={() => { if (!ok) { setBroken(false); main.load() } }}>
+    <div className={cls + (ok ? '' : ' broken')} id={id} {...pressable(ok ? null : () => { setBroken(false); main.load() }, name, false)}>
       {ok ? <img decoding="async" draggable={false} src={main.url} alt={name} onError={() => setBroken(true)} /> : <Tile />}
       {toggle}
     </div>
@@ -213,7 +218,7 @@ function CustomGif({ m, id, cls, name, toggle, mini }) {
     setPlaying(p => !p)
   }
   return (
-    <div className={cls + (broken ? ' broken' : '')} id={id} onClick={onTap}>
+    <div className={cls + (broken ? ' broken' : '')} id={id} {...pressable(onTap, name, showGif)}>
       {broken ? <Tile /> : <img decoding="async" draggable={false} src={src} alt={name} onError={() => setFailed(showGif ? 'gif' : 'all')} />}
       {toggle}
       {!mini && !broken && !failed && (
@@ -302,7 +307,7 @@ function CustomVideo({ m, id, cls, name, toggle, mini, still }) {
   const loading = !main.url && main.status === 'loading'
   const hint = !mini && !broken && !(open && main.url)
   return (
-    <div ref={box} className={cls + (broken || (!main.url && !poster.url) ? ' broken' : '')} id={id} onClick={open && main.url ? undefined : onTap}>
+    <div ref={box} className={cls + (broken || (!main.url && !poster.url) ? ' broken' : '')} id={id} {...pressable(open && main.url ? null : onTap, name, playing)}>
       {main.url && !broken
         ? <video ref={el => { ref.current = el; if (el && !open) mute(el) }} src={main.url} poster={poster.url || undefined}
             playsInline loop={loop && !open} controls={open} muted={!open}
