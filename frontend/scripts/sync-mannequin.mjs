@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const src = path.resolve(process.argv[2] || path.join(here, '../../../atelier'), 'mannequin')
 const out = path.join(here, '../public/mannequin')
-const FILES = ['lecteur.js', 'corps.js', 'materiel.js', 'exercices.js', 'recalage.js', 'ecarts.js', 'three.module.min.js',
+const FILES = ['lecteur.js', 'corps.js', 'materiel.js', 'exercices.js', 'recalage.js', 'ecarts.js', 'arcs.js', 'cadrages.js', 'three.module.min.js',
   'mannequin.css', 'athlete-homme.bin', 'athlete-femme.bin', 'humain-homme.bin', 'humain-femme.bin', 'relief.webp', 'zones.png',
   'LICENSE-three.txt', 'LICENCE-anatomie.txt']
 

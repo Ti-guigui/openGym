@@ -63,7 +63,7 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
    télécharger celles d'openGym.
 8. **Mannequin 3D de L'Atelier.** Le lecteur 3D du site (dépôt `atelier`, dossier `mannequin/`)
    est copié dans `frontend/public/mannequin/` :
-   - 66 exercices animés en 3D, reliés aux exercices du catalogue dans
+   - tous les exercices ont une animation 3D (4 652 animations), reliés aux exercices du catalogue dans
      `frontend/src/lib/mannequin3d.js` (test : `mannequin3d.test.js`) ;
    - affichage : `frontend/src/components/Mannequin3D.jsx`, branché dans `Media.jsx`. Bouton
      « Voir en 2D / Voir en 3D » (choix gardé sur l'appareil, clé `mq:2d`). Les petites vues
@@ -75,6 +75,14 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
      ouvert (environ 35 Ko compressés au lieu de 990). Rien à lancer à la main, rien à enregistrer
      dans Git. Dans l'appli installée, les groupes du programme sont gardés pour le mode hors connexion ;
    - les textes du lecteur sont en français seulement ; crédits (Z-Anatomy, CMU, three.js) dans `NOTICE.md`.
+   - **contrôler soi-même** (compte administrateur, version téléphone) : Admin → Animations 3D → Contrôler
+     (`/admin/animations`). La 2D et la 3D sont côte à côte, avec « Bon » / « À corriger » et une note.
+     Le bouton de partage copie la liste à corriger, à coller à Claude. Les avis restent sur l'appareil
+     (clé `mq:controle`). Code : `views/Controle3D.jsx`, `lib/controle-3d.js` (tests à côté) ;
+   - dans `atelier/mannequin`, deux fichiers calculés : `cadrages.js` (caméra qui garde tout le corps
+     dans l'image) et `arcs.js` (membres qui tournent autour de l'articulation au lieu de sauter) ;
+   - contrôle du 26/12/2026 : chaque animation comparée à la 2D sur deux images par exercice. La 2D
+     décide quand le texte de la fiche dit autre chose. Les images extraites restent en local.
 
 9. **Nutrition** (Accueil → carte Nutrition, ou Stats → Nutrition ; module Corps) :
    - calculs dans `frontend/src/lib/nutrition.js` (tests `nutrition.test.js`) : besoin du jour
