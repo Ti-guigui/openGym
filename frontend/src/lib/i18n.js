@@ -49,6 +49,7 @@ _setDetailsLoader(loadDetails)
 // React subscription bookkeeping — kept here, not in core, so core has zero React coupling.
 const subs = new Set()
 const notify = () => { subs.forEach(f => f()) }
+let langCall = 0   // the newest setLang call
 let lastShowEn = undefined
 let lastEnOnly = undefined
 
@@ -66,18 +67,28 @@ export async function setLang(l, showEn, enOnly) {
   lastEnOnly = only
   const base = baseLang(l)
   // The three packs are fetched side by side: one after the other, a start in any language but
-  // English waited three round trips before Home could draw.
+  // English waited three round trips before Home could draw. The exercise steps are by far the
+  // largest (2 MB in French) and only an exercise's own page reads them, so the app's texts and the
+  // exercise names are shown as soon as they are in and the steps follow (Ti Guigui FIT).
+  const mine = ++langCall
   const pack = async (packs, key, fallback) => { try { return (await packs[key]()).default } catch (e) { return fallback } }
-  const [dict, instr, exerciseNames] = await Promise.all([
+  const steps = base === 'en' || !INSTR_LANGS.includes(base) ? null : pack(instrPacks, '../instr/' + base + '.js', null)
+  const [dict, exerciseNames] = await Promise.all([
     base === 'en' ? {} : pack(localePacks, '../locales/' + base + '.js', {}),
-    base === 'en' || !INSTR_LANGS.includes(base) ? null : pack(instrPacks, '../instr/' + base + '.js', null),
     base === 'en' || !EXERCISE_NAME_LANGS.includes(base) ? null : pack(exerciseNamePacks, '../exercise-names/' + base + '.js', null),
   ])
-  _setLangState(l, derivePack(l, dict), derivePack(l, instr), derivePack(l, exerciseNames), show, only)
+  // Another language (or display switch) was picked while this one loaded: that call has the say.
+  if (mine !== langCall) return
+  const apply = instr => {
+    _setLangState(l, derivePack(l, dict), derivePack(l, instr), derivePack(l, exerciseNames), show, only)
+    document.documentElement.lang = l
+    document.documentElement.dir = RTL_LANGS.has(l) ? 'rtl' : 'ltr'
+    notify()
+  }
+  apply(null)
   if (detailsLoaded) loadDetails()
-  document.documentElement.lang = l
-  document.documentElement.dir = RTL_LANGS.has(l) ? 'rtl' : 'ltr'
-  notify()
+  const instr = await steps
+  if (instr && mine === langCall) apply(instr)
 }
 
 /** Called after every language change (the Apple Watch link sends the watch its new words). */

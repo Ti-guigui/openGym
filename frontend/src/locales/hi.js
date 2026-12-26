@@ -1,5 +1,11 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "समय",
+  "1Y": "1व",
+  "30d": "30 दिन",
+  "90d": "90 दिन",
+  "based on {0}": "{0} पर आधारित",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D में देखें",
   "Show in 3D": "3D में देखें",
@@ -6027,4 +6033,24 @@ export default {
   "Warm-up {0} / {1}": "वार्म-अप {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} ग्रा प्रोटीन",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "भोजन डायरी",
+  "Add a meal": "भोजन जोड़ें",
+  "Edit meal": "भोजन बदलें",
+  "Meal": "भोजन",
+  "Meal removed": "भोजन हटाया गया",
+  "Add to the diary": "डायरी में जोड़ें",
+  "Previous day": "पिछला दिन",
+  "Next day": "अगला दिन",
+  "Yesterday": "बीता कल",
+  "What did you eat?": "आपने क्या खाया?",
+  "Calories (kcal)": "कैलोरी (kcal)",
+  "Protein (g)": "प्रोटीन (ग्रा)",
+  "{0} kcal left": "{0} kcal बाकी",
+  "{0} kcal over": "{0} kcal ज़्यादा",
+  "{0} g protein left": "{0} ग्रा प्रोटीन बाकी",
+  "Protein reached": "प्रोटीन पूरा हुआ",
+  "{0} of {1} kcal": "{1} में से {0} kcal",
+  "{0} of {1} g": "{1} में से {0} ग्रा",
+  "Fill in your profile below to see what is left to eat.": "कितना खाना बाकी है, यह देखने के लिए नीचे अपनी प्रोफ़ाइल भरें।",
 }

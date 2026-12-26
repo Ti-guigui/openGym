@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
 import { t, tn, dateLocale } from '../lib/i18n.js'
 import { fmtNum, fmtDate } from '../lib/format.js'
+import { nameIn } from '../lib/a11y-name.js'
 import { lastBW } from '../lib/history.js'
 import { sexOf, ageOf } from '../lib/strength-level.js'
 import { lengthUnitOf } from '../lib/measurements.js'
@@ -14,11 +15,12 @@ import { FOOD_GROUPS, GOAL_TIPS, LIMIT, SLOTS, SLOT_NAME, mealIdeas, pick } from
 import Icon from '../components/Icon.jsx'
 import CardHead from '../components/CardHead.jsx'
 import RollingNumber from '../components/RollingNumber.jsx'
+import FoodDiary, { mealSheet } from '../components/FoodDiary.jsx'
 import { Button, Segmented, Stepper } from '../components/ui.jsx'
 import { bwSheet, goalSheet } from '../sheets.jsx'
 
 // Nutrition (Ti Guigui FIT): the day's calorie target for a goal and a weekly rate (the deficit),
-// its macros and the date the goal weight should be reached; the energy the workouts burned week
+// what was eaten against it (components/FoodDiary.jsx), its macros and the date the goal weight should be reached; the energy the workouts burned week
 // by week against a goal; what to eat and meal ideas sized to the target. Formulas and sources are
 // in lib/nutrition.js, the food texts in lib/food-ideas.js. Home → Nutrition card, or Stats.
 
@@ -54,6 +56,9 @@ export default function Nutrition() {
       <div style={{ flex: 1, marginInlineStart: 12 }}><h1>{t('Nutrition')}</h1>
         <div className="sub">{t('Calories, deficit, what to eat')}</div></div>
     </div>
+
+    {/* What was eaten today and what is left of the target. */}
+    <FoodDiary S={S} target={target} />
 
     {/* Who you are: what the formula needs, saved on the profile. */}
     <section className="card">
@@ -187,8 +192,10 @@ function MealIdeas({ dayKcal }) {
     {SLOTS.map(slot => <section key={slot} className="card nut-meals">
       <div className="nut-slot">{pick(SLOT_NAME[slot])}</div>
       {mealIdeas(slot, dayKcal, seed, 2).map(m => <div key={m.id} className="nut-meal">
-        <div className="row between"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
-        <div className="small dim">{pick(m.what)}</div>
+        <div className="nut-meal-h"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
+        <div className="row between"><div className="small dim">{pick(m.what)}</div>
+          <Button size="sm" variant="ghost" icon="plus" aria-label={nameIn(pick(m.name), t('Add to the diary'))}
+            onClick={() => mealSheet({ from: { slot, name: pick(m.name), kcal: m.kcal, p: m.p } })} /></div>
       </div>)}
     </section>)}
   </>

@@ -103,6 +103,23 @@ describe('inline YouTube', () => {
   })
 })
 
+describe('Media by keyboard', () => {
+  const press = key => act(() => {
+    host.querySelector('.exmedia').dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+  })
+  it('Enter pauses the animation and Space plays it again', () => {
+    mount({})
+    const box = host.querySelector('.exmedia')
+    expect(box.getAttribute('role')).toBe('button')
+    expect(box.tabIndex).toBe(0)
+    expect(box.getAttribute('aria-label')).toMatch(/Pause$/)
+    press('Enter')
+    expect(host.querySelector('.exmedia').getAttribute('aria-label')).toMatch(/Play$/)
+    press(' ')
+    expect(host.querySelector('.exmedia').getAttribute('aria-label')).toMatch(/Pause$/)
+  })
+})
+
 describe('Media gifSize', () => {
   it('renders the full animation by default and toggles to mini in the workout', () => {
     mount({ minimizable: true })

@@ -81,6 +81,9 @@ jobs:
               - '.github/workflows/test.yml'
               - 'scripts/ci/**'
               - 'api/**'
+              # The Cloudflare Pages account server, tested from api/test/pages-*.test.js.
+              - 'functions/**'
+              - 'migrations/**'
               - 'website/api.html'
               - 'scripts/build-api-docs.mjs'
               - 'website/*.html'

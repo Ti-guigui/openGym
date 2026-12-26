@@ -1,5 +1,11 @@
 // Simplified Chinese UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "时间",
+  "1Y": "1年",
+  "30d": "30 天",
+  "90d": "90 天",
+  "based on {0}": "基于 {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "以 2D 显示",
   "Show in 3D": "以 3D 显示",
@@ -6027,4 +6033,24 @@ export default {
   "Warm-up {0} / {1}": "热身 {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "蛋白质 {0} 克",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "饮食日记",
+  "Add a meal": "添加一餐",
+  "Edit meal": "编辑这一餐",
+  "Meal": "餐次",
+  "Meal removed": "已移除这一餐",
+  "Add to the diary": "添加到日记",
+  "Previous day": "前一天",
+  "Next day": "后一天",
+  "Yesterday": "昨天",
+  "What did you eat?": "你吃了什么？",
+  "Calories (kcal)": "热量 (kcal)",
+  "Protein (g)": "蛋白质 (克)",
+  "{0} kcal left": "还剩 {0} kcal",
+  "{0} kcal over": "超出 {0} kcal",
+  "{0} g protein left": "还差 {0} 克蛋白质",
+  "Protein reached": "蛋白质已达标",
+  "{0} of {1} kcal": "{0} / {1} kcal",
+  "{0} of {1} g": "{0} / {1} 克",
+  "Fill in your profile below to see what is left to eat.": "在下方填写个人资料，看看今天还能吃多少。",
 }

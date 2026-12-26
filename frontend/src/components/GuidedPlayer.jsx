@@ -193,8 +193,7 @@ export default function GuidedPlayer({ toggle, startTimed, close }) {
         </div>
       </div> : <span className="cp-target gp-big-line">{setLabel(e.id, row, e.target, speedUnit)}</span>}
       {nextLine && <div className="cp-after"><span className="cp-kicker">{t('Then')}</span><span>{nextLine}</span></div>}
-      <div className="cp-ctrl">
-        <span />
+      <div className="cp-ctrl gp-ctrl">
         <button type="button" className="cp-main" onClick={go}>
           <Icon name={timed ? 'play' : 'check'} /><span>{timed ? t('Start') : t('Done')}</span></button>
         <button type="button" className="cp-side" onClick={skip} disabled={!next}><Icon name="skipForward" /><span>{t('Skip')}</span></button>

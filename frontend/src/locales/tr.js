@@ -1,5 +1,11 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Saat",
+  "1Y": "1Y",
+  "30d": "30 g",
+  "90d": "90 g",
+  "based on {0}": "{0} tabanlı",
+  "BMI": "VKİ",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D göster",
   "Show in 3D": "3D göster",
@@ -6027,4 +6033,24 @@ export default {
   "Warm-up {0} / {1}": "Isınma {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g protein",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Yemek günlüğü",
+  "Add a meal": "Öğün ekle",
+  "Edit meal": "Öğünü düzenle",
+  "Meal": "Öğün",
+  "Meal removed": "Öğün kaldırıldı",
+  "Add to the diary": "Günlüğe ekle",
+  "Previous day": "Önceki gün",
+  "Next day": "Sonraki gün",
+  "Yesterday": "Dün",
+  "What did you eat?": "Ne yedin?",
+  "Calories (kcal)": "Kalori (kcal)",
+  "Protein (g)": "Protein (g)",
+  "{0} kcal left": "{0} kcal kaldı",
+  "{0} kcal over": "{0} kcal fazla",
+  "{0} g protein left": "{0} g protein kaldı",
+  "Protein reached": "Protein hedefi tamam",
+  "{0} of {1} kcal": "{0} / {1} kcal",
+  "{0} of {1} g": "{0} / {1} g",
+  "Fill in your profile below to see what is left to eat.": "Yemen için ne kadar kaldığını görmek için aşağıdaki profilini doldur.",
 }

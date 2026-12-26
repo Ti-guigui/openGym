@@ -163,7 +163,7 @@ export function StreakCard ({ info, onHelp }) {
         <div className="muted small streak-what">{t('Weeks in a row with at least one workout.')}</div>
       </div>
       <div className="streak-side">
-        <div className="muted small">{t('Best: {0}', info.best)}</div>
+        <div className="muted small streak-best">{t('Best: {0}', info.best)}</div>
         <Freezes n={info.freezes} max={info.max ?? FREEZE_MAX} className="big" />
       </div>
     </div>

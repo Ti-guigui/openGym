@@ -1,5 +1,11 @@
 // Lithuanian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Laikas",
+  "1Y": "1 met.",
+  "30d": "30 d.",
+  "90d": "90 d.",
+  "based on {0}": "sukurta {0} pagrindu",
+  "BMI": "KMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Rodyti 2D",
   "Show in 3D": "Rodyti 3D",
@@ -6023,4 +6029,24 @@ export default {
   "Warm-up {0} / {1}": "Apšilimas {0} / {1}",
   // --- unslop pass (Ti Guigui FIT) ---
   "{0} g protein": "{0} g baltymų",
+  // --- food diary (Ti Guigui FIT) ---
+  "Food diary": "Mitybos dienoraštis",
+  "Add a meal": "Pridėti valgį",
+  "Edit meal": "Redaguoti valgį",
+  "Meal": "Valgis",
+  "Meal removed": "Valgis pašalintas",
+  "Add to the diary": "Pridėti į dienoraštį",
+  "Previous day": "Ankstesnė diena",
+  "Next day": "Kita diena",
+  "Yesterday": "Vakar",
+  "What did you eat?": "Ką valgei?",
+  "Calories (kcal)": "Kalorijos (kcal)",
+  "Protein (g)": "Baltymai (g)",
+  "{0} kcal left": "Liko {0} kcal",
+  "{0} kcal over": "{0} kcal per daug",
+  "{0} g protein left": "Liko {0} g baltymų",
+  "Protein reached": "Baltymų tikslas pasiektas",
+  "{0} of {1} kcal": "{0} iš {1} kcal",
+  "{0} of {1} g": "{0} iš {1} g",
+  "Fill in your profile below to see what is left to eat.": "Užpildyk savo profilį žemiau, kad matytum, kiek dar liko suvalgyti.",
 }

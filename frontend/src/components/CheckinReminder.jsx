@@ -55,8 +55,8 @@ function CheckinReminder({ close }) {
       <Row icon="bell" iconTint="var(--orange)" title={t('Remind me')}>
         <Switch checked={r.on} onChange={on => save({ on, ...(on && !anySet ? { items: { photos: { every: 28, since: todayISO() }, ...(isOn(S, 'body') ? { weight: { every: 7, since: todayISO() } } : {}) } } : {}) })} aria-label={t('Remind me')} />
       </Row>
-      {r.on && <Row icon="clock" iconTint="var(--purple)" title={t('Time')} subtitle={t('Mornings work best: same time, before breakfast.')}>
-        <input type="time" className="timef" value={r.time} aria-label={t('Time')} onChange={e => e.target.value && save({ time: e.target.value })} />
+      {r.on && <Row icon="clock" iconTint="var(--purple)" title={t('Time of day')} subtitle={t('Mornings work best: same time, before breakfast.')}>
+        <input type="time" className="timef" value={r.time} aria-label={t('Time of day')} onChange={e => e.target.value && save({ time: e.target.value })} />
       </Row>}
     </div>
     {r.on && <Section title={t('What and how often')}>

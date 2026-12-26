@@ -7,6 +7,7 @@
 import { passwordProblem, nameKey, MAX_LENGTH, makeResetCode, hashResetCode, resetCodeMatches, RESET_TTL_MS } from '../../api/password.js'
 import { stampPut } from '../../api/sync-stamps.js'
 import { API_URL, DEFAULT_MODEL, cleanMessages, requestBody, requestHeaders, readReply, dailyCap, WORKERS_MODEL, workersInput, readWorkersReply, workersErrorCode } from '../lib/ai-coach.js'
+import { SIGNUPS_PER_ADDRESS, SIGNUPS_PER_DAY, AI_PER_DAY, capOf, addressOf, secondsLeft, dayOf, take, giveBack, taken, sweep } from '../lib/limits.js'
 
 const COOKIE = '__Host-tgf_session'
 const SESSION_DAYS = 90
@@ -106,10 +107,35 @@ const locked = user => {
   return json(429, { error: 'too many attempts, try again later', code: 'locked', retryAfter: +secs }, { 'Retry-After': secs })
 }
 
-const today = () => new Date().toISOString().slice(0, 10)
+// New accounts per day, from one address and in all. The address is only ever stored hashed, with
+// the date in the hash, and its row goes once the day is over. Returns the keys counted, or null
+// when a limit is reached.
+async function takeSignup(db, req, env) {
+  const address = addressOf(req.headers.get('CF-Connecting-IP'))
+  const now = Date.now()
+  await sweep(db, now)
+  const mine = address && 'signup|' + await sha256(`${dayOf(now)}|${address}`)
+  if (mine && !await take(db, mine, capOf(env.SIGNUPS_PER_ADDRESS, SIGNUPS_PER_ADDRESS), now)) return null
+  if (await take(db, 'signup', capOf(env.SIGNUPS_PER_DAY, SIGNUPS_PER_DAY), now)) return { now, keys: [mine, 'signup'].filter(Boolean) }
+  if (mine) await giveBack(db, mine, now)
+  return null
+}
+
 async function aiUsed(db, uid) {
-  const row = await db.prepare('SELECT n FROM ai_usage WHERE uid = ? AND day = ?').bind(uid, today()).first()
+  const row = await db.prepare('SELECT n FROM ai_usage WHERE uid = ? AND day = ?').bind(uid, dayOf(Date.now())).first()
   return row?.n || 0
+}
+// One question, counted before the model is asked so that questions sent together cannot pass the
+// limits: the person's own count, then everyone's. Returns { used, undo }, or null at a limit.
+async function takeQuestion(db, uid, cap, env) {
+  const now = Date.now(), day = dayOf(now)
+  await sweep(db, now)
+  const row = await db.prepare('INSERT INTO ai_usage (uid, day, n) VALUES (?, ?, 1) ON CONFLICT (uid, day) DO UPDATE SET n = n + 1 WHERE n < ? RETURNING n')
+    .bind(uid, day, cap).first()
+  if (!row) return null
+  const undoMine = () => db.prepare('UPDATE ai_usage SET n = n - 1 WHERE uid = ? AND day = ? AND n > 0').bind(uid, day).run()
+  if (!await take(db, 'ai', capOf(env.AI_DAILY_TOTAL, AI_PER_DAY), now)) { await undoMine(); return null }
+  return { used: row.n, undo: async () => { await undoMine(); await giveBack(db, 'ai', now) } }
 }
 
 // Which model answers: Claude only when asked for (AI_PROVIDER=anthropic and a key), else Workers AI.
@@ -121,27 +147,29 @@ const routes = {
     const user = await sessionUser(db, req)
     const cap = dailyCap(env.AI_DAILY)
     const provider = aiProvider(env)
-    return json(200, { available: !!provider, provider, signedIn: !!user, cap, left: user ? Math.max(0, cap - await aiUsed(db, user.id)) : 0 })
+    const left = user ? Math.max(0, Math.min(cap - await aiUsed(db, user.id), capOf(env.AI_DAILY_TOTAL, AI_PER_DAY) - await taken(db, 'ai'))) : 0
+    return json(200, { available: !!provider, provider, signedIn: !!user, cap, left })
   },
 
   // One question: the conversation so far and a summary of the person's data, sent to the model.
-  // Nothing is kept on the server but the day's count.
+  // Nothing is kept on the server but the day's count. A question the model never answered is not counted.
   'POST /api/ai/chat': async (db, req, env) => {
     const user = await sessionUser(db, req)
     if (!user) return json(401, { error: 'not signed in', code: 'signed-out' })
     const provider = aiProvider(env)
     if (!provider) return json(503, { error: 'the coach is not set up', code: 'no-key' })
     const cap = dailyCap(env.AI_DAILY)
-    const used = await aiUsed(db, user.id)
-    if (used >= cap) return json(429, { error: 'daily limit reached', code: 'limit', left: 0 })
     const body = await readBody(req)
     const messages = cleanMessages(body.messages)
     if (!messages) return json(400, { error: 'a question is needed', code: 'empty' })
+    const question = await takeQuestion(db, user.id, cap, env)
+    if (!question) return json(429, { error: 'daily limit reached', code: 'limit', left: 0 })
     let reply
     if (provider === 'workers') {
       let data
       try { data = await env.AI.run(WORKERS_MODEL, workersInput({ messages, context: body.context })) } catch (err) {
         console.log('ai workers', String(err?.message || err).slice(0, 200))
+        await question.undo()
         return json(502, { error: 'the coach is unavailable', code: workersErrorCode(err) })
       }
       reply = readWorkersReply(data)
@@ -152,21 +180,23 @@ const routes = {
           method: 'POST', headers: requestHeaders(env.ANTHROPIC_API_KEY),
           body: JSON.stringify(requestBody({ messages, context: body.context, model: env.AI_MODEL || DEFAULT_MODEL }))
         })
-      } catch { return json(502, { error: 'the coach could not be reached', code: 'unreachable' }) }
+      } catch {
+        await question.undo()
+        return json(502, { error: 'the coach could not be reached', code: 'unreachable' })
+      }
       let data = null
       try { data = await res.json() } catch { /* not JSON */ }
       if (!res.ok) {
         // Anthropic's own reason (never the key), readable with `wrangler pages deployment tail`.
         console.log('ai upstream', res.status, data?.error?.type || '', String(data?.error?.message || '').slice(0, 200))
+        await question.undo()
         const code = res.status === 429 || res.status === 529 ? 'busy' : res.status === 401 || res.status === 403 ? 'no-key' : 'unreachable'
         return json(502, { error: 'the coach is unavailable', code })
       }
       reply = readReply(data)
     }
     if (reply.error) return json(502, { error: 'no answer', code: reply.error })
-    await db.prepare('INSERT INTO ai_usage (uid, day, n) VALUES (?, ?, 1) ON CONFLICT (uid, day) DO UPDATE SET n = n + 1')
-      .bind(user.id, today()).run()
-    return json(200, { text: reply.text, truncated: reply.truncated, left: Math.max(0, cap - used - 1) })
+    return json(200, { text: reply.text, truncated: reply.truncated, left: Math.max(0, cap - question.used) })
   },
 
   'GET /api/config': async (db, req) => json(200, {
@@ -179,19 +209,27 @@ const routes = {
   },
 
   // A nickname and a password, nothing else: no e-mail, no personal data.
-  'POST /api/register/password': async (db, req) => {
+  'POST /api/register/password': async (db, req, env) => {
     const body = await readBody(req)
     const name = text(body.name).trim().slice(0, 40)
     if (!name) return json(400, { error: 'name required', code: 'missing' })
     const problem = passwordProblem(body.password, name)
     if (problem) return json(400, { error: POLICY[problem], code: problem })
     const key = nameKey(name)
-    const taken = json(409, { error: 'another profile already signs in with this name', code: 'name-taken' })
-    if (await db.prepare('SELECT 1 FROM users WHERE name_key = ?').bind(key).first()) return taken
+    const nameTaken = json(409, { error: 'another profile already signs in with this name', code: 'name-taken' })
+    if (await db.prepare('SELECT 1 FROM users WHERE name_key = ?').bind(key).first()) return nameTaken
+    const slot = await takeSignup(db, req, env)
+    if (!slot) {
+      const secs = secondsLeft(Date.now())
+      return json(429, { error: 'too many new accounts today, try again later', code: 'signup-limit', retryAfter: secs }, { 'Retry-After': String(secs) })
+    }
     const user = { id: randomId(12), name }
     const ins = await db.prepare('INSERT INTO users (id, name, name_key, pw, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (name_key) DO NOTHING')
       .bind(user.id, name, key, await hashPassword(body.password), new Date().toISOString()).run()
-    if (!ins.meta.changes) return taken
+    if (!ins.meta.changes) {
+      for (const k of slot.keys) await giveBack(db, k, slot.now)
+      return nameTaken
+    }
     return startSession(db, user)
   },
 

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { lazyAssets, stampSw } from './scripts/sw-stamp.mjs'
+import { splitMannequin } from './scripts/mannequin-groups.mjs'
 import { mobileViewport } from './src/lib/viewport-zoom.js'
 
 const backend = process.env.API_TARGET || 'http://127.0.0.1:3000'
@@ -77,6 +78,17 @@ const swStamp = {
   }
 }
 
+// The 3D player's animations go out in small groups loaded on demand (scripts/mannequin-groups.mjs).
+// Only in a build: the dev server and the tests read the whole table from public/mannequin/.
+const mannequinGroups = {
+  name: 'opengym-mannequin-groups',
+  apply: 'build',
+  async closeBundle() {
+    const dir = join(outDir, 'mannequin')
+    if (existsSync(join(dir, 'recalage.js'))) await splitMannequin(dir)
+  }
+}
+
 // The phone flavour says so in its index.html. A web build that ran into the same dist/ between
 // the mobile build and `cap sync` (two builds in one worktree) shipped the web shell inside an
 // APK: no Android-only settings, a service worker, the passkey login. scripts/check-mobile-bundle.mjs
@@ -107,7 +119,7 @@ export default defineConfig({
   // __SEASON_CLOCK__: the seasonal QA date hook (src/lib/season-clock.js), only in a build made
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
   define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
-  plugins: [react(), umami, flavor, swStamp, catalogueMedia],
+  plugins: [react(), umami, flavor, swStamp, mannequinGroups, catalogueMedia],
   base: './',
   server: {
     // The Coach's core (payload, validator, prompts, HTTP adapters) lives in ../api/coach/core

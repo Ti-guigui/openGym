@@ -116,6 +116,9 @@ export const DEF = {
   // Supplements (Ti Guigui FIT, lib/supps.js): the ones on the card, and what was taken per day
   // ({ [iso]: { ids, _ts } }, merged per day like water).
   suppList: [], supps: {},
+  // The food diary (Ti Guigui FIT, lib/meals.js): { [id]: { d, slot, name, kcal, p, _ts } }, one entry
+  // per meal, merged per meal like activities.
+  meals: {},
   // Body measurements (#82, #699): one check-in per day; canonical cm, kg or % according to
   // the field's unit (lib/measurements.js); merged like weigh-ins (lib/sync-merge.js).
   measurements: [], measurementEnabled: null, customMeasurements: [],
