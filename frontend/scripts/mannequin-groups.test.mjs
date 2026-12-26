@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest'
-import { groupAnimations, splitMannequin } from './mannequin-groups.mjs'
+import { groupAnimations, splitMannequin, SOURCES } from './mannequin-groups.mjs'
 
 const source = new URL('../public/mannequin/', import.meta.url)
 let tmp, dir, whole
@@ -13,7 +13,7 @@ beforeAll(async () => {
   dir = path.join(tmp, 'mannequin')
   fs.mkdirSync(dir)
   fs.writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}')
-  for (const f of ['exercices.js', 'recalage.js', 'ecarts.js']) fs.copyFileSync(new URL(f, source), path.join(dir, f))
+  for (const f of SOURCES) fs.copyFileSync(new URL(f, source), path.join(dir, f))
   whole = (await import(/* @vite-ignore */ new URL('exercices.js', source).href)).EXERCICES
   await splitMannequin(dir)
 }, 60000)
@@ -64,8 +64,7 @@ describe('3D animations by group', () => {
   }, 60000)
 
   it('removes the full table from the build', () => {
-    expect(fs.existsSync(path.join(dir, 'recalage.js'))).toBe(false)
-    expect(fs.existsSync(path.join(dir, 'ecarts.js'))).toBe(false)
+    for (const f of SOURCES.slice(1)) expect(fs.existsSync(path.join(dir, f)), f).toBe(false)
     expect(fs.statSync(path.join(dir, 'exercices.js')).size).toBeLessThan(5000)
   })
 

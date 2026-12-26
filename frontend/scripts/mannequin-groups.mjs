@@ -8,9 +8,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const GROUP_SIZE = 40
 const LOADER = fileURLToPath(new URL('./mannequin-on-demand.js', import.meta.url))
-// What the split replaces: the corrections in the last two are already applied to the table once
+// What the split replaces: the corrections in all but the first are already applied to the table once
 // exercices.js has run.
-const SOURCES = ['exercices.js', 'recalage.js', 'ecarts.js']
+export const SOURCES = ['exercices.js', 'recalage.js', 'ecarts.js', 'arcs.js', 'cadrages.js']
 
 const slug = s => String(s || 'autres').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
