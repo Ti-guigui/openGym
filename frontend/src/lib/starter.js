@@ -8,7 +8,7 @@
 // The catalogue's names are English. A plan put into a profile takes them in the language on screen
 // (routineName below); from then on they are the person's own routines and are never translated.
 import { uid } from './format.js'
-import { t } from './i18n.js'
+import { t } from './i18n-core.js' // not i18n.js: the MCP tests load this file without React
 import { EXIDX } from './exercises.js'
 import { eqAvailable, ALL_EQUIPMENT } from './equipment.js'
 import { defaultConfig } from './history.js'
