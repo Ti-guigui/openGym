@@ -2,6 +2,12 @@
 export const metadata = { description: 'Diario personale di allenamento e peso corporeo' }
 
 export default {
+  "Time of day": "Ora",
+  "1Y": "1A",
+  "30d": "30 g",
+  "90d": "90 g",
+  "based on {0}": "basato su {0}",
+  "BMI": "IMC",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Vedi in 2D",
   "Show in 3D": "Vedi in 3D",

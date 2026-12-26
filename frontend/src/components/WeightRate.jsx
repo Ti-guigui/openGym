@@ -21,7 +21,7 @@ const STATUS = {
   off: { text: () => t('Outside your range'), color: 'var(--gold-ink)' },
 }
 
-export const rateText = (rate, unit) => t('Trend {0} a week ({1})', signed(rate.perWeek) + ' ' + unit, signed(rate.pct) + ' %')
+export const rateText = (rate, unit) => t('Trend {0} a week ({1})', signed(rate.perWeek) + ' ' + unit, signed(rate.pct) + '\u00a0%')
 
 export default function WeightRate({ S }) {
   const rate = useMemo(() => weightRate(S.bodyweight), [S.bodyweight])

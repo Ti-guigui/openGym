@@ -187,7 +187,7 @@ function MealIdeas({ dayKcal }) {
     {SLOTS.map(slot => <section key={slot} className="card nut-meals">
       <div className="nut-slot">{pick(SLOT_NAME[slot])}</div>
       {mealIdeas(slot, dayKcal, seed, 2).map(m => <div key={m.id} className="nut-meal">
-        <div className="row between"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
+        <div className="nut-meal-h"><b>{pick(m.name)}</b><span className="nut-meal-n">{m.kcal} kcal · {t('{0} g protein', m.p)}</span></div>
         <div className="small dim">{pick(m.what)}</div>
       </div>)}
     </section>)}

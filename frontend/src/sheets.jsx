@@ -448,8 +448,8 @@ function BwSheet({ required, onDone, close, initial, edit }) {
             <DateField value={date} max={todayISO()} onChange={pickDate} label={t('Date')} />
           </label>
           <label className="measure-date bw-time">
-            <span>{t('Time')}</span>
-            <input type="time" className="timef" value={time} aria-label={t('Time')}
+            <span>{t('Time of day')}</span>
+            <input type="time" className="timef" value={time} aria-label={t('Time of day')}
               onChange={e => { setTime(e.target.value); setTimeSet(true) }} />
           </label>
         </div>}
@@ -3978,7 +3978,7 @@ export function WorkoutRow({ w, onClick, tour }) {
   return <div className="item" data-tour={tour} {...tappable(onClick)}>
     <span className="lrow-i" style={{ width: 34, height: 34, borderRadius: 8, fontSize: 19 }}><Icon name={glyph} /></span>
     <div className="grow"><div className="tt">{w.name}</div>
-      <div className="ss">{[fmtDate(w.d, true), ...durPart(w.end - w.start), tn('{0} set', '{0} sets', setsDone(w)), fmtVol(sessionVolume(w, st), st.unit)].join(' · ')}</div></div>
+      <div className="ss">{[fmtDate(w.d, true), ...durPart(w.end - w.start), tn('{0} set', '{0} sets', setsDone(w)), fmtVol(sessionVolume(w, st), st.unit)].map((x, i) => <Fragment key={i}>{i ? ' · ' : ''}<span className="nowrap">{x}</span></Fragment>)}</div></div>
     {mediaN > 0 && <span className="wrow-media" title={tn('{0} photo or video', '{0} photos or videos', mediaN)} aria-label={tn('{0} photo or video', '{0} photos or videos', mediaN)}><Icon name="image" />{mediaN}</span>}
     {w.prs && w.prs.length > 0 && <span className="pr"><Icon name="trophy" />{w.prs.length} PR</span>}
     <Icon name="chevronRight" className="chev" />

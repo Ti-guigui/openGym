@@ -212,7 +212,7 @@ export function PasswordRegisterForm({ close, inviteOnly, name, setName, code, s
     <div style={{ height: 12 }} />
     <Button type="submit" variant="primary" disabled={busy}>{t('Create profile')}</Button>
     {import.meta.env.VITE_LOCAL_ONLY === '1' && <div style={{ marginTop: 12, textAlign: 'center' }}>
-      <a className="dim small" href="/confidentialite" target="_blank" rel="noopener">{t('Privacy policy')}</a>
+      <a className="dim small login-privacy" href="/confidentialite" target="_blank" rel="noopener">{t('Privacy policy')}</a>
     </div>}
   </form>
 }

@@ -1,6 +1,12 @@
 // Danish UI strings. Keys are the English source strings (see lib/i18n.js).
 // Started by @jonasdkgit (#1039); the strings the app learnt since were filled in by the maintainer.
 export default {
+  "Time of day": "Klokkeslæt",
+  "1Y": "1Å",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "baseret på {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Vis i 2D",
   "Show in 3D": "Vis i 3D",

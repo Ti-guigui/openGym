@@ -42,7 +42,7 @@ export function CsvExportSheet({ close }) {
     <div className="muted small" style={{ marginBottom: 12 }}>
       {t('One row per set, for Excel, Sheets, your coach or another app. openGym reads it back too.')}
     </div>
-    <Segmented value={range} onChange={setRange} options={[
+    <Segmented className="seg-fit" value={range} onChange={setRange} options={[
       { value: 'all', label: t('All') },
       { value: '3m', label: t('3 months') },
       { value: '4w', label: t('4 weeks') },

@@ -202,7 +202,7 @@ function BodyCard({ S, update, unit, toKg, bwNow, lenUnit, toCm, fromCm, neck, w
     </div>
     {!h && <div className="small dim" style={{ marginBottom: 8 }}>{t('Add your height once and every body number below fills in. It stays on this profile.')}</div>}
     <div className="tiles tools-tiles">
-      <div className="tile"><div className="l">BMI</div><div className="v v-sm">{b == null ? '–' : fmtNum(b)}</div>
+      <div className="tile"><div className="l">{t('BMI')}</div><div className="v v-sm">{b == null ? '–' : fmtNum(b)}</div>
         {b != null && <div className="small dim">{t(BMI_LABEL[bmiBand(b)])}</div>}</div>
       <div className="tile"><div className="l">FFMI</div><div className="v v-sm">{f ? fmtNum(f.normalized) : '–'}</div>
         {f ? <div className="small dim">{t('Lean mass {0}', fmtNum(Math.round(lean * 10) / 10) + ' ' + unit)}</div>

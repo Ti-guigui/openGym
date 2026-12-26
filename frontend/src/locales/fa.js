@@ -1,5 +1,11 @@
 // Persian UI strings. Keys are the English source strings.
 export default {
+  "Time of day": "ساعت",
+  "1Y": "۱س",
+  "30d": "30 روز",
+  "90d": "90 روز",
+  "based on {0}": "بر پایهٔ {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "نمایش دوبعدی",
   "Show in 3D": "نمایش سه‌بعدی",

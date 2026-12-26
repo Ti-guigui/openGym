@@ -1,5 +1,11 @@
 // Polish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Godzina",
+  "1Y": "1R",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "na bazie {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Pokaż w 2D",
   "Show in 3D": "Pokaż w 3D",

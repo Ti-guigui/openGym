@@ -34,7 +34,7 @@ export function ReportSheet({ close }) {
     <div className="muted small" style={{ marginBottom: 12 }}>
       {t('Your training on paper: totals, charts, new bests and every set. Frame it, print it or send it to your coach.')}
     </div>
-    <Segmented value={range} onChange={setRange} options={[
+    <Segmented className="seg-fit" value={range} onChange={setRange} options={[
       { value: '7d', label: t('7 days') },
       { value: '4w', label: t('4 weeks') },
       { value: '3m', label: t('3 months') },

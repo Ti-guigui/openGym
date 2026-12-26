@@ -1,5 +1,11 @@
 // Vietnamese UI strings. Generated for openGym.
 export default {
+  "Time of day": "Giờ",
+  "1Y": "1N",
+  "30d": "30 ngày",
+  "90d": "90 ngày",
+  "based on {0}": "dựa trên {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Xem dạng 2D",
   "Show in 3D": "Xem dạng 3D",

@@ -1,5 +1,11 @@
 // Ukrainian UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Час",
+  "1Y": "1Р",
+  "30d": "30 дн",
+  "90d": "90 дн",
+  "based on {0}": "на основі {0}",
+  "BMI": "ІМТ",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Показати у 2D",
   "Show in 3D": "Показати у 3D",

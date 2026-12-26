@@ -1,5 +1,11 @@
 // Spanish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Hora",
+  "1Y": "1A",
+  "30d": "30 d",
+  "90d": "90 d",
+  "based on {0}": "basado en {0}",
+  "BMI": "IMC",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "Ver en 2D",
   "Show in 3D": "Ver en 3D",

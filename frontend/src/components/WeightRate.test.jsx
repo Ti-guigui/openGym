@@ -42,7 +42,7 @@ afterEach(() => { act(() => mounted.splice(0).forEach(([root, host]) => { root.u
 describe('weekly rate on the body-weight card', () => {
   it('shows the trend in the profile unit and in percent', () => {
     const host = render(<Card />)
-    expect(host.querySelector('.bw-rate').textContent).toMatch(/Trend -0\.7 kg a week \(-0\.8\d %\)/)
+    expect(host.querySelector('.bw-rate').textContent).toMatch(/Trend -0\.7 kg a week \(-0\.8\d\s%\)/)
   })
 
   it('stays out of the way with too few weigh-ins and no corridor', () => {

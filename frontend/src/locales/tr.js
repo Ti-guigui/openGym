@@ -1,5 +1,11 @@
 // Turkish UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "Saat",
+  "1Y": "1Y",
+  "30d": "30 g",
+  "90d": "90 g",
+  "based on {0}": "{0} tabanlı",
+  "BMI": "VKİ",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D göster",
   "Show in 3D": "3D göster",

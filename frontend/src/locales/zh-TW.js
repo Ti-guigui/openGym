@@ -1,4 +1,10 @@
 export default {
+  "Time of day": "時間",
+  "1Y": "1年",
+  "30d": "30 天",
+  "90d": "90 天",
+  "based on {0}": "基於 {0}",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "以 2D 顯示",
   "Show in 3D": "以 3D 顯示",

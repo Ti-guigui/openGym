@@ -1,5 +1,11 @@
 // Hindi UI strings. Keys are the English source strings (see lib/i18n.js).
 export default {
+  "Time of day": "समय",
+  "1Y": "1व",
+  "30d": "30 दिन",
+  "90d": "90 दिन",
+  "based on {0}": "{0} पर आधारित",
+  "BMI": "BMI",
   // --- 3D mannequin from the Atelier ---
   "Show in 2D": "2D में देखें",
   "Show in 3D": "3D में देखें",
