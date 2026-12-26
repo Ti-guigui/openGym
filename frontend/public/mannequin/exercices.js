@@ -20041,6 +20041,32 @@ for (const [id, m] of [["developpe-sangles-un-bras", ["bras.G", "jambes.G", "jam
     met("front-lever-groupe", [T(a, 0), T(h, 0.32), T(h, 0.78), T(a, 1)], [[0, "Suspendu à la barre, bras tendus"], [0.08, "Grouper les genoux et tirer bras tendus jusqu'à l'horizontale"], [0.34, "Tenir, dos parallèle au sol"], [0.8, "Redescendre avec contrôle"]], { affiche: 0.5 }); }
   { const b = EXERCICES["balle-mollet"]; met("balle-mollet-jambe-croisee", b.cles.map(k => { const n = copie(k); n.jambes.D = { ik: [3, k.jambes.G.ik[1] + 9.5, k.jambes.G.ik[2] - 4], pole: [-0.1, 1, 0], pied: [-60, 12, 0] }; return n; }), EXERCICES["balle-mollet-jambe-croisee"].tempo); }
 }
+/* Boxe : garde de profil, puis hanches et épaules qui tournent avec le poing, comme la 2D. */
+{ const P = (o = {}) => ({ doigts: 90, phal: 100, pouce: 80, ...o }), GD = { ik: [4, 146, 34], pole: [0.5, -1, -0.1] }, DD = { ik: [-9, 144, 17], pole: [-0.7, -1, -0.2] };
+  // y : rotation du bassin, r : rotation du buste, G et D : poings, z : avancée du bassin
+  const K = (t, y = -34, r = 0, G = GD, D = DD, z = 0) => ({ t, racine: { p: [0, 90, z], r: [4, y, 0] }, colonne: { lomb: { flex: 0, rot: r }, thorax: { flex: 2, rot: r }, cou: { flex: 0, rot: Math.max(-55, Math.min(55, -(y + 2 * r) * 0.85)) } }, bras: { G: P(G), D: P(D) },
+    jambes: { G: { ik: [9, 8, 22], pole: [0, 0, 1], pied: [0, -6, 0] }, D: { ik: [-13, y > -10 ? 16.5 : 13, -24], pole: y > -10 ? [-0.1, 0, 1] : [-0.6, 0, 1], pied: [y > -10 ? 30 : 18, y > -10 ? -8 : -40, 0] } } });
+  const COUP = { jab: [-42, -8, { ik: [3, 146, 66], pole: [0.6, -1, 0] }, undefined, 5], direct: [6, 17, undefined, { ik: [1, 146, 68], pole: [-0.6, -1, 0] }, 5],
+    crochetG: [-58, -14, { ik: [-6, 144, 46], pole: [1, 0.15, -0.1] }], crochetD: [10, 20, undefined, { ik: [5, 143, 51], pole: [-1, 0.15, -0.1] }, 3],
+    uppercutG: [-54, -12, { ik: [-2, 152, 42], pole: [0.3, -1, 0.1] }], uppercutD: [8, 18, undefined, { ik: [1, 152, 44], pole: [-0.3, -1, 0.1] }, 3] };
+  const ARME = { uppercutG: [-26, 6, { ik: [9, 116, 32], pole: [0.4, -1, -0.4] }], uppercutD: [-38, -5, undefined, { ik: [-13, 114, 16], pole: [-0.5, -0.8, -0.6] }] };
+  const POSE = (id, ...c) => { const e = EXERCICES[id], n = c.length, cles = [K(0)], tempo = [[0, "En garde de profil, poings au menton"]];
+    c.forEach((x, i) => { const a = i / n, d = 0.94 / n; if (ARME[x]) cles.push(K(a + d * 0.22, ...ARME[x])); cles.push(K(a + d * 0.4, ...COUP[x]), K(a + d * 0.58, ...COUP[x]), K(a + d * 0.95)); });
+    tempo.push([0.1, "Tourner hanches et épaules, frapper"], [n > 1 ? 0.9 : 0.55, "Revenir en garde"]); cles.push(K(0.98));
+    Object.assign(e, { cles, tempo, duree: n > 1 ? 2.4 : 2, affiche: 0.45 / n }); delete e.clesFemme; };
+  POSE("boxe-jab", "jab"); POSE("boxe-direct", "direct"); POSE("boxe-crochet-gauche", "crochetG"); POSE("boxe-crochet-droit", "crochetD"); POSE("boxe-uppercut-gauche", "uppercutG"); POSE("boxe-uppercut-droit", "uppercutD"); POSE("boxe-jab-direct", "jab", "direct");
+  POSE("boxe-jab-sac", "jab"); POSE("boxe-direct-sac", "direct"); POSE("boxe-crochet-sac", "crochetD"); POSE("boxe-direct-poulie", "direct"); POSE("boxe-direct-elastique", "direct"); }
+/* Fente basse : partir à genoux ; wall walk : partir à plat ventre ; guirlande : paumes jointes. */
+{ const T = (k, t) => ({ ...copie(k), t });
+  { const e = EXERCICES["fente-basse-bras-haut"], h = copie(e.cles[1]), bas = { G: { fk: { flex: 12, abd: 8 }, coude: 12 }, D: { fk: { flex: 12, abd: 8 }, coude: 12 } };
+    const k = (t, y, z, r, G) => { const n = T(h, t); n.racine = { p: [0, y, z], r: [r, 0, 0] }; n.bras = copie(bas); n.jambes.G = G; return n; }, tib = { ik: [13, 8.3, -58], pole: [0, -1, 0.3], pied: [-30, 4, 0] }, tas = { ...tib, pole: [0, -0.15, 1] };
+    const f = copie(h.jambes.G);
+    Object.assign(e, { cles: [k(0, 31, -64, 10, copie(tas)), k(0.12, 55, -20, 0, copie(tib)), k(0.22, 57, -20, 0, { ik: [13, 20, -18], pole: [0, 0.3, 1], pied: [10, 6, 0] }), k(0.32, 58, -18, 0, f), T(h, 0.48), T(h, 0.8), k(0.88, 57, -20, 0, { ik: [13, 20, -18], pole: [0, 0.3, 1], pied: [10, 6, 0] }), k(1, 31, -64, 10, copie(tas))], duree: 7, affiche: 0.6,
+      tempo: [[0, "À genoux, assis sur les talons"], [0.1, "Se redresser et avancer un pied"], [0.34, "Lever les bras, avancer le bassin"], [0.48, "Tenir, poitrine haute"], [0.8, "Revenir à genoux"]] }); for (const q of [0, 7]) e.cles[q].jambes.D = { ...copie(e.cles[q].jambes.D), pole: [0, -0.15, 1] }; delete e.clesFemme; }
+  for (const c of ["cles", "clesFemme"]) { const e = EXERCICES["marche-mains-mur"], l = e[c]; if (!l) continue; const a = T(l[0], 0); a.racine = { p: [0, 16, 40], r: [90, 0, 0] }; a.colonne.cou = { flex: -14 };
+    a.jambes.G = { ik: [10, 13, -48], pole: [0, 1, 0.2], cheville: -20 }; a.jambes.D = { ik: [-10, 13, -48], pole: [0, 1, 0.2], cheville: -20 };
+    e[c] = [a, ...l.map(k => T(k, 0.07 + k.t * 0.86)), T(a, 1)]; e.tempo = [[0, "À plat ventre, pieds contre le mur, mains près des épaules"], [0.04, "Pousser puis monter les pieds sur le mur, les mains reculent"], [0.5, "Redescendre de la même façon"]]; }
+  for (const c of ["cles", "clesFemme"]) for (const k of EXERCICES["squat-priere"][c] || []) for (const [m, s] of [["G", 1], ["D", -1]]) { const b = k.bras[m]; k.bras[m] = { ik: [2.6 * s, b.ik[1] - 6, b.ik[2] + 9], pole: [s, -0.6, -0.3], main: [0, -90 * s, 180], doigts: 0 }; } }
 /* Sens du coude ou du genou, quand il basculait d'un coup entre deux images : un sens pour tout le mouvement, ou { image clé: sens }. */
 const SENS = {
   "squat-bucheron-kettlebell": {"bras.D": [-0.43, -0.5, -0.75]},

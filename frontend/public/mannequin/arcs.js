@@ -24,7 +24,7 @@ export const ARCS = {
   "lancer-poids-hauteur": ["1.bras.G"],
   "lancer-rotation-pas-arriere-medecine": ["2.bras.G"],
   "marche-arriere-tapis": ["0.jambes.G", "4.jambes.G", "5.jambes.G", "6.jambes.D", "10.jambes.D", "11.jambes.D"],
-  "marche-mains-mur": ["1.jambes.G", "11.jambes.G"],
+  "marche-mains-mur": ["2.jambes.G", "12.jambes.G"],
   "mobilite-epaule": ["0.bras.D", "0.bras.G", "1.bras.D", "1.bras.G", "3.bras.D", "3.bras.G"],
   "nage-crawl-sol": ["3.bras.G", "7.bras.D"],
   "ours-vers-crabe": ["1.bras.D", "1.jambes.D", "2.bras.D", "3.bras.D", "6.bras.D", "7.bras.D", "8.bras.D", "8.jambes.D", "11.bras.G", "11.jambes.G", "12.bras.G", "13.bras.G", "16.bras.G", "17.bras.G", "18.bras.G", "18.jambes.G"],
