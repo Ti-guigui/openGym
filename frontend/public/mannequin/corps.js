@@ -728,6 +728,14 @@ export function accessoire(type, o = {}) {
     const c = new THREE.Mesh(new THREE.CylinderGeometry(o.r || 0.5, o.r || 0.5, 1, 8), o.couleur ? new THREE.MeshStandardMaterial({ color: o.couleur, roughness: 0.6 })   // élastique coloré
       : o.r ? mat : new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.5 }));
     c.name = "fil"; g.add(c);
+    const paire = o.couleur && o.suit?.length === 1 && typeof o.de?.[0] === "string" && /^(genou|cheville)[GD]$/.test(o.de[0]) && o.de[0] !== o.suit[0] && o.de[0].slice(0, -1) === o.suit[0].slice(0, -1);
+    if (paire) {                     // mini-bande : elle fait le tour des deux cuisses, des deux chevilles ou des deux pieds (o.tour : "pied")
+      const b = new THREE.BufferGeometry(), idx = [];
+      b.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N_BANDE * 6), 3)); b.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(N_BANDE * 6), 3));
+      for (let i = 0; i < N_BANDE; i++) { const j = (i + 1) % N_BANDE; idx.push(2 * i, 2 * i + 1, 2 * j, 2 * j, 2 * i + 1, 2 * j + 1); }
+      b.setIndex(idx); const m = new THREE.Mesh(b, new THREE.MeshStandardMaterial({ color: o.couleur, roughness: 0.6, side: THREE.DoubleSide }));
+      m.name = "bande"; m.visible = false; m.frustumCulled = false; m.userData.tour = o.tour || o.de[0].slice(0, -1); g.add(m);
+    }
     if (o.poignee) { const p = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, o.poignee, 16), mat); p.rotation.z = Math.PI / 2; p.name = "poignee"; g.add(p); }
     if (o.brins) for (const n of ["G", "D"]) {   // corde de musculation ou barre en V (o.brins : "corde" | "v") : du nœud au bout du câble vers chaque main
       const corde = o.brins === "corde", m = corde ? new THREE.MeshStandardMaterial({ color: 0xb79a6b, roughness: 0.95 }) : mat;
@@ -821,6 +829,48 @@ function cordeSauter(corps, g) {
   g.children.filter(c => c.name === "manche").forEach((m, i) => { const c = i ? "D" : "G"; m.position.copy(i ? b : a);
     const pr = prise(corps, c); m.quaternion.setFromUnitVectors(AXE_Y, pr ? pr.axe : new THREE.Vector3(0, 1, 0)); });
 }
+/* Mini-bande : ruban tendu autour des deux jambes. Deux coupes de la vraie peau (bord bas, bord haut) par jambe ; le ruban suit le contour
+   convexe qui entoure les deux jambes, comme un élastique : posé sur la peau, droit entre les deux. */
+const N_BANDE = 72, COUPES = { genou: ["genou", 1, 10, 2.5], cheville: ["genou", 1, -35, 2], pied: ["cheville", 2, 8, 1.8] };   // os de repère, axe, distance le long de l'axe, demi-largeur
+function anneaux(corps, tour) {
+  const p = corps.peau; if (!p) return null;
+  const cache = p.userData.anneaux || (p.userData.anneaux = {});
+  if (!cache[tour]) {
+    const [os, axe, h, l] = COUPES[tour], q = p.geometry.attributes.position, si = p.geometry.attributes.skinIndex, sw = p.geometry.attributes.skinWeight, v = new THREE.Vector3();
+    cache[tour] = ["G", "D"].map(c => {
+      const k = OS_PEAU.indexOf(os + c), haut = h > 0 && os === "genou" ? OS_PEAU.indexOf("hanche" + c) : k, inv = p.skeleton.boneInverses[k], r = [[], []];
+      for (let i = 0; i < q.count; i++) {
+        let w = 0; for (let j = 0; j < 4; j++) { const o = si.getComponent(i, j); if (o === k || o === haut) w += sw.getComponent(i, j); }
+        if (w < 0.5) continue;
+        const d = v.fromBufferAttribute(q, i).applyMatrix4(inv).getComponent(axe) - h;
+        if (Math.abs(d + l) < 1) r[0].push(i); if (Math.abs(d - l) < 1) r[1].push(i);
+      }
+      return r;
+    });
+  }
+  return cache[tour].every(r => r[0].length > 5 && r[1].length > 5) ? cache[tour] : null;
+}
+function miniBande(corps, m) {
+  const A = anneaux(corps, m.userData.tour); if (!A) return false;
+  const P = A.map(r => r.map(l => l.map(i => corps.peau.getVertexPosition(i, new THREE.Vector3())))), centre = l => l.reduce((a, b) => a.add(b), new THREE.Vector3()).multiplyScalar(1 / l.length);
+  const ct = P.map(r => r.map(centre)), t = ct[0][1].clone().sub(ct[0][0]).normalize().add(ct[1][1].clone().sub(ct[1][0]).normalize());
+  const pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal;
+  for (const b of [0, 1]) {
+    const d = ct[0][b].clone().sub(ct[1][b]).normalize(), n = new THREE.Vector3().crossVectors(d, t).normalize();
+    const pts = [...P[0][b], ...P[1][b]].map(v => ({ v, x: v.dot(d), y: v.dot(n) })).sort((a, c) => a.x - c.x || a.y - c.y);
+    const croix = (o, a, c) => (a.x - o.x) * (c.y - o.y) - (a.y - o.y) * (c.x - o.x), demi = l => { const h = []; for (const q of l) { while (h.length > 1 && croix(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+    const H = [...demi(pts), ...demi([...pts].reverse())], L = [0];      // contour convexe, parcouru dans le même sens pour les deux bords
+    for (let i = 0; i < H.length; i++) { const e = H[(i + 1) % H.length]; L.push(L[i] + Math.hypot(e.x - H[i].x, e.y - H[i].y)); }
+    for (let i = 0, k = 0; i < N_BANDE; i++) {
+      const s = i / N_BANDE * L[H.length]; while (L[k + 1] < s) k++;
+      const a = H[k], c = H[(k + 1) % H.length], f = (s - L[k]) / (L[k + 1] - L[k] || 1), o = _v.copy(d).multiplyScalar(c.y - a.y).addScaledVector(n, a.x - c.x).normalize();
+      const q = a.v.clone().lerp(c.v, f).addScaledVector(o, 0.5);
+      pos.setXYZ(2 * i + b, q.x, q.y, q.z); nor.setXYZ(2 * i + b, o.x, o.y, o.z);
+    }
+  }
+  pos.needsUpdate = nor.needsUpdate = true;
+  return true;
+}
 export function suivreAccessoires(corps, groupe) {
   for (const g of groupe.children) {
     const u = g.userData; if (u.libre) { const q = corps.pose?.[u.libre]; if (q) g.position.set(...q); continue; }
@@ -838,6 +888,8 @@ export function suivreAccessoires(corps, groupe) {
         }
         p.copy(noeud);
       }
+      const bande = g.getObjectByName("bande");
+      if (bande && miniBande(corps, bande)) { f.visible = false; bande.visible = true; continue; }
       f.position.copy(a).add(p).multiplyScalar(0.5); f.scale.set(1, a.distanceTo(p), 1);
       f.quaternion.setFromUnitVectors(AXE_Y, p.clone().sub(a).normalize());
       if (poi) {

@@ -19766,6 +19766,11 @@ for (const [id, base, nom] of [["curl-ez", "curl-barre", "Curl à la barre EZ"],
   X["planche-coudes-jambe-levee"].tempo = [[0, "Planche sur les avant-bras, corps aligné"], [0.4, "Lever une jambe tendue"], [0.65, "Reposer le pied lentement"]];
 }
 
+/* Inclinaison latérale à genoux (2124) : hanche au-dessus du genou d'appui, main au sol, l'autre jambe tendue au sol ; pas d'élastique. */
+{ const e = EXERCICES["inclinaison-laterale-genou-sol"], P = (t, r, lat) => ({ t, racine: { p: [0, 57, 0], r: [0, 0, r] }, colonne: { lomb: { lat }, thorax: { lat }, cou: { lat: -8 } },
+    bras: { G: { ik: [50, 6, 6], pole: [0.2, 0, -1], main: [90, 180, 0] }, D: { fk: { flex: 0, abd: 172 }, coude: 4, doigts: 5 } },
+    jambes: { G: { ik: [4, 6.5, -40], pole: [0, -1, 0.6], pied: [160, 0, 0] }, D: { ik: [-86, 8, 0], pole: [-0.2, 0.4, 1], pied: [10, -10, 0] } } });
+  e.accessoires = e.accessoires.filter(a => a.type === "tapis"); e.cles = [P(0, -72, 0), P(0.4, -76, 4), P(0.65, -76, 4), P(1, -72, 0)]; delete e.clesFemme; }
 /* Portée des appuis : images clés où une main ou un pied restait en l'air parce que le bras ou la jambe était trop court pour
    atteindre son appui. Le tronc se rapproche juste assez (calculé pour les deux mannequins) :
    [hauteur, avant, côté, tangage, roulis, flexion lombaire, flexion thoracique, rotation lombaire, rotation thoracique, inclinaison]. */
@@ -19988,6 +19993,54 @@ for (const id of ["sauts-mini-haies", "bonds-zigzag-plots", "saut-longueur", "sa
     e[q] = [...A, tourner(f, XZ(f), 90, 0.475), ...B, tourner(b, XZ(b), 90, 0.975), tourner(l[0], XZ(l[0]), 360, 1)]; }
   if (v) e.clesFemme = e.cles;
   const fin = 0.45; e.duree = Math.round(e.duree * 2.3 * 10) / 10; e.reps = Math.max(3, Math.ceil(e.reps / 2)); e.affiche *= fin; e.tempo = [...e.tempo.map(([t, x]) => [t * fin, x]), [0.455, "Demi-tour"], ...e.tempo.map(([t, x]) => [0.5 + t * fin, x])]; }
+/* Sangles : elles ne s'étirent pas. Corps penché, pieds fixes : à chaque image clé, le corps pivote autour des chevilles jusqu'à ce que la main
+   soit à la même distance du point d'accroche qu'au départ (il se redresse quand les bras tirent). */
+for (const id of ["oiseau-sangles", "curl-sangles", "curl-sangles-poitrine", "curl-sangles-marteau", "curl-drap", "extension-sangles-debout", "elevation-frontale-sangles", "rotation-externe-sangles", "face-pull-sangles",
+  "developpe-sangles", "developpe-sangles-serre", "developpe-sangles-bas", "extension-triceps-sangles", "ecarte-sangles-haut-bas"]) {
+  const e = EXERCICES[id], a = e.accessoires.find(x => x.type === "cable" && x.main === "G").de;
+  if ([...e.cles, ...(e.clesFemme || [])].some(k => !k.bras.G.ik || !k.bras.D.ik)) continue;
+  for (const c of e.clesFemme && e.clesFemme !== e.cles ? ["cles", "clesFemme"] : ["cles"]) {
+    const pied = [8, (e[c][0].jambes.G.ik[2] + e[c][0].jambes.D.ik[2]) / 2], tourne = (q, an, o = pied) => { const s = Math.sin(an), k = Math.cos(an), y = q[1] - o[0], z = q[2] - o[1]; return [q[0], o[0] + y * k - z * s, o[1] + y * s + z * k]; };
+    if (/developpe|triceps/.test(id)) {      // penché en avant : jambes tendues, sur la pointe des pieds
+      const k = e[c][0], r = k.racine.r[0] * Math.PI / 180, h = [k.racine.p[1] - 4 * Math.cos(r), k.racine.p[2] - 4 * Math.sin(r)], y = 17; pied[0] = y; pied[1] = h[1] - Math.sqrt(Math.max(0, 85.5 ** 2 - (h[0] - y) ** 2));
+      for (const q of e[c]) for (const g of "GD") if (q.jambes[g].ik) q.jambes[g] = { ik: [q.jambes[g].ik[0], y, pied[1]], pole: [0, -0.2, 1], pied: [45, 0, 0] };
+    }
+    const long = q => Math.hypot(q[0] - a[0], q[1] - a[1], q[2] - a[2]), L0 = long(e[c][0].bras.G.ik);
+    e[c] = e[c].map(k => { const n = copie(k), m = k.bras.G.ik; let an = 0, mieux = Math.abs(long(m) - L0) - 0.6;
+      for (let d = 0.25; d <= 32 && mieux > 0; d += 0.25) for (const x of [d, -d]) { const s = Math.abs(long(tourne(m, x * Math.PI / 180)) - L0); if (s < mieux && (e[c][0].racine.r[0] > 0 || k.racine.r[0] + x < -5 || s < 1)) { an = x; mieux = s < 0.6 ? 0 : s; } }
+      const r = an * Math.PI / 180; n.racine.p = tourne(k.racine.p, r); n.racine.r[0] += an;
+      for (const g of "GD") { n.bras[g].ik = tourne(k.bras[g].ik, r); if (k.bras[g].pole) n.bras[g].pole = tourne(k.bras[g].pole, r, [0, 0]); for (const v of ["paume"]) if (k.bras[g][v]) n.bras[g][v] = tourne(k.bras[g][v], r, [0, 0]); }
+      return n; });
+  }
+  if (!e.clesFemme) continue; else if (e.clesFemme.length !== e.cles.length) e.clesFemme = e.cles;
+}
+for (const [id, m] of [["developpe-sangles-un-bras", ["bras.G", "jambes.G", "jambes.D"]], ["developpe-sangles-une-jambe", ["bras.G", "bras.D", "jambes.G"]]]) for (const c of ["cles", "clesFemme"]) { const s = EXERCICES["developpe-sangles"], l = s[c] || s.cles;
+  EXERCICES[id][c] = (EXERCICES[id][c] || EXERCICES[id].cles).map((k, i) => { const n = copie(k), q = copie(l[Math.min(i, l.length - 1)]); n.racine = q.racine; for (const x of m) { const [a, g] = x.split("."); n[a][g] = q[a][g]; } return n; }); }
+/* Mouvement entier : la 2D part d'une autre position (assis, allongé, suspendu, à genoux) avant la tenue ou l'effort. */
+{ const S = f => ({ G: f(1), D: f(-1) }), col = (l = 0, t = 0, c = 0) => ({ lomb: { flex: l }, thorax: { flex: t }, cou: { flex: c } }), PM = { main: [90, 180, 0] };
+  const met = (id, cles, tempo, o = {}) => { const e = EXERCICES[id]; Object.assign(e, { cles, tempo }, o); delete e.clesFemme; };
+  const T = (k, t) => ({ ...copie(k), t });
+  { const base = EXERCICES["planche-ours"].cles[0], P = (t, y, z, ay, az) => ({ ...copie(base), t, racine: { p: [0, y, z], r: [84, 0, 0] }, bras: S(s => ({ ik: [17 * s, 6, 44], pole: [0, 0, -1], ...PM })), jambes: S(s => ({ ik: [10 * s, ay, az], pole: [0, -1, 0.3], pied: [95, 0, 0] })) });
+    met("planche-ours", [P(0, 52, -9, 20, -52), P(0.25, 62, -3, 19, -49), P(0.8, 62, -3, 19, -49), P(1, 52, -9, 20, -52)], [[0, "À quatre pattes, orteils au sol, genoux posés"], [0.15, "Décoller les genoux de quelques centimètres"], [0.3, "Tenir, dos plat, sans bouger le bassin"], [0.8, "Reposer les genoux"]]); }
+  { const f = EXERCICES["pigeon-couche"], bas = copie(f.cles[0]), pose1 = copie(bas);
+    bas.jambes.D = { ik: [-12, 6, -84], pole: [0, -1, 0], pied: [160, 0, 0] };
+    Object.assign(pose1, { racine: { p: [0, 21, 0], r: [14, 0, 0] }, colonne: col(-4, -4, 0), bras: S(s => ({ ik: [24 * s, 8, 16], pole: [0.4 * s, 0, -1], ...PM })) });
+    pose1.jambes.D = { ik: [-12, 6, -84], pole: [-0.6, 0.6, 0], pied: [160, 0, 0] };
+    const { clesFemme, ...reste } = f;
+    EXERCICES["pigeon-entree"] = { ...copie(reste), nom: "Posture du pigeon, buste qui descend vers l'avant", duree: 7, affiche: 0.55, camera: { cible: [0, 34, 0], dist: 440, el: 12 }, cles: [T(pose1, 0), T(pose1, 0.12), T(bas, 0.42), T(bas, 0.8), T(pose1, 1)],
+      tempo: [[0, "Jambe avant pliée au sol, jambe arrière allongée, buste droit"], [0.14, "Descendre le buste vers l'avant, bras allongés"], [0.42, "Tenir et respirer"], [0.8, "Remonter en poussant sur les mains"]] }; }
+  { const main = S(s => ({ ik: [17 * s, 6, -32], pole: [0.1 * s, 1, 0.4], ...PM })), jb = () => ({ ik: [0, 8, 96], pole: [0, 1, 0], pied: [-20, 0, 0] }), J = S(s => ({ ...jb(), ik: [10 * s, 8, 96] }));
+    const as = t => ({ t, racine: { p: [0, 12, 10], r: [-24, 0, 0] }, colonne: col(0, 0, 4), bras: copie(main), jambes: copie(J) }), pl = t => ({ t, racine: { p: [0, 42, 12], r: [-68, 0, 0] }, colonne: col(0, 0, 6), bras: copie(main), jambes: copie(J) }), lv = t => { const k = pl(t); k.jambes.D = { fk: { flex: 82, abd: 2 }, genou: 2, cheville: -20 }; return k; };
+    met("planche-inversee-jambe", [as(0), pl(0.22), lv(0.42), lv(0.52), pl(0.72), pl(0.8), as(1)], [[0, "Assis, jambes tendues, mains au sol derrière soi"], [0.08, "Monter le bassin : corps droit des talons aux épaules"], [0.24, "Lever une jambe tendue le plus haut possible"], [0.55, "La redescendre sans baisser le bassin"], [0.82, "Reposer le bassin"]], { duree: 5, affiche: 0.46, camera: { cible: [0, 45, 20], dist: 420, el: 8 } }); }
+  { const e = EXERCICES["hundred-pilates"], r = { p: [0, 9.5, 0], r: [-90, 0, 0] }, J = S(() => ({ fk: { flex: 40, abd: 4 }, genou: 0, cheville: -20 }));
+    const a = t => ({ t, racine: copie(r), colonne: col(0, 0, 0), bras: S(() => ({ fk: { flex: 170, abd: 8 }, coude: 4 })), jambes: copie(J) }), h = (t, f) => ({ t, racine: copie(r), colonne: col(6, 22, 24), bras: S(() => ({ fk: { flex: f, abd: 8, rot: 0 }, coude: 0, poignet: 0, doigts: 10 })), jambes: copie(J) });
+    met("hundred-pilates", [a(0), h(0.24, 22), h(0.32, 34), h(0.4, 20), h(0.48, 34), h(0.56, 20), h(0.64, 34), h(0.72, 22), a(1)], [[0, "Allongé, bras derrière la tête, jambes tendues levées"], [0.08, "Enrouler la tête et les épaules, bras le long du corps"], [0.26, "Petits battements des bras, jambes immobiles"], [0.76, "Dérouler le dos"]], { duree: 6, affiche: 0.32 }); }
+  { const e = EXERCICES["hollow"], h = copie(e.cles[0]), a = { t: 0, racine: { p: [0, 9.8, 0], r: [-90, 0, 0] }, colonne: col(0, 0, 0), bras: S(() => ({ fk: { flex: 176, abd: 6 }, coude: 2 })), jambes: S(() => ({ fk: { flex: 2, abd: 2 }, genou: 0, cheville: -25 })) };
+    met("hollow", [T(a, 0), T(h, 0.28), T(h, 0.8), T(a, 1)], [[0, "Allongé, bras tendus derrière la tête, jambes tendues"], [0.08, "Décoller les épaules et les jambes, bas du dos plaqué au sol"], [0.3, "Tenir en respirant"], [0.8, "Reposer sans relâcher d'un coup"]], { duree: 6, affiche: 0.5 }); }
+  { const e = EXERCICES["front-lever-groupe"], h = copie(e.cles[0]), a = copie(h); a.racine = { p: [0, 115, -6], r: [0, 0, 0] }; a.colonne = col(0, 0, 0); a.jambes = S(() => ({ fk: { flex: 6, abd: 2 }, genou: 14, cheville: -20 }));
+    met("front-lever-groupe", [T(a, 0), T(h, 0.32), T(h, 0.78), T(a, 1)], [[0, "Suspendu à la barre, bras tendus"], [0.08, "Grouper les genoux et tirer bras tendus jusqu'à l'horizontale"], [0.34, "Tenir, dos parallèle au sol"], [0.8, "Redescendre avec contrôle"]], { affiche: 0.5 }); }
+  { const b = EXERCICES["balle-mollet"]; met("balle-mollet-jambe-croisee", b.cles.map(k => { const n = copie(k); n.jambes.D = { ik: [3, k.jambes.G.ik[1] + 9.5, k.jambes.G.ik[2] - 4], pole: [-0.1, 1, 0], pied: [-60, 12, 0] }; return n; }), EXERCICES["balle-mollet-jambe-croisee"].tempo); }
+}
 /* Sens du coude ou du genou, quand il basculait d'un coup entre deux images : un sens pour tout le mouvement, ou { image clé: sens }. */
 const SENS = {
   "squat-bucheron-kettlebell": {"bras.D": [-0.43, -0.5, -0.75]},
@@ -20021,5 +20074,6 @@ const SENS = {
 };
 for (const [id, l] of Object.entries(SENS)) for (const c of ["cles", "clesFemme"]) if (EXERCICES[id]?.[c]) EXERCICES[id][c] = EXERCICES[id][c].map((k, i) => { const n = copie(k);
   for (const [m, s] of Object.entries(l)) { const [a, g] = m.split("."), p = Array.isArray(s) ? s : s[i]; if (p && n[a][g].ik) n[a][g].pole = [...p]; } return n; });
+for (const id of ["velo-abdos-elastique-pieds", "cheville-eversion-elastique-assis", "cheville-inversion-elastique-assis", "genou-leve-debout-elastique"]) for (const a of EXERCICES[id].accessoires) if (a.type === "cable" && a.suit) a.tour = "pied";   // mini-bande autour des pieds
 for (const [id, [x, y, z, dist]] of Object.entries(CADRAGES)) if (EXERCICES[id]) EXERCICES[id].camera = { ...EXERCICES[id].camera, cible: [x, y, z], dist };
 for (const [id, l] of Object.entries(ARCS)) for (const cles of new Set([EXERCICES[id]?.cles, EXERCICES[id]?.clesFemme])) if (cles) for (const m of l) { const [i, a, c] = m.split("."); if (cles[i]) cles[i][a][c] = { ...cles[i][a][c], arc: true }; }
