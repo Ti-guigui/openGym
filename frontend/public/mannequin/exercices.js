@@ -20235,7 +20235,7 @@ const allerRetour = (a, b, t = [0.4, 0.55]) => [fais(a, 0), fais(b, t[0]), fais(
   mod("salutation-soleil-a", l => l.map((k, i) => { const f = { 2: 122, 3: 78, 20: 78, 21: 122 }[i]; if (i === 4 || i === 19) for (const [g, s] of [["G", 1], ["D", -1]]) k.bras[g] = { ik: [14 * s, 44, 22], pole: [s, 0, -0.5] }; if (f) for (const g of "GD") k.bras[g] = { ...k.bras[g], fk: { ...k.bras[g].fk, flex: f } }; return k; }));
   /* Contacts */
   mod("devil-press-halteres", l => l.map((k, i) => { if (i === 3 || i === 11) for (const g of "GD") k.jambes[g].ik[1] = 32; return k; }), { duree: 6 });
-  mod("ours-vers-crabe", l => l.map((k, i) => { if (i === 1 || i === 9) k.jambes.D.ik[1] = 14; return k; }));
+  mod("ours-vers-crabe", l => l.map((k, i) => { if (i === 1 || i === 9) k.jambes.D.ik[1] = 21; return k; }));
   mod("quadriceps-debout-caisse", l => l.map(k => { k.jambes.D.ik = [-12, 90, -34]; return k; }));
   { const e = EXERCICES["quadriceps-debout-caisse"]; e.accessoires = copie(e.accessoires); e.accessoires[0].pieces[0].p[2] -= 7; }
   const milieu = (a, b, t, f) => { const m = entre(a, b, 0.5); m.t = t; f(m); return m; };
@@ -20307,6 +20307,7 @@ const allerRetour = (a, b, t = [0.4, 0.55]) => [fais(a, 0), fais(b, t[0]), fais(
   mod("bonds-lateraux-un-pied", l => { const n = []; for (let i = 0; i < l.length - 1; i++) { const a = l[i], b = l[i + 1], h = a.racine.p[1] < b.racine.p[1] ? a : b, g = h.racine.p[0] > 0 ? "G" : "D", s = g === "G" ? 1 : -1; n.push(passage(a, b, h === a ? a.t + (b.t - a.t) * 0.45 : a.t + (b.t - a.t) * 0.55, k => { k.racine.p = [21 * s, 99, -2]; k.jambes[g] = { ik: [34 * s, 20, 4], pole: [0.1 * s, 0, 1], pied: [38, 6 * s, 0] }; })); } return insere(l, n); });
   mod("lancer-medecine-genoux-pompe", l => { const bas = l.map((k, i) => k.racine.p[1] < 35 ? i : -1).filter(i => i >= 0); for (const i of bas) { l[i].racine.p[2] += 40; for (const [g, s] of [["G", 1], ["D", -1]]) { l[i].bras[g].ik[2] += 40; } }
     const a = bas[0], b = bas[bas.length - 1], f = k => { k.racine.p[1] = 42; k.racine.p[2] = 27; for (const [g, s] of [["G", 1], ["D", -1]]) k.jambes[g] = { ik: [12 * s, 27, -42], pole: [0, -1, 0.5], cheville: 30 }; }; return insere(l, [passage(l[a - 1], l[a], (l[a - 1].t + l[a].t) / 2, f), passage(l[b], l[b + 1], (l[b].t + l[b + 1].t) / 2, f)]); });
+  mod("mollet-accroupi", l => { const n = []; for (let i = 0; i < l.length; i++) { const a = l[i], b = l[i + 1] || { ...l[0], t: 1 }; if (Math.abs(a.jambes.D.ik[2] - b.jambes.D.ik[2]) > 20 && b.t > a.t) n.push(passage(a, b, (a.t + b.t) / 2, k => { k.racine.p[1] += 7; k.jambes.D.ik[1] += 7; })); } return insere(l, n); });
 }
 /* Sens du coude ou du genou, quand il basculait d'un coup entre deux images : un sens pour tout le mouvement, ou { image clé: sens }. */
 const SENS = {
