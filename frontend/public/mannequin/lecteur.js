@@ -4,16 +4,19 @@
 import * as THREE from "./three.module.min.js";
 import { creerCorps, poser, colorer, allumer, accessoire, suivreAccessoires, poseA, NOMS_MUSCLES, MODELES, chargerAthletes } from "./corps.js";
 import { EXERCICES } from "./exercices.js";
-await chargerAthletes();
 
 const VUES = { face: 0, "3/4": 35, profil: 90, dos: 180 };
 let rendu = null, scene, camera, corps, groupeAcc, actif = null, horloge = new THREE.Clock();
 /* Corps homme ou femme : choix gardé d'une page à l'autre (simple confort, sans conséquence s'il se perd). */
 let genre = "homme";
 try { if (localStorage.getItem("mq:genre") === "femme") genre = "femme"; } catch (e) { }
+await chargerAthletes([genre]);
 const libelleGenre = () => genre === "homme" ? "♀ Femme" : "♂ Homme";
-function changerGenre() {
-  genre = genre === "homme" ? "femme" : "homme";
+async function changerGenre() {
+  const autre = genre === "homme" ? "femme" : "homme";
+  await chargerAthletes([autre]);
+  if (!MODELES[autre] || genre === autre) return;           // pas de réseau, ou double appui
+  genre = autre;
   try { localStorage.setItem("mq:genre", genre); } catch (e) { }
   scene.remove(corps.racine); corps = creerCorps(genre); scene.add(corps.racine);
   if (actif) { appliquerCouleurs(actif); actif.courbes = null; }
@@ -31,9 +34,9 @@ function initGL() {
   camera = new THREE.PerspectiveCamera(30, 1, 10, 3000);
   // éclairage de planche d'anatomie : lumière douce de face, et une lumière froide de contour qui détache le corps du fond sombre
   scene.add(new THREE.HemisphereLight(0xdfe7f5, 0x23272f, 0.85));
-  const d = new THREE.DirectionalLight(0xfff4e8, 1.9); d.position.set(170, 320, 240); scene.add(d);      // lumière principale, rasante : elle dessine le relief
-  const d3 = new THREE.DirectionalLight(0xcfdcff, 0.7); d3.position.set(-260, 70, 200); scene.add(d3);   // débouchage de l'autre côté
-  const d2 = new THREE.DirectionalLight(0xb8ccff, 1.6); d2.position.set(-200, 180, -280); scene.add(d2); // contre-jour
+  const d = new THREE.DirectionalLight(0xfffaf4, 1.9); d.position.set(170, 320, 240); scene.add(d);      // lumière principale, rasante : elle dessine le relief
+  const d3 = new THREE.DirectionalLight(0xe8ecf4, 0.75); d3.position.set(-260, 70, 200); scene.add(d3);   // débouchage de l'autre côté
+  const d2 = new THREE.DirectionalLight(0xe4eaf4, 1.15); d2.position.set(-200, 180, -280); scene.add(d2); // contre-jour
   // ombre douce au sol
   const c = document.createElement("canvas"); c.width = c.height = 128;
   const x = c.getContext("2d"), gr = x.createRadialGradient(64, 64, 4, 64, 64, 64);
@@ -188,7 +191,7 @@ function construire(fig) {
   bouton(l.lecture ? "❚❚" : "▶ Lancer", "Lecture ou pause", b => { l.lecture = !l.lecture; b.textContent = l.lecture ? "❚❚" : "▶"; }, "mq-lire");
   const vit = bouton("× 1", "Vitesse", b => { l.vitesse = l.vitesse === 1 ? 0.5 : 1; b.textContent = l.vitesse === 1 ? "× 1" : "× 0,5"; });
   bouton("⟲", "Recommencer la série", () => { l.u = ex.depart || 0; l.reps = 0; majCompteur(l); });
-  if (MODELES.femme) l.btnGenre = bouton(libelleGenre(), "Changer de mannequin (homme ou femme)", () => changerGenre(), "mq-genre");
+  if (MODELES[genre]) l.btnGenre = bouton(libelleGenre(), "Changer de mannequin (homme ou femme)", () => changerGenre(), "mq-genre");
   const sel = document.createElement("span"); sel.className = "mq-vues"; barre.appendChild(sel);
   for (const v of Object.keys(VUES)) {
     const b = document.createElement("button"); b.type = "button"; b.textContent = v === "3/4" ? "3/4" : v[0].toUpperCase() + v.slice(1);

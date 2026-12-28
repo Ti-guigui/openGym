@@ -50,10 +50,11 @@ SOFTWARE.
 copied by `frontend/scripts/sync-mannequin.mjs`. Its parts and their licences:
 
 - **three.js**, MIT licence: `public/mannequin/LICENSE-three.txt`.
-- **Bodies, muscle maps and posters** (`athlete-*.bin`, `relief.webp`, `zones.png`, `affiches/`):
+- **Bodies, muscle maps and posters** (`manga-*.bin`, `relief-manga.webp`, `zones-manga.png`, `affiches/`):
   derived from Z-Anatomy (CC BY-SA 4.0, https://www.z-anatomy.com/), BodyParts3D (The Database
   Center for Life Science, CC BY-SA 2.1 Japan) and MPFB / MakeHuman bodies (CC0). Shared under
   CC BY-SA 4.0; details in `public/mannequin/LICENCE-anatomie.txt`.
+  The heads, hair and shorts and the drawn faces (`visage-*.webp`) are L'Atelier's own work.
 - **Some movements** (squat, lunges, jumping jacks, deadlift rhythm) come from the CMU Graphics Lab
   Motion Capture Database (http://mocap.cs.cmu.edu/), created with funding from NSF EIA-0196217.
 - The player code and the animations themselves are L'Atelier's own work.

@@ -11,7 +11,8 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const src = path.resolve(process.argv[2] || path.join(here, '../../../atelier'), 'mannequin')
 const out = path.join(here, '../public/mannequin')
 const FILES = ['lecteur.js', 'corps.js', 'materiel.js', 'exercices.js', 'recalage.js', 'ecarts.js', 'arcs.js', 'cadrages.js', 'three.module.min.js',
-  'mannequin.css', 'athlete-homme.bin', 'athlete-femme.bin', 'humain-homme.bin', 'humain-femme.bin', 'relief.webp', 'zones.png',
+  'mannequin.css', 'manga-homme.bin', 'manga-femme.bin', 'visage-homme.webp', 'visage-femme.webp', 'relief-manga.webp', 'zones-manga.png',
+  'humain-homme.bin', 'humain-femme.bin',
   'LICENSE-three.txt', 'LICENCE-anatomie.txt']
 
 if (!fs.existsSync(path.join(src, 'lecteur.js'))) { console.error('no atelier mannequin in ' + src); process.exit(1) }
