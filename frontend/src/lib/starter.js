@@ -5,8 +5,10 @@
 // A routine is [key, name, emoji, [[exerciseId, sets, reps], …]]. A timed exercise (a plank, a
 // hang) is [exerciseId, sets, seconds, 'time'] (#964): three 40 s holds, not three reps. The key is what a plan's
 // schedule points at, so a weekday never depends on the position of a routine in the array.
-// Names stay canonical English — they become ordinary user routines, which are not translated.
+// The catalogue's names are English. A plan put into a profile takes them in the language on screen
+// (routineName below); from then on they are the person's own routines and are never translated.
 import { uid } from './format.js'
+import { t } from './i18n-core.js' // not i18n.js: the MCP tests load this file without React
 import { EXIDX } from './exercises.js'
 import { eqAvailable, ALL_EQUIPMENT } from './equipment.js'
 import { defaultConfig } from './history.js'
@@ -26,6 +28,26 @@ export function starterEntry([id, sets, amount, mode]) {
 
 const build = routines =>
   routines.map(([, name, emoji, list]) => ({ id: uid(), name, emoji, ex: list.map(starterEntry) }))
+
+// A catalogue name in the language on screen. Each string is a literal inside t(), so that
+// check-source-strings.mjs finds it. "5×5 A" and anything unknown stay as they are.
+const NAMES = {
+  'Push Day': () => t('Push Day'),
+  'Pull Day': () => t('Pull Day'),
+  'Leg Day': () => t('Leg Day'),
+  'Hotel room': () => t('Hotel room'),
+  Upper: x => t('Upper {0}', x),
+  Lower: x => t('Lower {0}', x),
+  'Full Body': x => t('Full Body {0}', x),
+  Bodyweight: x => t('Bodyweight {0}', x),
+  Dumbbells: x => t('Dumbbells {0}', x),
+  Bands: x => t('Bands {0}', x),
+}
+export const routineName = name => {
+  if (Object.hasOwn(NAMES, name)) return NAMES[name]()
+  const m = /^(.+) ([A-C])$/.exec(name)
+  return m && Object.hasOwn(NAMES, m[1]) ? NAMES[m[1]](m[2]) : name
+}
 
 // Fresh routine objects (new ids) — [push, pull, legs]. The demo build seeds a history on
 // top of exactly these three, so this entry point keeps its shape.
@@ -109,7 +131,7 @@ export const buildStarterPlan = (id, equipment, machines) => {
   if (!plan) return null
   const fit = equipment ? fitRoutines(plan.routines, equipment, machines) : null
   const source = fit ? fit.routines : plan.routines
-  const routines = build(source)
+  const routines = build(source).map(r => ({ ...r, name: routineName(r.name) }))
   // key → the id just minted for it, so the schedule below names its routine
   const byKey = Object.fromEntries(source.map(([key], i) => [key, routines[i].id]))
   return {
