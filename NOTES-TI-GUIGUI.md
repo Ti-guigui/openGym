@@ -223,7 +223,7 @@ conversation, dis simplement : « lis NOTES-TI-GUIGUI.md dans mon fork ».
 
 L'appli s'utilise sur **https://ti-guigui-fit.pages.dev** (Cloudflare Pages) : tous les téléphones, partout, même hors connexion.
 Comptes (depuis le 23/11/2026) : un surnom et un mot de passe, rien d'autre (pas d'e-mail). Le petit serveur est dans `functions/api/[[path]].js`, les comptes et les séances dans la base Cloudflare D1 `ti-guigui-fit` (tables dans `migrations/`). On retrouve ses séances sur n'importe quel téléphone. Le mode invité existe toujours (données gardées sur le téléphone).
-Ce que ce serveur ne fait pas : passkeys, e-mail, montre, notifications push, le coach d'openGym (mais il a son propre Coach IA, voir le point 12). Le mot de passe se change dans Réglages → Compte. Politique de confidentialité : `frontend/public/confidentialite.html` (https://ti-guigui-fit.pages.dev/confidentialite), sans aucun nom ; à mettre à jour si on ajoute un service ou une donnée. 10 mauvais mots de passe d'affilée bloquent le compte 15 minutes.
+Ce que ce serveur ne fait pas : passkeys, e-mail, montre, notifications push, le coach d'openGym (mais il a son propre Coach IA, voir le point 12). Le mot de passe se change dans Réglages → Compte. Mentions légales et confidentialité : `frontend/public/confidentialite.html` (https://ti-guigui-fit.pages.dev/confidentialite), liées depuis la connexion et Réglages → À propos, sans aucun nom ; à mettre à jour si on ajoute un service ou une donnée. 10 mauvais mots de passe d'affilée bloquent le compte 15 minutes.
 Limites par jour (`functions/lib/limits.js`, compteurs dans la table D1 `limits`, remise à zéro à minuit UTC) :
 
 | Limite | Valeur | Pour la changer (secret Pages, puis redéployer) |
