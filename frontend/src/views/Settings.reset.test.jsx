@@ -159,4 +159,10 @@ describe('Settings — footer', () => {
     const link = [...host.querySelectorAll('a')].find(a => a.textContent === 'Source code')
     expect(link.getAttribute('href')).toBe('https://github.com/DuarteSantos8/openGym')
   })
+
+  it('links the legal notice and privacy page, on About & updates', () => {
+    act(() => root.render(<Settings page="about" />))
+    const link = [...host.querySelectorAll('a')].find(a => a.textContent === 'Privacy policy')
+    expect(link.getAttribute('href')).toBe('/confidentialite')
+  })
 })
